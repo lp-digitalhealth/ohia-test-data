@@ -1,6 +1,6 @@
 # UC07 FHIR test data — DentaQuest Texas: root canal, build-up and crown (Joe Castle)
 
-**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I3 and I5 are deferred (owner decision); I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
+**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I5 is deferred (owner decision). I3 is a DRAFT added 2026-11-30 for owner review; I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
 
 Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md). Test-server roles for the event: section 8 of [`UC07-companion-guide.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md).
 
@@ -12,6 +12,7 @@ Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC0
 | Durable (edited) | `../../durable/cds-hooks/cds-hooks-discovery-dentaquest.json` | A second `order-sign` service added next to the D7210 one (the only existing file edited; 10 lines appended) |
 | Base | `base/` | 5: `Patient`, `RelatedPerson`, `Coverage`, two `PractitionerRole` |
 | Interaction 1 | `interactions/interaction-01/` | 22 resources + `interaction-01-bundle.json` + 2 placeholder image payloads in `arex-payloads/` |
+| Interaction 3 (DRAFT, for owner review) | `interactions/interaction-03/` | 5 resources + `interaction-03-bundle.json`. The treatment visit and its three procedures stay in `interaction-04/` |
 | Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 placeholder payload in `arex-payloads/` |
 | Interaction 2 | `interactions/interaction-02/` | 11 resources + `interaction-02-bundle.json` + 3 payload files in `arex-payloads/` (two placeholder PNGs, one synthetic clinical note) |
 | Interaction 6 | `interactions/interaction-06/` | 9 resources (the payer's view: 7 CARIN Blue Button 2.2.0 profiled `Patient`, `Coverage`, `Organization` and `Practitioner` copies with ids ending `-payer`, and 2 financial oral `ExplanationOfBenefit`) + `interaction-06-bundle.json` + `crosswalk.json` + `check_interaction_06.py` |
@@ -134,6 +135,23 @@ I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6
 - **The online member ID** (`https://dentaquest.example.org/fhir/online-id`, `DQ-ONLINE-TX-0038211`) is synthetic. Its type is text only (`Payer online member ID`) because no standard code names it.
 - **Version:** CARIN Blue Button **2.2.0** was chosen by the owner. The repository cited the IG without a version. 2.2.0 depends on US Core 6.1.0 and 7.0.0.
 - **Guardian access** (Linda acting for Joe, 16) is **not modeled**: no payer-side `RelatedPerson`, no proxy relationship. Open item in the companion guide.
+
+## I3 content (the consultation: eligibility re-checked, guardian consent) — DRAFT, for owner review
+
+Five new resources. Nothing existing was edited.
+
+| File | What it is | What is NOT from the narrative (ASSUMPTIONS) |
+|---|---|---|
+| `encounter-consult` | The 09:30 consultation with Dr. Garcia, booked by `appointment-consultation`. Participants: Dr. Garcia and Linda Castle. | End time 10:00 is the narrative's next event, not a recorded duration. |
+| `consent-joe-castle-treatment` | Guardian consent. **The narrative's test:** the consenting actor is the `RelatedPerson` Linda Castle, not the patient, and `provision.code` ties the consent to D3320, D2950 and D2740. | Date only (no time given). The category reuses the LOINC code the UC03 consent uses. Actor roles are text: no role code was verified. |
+| `list-joe-castle-medications-none` | "Medications reviewed, none reported." An empty `List` with `emptyReason` `nilknown`. | The narrative names a `MedicationStatement` but reports no medication. No `MedicationStatement` is authored, so no drug is invented. |
+| `coverageeligibilityrequest-consult`, `coverageeligibilityresponse-consult` | The eligibility re-check at the time of service: coverage in force for the 2026 benefit year, the three services covered with prior authorization `TX-DQ-PA-2026-061204` on file. | **The narrative does this with an X12 270/271.** X12 content is not reproduced here; this pair is a FHIR rendering of the question and the answer, not a claim that the plan offers a FHIR eligibility API. The 09:35 time. "Benefits used this year" is the invented 2026-01-20 recall visit from the Provider Access history; no amounts or limits are stated. |
+
+**Not authored, on purpose:** a new version of `task-referral` for this interaction (no ODE sub-status for "in treatment" was verified, so the Task stays as interaction 2 left it until interaction 4 closes it), and a re-confirmed `Condition`.
+
+**`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 50 entries of the interaction-2 Bundle, the 5 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (59 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` is unchanged and still contains no I3 resources.**
+
+**Checked:** every relative reference in the Bundle resolves inside it. **Not checked:** the HL7 validator was not run on these files.
 
 ## Bundle semantics (CLAUDE.md section 6)
 

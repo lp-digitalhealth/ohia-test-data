@@ -1,0 +1,84 @@
+{
+  "resourceType": "CoverageEligibilityResponse",
+  "id": "coverageeligibilityresponse-consult",
+  "status": "active",
+  "purpose": [
+    "validation",
+    "benefits"
+  ],
+  "patient": {
+    "reference": "Patient/patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "servicedDate": "2026-07-22",
+  "created": "2026-07-22T09:35:00-05:00",
+  "requestor": {
+    "reference": "Organization/org-restorative-dental-tx",
+    "display": "Restorative Dental Practice — Texas (Synthetic)"
+  },
+  "request": {
+    "reference": "CoverageEligibilityRequest/coverageeligibilityrequest-consult"
+  },
+  "outcome": "complete",
+  "disposition": "Coverage active on the date of service. Prior authorization TX-DQ-PA-2026-061204 is on file for D3320, D2950 and D2740 on tooth #4, valid 2026-07-15 to 2027-01-11. Benefits used this benefit year: one recall visit on 2026-01-20 (D0120, D1110, D1206).",
+  "insurer": {
+    "reference": "Organization/org-dentaquest-tx",
+    "display": "DentaQuest USA Insurance Company, Inc."
+  },
+  "insurance": [
+    {
+      "coverage": {
+        "reference": "Coverage/coverage-joe-castle-dentaquest"
+      },
+      "inforce": true,
+      "benefitPeriod": {
+        "start": "2026-01-01",
+        "end": "2026-12-31"
+      },
+      "item": [
+        {
+          "productOrService": {
+            "coding": [
+              {
+                "system": "http://www.ada.org/cdt",
+                "code": "D3320",
+                "display": "Endodontic therapy, premolar tooth (excluding final restoration)"
+              }
+            ]
+          },
+          "excluded": false,
+          "description": "Covered. Prior authorization TX-DQ-PA-2026-061204 on file.",
+          "authorizationRequired": true
+        },
+        {
+          "productOrService": {
+            "coding": [
+              {
+                "system": "http://www.ada.org/cdt",
+                "code": "D2950",
+                "display": "Core buildup, including any pins when required"
+              }
+            ]
+          },
+          "excluded": false,
+          "description": "Covered. Prior authorization TX-DQ-PA-2026-061204 on file.",
+          "authorizationRequired": true
+        },
+        {
+          "productOrService": {
+            "coding": [
+              {
+                "system": "http://www.ada.org/cdt",
+                "code": "D2740",
+                "display": "Crown - porcelain/ceramic"
+              }
+            ]
+          },
+          "excluded": false,
+          "description": "Covered. Prior authorization TX-DQ-PA-2026-061204 on file.",
+          "authorizationRequired": true
+        }
+      ]
+    }
+  ]
+}

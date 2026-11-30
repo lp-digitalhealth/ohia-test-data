@@ -124,6 +124,8 @@ Logical IDs below match the generated fixtures; the build specification is `UC-P
 
 `encounter-consult`, `encounter-treatment`; `consent-joe-castle-treatment`; `MedicationStatement` (none reported — represent honestly, do not invent); `procedure-d3320`, `procedure-d2950`, `procedure-d2740`.
 
+**DRAFT files (2026-11-30, for owner review):** [`interaction-03/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-03/) holds `encounter-consult`, `consent-joe-castle-treatment`, `list-joe-castle-medications-none` (an empty List, `nilknown`, in place of a MedicationStatement) and a `CoverageEligibilityRequest` / `CoverageEligibilityResponse` pair that renders the 270/271 result in FHIR (the X12 itself is not reproduced). `encounter-treatment` and the three procedures remain in `interaction-04/` and are included in `interaction-03-bundle.json`.
+
 ### Interaction 4 — Closing the Loop (2026-07-22)
 
 `clinicalimpression-posttx-summary`; `careplan-posttx`; `imagingstudy-postop` (a pointer to the ARex manifest `arex-manifest-postop`, with its entry `arex-entry-postop-periapical` and `arex-provenance-postop`); `documentref-postop-clinical-note`; `communication-thank-you`; `servicerequest-referral` (same id as I1, new version, `completed`); `task-referral` (same id, new version, `completed` / `outcome-final`). **Pulled in from the deferred I3 at the owner's direction (minimal):** `encounter-treatment`, `procedure-d3320`, `procedure-d2950`, `procedure-d2740`; the consult `Encounter` and the `Consent` remain with I3. Files: [`interaction-04/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-04/).
