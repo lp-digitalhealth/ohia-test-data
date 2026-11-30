@@ -95,7 +95,7 @@ Note: practitioner/role files are named for the fictional identity they contain 
 | `loc-restorative-dental-tx.json` | Restorative Dental Practice — Texas (POS 11; no street address in the narrative) | UC07 |
 
 ### Endpoints - `durable/endpoints/`
-`endpoint-fccc`, `endpoint-ibx`, `endpoint-penndental` (UC01); `endpoint-dentaquest` (UC02a); `endpoint-south-congress-dental`, `endpoint-austin-oral-surgery` (UC02a, UC02b); `endpoint-commercial-dental-ppo` (UC02b); `endpoint-nemg`, `endpoint-cornell-scott`, `endpoint-connie`, `endpoint-benecare` (UC03); `endpoint-meridian-teledental`, `endpoint-barton-springs` (in-office interim FHIR server), `endpoint-uc04-commercial-payer` (UC04a); `endpoint-pediatric-fhir`, `endpoint-restorative-fhir`, `endpoint-dentaquest-tx` (UC07; FHIR only, WADO-RS deferred). One FHIR/WADO-RS endpoint per participating organization.
+`endpoint-fccc`, `endpoint-ibx`, `endpoint-penndental` (UC01); `endpoint-dentaquest` (UC02a); `endpoint-south-congress-dental`, `endpoint-austin-oral-surgery` (UC02a, UC02b); `endpoint-commercial-dental-ppo` (UC02b); `endpoint-nemg`, `endpoint-cornell-scott`, `endpoint-connie`, `endpoint-benecare` (UC03); `endpoint-meridian-teledental`, `endpoint-barton-springs` (in-office interim FHIR server), `endpoint-uc04-commercial-payer` (UC04a); `endpoint-pediatric-fhir`, `endpoint-restorative-fhir`, `endpoint-dentaquest-tx` (UC07; FHIR only, WADO-RS deferred); `endpoint-dentaquest-tx-provider-access` (UC07 I2; DentaQuest's Provider Access API, a second address for the same plan). One FHIR/WADO-RS endpoint per participating organization, plus the plan's Provider Access address.
 
 ### Healthcare services - `durable/healthcare-services/`
 | File | Entry | Used by |

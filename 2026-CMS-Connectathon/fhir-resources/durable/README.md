@@ -11,7 +11,7 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 | `organizations/` | Organization | 25 |
 | `practitioners/` | Practitioner | 17 |
 | `locations/` | Location | 14 |
-| `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 25 |
+| `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 26 |
 | `healthcare-services/` | HealthcareService (Plan-Net directory entries) | 3 |
 | `insurance-plans/` | InsurancePlan | 6 |
 | `payer-rules/plan-definitions/` | PlanDefinition (CRD ECA rules) | 6 |
@@ -22,6 +22,8 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 Counts are files on disk as of the UC07 I2 change (the earlier figures had fallen behind).
 
 **UC07 (Texas Medicaid pediatric root canal) added** three organizations, two locations, two practitioners and three endpoints (see [`../README.md`](../README.md)), and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule: `payer-rules/plan-definitions/plandef-dentaquest-d3320-d2950-d2740-pa-rule`, `payer-rules/libraries/lib-dentaquest-d3320-d2950-d2740-pa-logic` (a stub; the rule is in its description), `payer-rules/questionnaires/questionnaire-dentaquest-d3320-d2950-d2740-pa-dtr`, plus a second service in `cds-hooks/cds-hooks-discovery-dentaquest.json`. The rule is synthetic DentaQuest policy authored for the connectathon (owner-approved); the CDT codes themselves are real.
+
+**UC07's Provider Access step (I2) added** `endpoints/endpoint-dentaquest-tx-provider-access`: DentaQuest's Provider Access API, at its own address. It is durable because it is the plan's endpoint, not Joe's episode; what the plan returns about Joe lives in `purpose-built/uc07-pediatric-rootcanal/interactions/interaction-02/provider-access/`. `org-dentaquest-tx` was not changed, so no existing bundle needed rebuilding.
 
 **UC03 (Connecticut pediatric referral) added a net-new block of Connecticut entities:** organizations `org-nemg`, `org-cornell-scott`, `org-connie` (statewide HIE), `org-ctdhp`, `org-benecare` (ASO), `org-gainwell` (fiscal agent/payer), `org-yale-diabetes`; practitioners `pract-smith`, `pract-watson`, `pract-endo`, `pract-dietitian`; locations `loc-nemg`, `loc-cornell-scott`; endpoints `endpoint-nemg`, `endpoint-cornell-scott`, `endpoint-connie`, `endpoint-benecare`; the new `healthcare-services/` subfolder with `hs-cornell-scott-pediatric-dental` (the Plan-Net entry BeneCare returns); and `insplan-ctdhp-huskyb`. Note the Connecticut payer split: **Gainwell** is the claims payer (fiscal agent), while **CTDHP/BeneCare** runs the directory/referral coordination — there is no dental MCO.
 
