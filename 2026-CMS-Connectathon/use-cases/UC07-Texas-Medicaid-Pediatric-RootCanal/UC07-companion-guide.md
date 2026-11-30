@@ -120,11 +120,13 @@ Logical IDs below match the generated fixtures; the build specification is `UC-P
 
 **Provider Access (the payer's view, read by the receiving practice before it submits)**, in [`interaction-02/provider-access/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-02/provider-access/), kept apart from the practice's own I2 resources and not in `interaction-02-bundle.json`: `group-restorative-dental-tx-attribution-payer` (PDex Provider Group: Joe attributed to Dr. Garcia's practice from 2026-07-08); the plan's member, coverage, practices and dentists (`patient-joe-castle-payer`, `coverage-joe-castle-dentaquest-payer`, `org-dentaquest-tx-payer`, `org-pediatric-dental-tx-payer`, `org-restorative-dental-tx-payer`, `pract-mary-parker-payer`, `pract-max-garcia-payer`: the **same ids as Interaction 6**, as they stood on 2026-07-09); and two non-financial history claims, `eob-recall-visit-2025-07-c4bb-basis` (D0120, D1110, D0274, D1206) and `eob-recall-visit-2026-01-c4bb-basis` (D0120, D1110, D1206). Also `provider-access-bundle.json`, `crosswalk.json` and `check_provider_access.py`. **The two visits are invented history (owner-approved 2026-11-30); the narrative's clinical story does not include them.**
 
+**Medical history and medications (added to Interaction 1 on 2026-11-30, owner-supplied):** `condition-asthma`, `medicationstatement-fluticasone`, `medicationstatement-montelukast`, `medicationstatement-albuterol`, in `interaction-01/`, referenced from `servicerequest-referral.supportingInfo` and carried in every cumulative Bundle. Dr. Garcia reviews them at the consultation.
+
 ### Interaction 3 — Linda Says Yes (2026-07-22)
 
 `encounter-consult`, `encounter-treatment`; `consent-joe-castle-treatment`; `MedicationStatement` (none reported — represent honestly, do not invent); `procedure-d3320`, `procedure-d2950`, `procedure-d2740`.
 
-**DRAFT files (2026-11-30, for owner review):** [`interaction-03/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-03/) holds `encounter-consult`, `consent-joe-castle-treatment`, `condition-asthma` with three `MedicationStatement`s (fluticasone, montelukast, albuterol as rescue inhaler; owner-supplied 2026-11-30) and a `CoverageEligibilityRequest` / `CoverageEligibilityResponse` pair that renders the 270/271 result in FHIR with synthetic benefit amounts and frequency limits (the X12 itself is not reproduced). `encounter-treatment` and the three procedures remain in `interaction-04/` and are included in `interaction-03-bundle.json`.
+**Files (added 2026-11-30, owner-approved):** [`interaction-03/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-03/) holds `encounter-consult`, `consent-joe-castle-treatment`, a `CoverageEligibilityRequest` / `CoverageEligibilityResponse` pair that renders the 270/271 result in FHIR with synthetic benefit amounts and frequency limits (the X12 itself is not reproduced). `encounter-treatment` and the three procedures remain in `interaction-04/` and are included in `interaction-03-bundle.json`.
 
 ### Interaction 4 — Closing the Loop (2026-07-22)
 
@@ -134,7 +136,7 @@ Logical IDs below match the generated fixtures; the build specification is `UC-P
 
 Two 837D transactions (pediatric: D0140, D0220, D0270; restorative: D3320, D2950, D2740 plus the PA number) and the 835 responses, plus two claims-sharing `ExplanationOfBenefit` fixtures (`eob-pediatric-claims-sharing`, `eob-restorative-claims-sharing`). The EOBs were **added beyond the narrative's resource list** to mirror UC02a-I5 and UC03-I5; remove them if out of scope.
 
-**DRAFT files (2026-11-30, for owner review):** [`interaction-05/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-05/) holds both claims as submitted, with made-up charges that match the interaction-6 EOBs (130 and 2,260 USD) and the prior authorization number on the restorative claim. **Guardian notifications (owner decision, 2026-11-30): none.** UC07 sends Linda Castle no notifications; she sees the outcome when she opens the plan's app in interaction 6.
+**Files (added 2026-11-30, owner-approved):** [`interaction-05/`](../../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-05/) holds both claims as submitted, with made-up charges that match the interaction-6 EOBs (130 and 2,260 USD) and the prior authorization number on the restorative claim. **Guardian notifications (owner decision, 2026-11-30): none.** UC07 sends Linda Castle no notifications; she sees the outcome when she opens the plan's app in interaction 6.
 
 ### Interaction 6 — Patient Access (2026-07-28)
 

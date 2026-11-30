@@ -1,25 +1,25 @@
 {
   "resourceType": "MedicationStatement",
-  "id": "medicationstatement-fluticasone",
+  "id": "medicationstatement-albuterol",
   "status": "active",
   "medicationCodeableConcept": {
     "coding": [
       {
         "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-        "code": "41126",
-        "display": "fluticasone"
+        "code": "435",
+        "display": "albuterol"
       }
     ],
-    "text": "Fluticasone inhaler (daily controller)"
+    "text": "Albuterol rescue inhaler"
   },
   "subject": {
     "reference": "Patient/patient-joe-castle",
     "display": "Joe Castle"
   },
   "context": {
-    "reference": "Encounter/encounter-consult"
+    "reference": "Encounter/encounter-eval"
   },
-  "dateAsserted": "2026-07-22",
+  "dateAsserted": "2026-07-08",
   "informationSource": {
     "reference": "RelatedPerson/relatedperson-linda-castle",
     "display": "Linda Castle (mother and legal guardian)"
@@ -32,7 +32,8 @@
   ],
   "dosage": [
     {
-      "text": "Inhaled, daily controller. Strength and dose not recorded."
+      "text": "Rescue inhaler, as needed for asthma symptoms. Strength not recorded.",
+      "asNeededBoolean": true
     }
   ]
 }

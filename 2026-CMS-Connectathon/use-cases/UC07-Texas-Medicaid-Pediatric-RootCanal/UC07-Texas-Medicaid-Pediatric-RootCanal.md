@@ -44,7 +44,7 @@ The use case is set in **Texas**, where Joe is a member of the **DentaQuest** de
 
 ## Section I: Business Overview
 
-**Joe Castle** is a 16-year-old male (DOB: 03/22/2010) and a member of **DentaQuest**, his Texas Medicaid dental plan (HHSC Dental Services program). Joe has a Main Dentist (Dr. Mary Parker) who coordinates his dental care and refers him to a contracted specialist or general dentist as needed; no referral authorization is required to see a contracted provider. Joe presents with **pain while chewing on the top right** and **sensitivity to cold**.
+**Joe Castle** is a 16-year-old male (DOB: 03/22/2010) and a member of **DentaQuest**, his Texas Medicaid dental plan (HHSC Dental Services program). Joe has a Main Dentist (Dr. Mary Parker) who coordinates his dental care and refers him to a contracted specialist or general dentist as needed; no referral authorization is required to see a contracted provider. Joe presents with **pain while chewing on the top right** and **sensitivity to cold**. Joe has **asthma**, managed with fluticasone and montelukast as daily controllers, and an albuterol rescue inhaler; this is on his record at Dr. Parker's practice and travels with the referral, so the treating dentist can weigh it before treatment.
 
 **Dr. Mary Parker, DDS**, the pediatric dental provider, performs a **limited oral evaluation** (`D0140`), obtains a **periapical radiograph** (`D0220`), and obtains a **bitewing radiograph** (`D0270`). The examination reveals:
 
@@ -58,7 +58,7 @@ Dr. Parker refers Joe to **Dr. Max Garcia, DDS**, for root canal therapy and res
 
 Upon receiving the referral, Dr. Garcia reviews the clinical documentation, imaging, and recommended treatment plan to confirm the diagnosis and proposed course of care. As part of the coverage determination workflow, his practice invokes **Da Vinci Coverage Requirements Discovery (CRD)** to determine coverage requirements. Upon confirmation that a **prior authorization is needed**, his office uses **Da Vinci Documentation Templates and Rules (DTR)** to determine what is needed to approve the proposed treatment. DentaQuest informs Dr. Garcia's office that, as part of the request, **clinical notes documenting medical necessity and images are required**. His office then electronically submits the **prior authorization** to DentaQuest, which reviews the request and **approves** it.
 
-Dr. Garcia's office sets an appointment with Joe. At the **consultation**, Dr. Garcia reviews Joe's records, confirms the diagnosis, reviews Joe's medical history and current medications for surgical risk, and has his staff confirm that **Joe's DentaQuest coverage remains active** and review benefits used to date. Joe, with his mother and guardian **Linda Castle**, discusses the risks and benefits of the proposed treatment with Dr. Garcia, and Linda provides consent on Joe's behalf.
+Dr. Garcia's office sets an appointment with Joe. At the **consultation**, Dr. Garcia reviews Joe's records, confirms the diagnosis, reviews Joe's medical history and current medications for surgical risk (asthma; fluticasone and montelukast as daily controllers, and an albuterol rescue inhaler, all received with the referral and confirmed with his mother), and has his staff confirm that **Joe's DentaQuest coverage remains active** and review benefits used to date. Joe, with his mother and guardian **Linda Castle**, discusses the risks and benefits of the proposed treatment with Dr. Garcia, and Linda provides consent on Joe's behalf.
 
 Dr. Garcia completes the procedures. A **structured post-treatment summary** is transmitted back to Dr. Parker via **CDex provider-to-provider push**, giving the referring practice a complete record of the treatment and healing status. The transmission includes the **post-operative radiograph**, a **clinical note**, and a **separate note thanking Dr. Parker for the referral**.
 
@@ -130,7 +130,8 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `DiagnosticReport` | US Core / ODE | Periapical and bitewing reports, coded with CDT |
 | `ImagingStudy` | US Core / SMART Imaging Access | Periapical, bitewing, and post-op radiographs retrieved via WADO-RS |
 | `DocumentReference` | US Core | Clinical notes, proposed treatment plan, post-treatment clinical note |
-| `MedicationStatement` | US Core | Current medications reviewed for surgical risk |
+| `MedicationStatement` | US Core | Current medications sent with the referral and reviewed for surgical risk: fluticasone, montelukast, albuterol (rescue inhaler) |
+| `Condition` (medical history) | US Core | Asthma, sent with the referral |
 | `ServiceRequest` | US Core / ODE | Dental-to-dental referral; lifecycle `active` → `completed` |
 | `Communication` | US Core / CDex | Payer awareness notification; thank-you note to the referring dentist |
 | `Questionnaire` / `QuestionnaireResponse` | Da Vinci DTR | DentaQuest documentation requirements and pre-populated responses |

@@ -1,25 +1,25 @@
 {
   "resourceType": "MedicationStatement",
-  "id": "medicationstatement-montelukast",
+  "id": "medicationstatement-fluticasone",
   "status": "active",
   "medicationCodeableConcept": {
     "coding": [
       {
         "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-        "code": "88249",
-        "display": "montelukast"
+        "code": "41126",
+        "display": "fluticasone"
       }
     ],
-    "text": "Montelukast (daily controller)"
+    "text": "Fluticasone inhaler (daily controller)"
   },
   "subject": {
     "reference": "Patient/patient-joe-castle",
     "display": "Joe Castle"
   },
   "context": {
-    "reference": "Encounter/encounter-consult"
+    "reference": "Encounter/encounter-eval"
   },
-  "dateAsserted": "2026-07-22",
+  "dateAsserted": "2026-07-08",
   "informationSource": {
     "reference": "RelatedPerson/relatedperson-linda-castle",
     "display": "Linda Castle (mother and legal guardian)"
@@ -32,7 +32,7 @@
   ],
   "dosage": [
     {
-      "text": "By mouth, daily. Strength not recorded."
+      "text": "Inhaled, daily controller. Strength and dose not recorded."
     }
   ]
 }

@@ -41,12 +41,12 @@
     "display": "Joe Castle"
   },
   "encounter": {
-    "reference": "Encounter/encounter-consult"
+    "reference": "Encounter/encounter-eval"
   },
-  "recordedDate": "2026-07-22",
+  "recordedDate": "2026-07-08",
   "recorder": {
-    "reference": "PractitionerRole/practrole-max-garcia",
-    "display": "Dr. Max Garcia, DDS"
+    "reference": "PractitionerRole/practrole-mary-parker",
+    "display": "Dr. Mary Parker, DDS"
   },
   "asserter": {
     "reference": "RelatedPerson/relatedperson-linda-castle",
@@ -54,7 +54,7 @@
   },
   "note": [
     {
-      "text": "Reported by Joe's mother at the consultation, when Dr. Garcia reviewed medical history for surgical risk. Owner-supplied fact (2026-11-30). Onset, severity and the prescriber are not recorded: none were given."
+      "text": "On Joe's record at Dr. Parker's practice and sent with the referral, so Dr. Garcia can weigh it before treatment. Reported by Joe's mother. Owner-supplied fact (2026-11-30). Onset, severity and the prescriber are not recorded: none were given."
     }
   ]
 }

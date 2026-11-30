@@ -4,7 +4,7 @@
 
 ## What happens
 
-A week after approval, Joe arrives at Dr. Garcia's office with his mother, **Linda Castle**. Dr. Garcia already has everything Dr. Parker sent, so he does not start from a blank chart. He reviews the records and radiographs, confirms the diagnosis independently, and goes over Joe's medical history and current medications for any surgical risk.
+A week after approval, Joe arrives at Dr. Garcia's office with his mother, **Linda Castle**. Dr. Garcia already has everything Dr. Parker sent, so he does not start from a blank chart. He reviews the records and radiographs, confirms the diagnosis independently, and goes over Joe's medical history and current medications for any surgical risk. The referral already told him that Joe has asthma and takes fluticasone and montelukast as daily controllers, and an albuterol rescue inhaler; he confirms this with Linda and makes sure the rescue inhaler is with them.
 
 While he does, his staff run an **eligibility check** with DentaQuest to confirm Joe's coverage is still active and to see what benefits have been used to date. The authorization from a week ago does not guarantee that nothing has changed.
 

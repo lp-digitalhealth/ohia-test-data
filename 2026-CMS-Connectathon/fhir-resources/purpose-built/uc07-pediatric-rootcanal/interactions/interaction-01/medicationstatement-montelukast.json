@@ -1,25 +1,25 @@
 {
   "resourceType": "MedicationStatement",
-  "id": "medicationstatement-albuterol",
+  "id": "medicationstatement-montelukast",
   "status": "active",
   "medicationCodeableConcept": {
     "coding": [
       {
         "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-        "code": "435",
-        "display": "albuterol"
+        "code": "88249",
+        "display": "montelukast"
       }
     ],
-    "text": "Albuterol rescue inhaler"
+    "text": "Montelukast (daily controller)"
   },
   "subject": {
     "reference": "Patient/patient-joe-castle",
     "display": "Joe Castle"
   },
   "context": {
-    "reference": "Encounter/encounter-consult"
+    "reference": "Encounter/encounter-eval"
   },
-  "dateAsserted": "2026-07-22",
+  "dateAsserted": "2026-07-08",
   "informationSource": {
     "reference": "RelatedPerson/relatedperson-linda-castle",
     "display": "Linda Castle (mother and legal guardian)"
@@ -32,8 +32,7 @@
   ],
   "dosage": [
     {
-      "text": "Rescue inhaler, as needed for asthma symptoms. Strength not recorded.",
-      "asNeededBoolean": true
+      "text": "By mouth, daily. Strength not recorded."
     }
   ]
 }
