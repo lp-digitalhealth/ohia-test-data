@@ -56,6 +56,34 @@ ARex defines no link from a `Claim` to a manifest. Two links are used and a chec
 - The ARex manifest's `requestingOrganization` is DentaQuest (the party that retrieves); in I1 it is the receiving practice.
 - The payer-rule canonical URLs use the synthetic base `https://dentaquest.example.org/fhir/`.
 
+## I2 Provider Access content (the payer's view, read before the request is submitted)
+
+Folder: `interactions/interaction-02/provider-access/`. This is **DentaQuest's** record, read by Dr. Garcia's practice on 2026-07-09 through the plan's Provider Access API (Da Vinci PDex 2.2.0). It is kept in its own folder because it is payer-side data: it is **not** part of `interaction-02-bundle.json` and should not be loaded into a practice's server.
+
+| File | What it is |
+|---|---|
+| `group-restorative-dental-tx-attribution-payer` | `Group`, `pdex-provider-group|2.2.0`: the practice's attribution list at the plan. One member, Joe, attributed to Dr. Garcia from 2026-07-08 (the day the I1 referral notice arrived) |
+| `patient-…-payer`, `coverage-…-payer`, three `org-…-payer`, two `pract-…-payer` | The plan's member, coverage, practices and dentists. **Same ids as Interaction 6**, identical except `meta.lastUpdated` (2026-07-09 here, 2026-07-28 there): the same logical resources at an earlier time |
+| `eob-recall-visit-2025-07-c4bb-basis`, `eob-recall-visit-2026-01-c4bb-basis` | Two paid history claims on `C4BB-ExplanationOfBenefit-Oral-Basis|2.2.0`, the **non-financial** profile: no item amounts, no totals, no payment amount |
+| `provider-access-bundle.json` | A transaction of ten `PUT`s, exactly the files above; `fullUrl`s on `https://dentaquest.example.org/fhir`, as in Interaction 6 |
+| `crosswalk.json` | How the practice reaches the member, why Joe is on its list, how payer-side resources match provider-side ones, and what a client should find |
+| `check_provider_access.py` | The checks described below |
+
+Durable: `durable/endpoints/endpoint-dentaquest-tx-provider-access`.
+
+### Provider Access values not in the narrative (ASSUMPTIONS, owner-approved 2026-11-30)
+
+- **The two earlier visits are invented.** 2025-07-15: D0120, D1110, D0274, D1206. 2026-01-20: D0120, D1110, D1206. Both at Dr. Parker's practice, which makes Joe her established patient. No provider-side fixture exists for either visit. They were added so the coordinator has a history to read; the dates, claim numbers (`DQ-EOB-2025-UC07-H01`, `DQ-EOB-2026-UC07-H02`) and processing dates are synthetic.
+- **D1110, not D1120.** The owner approved "child cleaning (D1120)". Joe was 15 at both visits and has permanent teeth, so the claims carry D1110 (adult prophylaxis). **Confirm or revert.**
+- **No diagnosis on the history claims.** The profile does not require one, and none was invented.
+- **Attribution starts on 2026-07-08.** The assumption is that DentaQuest attributes a member to a practice when it receives a referral notice naming that practice. No published DentaQuest rule says so. The notice itself is not Provider Access content and is not returned.
+- **No prior authorizations and no clinical (USCDI) data are returned.** As of 2026-07-09 the plan holds none for Joe.
+- **Read and search, not bulk export.** PDex defines Provider Access as `Group/[id]/$davinci-data-export`. That is deferred; the data is shaped so it can be exported later.
+
+### Provider Access: what was checked, and what was not
+
+`python3 check_provider_access.py --c4bb hl7.fhir.us.carin-bb-2.2.0.tgz --pdex hl7.fhir.us.davinci-pdex-2.2.0.tgz` (packages from packages.fhir.org): 375 checks pass. Four deliberate errors were each caught (an amount added, a line on tooth #4, a requested code in the history, a claim dated after the request). `check_interaction_06.py` still passes (432). **Not run:** the HL7 FHIR Validator, so invariants, terminology (CDT, place of service) and US Core are unchecked; the ATR profiles that `pdex-provider-group` points at for its member, coverage and organizations (the resources declare CARIN Blue Button profiles, and only the required elements of the ATR profiles were compared by hand).
+
 ## I4 content (closing the loop, 2026-07-22 13:30 to 13:35)
 
 - **The push from Dr. Garcia to Dr. Parker:** `clinicalimpression-posttx-summary` (the narrative's summary text, verbatim, with the three procedures, the post-op `ImagingStudy` and the note as `investigation`), `documentref-postop-clinical-note` (text note, inline like I1's), `careplan-posttx` (the narrative's three recommendations as three activities), and `communication-thank-you` (the narrative's text, verbatim).
