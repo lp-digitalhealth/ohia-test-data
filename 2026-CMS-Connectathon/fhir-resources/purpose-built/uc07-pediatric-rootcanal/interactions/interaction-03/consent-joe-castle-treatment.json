@@ -1,0 +1,111 @@
+{
+  "resourceType": "Consent",
+  "id": "consent-joe-castle-treatment",
+  "status": "active",
+  "scope": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+        "code": "treatment",
+        "display": "Treatment"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "59284-0",
+          "display": "Patient Consent"
+        }
+      ],
+      "text": "Treatment consent"
+    }
+  ],
+  "patient": {
+    "reference": "Patient/patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "dateTime": "2026-07-22",
+  "performer": [
+    {
+      "reference": "RelatedPerson/relatedperson-linda-castle",
+      "display": "Linda Castle (mother and legal guardian)"
+    }
+  ],
+  "organization": [
+    {
+      "reference": "Organization/org-restorative-dental-tx",
+      "display": "Restorative Dental Practice — Texas (Synthetic)"
+    }
+  ],
+  "policyRule": {
+    "text": "Informed consent to dental treatment, given by a parent and legal guardian on behalf of a minor patient after a discussion of risks and benefits with the treating dentist."
+  },
+  "verification": [
+    {
+      "verified": true,
+      "verifiedWith": {
+        "reference": "RelatedPerson/relatedperson-linda-castle",
+        "display": "Linda Castle (mother and legal guardian)"
+      },
+      "verificationDate": "2026-07-22"
+    }
+  ],
+  "provision": {
+    "type": "permit",
+    "period": {
+      "start": "2026-07-22"
+    },
+    "actor": [
+      {
+        "role": {
+          "text": "Consenting party: mother and legal guardian, on behalf of a minor patient"
+        },
+        "reference": {
+          "reference": "RelatedPerson/relatedperson-linda-castle",
+          "display": "Linda Castle (mother and legal guardian)"
+        }
+      },
+      {
+        "role": {
+          "text": "Treating dentist"
+        },
+        "reference": {
+          "reference": "PractitionerRole/practrole-max-garcia",
+          "display": "Dr. Max Garcia, DDS"
+        }
+      }
+    ],
+    "code": [
+      {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D3320",
+            "display": "Endodontic therapy, premolar tooth (excluding final restoration)"
+          }
+        ]
+      },
+      {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D2950",
+            "display": "Core buildup, including any pins when required"
+          }
+        ]
+      },
+      {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D2740",
+            "display": "Crown - porcelain/ceramic"
+          }
+        ]
+      }
+    ]
+  }
+}

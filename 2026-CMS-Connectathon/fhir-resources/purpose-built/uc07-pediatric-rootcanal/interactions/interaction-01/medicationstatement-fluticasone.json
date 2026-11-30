@@ -1,0 +1,38 @@
+{
+  "resourceType": "MedicationStatement",
+  "id": "medicationstatement-fluticasone",
+  "status": "active",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "41126",
+        "display": "fluticasone"
+      }
+    ],
+    "text": "Fluticasone inhaler (daily controller)"
+  },
+  "subject": {
+    "reference": "Patient/patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "context": {
+    "reference": "Encounter/encounter-eval"
+  },
+  "dateAsserted": "2026-07-08",
+  "informationSource": {
+    "reference": "RelatedPerson/relatedperson-linda-castle",
+    "display": "Linda Castle (mother and legal guardian)"
+  },
+  "reasonReference": [
+    {
+      "reference": "Condition/condition-asthma",
+      "display": "Asthma"
+    }
+  ],
+  "dosage": [
+    {
+      "text": "Inhaled, daily controller. Strength and dose not recorded."
+    }
+  ]
+}

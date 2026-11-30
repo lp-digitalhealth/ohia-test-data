@@ -142,6 +142,22 @@
     },
     {
       "reference": "Observation/observation-periapical-radiolucency"
+    },
+    {
+      "reference": "Condition/condition-asthma",
+      "display": "Medical history: asthma"
+    },
+    {
+      "reference": "MedicationStatement/medicationstatement-fluticasone",
+      "display": "Current medication: fluticasone inhaler (daily controller)"
+    },
+    {
+      "reference": "MedicationStatement/medicationstatement-montelukast",
+      "display": "Current medication: montelukast (daily controller)"
+    },
+    {
+      "reference": "MedicationStatement/medicationstatement-albuterol",
+      "display": "Current medication: albuterol rescue inhaler"
     }
   ],
   "note": [

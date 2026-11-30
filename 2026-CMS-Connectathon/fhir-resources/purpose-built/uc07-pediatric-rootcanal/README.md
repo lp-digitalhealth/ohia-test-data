@@ -1,6 +1,6 @@
 # UC07 FHIR test data — DentaQuest Texas: root canal, build-up and crown (Joe Castle)
 
-**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I3 and I5 are deferred (owner decision); I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
+**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I3 and I5 were added 2026-11-30 (owner-approved); I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
 
 Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md). Test-server roles for the event: section 8 of [`UC07-companion-guide.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md).
 
@@ -11,7 +11,9 @@ Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC0
 | Durable (new, UC07) | `../../durable/` | 13: three organizations, two locations, two practitioners, three endpoints, and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule (`PlanDefinition`, `Library`, `Questionnaire`) |
 | Durable (edited) | `../../durable/cds-hooks/cds-hooks-discovery-dentaquest.json` | A second `order-sign` service added next to the D7210 one (the only existing file edited; 10 lines appended) |
 | Base | `base/` | 5: `Patient`, `RelatedPerson`, `Coverage`, two `PractitionerRole` |
-| Interaction 1 | `interactions/interaction-01/` | 22 resources + `interaction-01-bundle.json` + 2 placeholder image payloads in `arex-payloads/` |
+| Interaction 1 | `interactions/interaction-01/` | 26 resources (22, plus asthma and three medications added 2026-11-30) + `interaction-01-bundle.json` + 2 placeholder image payloads in `arex-payloads/` |
+| Interaction 3 | `interactions/interaction-03/` | 4 resources + `interaction-03-bundle.json`. The treatment visit and its three procedures stay in `interaction-04/` |
+| Interaction 5 | `interactions/interaction-05/` | 2 claims-sharing `ExplanationOfBenefit` + `interaction-05-bundle.json` |
 | Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 placeholder payload in `arex-payloads/` |
 | Interaction 2 | `interactions/interaction-02/` | 11 resources + `interaction-02-bundle.json` + 3 payload files in `arex-payloads/` (two placeholder PNGs, one synthetic clinical note) |
 | Interaction 6 | `interactions/interaction-06/` | 9 resources (the payer's view: 7 CARIN Blue Button 2.2.0 profiled `Patient`, `Coverage`, `Organization` and `Practitioner` copies with ids ending `-payer`, and 2 financial oral `ExplanationOfBenefit`) + `interaction-06-bundle.json` + `crosswalk.json` + `check_interaction_06.py` |
@@ -74,7 +76,7 @@ Durable: `durable/endpoints/endpoint-dentaquest-tx-provider-access`.
 ### Provider Access values not in the narrative (ASSUMPTIONS, owner-approved 2026-11-30)
 
 - **The two earlier visits are invented.** 2025-07-15: D0120, D1110, D0274, D1206. 2026-01-20: D0120, D1110, D1206. Both at Dr. Parker's practice, which makes Joe her established patient. No provider-side fixture exists for either visit. They were added so the coordinator has a history to read; the dates, claim numbers (`DQ-EOB-2025-UC07-H01`, `DQ-EOB-2026-UC07-H02`) and processing dates are synthetic.
-- **D1110, not D1120.** The owner approved "child cleaning (D1120)". Joe was 15 at both visits and has permanent teeth, so the claims carry D1110 (adult prophylaxis). **Confirm or revert.**
+- **D1110, not D1120.** The owner approved "child cleaning (D1120)". Joe was 15 at both visits and has permanent teeth, so the claims carry D1110 (adult prophylaxis). **Owner confirmed D1110 on 2026-11-30.**
 - **No diagnosis on the history claims.** The profile does not require one, and none was invented.
 - **Attribution starts on 2026-07-08.** The assumption is that DentaQuest attributes a member to a practice when it receives a referral notice naming that practice. No published DentaQuest rule says so. The notice itself is not Provider Access content and is not returned.
 - **No prior authorizations and no clinical (USCDI) data are returned.** As of 2026-07-09 the plan holds none for Joe.
@@ -135,11 +137,69 @@ I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6
 - **Version:** CARIN Blue Button **2.2.0** was chosen by the owner. The repository cited the IG without a version. 2.2.0 depends on US Core 6.1.0 and 7.0.0.
 - **Guardian access** (Linda acting for Joe, 16) is **not modeled**: no payer-side `RelatedPerson`, no proxy relationship. Open item in the companion guide.
 
+## Medical history and medications (in I1, owner-supplied 2026-11-30)
+
+Joe has asthma and takes three medications. They are on his record at Dr. Parker's practice, so they live in `interactions/interaction-01/` and travel with the referral (`servicerequest-referral.supportingInfo`, in both the I1 version and the completed I4 version). Every cumulative Bundle carries them.
+
+| File | What it is |
+|---|---|
+| `condition-asthma` | Asthma, ICD-10-CM J45.909, a problem-list item, reported by Joe's mother. Onset and severity are not recorded. |
+| `medicationstatement-fluticasone`, `medicationstatement-montelukast`, `medicationstatement-albuterol` | Fluticasone and montelukast as daily controllers; albuterol as the rescue inhaler (as needed). RxNorm **ingredient** codes 41126, 88249, 435 (looked up in RxNav on 2026-11-30). No strength, dose or product is stated, because none was given. US Core 6.1 has no MedicationStatement profile, so these are base FHIR. |
+
+**Bundle counts after this change:** I1 41 entries (was 37), I2 54 (was 50), I4 66 (was 62). **Not changed:** the plan's records (Provider Access, interaction 6) and the clinical-notes document text, which do not mention asthma. A system pinned to an earlier commit of this repository still gets the earlier Bundles.
+
+## I3 content (the consultation: eligibility re-checked, guardian consent) — added 2026-11-30, owner-approved
+
+Four new resources.
+
+| File | What it is | What is NOT from the narrative |
+|---|---|---|
+| `encounter-consult` | The 09:30 consultation with Dr. Garcia, booked by `appointment-consultation`. Participants: Dr. Garcia and Linda Castle. He reviews the history and medications received with the referral. | End time 10:00 is the narrative's next event, not a recorded duration. |
+| `consent-joe-castle-treatment` | Guardian consent. **The narrative's test:** the consenting actor is the `RelatedPerson` Linda Castle, not the patient, and `provision.code` ties the consent to D3320, D2950 and D2740. | Date only (no time given). The category reuses the LOINC code the UC03 consent uses. Actor roles are text: no role code was verified. |
+| `coverageeligibilityrequest-consult`, `coverageeligibilityresponse-consult` | The eligibility re-check at the time of service, **kept as FHIR records at the owner's direction (2026-11-30)**. The narrative does this with an X12 270/271; no X12 content is reproduced. | The 09:35 time, and every benefit value below. |
+
+### Benefit values in the eligibility answer (synthetic, owner asked for amounts and limits from industry knowledge)
+
+**These are not DentaQuest's or Texas Medicaid's published schedule.** They follow how children's Medicaid dental benefits generally work: no annual dollar maximum and no cost sharing for a member under 21, with limits on how often a service is paid.
+
+| Benefit | Allowed | Used |
+|---|---|---|
+| Dental benefit, 2026 benefit year | No annual dollar maximum; deductible 0; copayment 0 | 96.00 USD paid (the 2026-01-20 recall visit) |
+| D0120 periodic evaluation | 2 per year | 1 |
+| D1110 prophylaxis | 2 per year | 1 |
+| D1206 fluoride varnish | 2 per year | 1 |
+| D0274 bitewings | 1 per year | 0 |
+| D3320 root canal, premolar | Plan pays 565.00; 1 per tooth per lifetime; prior authorization on file | 0 |
+| D2950 core build-up | Plan pays 175.00; 1 per tooth every 5 years; prior authorization on file | 0 |
+| D2740 crown | Plan pays 790.00; 1 per tooth every 5 years; prior authorization on file | 0 |
+
+The three "plan pays" amounts are the ones the plan's interaction-6 EOBs already show. The 96.00 is new and invented. The benefit category, type, term, unit and network codes were checked against `hl7.terminology.r4` 6.2.0.
+
+**Not authored, on purpose:** a new version of `task-referral` for this interaction (no ODE sub-status for "in treatment" was verified).
+
+**`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 54 entries of the interaction-2 Bundle, the 4 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (62 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` still contains no I3 resources.**
+
+**Checked:** every relative reference in the Bundle resolves inside it. **Not checked:** the HL7 validator was not run on these files.
+
+## I5 content (billing two practices) — added 2026-11-30, owner-approved
+
+Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-05/`, in the same shape as the UC04a and UC02b claims-sharing records (profile `ode-dental-claim`, `status` `draft`, `outcome` `queued`: the claim as the practice submitted it, before the plan answers). The 837D and 835 themselves are X12 and are **not** reproduced.
+
+| File | Claim | Lines and charges (USD) | Total |
+|---|---|---|---:|
+| `eob-pediatric-claims-sharing` | Dr. Parker's practice, 2026-07-23 08:00, services of 2026-07-08 | D0140 62, D0220 38, D0270 30 | 130 |
+| `eob-restorative-claims-sharing` | Dr. Garcia's practice, 2026-07-23 08:30, services of 2026-07-22, tooth #4, **`insurance.preAuthRef` `TX-DQ-PA-2026-061204`** | D3320 850, D2950 260, D2740 1,150 | 2,260 |
+
+- **Amounts are made up (owner, 2026-11-30: "make up a reasonable amount").** They are the same submitted charges the plan's interaction-6 EOBs already show, so the practice's claim and the family's EOB agree. The plan's payment (88 and 1,530, nothing owed by the family) is on the interaction-6 EOBs, not here.
+- Each claim points at its three `Procedure` records and at the referral; the restorative claim also points at `claimresponse-pa-approval`.
+- **ASSUMPTIONS:** the identifiers `CS-2026-UC07-PED` and `CS-2026-UC07-REST`; place of service 11 on every line; both diagnoses on both claims.
+- **`interaction-05-bundle.json`**: transaction, cumulative, 72 entries (the 66 of the interaction-4 Bundle, the 4 interaction-3 resources, the 2 claims). Every relative reference resolves inside it. The HL7 validator was not run.
+
 ## Bundle semantics (CLAUDE.md section 6)
 
-**`interaction-04-bundle.json`** is a **transaction** Bundle, **cumulative** (13 UC07 durable files + base + I1 + I2 + I4: 62 entries), every entry a `PUT`, idempotent, and **it contains no I3 resources**. The I4 `servicerequest-referral` and `task-referral` supersede the I1 and I2 versions (same ids), so the earlier versions are not in this Bundle; loading the I2 Bundle then the I4 Bundle replaces them in place.
+**`interaction-04-bundle.json`** is a **transaction** Bundle, **cumulative** (13 UC07 durable files + base + I1 + I2 + I4: 66 entries), every entry a `PUT`, idempotent, and **it contains no I3 resources**. The I4 `servicerequest-referral` and `task-referral` supersede the I1 and I2 versions (same ids), so the earlier versions are not in this Bundle; loading the I2 Bundle then the I4 Bundle replaces them in place.
 
-**`interaction-02-bundle.json`** is a **transaction** Bundle, **cumulative** (13 UC07 durable files + base + I1 + I2: 50 entries), every entry a `PUT`, idempotent. **Supersession:** the I2 `task-referral` has the same id as I1's, so the I2 Bundle contains only the I2 version and does not contain I1's. Loading I1's Bundle then I2's replaces the Task in place. Loading both folders' files individually would collide on that id. Same isolation rule as I1. The CDS Hooks discovery file is not a FHIR resource and is not in the Bundle. Unavailable here: the CRD, DTR and PAS endpoints and the ARex content server.
+**`interaction-02-bundle.json`** is a **transaction** Bundle, **cumulative** (13 UC07 durable files + base + I1 + I2: 54 entries), every entry a `PUT`, idempotent. **Supersession:** the I2 `task-referral` has the same id as I1's, so the I2 Bundle contains only the I2 version and does not contain I1's. Loading I1's Bundle then I2's replaces the Task in place. Loading both folders' files individually would collide on that id. Same isolation rule as I1. The CDS Hooks discovery file is not a FHIR resource and is not in the Bundle. Unavailable here: the CRD, DTR and PAS endpoints and the ARex content server.
 
 The I1 description follows.
 
