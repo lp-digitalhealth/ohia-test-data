@@ -1,6 +1,6 @@
 # UC07 FHIR test data — DentaQuest Texas: root canal, build-up and crown (Joe Castle)
 
-**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I5 is deferred (owner decision). I3 is a DRAFT added 2026-11-30 for owner review; I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
+**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I3 and I5 are DRAFTS added 2026-11-30 for owner review; I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
 
 Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md). Test-server roles for the event: section 8 of [`UC07-companion-guide.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md).
 
@@ -75,7 +75,7 @@ Durable: `durable/endpoints/endpoint-dentaquest-tx-provider-access`.
 ### Provider Access values not in the narrative (ASSUMPTIONS, owner-approved 2026-11-30)
 
 - **The two earlier visits are invented.** 2025-07-15: D0120, D1110, D0274, D1206. 2026-01-20: D0120, D1110, D1206. Both at Dr. Parker's practice, which makes Joe her established patient. No provider-side fixture exists for either visit. They were added so the coordinator has a history to read; the dates, claim numbers (`DQ-EOB-2025-UC07-H01`, `DQ-EOB-2026-UC07-H02`) and processing dates are synthetic.
-- **D1110, not D1120.** The owner approved "child cleaning (D1120)". Joe was 15 at both visits and has permanent teeth, so the claims carry D1110 (adult prophylaxis). **Confirm or revert.**
+- **D1110, not D1120.** The owner approved "child cleaning (D1120)". Joe was 15 at both visits and has permanent teeth, so the claims carry D1110 (adult prophylaxis). **Owner confirmed D1110 on 2026-11-30.**
 - **No diagnosis on the history claims.** The profile does not require one, and none was invented.
 - **Attribution starts on 2026-07-08.** The assumption is that DentaQuest attributes a member to a practice when it receives a referral notice naming that practice. No published DentaQuest rule says so. The notice itself is not Provider Access content and is not returned.
 - **No prior authorizations and no clinical (USCDI) data are returned.** As of 2026-07-09 the plan holds none for Joe.
@@ -152,6 +152,20 @@ Five new resources. Nothing existing was edited.
 **`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 50 entries of the interaction-2 Bundle, the 5 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (59 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` is unchanged and still contains no I3 resources.**
 
 **Checked:** every relative reference in the Bundle resolves inside it. **Not checked:** the HL7 validator was not run on these files.
+
+## I5 content (billing two practices) — DRAFT, for owner review
+
+Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-05/`, in the same shape as the UC04a and UC02b claims-sharing records (profile `ode-dental-claim`, `status` `draft`, `outcome` `queued`: the claim as the practice submitted it, before the plan answers). The 837D and 835 themselves are X12 and are **not** reproduced.
+
+| File | Claim | Lines and charges (USD) | Total |
+|---|---|---|---:|
+| `eob-pediatric-claims-sharing` | Dr. Parker's practice, 2026-07-23 08:00, services of 2026-07-08 | D0140 62, D0220 38, D0270 30 | 130 |
+| `eob-restorative-claims-sharing` | Dr. Garcia's practice, 2026-07-23 08:30, services of 2026-07-22, tooth #4, **`insurance.preAuthRef` `TX-DQ-PA-2026-061204`** | D3320 850, D2950 260, D2740 1,150 | 2,260 |
+
+- **Amounts are made up (owner, 2026-11-30: "make up a reasonable amount").** They are the same submitted charges the plan's interaction-6 EOBs already show, so the practice's claim and the family's EOB agree. The plan's payment (88 and 1,530, nothing owed by the family) is on the interaction-6 EOBs, not here.
+- Each claim points at its three `Procedure` records and at the referral; the restorative claim also points at `claimresponse-pa-approval`.
+- **ASSUMPTIONS:** the identifiers `CS-2026-UC07-PED` and `CS-2026-UC07-REST`; place of service 11 on every line; both diagnoses on both claims.
+- **`interaction-05-bundle.json`**: transaction, cumulative, 69 entries (the 62 of the interaction-4 Bundle, the 5 interaction-3 resources, the 2 claims). Every relative reference resolves inside it. The HL7 validator was not run.
 
 ## Bundle semantics (CLAUDE.md section 6)
 
