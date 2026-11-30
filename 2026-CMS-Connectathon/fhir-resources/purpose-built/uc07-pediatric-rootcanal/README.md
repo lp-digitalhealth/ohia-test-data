@@ -12,7 +12,7 @@ Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC0
 | Durable (edited) | `../../durable/cds-hooks/cds-hooks-discovery-dentaquest.json` | A second `order-sign` service added next to the D7210 one (the only existing file edited; 10 lines appended) |
 | Base | `base/` | 5: `Patient`, `RelatedPerson`, `Coverage`, two `PractitionerRole` |
 | Interaction 1 | `interactions/interaction-01/` | 22 resources + `interaction-01-bundle.json` + 2 placeholder image payloads in `arex-payloads/` |
-| Interaction 3 (DRAFT, for owner review) | `interactions/interaction-03/` | 5 resources + `interaction-03-bundle.json`. The treatment visit and its three procedures stay in `interaction-04/` |
+| Interaction 3 (DRAFT, for owner review) | `interactions/interaction-03/` | 8 resources + `interaction-03-bundle.json`. The treatment visit and its three procedures stay in `interaction-04/` |
 | Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 placeholder payload in `arex-payloads/` |
 | Interaction 2 | `interactions/interaction-02/` | 11 resources + `interaction-02-bundle.json` + 3 payload files in `arex-payloads/` (two placeholder PNGs, one synthetic clinical note) |
 | Interaction 6 | `interactions/interaction-06/` | 9 resources (the payer's view: 7 CARIN Blue Button 2.2.0 profiled `Patient`, `Coverage`, `Organization` and `Practitioner` copies with ids ending `-payer`, and 2 financial oral `ExplanationOfBenefit`) + `interaction-06-bundle.json` + `crosswalk.json` + `check_interaction_06.py` |
@@ -136,20 +136,40 @@ I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6
 - **Version:** CARIN Blue Button **2.2.0** was chosen by the owner. The repository cited the IG without a version. 2.2.0 depends on US Core 6.1.0 and 7.0.0.
 - **Guardian access** (Linda acting for Joe, 16) is **not modeled**: no payer-side `RelatedPerson`, no proxy relationship. Open item in the companion guide.
 
-## I3 content (the consultation: eligibility re-checked, guardian consent) — DRAFT, for owner review
+## I3 content (the consultation: history and medications, eligibility re-checked, guardian consent) — DRAFT, for owner review
 
-Five new resources. Nothing existing was edited.
+Eight new resources. Nothing existing was edited.
 
-| File | What it is | What is NOT from the narrative (ASSUMPTIONS) |
+| File | What it is | What is NOT from the narrative |
 |---|---|---|
 | `encounter-consult` | The 09:30 consultation with Dr. Garcia, booked by `appointment-consultation`. Participants: Dr. Garcia and Linda Castle. | End time 10:00 is the narrative's next event, not a recorded duration. |
+| `condition-asthma` | Joe has asthma (ICD-10-CM J45.909), reported by his mother when Dr. Garcia reviewed history for surgical risk. | **Owner-supplied fact (2026-11-30).** Onset, severity and prescriber are not recorded. |
+| `medicationstatement-fluticasone`, `medicationstatement-montelukast`, `medicationstatement-albuterol` | Joe's three current medications: fluticasone and montelukast as daily controllers, albuterol as the rescue inhaler (as needed). Each gives asthma as its reason and Linda Castle as the source. | **Owner-supplied (2026-11-30).** RxNorm **ingredient** codes (41126, 88249, 435, looked up in RxNav on 2026-11-30). No strength, dose or product is stated, because none was given. US Core 6.1 has no MedicationStatement profile, so these are base FHIR. |
 | `consent-joe-castle-treatment` | Guardian consent. **The narrative's test:** the consenting actor is the `RelatedPerson` Linda Castle, not the patient, and `provision.code` ties the consent to D3320, D2950 and D2740. | Date only (no time given). The category reuses the LOINC code the UC03 consent uses. Actor roles are text: no role code was verified. |
-| `list-joe-castle-medications-none` | "Medications reviewed, none reported." An empty `List` with `emptyReason` `nilknown`. | The narrative names a `MedicationStatement` but reports no medication. No `MedicationStatement` is authored, so no drug is invented. |
-| `coverageeligibilityrequest-consult`, `coverageeligibilityresponse-consult` | The eligibility re-check at the time of service: coverage in force for the 2026 benefit year, the three services covered with prior authorization `TX-DQ-PA-2026-061204` on file. | **The narrative does this with an X12 270/271.** X12 content is not reproduced here; this pair is a FHIR rendering of the question and the answer, not a claim that the plan offers a FHIR eligibility API. The 09:35 time. "Benefits used this year" is the invented 2026-01-20 recall visit from the Provider Access history; no amounts or limits are stated. |
+| `coverageeligibilityrequest-consult`, `coverageeligibilityresponse-consult` | The eligibility re-check at the time of service, **kept as FHIR records at the owner's direction (2026-11-30)**. The narrative does this with an X12 270/271; no X12 content is reproduced. | The 09:35 time, and every benefit value below. |
 
-**Not authored, on purpose:** a new version of `task-referral` for this interaction (no ODE sub-status for "in treatment" was verified, so the Task stays as interaction 2 left it until interaction 4 closes it), and a re-confirmed `Condition`.
+### Benefit values in the eligibility answer (synthetic, owner asked for amounts and limits from industry knowledge)
 
-**`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 50 entries of the interaction-2 Bundle, the 5 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (59 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` is unchanged and still contains no I3 resources.**
+**These are not DentaQuest's or Texas Medicaid's published schedule.** They follow how children's Medicaid dental benefits generally work: no annual dollar maximum and no cost sharing for a member under 21, with limits on how often a service is paid.
+
+| Benefit | Allowed | Used |
+|---|---|---|
+| Dental benefit, 2026 benefit year | No annual dollar maximum; deductible 0; copayment 0 | 96.00 USD paid (the 2026-01-20 recall visit) |
+| D0120 periodic evaluation | 2 per year | 1 |
+| D1110 prophylaxis | 2 per year | 1 |
+| D1206 fluoride varnish | 2 per year | 1 |
+| D0274 bitewings | 1 per year | 0 |
+| D3320 root canal, premolar | Plan pays 565.00; 1 per tooth per lifetime; prior authorization on file | 0 |
+| D2950 core build-up | Plan pays 175.00; 1 per tooth every 5 years; prior authorization on file | 0 |
+| D2740 crown | Plan pays 790.00; 1 per tooth every 5 years; prior authorization on file | 0 |
+
+The three "plan pays" amounts are the ones the plan's interaction-6 EOBs already show. The 96.00 is new and invented. The benefit category, type, term, unit and network codes were checked against `hl7.terminology.r4` 6.2.0.
+
+**Known inconsistency, left for the owner:** the asthma and the medications appear only here. The referral from Dr. Parker (interaction 1) and the plan's records do not mention them, and were not edited.
+
+**Not authored, on purpose:** a new version of `task-referral` for this interaction (no ODE sub-status for "in treatment" was verified).
+
+**`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 50 entries of the interaction-2 Bundle, the 8 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (62 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` is unchanged and still contains no I3 resources.**
 
 **Checked:** every relative reference in the Bundle resolves inside it. **Not checked:** the HL7 validator was not run on these files.
 
@@ -165,7 +185,7 @@ Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-0
 - **Amounts are made up (owner, 2026-11-30: "make up a reasonable amount").** They are the same submitted charges the plan's interaction-6 EOBs already show, so the practice's claim and the family's EOB agree. The plan's payment (88 and 1,530, nothing owed by the family) is on the interaction-6 EOBs, not here.
 - Each claim points at its three `Procedure` records and at the referral; the restorative claim also points at `claimresponse-pa-approval`.
 - **ASSUMPTIONS:** the identifiers `CS-2026-UC07-PED` and `CS-2026-UC07-REST`; place of service 11 on every line; both diagnoses on both claims.
-- **`interaction-05-bundle.json`**: transaction, cumulative, 69 entries (the 62 of the interaction-4 Bundle, the 5 interaction-3 resources, the 2 claims). Every relative reference resolves inside it. The HL7 validator was not run.
+- **`interaction-05-bundle.json`**: transaction, cumulative, 72 entries (the 62 of the interaction-4 Bundle, the 8 interaction-3 resources, the 2 claims). Every relative reference resolves inside it. The HL7 validator was not run.
 
 ## Bundle semantics (CLAUDE.md section 6)
 

@@ -1,0 +1,38 @@
+{
+  "resourceType": "MedicationStatement",
+  "id": "medicationstatement-montelukast",
+  "status": "active",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "88249",
+        "display": "montelukast"
+      }
+    ],
+    "text": "Montelukast (daily controller)"
+  },
+  "subject": {
+    "reference": "Patient/patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "context": {
+    "reference": "Encounter/encounter-consult"
+  },
+  "dateAsserted": "2026-07-22",
+  "informationSource": {
+    "reference": "RelatedPerson/relatedperson-linda-castle",
+    "display": "Linda Castle (mother and legal guardian)"
+  },
+  "reasonReference": [
+    {
+      "reference": "Condition/condition-asthma",
+      "display": "Asthma"
+    }
+  ],
+  "dosage": [
+    {
+      "text": "By mouth, daily. Strength not recorded."
+    }
+  ]
+}

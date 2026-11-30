@@ -3439,22 +3439,44 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:3aca5dec-b145-5ac9-a0bc-6e8819d2b943",
+      "fullUrl": "urn:uuid:075985ce-d60f-5bfb-9275-89acf910df57",
       "resource": {
-        "resourceType": "List",
-        "id": "list-joe-castle-medications-none",
-        "status": "current",
-        "mode": "snapshot",
-        "title": "Current medications reviewed at the consultation — none reported",
+        "resourceType": "Condition",
+        "id": "condition-asthma",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
         "code": {
           "coding": [
             {
-              "system": "http://loinc.org",
-              "code": "10160-0",
-              "display": "History of Medication use Narrative"
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "J45.909",
+              "display": "Unspecified asthma, uncomplicated"
             }
           ],
-          "text": "Current medications"
+          "text": "Asthma"
         },
         "subject": {
           "reference": "Patient/patient-joe-castle",
@@ -3463,29 +3485,160 @@
         "encounter": {
           "reference": "Encounter/encounter-consult"
         },
-        "date": "2026-07-22T09:30:00-05:00",
-        "source": {
+        "recordedDate": "2026-07-22",
+        "recorder": {
           "reference": "PractitionerRole/practrole-max-garcia",
           "display": "Dr. Max Garcia, DDS"
         },
+        "asserter": {
+          "reference": "RelatedPerson/relatedperson-linda-castle",
+          "display": "Linda Castle (mother and legal guardian)"
+        },
         "note": [
           {
-            "text": "Dr. Garcia reviewed Joe's medical history and current medications for surgical risk. None were reported. The narrative names a MedicationStatement for this step but reports no medication, so no MedicationStatement is authored: an empty List with emptyReason nilknown states 'asked, none' without inventing a drug."
+            "text": "Reported by Joe's mother at the consultation, when Dr. Garcia reviewed medical history for surgical risk. Owner-supplied fact (2026-11-30). Onset, severity and the prescriber are not recorded: none were given."
           }
-        ],
-        "emptyReason": {
-          "coding": [
-            {
-              "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
-              "code": "nilknown",
-              "display": "Nil Known"
-            }
-          ]
-        }
+        ]
       },
       "request": {
         "method": "PUT",
-        "url": "List/list-joe-castle-medications-none"
+        "url": "Condition/condition-asthma"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ed2dfe31-26b7-5fdd-9fbb-6e9cd60d907e",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medicationstatement-fluticasone",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "41126",
+              "display": "fluticasone"
+            }
+          ],
+          "text": "Fluticasone inhaler (daily controller)"
+        },
+        "subject": {
+          "reference": "Patient/patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "context": {
+          "reference": "Encounter/encounter-consult"
+        },
+        "dateAsserted": "2026-07-22",
+        "informationSource": {
+          "reference": "RelatedPerson/relatedperson-linda-castle",
+          "display": "Linda Castle (mother and legal guardian)"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/condition-asthma",
+            "display": "Asthma"
+          }
+        ],
+        "dosage": [
+          {
+            "text": "Inhaled, daily controller. Strength and dose not recorded."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medicationstatement-fluticasone"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a1e7a57c-5e19-53d2-96bd-9c95b4531ea0",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medicationstatement-montelukast",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "88249",
+              "display": "montelukast"
+            }
+          ],
+          "text": "Montelukast (daily controller)"
+        },
+        "subject": {
+          "reference": "Patient/patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "context": {
+          "reference": "Encounter/encounter-consult"
+        },
+        "dateAsserted": "2026-07-22",
+        "informationSource": {
+          "reference": "RelatedPerson/relatedperson-linda-castle",
+          "display": "Linda Castle (mother and legal guardian)"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/condition-asthma",
+            "display": "Asthma"
+          }
+        ],
+        "dosage": [
+          {
+            "text": "By mouth, daily. Strength not recorded."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medicationstatement-montelukast"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fbc34e6a-17c7-56d4-b4c2-2a360df0238c",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medicationstatement-albuterol",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "435",
+              "display": "albuterol"
+            }
+          ],
+          "text": "Albuterol rescue inhaler"
+        },
+        "subject": {
+          "reference": "Patient/patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "context": {
+          "reference": "Encounter/encounter-consult"
+        },
+        "dateAsserted": "2026-07-22",
+        "informationSource": {
+          "reference": "RelatedPerson/relatedperson-linda-castle",
+          "display": "Linda Castle (mother and legal guardian)"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/condition-asthma",
+            "display": "Asthma"
+          }
+        ],
+        "dosage": [
+          {
+            "text": "Rescue inhaler, as needed for asthma symptoms. Strength not recorded.",
+            "asNeededBoolean": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medicationstatement-albuterol"
       }
     },
     {
@@ -3585,7 +3738,7 @@
           "reference": "CoverageEligibilityRequest/coverageeligibilityrequest-consult"
         },
         "outcome": "complete",
-        "disposition": "Coverage active on the date of service. Prior authorization TX-DQ-PA-2026-061204 is on file for D3320, D2950 and D2740 on tooth #4, valid 2026-07-15 to 2027-01-11. Benefits used this benefit year: one recall visit on 2026-01-20 (D0120, D1110, D1206).",
+        "disposition": "Coverage active on the date of service. No annual dollar maximum, no deductible and no copayment for a member under 21. Prior authorization TX-DQ-PA-2026-061204 is on file for D3320, D2950 and D2740 on tooth #4, valid 2026-07-15 to 2027-01-11. Paid this benefit year: 96.00 USD, for one recall visit on 2026-01-20 (D0120, D1110, D1206).",
         "insurer": {
           "reference": "Organization/org-dentaquest-tx",
           "display": "DentaQuest USA Insurance Company, Inc."
@@ -3602,6 +3755,419 @@
             },
             "item": [
               {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "35",
+                      "display": "Dental Care"
+                    }
+                  ]
+                },
+                "name": "Dental benefit, 2026 benefit year",
+                "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "benefit",
+                          "display": "Benefit"
+                        }
+                      ]
+                    },
+                    "allowedString": "No annual dollar maximum for medically necessary services (member under 21)",
+                    "usedMoney": {
+                      "value": 96,
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "deductible",
+                          "display": "Deductible"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    },
+                    "usedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ]
+              },
+              {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "23",
+                      "display": "Diagnostic Dental"
+                    }
+                  ]
+                },
+                "productOrService": {
+                  "coding": [
+                    {
+                      "system": "http://www.ada.org/cdt",
+                      "code": "D0120",
+                      "display": "Periodic oral evaluation - established patient"
+                    }
+                  ]
+                },
+                "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedUnsignedInt": 2,
+                    "usedUnsignedInt": 1
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ]
+              },
+              {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "35",
+                      "display": "Dental Care"
+                    }
+                  ]
+                },
+                "productOrService": {
+                  "coding": [
+                    {
+                      "system": "http://www.ada.org/cdt",
+                      "code": "D1110",
+                      "display": "Prophylaxis - adult"
+                    }
+                  ]
+                },
+                "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedUnsignedInt": 2,
+                    "usedUnsignedInt": 1
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ]
+              },
+              {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "35",
+                      "display": "Dental Care"
+                    }
+                  ]
+                },
+                "productOrService": {
+                  "coding": [
+                    {
+                      "system": "http://www.ada.org/cdt",
+                      "code": "D1206",
+                      "display": "Topical application of fluoride varnish"
+                    }
+                  ]
+                },
+                "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedUnsignedInt": 2,
+                    "usedUnsignedInt": 1
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ]
+              },
+              {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "23",
+                      "display": "Diagnostic Dental"
+                    }
+                  ]
+                },
+                "productOrService": {
+                  "coding": [
+                    {
+                      "system": "http://www.ada.org/cdt",
+                      "code": "D0274",
+                      "display": "Bitewings - four radiographic images"
+                    }
+                  ]
+                },
+                "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedUnsignedInt": 1,
+                    "usedUnsignedInt": 0
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ]
+              },
+              {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "26",
+                      "display": "Endodontics"
+                    }
+                  ]
+                },
                 "productOrService": {
                   "coding": [
                     {
@@ -3612,10 +4178,91 @@
                   ]
                 },
                 "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "lifetime",
+                      "display": "Lifetime"
+                    }
+                  ]
+                },
                 "description": "Covered. Prior authorization TX-DQ-PA-2026-061204 on file.",
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "benefit",
+                          "display": "Benefit"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 565,
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedString": "1 per tooth per lifetime",
+                    "usedUnsignedInt": 0
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ],
                 "authorizationRequired": true
               },
               {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "25",
+                      "display": "Restorative"
+                    }
+                  ]
+                },
                 "productOrService": {
                   "coding": [
                     {
@@ -3626,10 +4273,91 @@
                   ]
                 },
                 "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
                 "description": "Covered. Prior authorization TX-DQ-PA-2026-061204 on file.",
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "benefit",
+                          "display": "Benefit"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 175,
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedString": "1 per tooth every 5 years",
+                    "usedUnsignedInt": 0
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ],
                 "authorizationRequired": true
               },
               {
+                "category": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+                      "code": "36",
+                      "display": "Dental Crowns"
+                    }
+                  ]
+                },
                 "productOrService": {
                   "coding": [
                     {
@@ -3640,7 +4368,79 @@
                   ]
                 },
                 "excluded": false,
+                "network": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-network",
+                      "code": "in",
+                      "display": "In Network"
+                    }
+                  ]
+                },
+                "unit": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-unit",
+                      "code": "individual",
+                      "display": "Individual"
+                    }
+                  ]
+                },
+                "term": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/benefit-term",
+                      "code": "annual",
+                      "display": "Annual"
+                    }
+                  ]
+                },
                 "description": "Covered. Prior authorization TX-DQ-PA-2026-061204 on file.",
+                "benefit": [
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "benefit",
+                          "display": "Benefit"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 790,
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "visit",
+                          "display": "Visit"
+                        }
+                      ]
+                    },
+                    "allowedString": "1 per tooth every 5 years",
+                    "usedUnsignedInt": 0
+                  },
+                  {
+                    "type": {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/benefit-type",
+                          "code": "copay",
+                          "display": "Copayment per service"
+                        }
+                      ]
+                    },
+                    "allowedMoney": {
+                      "value": 0,
+                      "currency": "USD"
+                    }
+                  }
+                ],
                 "authorizationRequired": true
               }
             ]
