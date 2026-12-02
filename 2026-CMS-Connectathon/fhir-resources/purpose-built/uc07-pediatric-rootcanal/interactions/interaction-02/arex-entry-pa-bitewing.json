@@ -34,15 +34,15 @@
               },
               {
                 "url": "value",
-                "valueString": "557bd0ccba0ee74ab9b5e29b8d5502d0dabd78e749df12e1f5e12fec6ba3eb5c"
+                "valueString": "67e1598742398481a6644bf0af00aeae70835468d13b0845c74b1a6c67f00e0c"
               }
             ]
           }
         ],
         "contentType": "image/png",
         "url": "https://restorativedental.example.org/arex/Binary/arex-entry-pa-bitewing",
-        "size": 140,
-        "title": "Bitewing radiograph (synthetic placeholder image)"
+        "size": 287778,
+        "title": "Bitewing radiograph (sample image, not this patient; a periapical radiograph stands in for the bitewing)"
       }
     }
   ]

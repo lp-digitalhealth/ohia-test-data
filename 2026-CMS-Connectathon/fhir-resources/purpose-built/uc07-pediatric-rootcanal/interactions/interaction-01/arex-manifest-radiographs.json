@@ -71,7 +71,7 @@
   ],
   "note": [
     {
-      "text": "ASSUMPTIONS: the expiry (14 days after publication) is borrowed from the I2 manifest window in the narrative; the manifest identifier and the arex.example URLs are synthetic. The payload files in arex-payloads/ are 8x8 placeholder PNGs, not radiographs; the digests are real SHA-256 over those files."
+      "text": "ASSUMPTIONS: the expiry (14 days after publication) is borrowed from the I2 manifest window in the narrative; the manifest identifier and the arex.example URLs are synthetic. The payload files in arex-payloads/ are sample radiographs from the DenPAR dataset (CC BY 4.0, watermarked SAMPLE; see fhir-resources/sample-images/ATTRIBUTION.md), not this patient's; the digests are real SHA-256 over those files."
     }
   ]
 }

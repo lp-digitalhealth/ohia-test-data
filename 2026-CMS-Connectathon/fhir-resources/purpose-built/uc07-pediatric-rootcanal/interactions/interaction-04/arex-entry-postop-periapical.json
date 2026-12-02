@@ -34,15 +34,15 @@
               },
               {
                 "url": "value",
-                "valueString": "61cbd938586fc9d59e32c80971acf7baa5c6d341b271973386d160b0da0d838a"
+                "valueString": "a605fd938f55c6c496508c77fccc122f19a0497bba34a968e5e33a133b9d0e78"
               }
             ]
           }
         ],
         "contentType": "image/png",
         "url": "https://restorativedental.example.org/arex/Binary/arex-entry-postop-periapical",
-        "size": 73,
-        "title": "Post-operative periapical radiograph, tooth #4 (synthetic placeholder image)"
+        "size": 305176,
+        "title": "Post-operative periapical radiograph, tooth #4 (sample image, not this patient)"
       }
     }
   ]
