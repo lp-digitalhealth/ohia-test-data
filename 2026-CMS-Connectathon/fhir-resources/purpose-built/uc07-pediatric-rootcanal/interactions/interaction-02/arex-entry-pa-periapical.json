@@ -34,15 +34,15 @@
               },
               {
                 "url": "value",
-                "valueString": "41a48cf902e317a82283c2b953583a39cdae262d1357df2f136f60cb36df5a21"
+                "valueString": "4e032dc9bb07e234ae72c5c704300ab24c0139593ffc024b15cd2ac935c29aea"
               }
             ]
           }
         ],
         "contentType": "image/png",
         "url": "https://restorativedental.example.org/arex/Binary/arex-entry-pa-periapical",
-        "size": 137,
-        "title": "Periapical radiograph, tooth #4 (synthetic placeholder image)"
+        "size": 284723,
+        "title": "Periapical radiograph, tooth #4 (sample image, not this patient)"
       }
     }
   ]

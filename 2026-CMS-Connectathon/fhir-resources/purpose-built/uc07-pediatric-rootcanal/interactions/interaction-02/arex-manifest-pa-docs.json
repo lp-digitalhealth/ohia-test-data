@@ -76,7 +76,7 @@
   ],
   "note": [
     {
-      "text": "ASSUMPTIONS: manifest identifier, PA request identifier and arex.example URLs are synthetic; the availability window (2026-07-10 to 2026-07-24) is from the narrative. The requesting organization is DentaQuest, the party that retrieves the content. The two images are the same synthetic placeholder PNGs as in interaction 1; the digests are real SHA-256 over the files in arex-payloads/."
+      "text": "ASSUMPTIONS: manifest identifier, PA request identifier and arex.example URLs are synthetic; the availability window (2026-07-10 to 2026-07-24) is from the narrative. The requesting organization is DentaQuest, the party that retrieves the content. The two images are the same sample radiographs as in interaction 1 (DenPAR dataset, CC BY 4.0, watermarked SAMPLE; not this patient's); the digests are real SHA-256 over the files in arex-payloads/."
     }
   ]
 }

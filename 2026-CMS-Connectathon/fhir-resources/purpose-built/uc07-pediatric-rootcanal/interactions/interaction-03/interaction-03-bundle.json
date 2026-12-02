@@ -882,15 +882,15 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "557bd0ccba0ee74ab9b5e29b8d5502d0dabd78e749df12e1f5e12fec6ba3eb5c"
+                      "valueString": "67e1598742398481a6644bf0af00aeae70835468d13b0845c74b1a6c67f00e0c"
                     }
                   ]
                 }
               ],
               "contentType": "image/png",
               "url": "https://pediatricdental.example.org/arex/Binary/arex-entry-bitewing",
-              "size": 140,
-              "title": "Bitewing radiograph (synthetic placeholder image)"
+              "size": 287778,
+              "title": "Bitewing radiograph (sample image, not this patient; a periapical radiograph stands in for the bitewing)"
             }
           }
         ]
@@ -938,15 +938,15 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "41a48cf902e317a82283c2b953583a39cdae262d1357df2f136f60cb36df5a21"
+                      "valueString": "4e032dc9bb07e234ae72c5c704300ab24c0139593ffc024b15cd2ac935c29aea"
                     }
                   ]
                 }
               ],
               "contentType": "image/png",
               "url": "https://pediatricdental.example.org/arex/Binary/arex-entry-periapical",
-              "size": 137,
-              "title": "Periapical radiograph, tooth #4 (synthetic placeholder image)"
+              "size": 284723,
+              "title": "Periapical radiograph, tooth #4 (sample image, not this patient)"
             }
           }
         ]
@@ -1031,7 +1031,7 @@
         ],
         "note": [
           {
-            "text": "ASSUMPTIONS: the expiry (14 days after publication) is borrowed from the I2 manifest window in the narrative; the manifest identifier and the arex.example URLs are synthetic. The payload files in arex-payloads/ are 8x8 placeholder PNGs, not radiographs; the digests are real SHA-256 over those files."
+            "text": "ASSUMPTIONS: the expiry (14 days after publication) is borrowed from the I2 manifest window in the narrative; the manifest identifier and the arex.example URLs are synthetic. The payload files in arex-payloads/ are sample radiographs from the DenPAR dataset (CC BY 4.0, watermarked SAMPLE; see fhir-resources/sample-images/ATTRIBUTION.md), not this patient's; the digests are real SHA-256 over those files."
           }
         ]
       },
@@ -2469,15 +2469,15 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "557bd0ccba0ee74ab9b5e29b8d5502d0dabd78e749df12e1f5e12fec6ba3eb5c"
+                      "valueString": "67e1598742398481a6644bf0af00aeae70835468d13b0845c74b1a6c67f00e0c"
                     }
                   ]
                 }
               ],
               "contentType": "image/png",
               "url": "https://restorativedental.example.org/arex/Binary/arex-entry-pa-bitewing",
-              "size": 140,
-              "title": "Bitewing radiograph (synthetic placeholder image)"
+              "size": 287778,
+              "title": "Bitewing radiograph (sample image, not this patient; a periapical radiograph stands in for the bitewing)"
             }
           }
         ]
@@ -2575,15 +2575,15 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "41a48cf902e317a82283c2b953583a39cdae262d1357df2f136f60cb36df5a21"
+                      "valueString": "4e032dc9bb07e234ae72c5c704300ab24c0139593ffc024b15cd2ac935c29aea"
                     }
                   ]
                 }
               ],
               "contentType": "image/png",
               "url": "https://restorativedental.example.org/arex/Binary/arex-entry-pa-periapical",
-              "size": 137,
-              "title": "Periapical radiograph, tooth #4 (synthetic placeholder image)"
+              "size": 284723,
+              "title": "Periapical radiograph, tooth #4 (sample image, not this patient)"
             }
           }
         ]
@@ -2673,7 +2673,7 @@
         ],
         "note": [
           {
-            "text": "ASSUMPTIONS: manifest identifier, PA request identifier and arex.example URLs are synthetic; the availability window (2026-07-10 to 2026-07-24) is from the narrative. The requesting organization is DentaQuest, the party that retrieves the content. The two images are the same synthetic placeholder PNGs as in interaction 1; the digests are real SHA-256 over the files in arex-payloads/."
+            "text": "ASSUMPTIONS: manifest identifier, PA request identifier and arex.example URLs are synthetic; the availability window (2026-07-10 to 2026-07-24) is from the narrative. The requesting organization is DentaQuest, the party that retrieves the content. The two images are the same sample radiographs as in interaction 1 (DenPAR dataset, CC BY 4.0, watermarked SAMPLE; not this patient's); the digests are real SHA-256 over the files in arex-payloads/."
           }
         ]
       },

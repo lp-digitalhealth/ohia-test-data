@@ -175,6 +175,8 @@ When adding coded data:
 - preserve CDT usage restrictions; and
 - do not treat a warning-free validator run as proof of clinical correctness.
 
+Sample images are the one exception to "synthetic only" (owner decision, 2026-12-02): de-identified radiographs from an openly licensed research dataset may be used when watermarked "SAMPLE" and credited in `fhir-resources/sample-images/ATTRIBUTION.md`. They keep their own license (CC BY 4.0), never Apache 2.0, and never depict a scenario's patient. Do not add an image whose license forbids commercial use or requires share-alike.
+
 Identifiers must be synthetic and deterministic enough for testing. Never commit real member IDs, provider credentials, secrets, access tokens, or protected health information.
 
 ## 11. Validation requirements

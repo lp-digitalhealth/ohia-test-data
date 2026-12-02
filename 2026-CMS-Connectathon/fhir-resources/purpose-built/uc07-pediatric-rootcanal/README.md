@@ -11,11 +11,11 @@ Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC0
 | Durable (new, UC07) | `../../durable/` | 13: three organizations, two locations, two practitioners, three endpoints, and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule (`PlanDefinition`, `Library`, `Questionnaire`) |
 | Durable (edited) | `../../durable/cds-hooks/cds-hooks-discovery-dentaquest.json` | A second `order-sign` service added next to the D7210 one (the only existing file edited; 10 lines appended) |
 | Base | `base/` | 5: `Patient`, `RelatedPerson`, `Coverage`, two `PractitionerRole` |
-| Interaction 1 | `interactions/interaction-01/` | 26 resources (22, plus asthma and three medications added 2026-11-30) + `interaction-01-bundle.json` + 2 placeholder image payloads in `arex-payloads/` |
+| Interaction 1 | `interactions/interaction-01/` | 26 resources (22, plus asthma and three medications added 2026-11-30) + `interaction-01-bundle.json` + 2 sample radiographs in `arex-payloads/` |
 | Interaction 3 | `interactions/interaction-03/` | 4 resources + `interaction-03-bundle.json`. The treatment visit and its three procedures stay in `interaction-04/` |
 | Interaction 5 | `interactions/interaction-05/` | 2 claims-sharing `ExplanationOfBenefit` + `interaction-05-bundle.json` |
-| Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 placeholder payload in `arex-payloads/` |
-| Interaction 2 | `interactions/interaction-02/` | 11 resources + `interaction-02-bundle.json` + 3 payload files in `arex-payloads/` (two placeholder PNGs, one synthetic clinical note) |
+| Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 sample radiograph in `arex-payloads/` |
+| Interaction 2 | `interactions/interaction-02/` | 11 resources + `interaction-02-bundle.json` + 3 payload files in `arex-payloads/` (two sample radiographs, one synthetic clinical note) |
 | Interaction 6 | `interactions/interaction-06/` | 9 resources (the payer's view: 7 CARIN Blue Button 2.2.0 profiled `Patient`, `Coverage`, `Organization` and `Practitioner` copies with ids ending `-payer`, and 2 financial oral `ExplanationOfBenefit`) + `interaction-06-bundle.json` + `crosswalk.json` + `check_interaction_06.py` |
 
 The new durable files are `org-pediatric-dental-tx`, `org-restorative-dental-tx`, `org-dentaquest-tx`, `loc-pediatric-dental-tx`, `loc-restorative-dental-tx`, `pract-mary-parker`, `pract-max-garcia`, `endpoint-pediatric-fhir`, `endpoint-restorative-fhir`, `endpoint-dentaquest-tx`. They are **new records** and no existing durable file was edited: UC02a already has a `pract-parker` (a different clinician, NPI and practice) and an `org-dentaquest` (different endpoint and identifiers).
@@ -115,7 +115,7 @@ Owner decisions for this event: radiographs are **an ARex manifest of image entr
 
 - `arex-manifest-radiographs` is a `List` (profile `arex-manifest`) listing `arex-entry-periapical` and `arex-entry-bitewing` (`DocumentReference`, profile `arex-content-entry`). Each entry has an absolute `url`, a `size`, and a SHA-256 `arex-digest` computed over the file in `arex-payloads/`. No inline data.
 - **Link convention (decided, not an ARex rule):** each `ImagingStudy.identifier` repeats the manifest's transaction-context `businessIdentifier` (`urn:ohia:referral-id|REF-2026-UC07-001`). A consumer finds the manifest with ARex's `transaction-identifier` search parameter. ARex v0.2.0 does not define any `ImagingStudy` link.
-- The payload files are **8x8 placeholder PNGs, not radiographs**. The URLs are synthetic `example.org` addresses; for a live retrieval test the files must be served by an ARex content server.
+- The payload files are **sample radiographs, not Joe Castle's** (replaced 2026-12-02, owner decision; before that they were 8x8 placeholder PNGs). They are real radiographs from the openly licensed DenPAR dataset (CC BY 4.0), watermarked "SAMPLE", about 285 to 305 KB each, 1,000 pixels wide. They do not show tooth #4 or the diagnosis, and the "bitewing" is a periapical radiograph standing in for one. Source, credit and changes: [`../../sample-images/ATTRIBUTION.md`](../../sample-images/ATTRIBUTION.md). **These five files are CC BY 4.0, not Apache 2.0.** The URLs are still synthetic `example.org` addresses; for a live retrieval test the files must be served from a real address.
 - `arex-provenance-radiographs` carries a **placeholder signature**: the ARex Provenance profile requires `signature` (min 1), but a valid detached JWS cannot be committed here. `signature.data` is not a valid JWS and must be regenerated at test time.
 
 ## I6 content (patient access, CARIN Blue Button 2.2.0)
