@@ -14,17 +14,20 @@ The repository supports dental and medical-dental interoperability workflows usi
 
 The active CMS Connectathon dataset. It contains clinical narratives, participant preparation guides, FHIR R4 test fixtures, CDS Hooks configurations, HL7 v2 examples, and interaction-level transaction Bundles.
 
-Current scenario variants:
+Current scenarios:
 
-| Scenario | Description | Modeled interactions |
-|---|---|---:|
-| UC01 | Medical-to-dental referral for head and neck cancer treatment | 4 |
-| UC02a | Dental referral for surgical extraction | 5 |
-| UC02b | Commercial dental implant workflow | 5 |
-| UC03 | Pediatric medical-to-dental referral | 5 |
-| UC04a | Commercial teledentistry referral | 5 |
+| Scenario | Description | Modeled interactions | Loadable fixtures |
+|---|---|---:|---|
+| UC01 | Medical-to-dental referral for head and neck cancer treatment | 4 | yes |
+| UC02a | Dental referral for surgical extraction | 5 | yes |
+| UC02b | Commercial dental implant workflow | 5 | yes |
+| UC03 | Pediatric medical-to-dental referral | 5 | yes |
+| UC04a | Commercial teledentistry referral | 5 | yes |
+| UC05 | Medical-to-dental oral appliance therapy for obstructive sleep apnea | 4 | yes |
+| UC06 | Dental-to-medical sleep apnea screening referral | n/a | narrative only |
+| UC07 | Texas Medicaid pediatric root canal: referral, prior authorization, consent, closed loop, billing, patient access | 6 | yes |
 
-The repository also contains narrative material for UC05; loadable UC05 fixtures are not currently represented under `fhir-resources/purpose-built/`.
+The Texas Medicaid pediatric bridge (UC02) is also described as narrative only. UC07 and UC04a carry their images and documents as ARex manifests (see "FHIR and imaging model").
 
 ### `2026-usrealm-testdata/`
 
@@ -81,7 +84,10 @@ FHIR content is authored for **FHIR R4**. Scenario-specific resources may exerci
 - CARIN Blue Button and payer/provider access patterns
 - US Core and related U.S. Realm profiles
 
-Dental imaging is modeled as a layered workflow:
+Dental imaging is modeled two ways, depending on the scenario:
+
+- **ARex manifests (UC04a and UC07).** A referral or request carries an ARex manifest (a FHIR `List`) and one content-entry `DocumentReference` per file, each with a SHA-256 digest. The files themselves are in `arex-payloads/` next to the interaction, and the receiver pulls them with a short-lived token. ARex is a draft specification (v0.2.0). An `ImagingStudy` pointer references its manifest by business identifier. The UC07 radiographs are real, de-identified research radiographs marked "SAMPLE" (CC BY 4.0, attribution in `2026-CMS-Connectathon/fhir-resources/sample-images/ATTRIBUTION.md`); the UC04a photos are small placeholders.
+- **Layered CDex and DICOMweb (the other scenarios).**
 
 ```text
 CDex exchange workflow
@@ -91,9 +97,9 @@ FHIR ImagingStudy and DocumentReference metadata
 DICOM / DICOMweb / WADO-RS retrieval of image content
 ```
 
-`ImagingStudy` describes and locates imaging data; it does not contain the DICOM pixel data itself.
+`ImagingStudy` describes and locates imaging data; it does not contain the DICOM pixel data itself. WADO-RS and DICOMweb remain the intended model there; ARex is what the November 2026 connectathon exercises.
 
-The transport pattern depends on the participants:
+For the layered model, the transport pattern depends on the participants:
 
 - Medical-involved referrals use a separate attachment push when the medical endpoint does not support inbound pull.
 - Dental-to-dental referrals use a support-a-pull pattern in which the receiver retrieves the requested content.
