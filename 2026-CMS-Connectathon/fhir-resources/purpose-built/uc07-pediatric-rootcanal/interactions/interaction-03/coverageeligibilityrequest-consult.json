@@ -1,0 +1,66 @@
+{
+  "resourceType": "CoverageEligibilityRequest",
+  "id": "coverageeligibilityrequest-consult",
+  "status": "active",
+  "purpose": [
+    "validation",
+    "benefits"
+  ],
+  "patient": {
+    "reference": "Patient/patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "servicedDate": "2026-07-22",
+  "created": "2026-07-22T09:35:00-05:00",
+  "provider": {
+    "reference": "Organization/org-restorative-dental-tx",
+    "display": "Restorative Dental Practice — Texas (Synthetic)"
+  },
+  "insurer": {
+    "reference": "Organization/org-dentaquest-tx",
+    "display": "DentaQuest USA Insurance Company, Inc."
+  },
+  "insurance": [
+    {
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/coverage-joe-castle-dentaquest"
+      }
+    }
+  ],
+  "item": [
+    {
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D3320",
+            "display": "Endodontic therapy, premolar tooth (excluding final restoration)"
+          }
+        ]
+      }
+    },
+    {
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D2950",
+            "display": "Core buildup, including any pins when required"
+          }
+        ]
+      }
+    },
+    {
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D2740",
+            "display": "Crown - porcelain/ceramic"
+          }
+        ]
+      }
+    }
+  ]
+}

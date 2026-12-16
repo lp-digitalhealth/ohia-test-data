@@ -1,0 +1,242 @@
+{
+  "resourceType": "ExplanationOfBenefit",
+  "id": "eob-pediatric-claims-sharing",
+  "meta": {
+    "profile": [
+      "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-claim"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:claims-sharing-id",
+      "value": "CS-2026-UC07-PED"
+    }
+  ],
+  "status": "draft",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "oral",
+        "display": "Oral"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "billablePeriod": {
+    "start": "2026-07-08",
+    "end": "2026-07-08"
+  },
+  "created": "2026-07-23T08:00:00-05:00",
+  "insurer": {
+    "reference": "Organization/org-dentaquest-tx",
+    "display": "DentaQuest USA Insurance Company, Inc."
+  },
+  "provider": {
+    "reference": "Organization/org-pediatric-dental-tx",
+    "display": "Pediatric Dental Practice — Texas (Synthetic)"
+  },
+  "outcome": "queued",
+  "careTeam": [
+    {
+      "sequence": 1,
+      "provider": {
+        "reference": "PractitionerRole/practrole-mary-parker",
+        "display": "Dr. Mary Parker, DDS"
+      },
+      "responsible": true,
+      "role": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBClaimCareTeamRole",
+            "code": "rendering",
+            "display": "Rendering provider"
+          }
+        ]
+      }
+    }
+  ],
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "K02.53",
+            "display": "Dental caries on pit and fissure surface penetrating into the pulp"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "K04.7",
+            "display": "Periapical abscess without sinus"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/coverage-joe-castle-dentaquest",
+        "display": "Joe Castle's DentaQuest Texas Medicaid dental coverage"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D0140",
+            "display": "Limited oral evaluation - problem focused"
+          }
+        ]
+      },
+      "servicedDate": "2026-07-08",
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
+      },
+      "quantity": {
+        "value": 1
+      },
+      "net": {
+        "value": 62,
+        "currency": "USD"
+      }
+    },
+    {
+      "sequence": 2,
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D0220",
+            "display": "Intraoral - periapical first radiographic image"
+          }
+        ]
+      },
+      "servicedDate": "2026-07-08",
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
+      },
+      "quantity": {
+        "value": 1
+      },
+      "net": {
+        "value": 38,
+        "currency": "USD"
+      }
+    },
+    {
+      "sequence": 3,
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ada.org/cdt",
+            "code": "D0270",
+            "display": "Bitewing - single radiographic image"
+          }
+        ]
+      },
+      "servicedDate": "2026-07-08",
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
+      },
+      "quantity": {
+        "value": 1
+      },
+      "net": {
+        "value": 30,
+        "currency": "USD"
+      }
+    }
+  ],
+  "supportingInfo": [
+    {
+      "sequence": 1,
+      "category": {
+        "text": "Rendered procedure"
+      },
+      "valueReference": {
+        "reference": "Procedure/procedure-d0140"
+      }
+    },
+    {
+      "sequence": 2,
+      "category": {
+        "text": "Rendered procedure"
+      },
+      "valueReference": {
+        "reference": "Procedure/procedure-d0220"
+      }
+    },
+    {
+      "sequence": 3,
+      "category": {
+        "text": "Rendered procedure"
+      },
+      "valueReference": {
+        "reference": "Procedure/procedure-d0270"
+      }
+    },
+    {
+      "sequence": 4,
+      "category": {
+        "text": "Coordinated-episode referral"
+      },
+      "valueReference": {
+        "reference": "ServiceRequest/servicerequest-referral"
+      }
+    }
+  ],
+  "total": [
+    {
+      "category": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+            "code": "submitted",
+            "display": "Submitted Amount"
+          }
+        ]
+      },
+      "amount": {
+        "value": 130,
+        "currency": "USD"
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "about": "UC07 Interaction 2, Provider Access: what DentaQuest returns when Dr. Garcia's practice asks about Joe Castle before submitting the prior authorization (as of 2026-07-09). Payer-side ids end in -payer (or -c4bb-basis for a claim). Match to the provider side on the BUSINESS KEYS below, never on FHIR ids.",
+  "asOf": "2026-07-09T06:00:00-05:00",
+  "providerEntry": {
+    "about": "How the practice reaches the member at the payer. A practice is entitled to a member's data only while the member is on its attribution list. The practice is identified by its NPI; the member is found by the Medicaid beneficiary ID, which the practice holds on the referral's Coverage. The payer's online member ID is for patient apps and is NOT used here.",
+    "attributionList": "Group?identifier=http://hl7.org/fhir/sid/us-npi|2936518473",
+    "returns": "Group/group-restorative-dental-tx-attribution-payer",
+    "member": {
+      "system": "http://texas.medicaid.gov/beneficiary",
+      "value": "TX-MCD-0038211"
+    },
+    "thenRead": [
+      "Patient?identifier=http://texas.medicaid.gov/beneficiary|TX-MCD-0038211",
+      "Coverage?beneficiary=Patient/patient-joe-castle-payer",
+      "ExplanationOfBenefit?patient=Patient/patient-joe-castle-payer"
+    ],
+    "standardOperation": "Group/group-restorative-dental-tx-attribution-payer/$davinci-data-export (Da Vinci PDex Provider Access, asynchronous bulk export). Not required for this event: the test server serves the same resources by read and search."
+  },
+  "attribution": {
+    "about": "Why Joe is on Dr. Garcia's list: DentaQuest received the referral notice at Interaction 1. The notice itself is not Provider Access content and is not returned.",
+    "providerCommunication": "Communication/communication-payer-notification",
+    "providerServiceRequest": "ServiceRequest/servicerequest-referral",
+    "referralId": {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2026-UC07-001"
+    },
+    "attributedFrom": "2026-07-08",
+    "attributedPracticeNpi": "2936518473",
+    "attributedDentistNpi": "1839204769"
+  },
+  "resources": [
+    {
+      "provider": "Patient/patient-joe-castle",
+      "payer": "Patient/patient-joe-castle-payer",
+      "matchOn": [
+        {
+          "identifier": {
+            "system": "http://texas.medicaid.gov/beneficiary",
+            "value": "TX-MCD-0038211"
+          }
+        }
+      ],
+      "alsoCheck": {
+        "birthDate": "2010-03-22",
+        "family": "Castle",
+        "given": [
+          "Joe"
+        ]
+      }
+    },
+    {
+      "provider": "Coverage/coverage-joe-castle-dentaquest",
+      "payer": "Coverage/coverage-joe-castle-dentaquest-payer",
+      "matchOn": [
+        {
+          "subscriberId": "TX-MCD-0038211"
+        }
+      ]
+    },
+    {
+      "provider": "Organization/org-dentaquest-tx",
+      "payer": "Organization/org-dentaquest-tx-payer",
+      "matchOn": [
+        {
+          "identifier": {
+            "system": "urn:ohia:payer-edi-id",
+            "value": "CX014"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "Organization/org-pediatric-dental-tx",
+      "payer": "Organization/org-pediatric-dental-tx-payer",
+      "matchOn": [
+        {
+          "identifier": {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1847736208"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "Organization/org-restorative-dental-tx",
+      "payer": "Organization/org-restorative-dental-tx-payer",
+      "matchOn": [
+        {
+          "identifier": {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2936518473"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "Practitioner/pract-mary-parker",
+      "payer": "Practitioner/pract-mary-parker-payer",
+      "matchOn": [
+        {
+          "identifier": {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1720384753"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "Practitioner/pract-max-garcia",
+      "payer": "Practitioner/pract-max-garcia-payer",
+      "matchOn": [
+        {
+          "identifier": {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1839204769"
+          }
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "payerEob": "ExplanationOfBenefit/eob-recall-visit-2025-07-c4bb-basis",
+      "serviceDate": "2025-07-15",
+      "cdtCodes": [
+        "D0120",
+        "D1110",
+        "D0274",
+        "D1206"
+      ],
+      "renderingNpi": "1720384753",
+      "providerSide": null,
+      "note": "Invented history (owner-approved 2026-11-30). No provider-side fixture exists for this visit and the UC07 narrative does not describe it."
+    },
+    {
+      "payerEob": "ExplanationOfBenefit/eob-recall-visit-2026-01-c4bb-basis",
+      "serviceDate": "2026-01-20",
+      "cdtCodes": [
+        "D0120",
+        "D1110",
+        "D1206"
+      ],
+      "renderingNpi": "1720384753",
+      "providerSide": null,
+      "note": "Invented history (owner-approved 2026-11-30). No provider-side fixture exists for this visit and the UC07 narrative does not describe it."
+    }
+  ],
+  "expectedFindings": {
+    "about": "What the prior-authorization coordinator should be able to conclude from the data, and what a test client can assert.",
+    "claimsReturned": 2,
+    "priorAuthorizationsReturned": 0,
+    "claimLinesOnTooth4": 0,
+    "priorEndodonticOrCrownOrBuildUp": false,
+    "requestedCodesAbsentFromHistory": [
+      "D3320",
+      "D2950",
+      "D2740"
+    ],
+    "lastBitewings": "2025-07-15",
+    "amountsReturned": false
+  }
+}

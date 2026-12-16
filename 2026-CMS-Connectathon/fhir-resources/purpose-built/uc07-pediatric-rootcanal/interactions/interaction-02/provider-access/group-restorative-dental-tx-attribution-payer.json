@@ -1,0 +1,93 @@
+{
+  "resourceType": "Group",
+  "id": "group-restorative-dental-tx-attribution-payer",
+  "meta": {
+    "lastUpdated": "2026-07-09T06:00:00-05:00",
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-provider-group|2.2.0"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>DentaQuest's Provider Access attribution list for Restorative Dental Practice — Texas (Synthetic): one member, Joe Castle, attributed to Dr. Garcia from 2026-07-08, the day DentaQuest received the referral notice for referral REF-2026-UC07-001. SYNTHETIC TEST DATA.</p></div>"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/davinci-atr/StructureDefinition/ext-attributionListStatus",
+      "valueCode": "final"
+    }
+  ],
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "2936518473"
+    }
+  ],
+  "active": true,
+  "type": "person",
+  "actual": true,
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/us/davinci-pdex/CodeSystem/PdexMemberAttributionCS",
+        "code": "pdexprovidergroup",
+        "display": "PDex Provider Group"
+      }
+    ]
+  },
+  "name": "Provider Access attribution list: Restorative Dental Practice — Texas (Synthetic)",
+  "quantity": 1,
+  "managingEntity": {
+    "reference": "Organization/org-dentaquest-tx-payer",
+    "display": "DentaQuest USA Insurance Company, Inc."
+  },
+  "characteristic": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-pdex/CodeSystem/PdexMemberAttributionCS",
+            "code": "pdexprovidergroup",
+            "display": "PDex Provider Group"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "Organization/org-restorative-dental-tx-payer"
+      },
+      "exclude": false,
+      "period": {
+        "start": "2026-07-08"
+      }
+    }
+  ],
+  "member": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-atr/StructureDefinition/ext-changeType",
+          "valueCode": "new"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-atr/StructureDefinition/ext-coverageReference",
+          "valueReference": {
+            "reference": "Coverage/coverage-joe-castle-dentaquest-payer"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-atr/StructureDefinition/ext-attributedProvider",
+          "valueReference": {
+            "reference": "Practitioner/pract-max-garcia-payer"
+          }
+        }
+      ],
+      "entity": {
+        "reference": "Patient/patient-joe-castle-payer"
+      },
+      "period": {
+        "start": "2026-07-08"
+      },
+      "inactive": false
+    }
+  ]
+}
