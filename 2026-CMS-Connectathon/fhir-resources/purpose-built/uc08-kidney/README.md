@@ -52,7 +52,7 @@ Folder naming: the request named the use-case folder `uc08-kidney`, with `base/`
 ## Validation (run 2026-12-17, HL7 validator CLI, FHIR 4.0.1, US Core 6.1.0, terminology server off)
 
 - All 31 individual files and the bundle parse; every local reference resolves; no duplicate ids in the bundle.
-- **One error:** `pract-helen-voss` NPI `1000000048` fails the US Core NPI check-digit constraint (`us-core-17`). It is the narrative's placeholder value and is kept as written. `1000000046` is the nearest value that passes. (`pract-samuel-okafor` and the two real organization NPIs pass.)
+- **No errors** after the NPI change below. `pract-helen-voss` uses `1000000046`; the narrative's placeholder `1000000048` failed the US Core NPI check-digit constraint (`us-core-17`), so the owner chose the nearest value that passes. The narrative still says `1000000048` and should be updated to match. The Voss-only edit was re-checked below.
 - Warnings only: narrative (`dom-6`), terminology the offline validator cannot check (NUCC taxonomy, BCP-47, USPS state), and the `ode-*` profile canonicals, which do not resolve yet, so **ODE profile conformance has not been checked**.
 - Not run: ODE profile validation (profiles not published at the canonical), loading into `ohia-fhir-test-server`.
 
