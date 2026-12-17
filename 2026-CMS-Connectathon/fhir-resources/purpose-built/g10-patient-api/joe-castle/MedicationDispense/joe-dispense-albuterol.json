@@ -1,0 +1,45 @@
+{
+  "resourceType": "MedicationDispense",
+  "id": "joe-dispense-albuterol",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense"
+    ]
+  },
+  "status": "completed",
+  "medicationReference": {
+    "reference": "Medication/joe-med-albuterol-mdi",
+    "display": "Albuterol rescue inhaler"
+  },
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "performer": [
+    {
+      "actor": {
+        "reference": "Organization/joe-org-cvs",
+        "display": "CVS Pharmacy"
+      }
+    }
+  ],
+  "authorizingPrescription": [
+    {
+      "reference": "MedicationRequest/joe-medrx-albuterol"
+    }
+  ],
+  "quantity": {
+    "value": 1,
+    "unit": "inhaler"
+  },
+  "daysSupply": {
+    "value": 30,
+    "unit": "day",
+    "system": "http://unitsofmeasure.org",
+    "code": "d"
+  },
+  "whenHandedOver": "2026-05-12T14:20:00-05:00",
+  "substitution": {
+    "wasSubstituted": false
+  }
+}

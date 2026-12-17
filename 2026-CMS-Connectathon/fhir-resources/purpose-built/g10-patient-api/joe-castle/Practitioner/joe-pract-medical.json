@@ -1,0 +1,37 @@
+{
+  "resourceType": "Practitioner",
+  "id": "joe-pract-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "2345678918"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "family": "Pell",
+      "given": [
+        "Imogen"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "suffix": [
+        "MD"
+      ]
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "text": "MD — Pediatrics"
+      }
+    }
+  ]
+}

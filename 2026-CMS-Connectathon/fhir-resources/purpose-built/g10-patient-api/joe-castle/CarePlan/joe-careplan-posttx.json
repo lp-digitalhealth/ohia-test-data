@@ -1,0 +1,76 @@
+{
+  "resourceType": "CarePlan",
+  "id": "joe-careplan-posttx",
+  "status": "active",
+  "intent": "plan",
+  "title": "Post-treatment care plan — Joe Castle (tooth #4)",
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "encounter": {
+    "reference": "Encounter/joe-encounter-treatment"
+  },
+  "period": {
+    "start": "2026-07-22"
+  },
+  "author": {
+    "reference": "PractitionerRole/joe-practrole-max-garcia",
+    "display": "Dr. Max Garcia, DDS"
+  },
+  "addresses": [
+    {
+      "reference": "Condition/joe-condition-caries-tooth4"
+    },
+    {
+      "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+    }
+  ],
+  "activity": [
+    {
+      "detail": {
+        "kind": "Appointment",
+        "status": "not-started",
+        "description": "Routine follow-up at the pediatric practice at next recall."
+      }
+    },
+    {
+      "detail": {
+        "kind": "ServiceRequest",
+        "status": "not-started",
+        "description": "Monitor for post-restorative sensitivity on tooth #4."
+      }
+    },
+    {
+      "detail": {
+        "kind": "ServiceRequest",
+        "status": "in-progress",
+        "description": "Continue routine pediatric preventive care."
+      }
+    }
+  ],
+  "note": [
+    {
+      "text": "The three activities are the narrative's three recommendations, verbatim in substance. Sent to the referring pediatric practice in the same push as the summary."
+    }
+  ],
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+          "code": "assess-plan"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Post-treatment care plan — Joe Castle (tooth #4)</p><ul><li>Routine follow-up at the pediatric practice at next recall.</li><li>Monitor for post-restorative sensitivity on tooth #4.</li><li>Continue routine pediatric preventive care.</li></ul></div>"
+  }
+}

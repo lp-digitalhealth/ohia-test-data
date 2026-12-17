@@ -1,0 +1,57 @@
+{
+  "resourceType": "Observation",
+  "id": "joe-vital-pulse-ox",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pulse-oximetry"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs",
+          "display": "Vital Signs"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "59408-5",
+        "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "2708-6",
+        "display": "Oxygen saturation in Arterial blood"
+      }
+    ],
+    "text": "Oxygen saturation (room air)"
+  },
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "encounter": {
+    "reference": "Encounter/joe-encounter-medical",
+    "display": "Well-child visit with asthma follow-up"
+  },
+  "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+  "performer": [
+    {
+      "reference": "Practitioner/joe-pract-medical",
+      "display": "Dr. Imogen Pell"
+    }
+  ],
+  "valueQuantity": {
+    "value": 98,
+    "unit": "%",
+    "system": "http://unitsofmeasure.org",
+    "code": "%"
+  }
+}

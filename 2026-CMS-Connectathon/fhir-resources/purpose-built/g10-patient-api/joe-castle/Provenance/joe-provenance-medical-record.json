@@ -1,0 +1,114 @@
+{
+  "resourceType": "Provenance",
+  "id": "joe-provenance-medical-record",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+  },
+  "target": [
+    {
+      "reference": "AllergyIntolerance/joe-allergy-none"
+    },
+    {
+      "reference": "Medication/joe-med-albuterol-mdi"
+    },
+    {
+      "reference": "MedicationRequest/joe-medrx-fluticasone"
+    },
+    {
+      "reference": "MedicationRequest/joe-medrx-montelukast"
+    },
+    {
+      "reference": "MedicationRequest/joe-medrx-albuterol"
+    },
+    {
+      "reference": "MedicationDispense/joe-dispense-albuterol"
+    },
+    {
+      "reference": "Immunization/joe-imm-tdap"
+    },
+    {
+      "reference": "Immunization/joe-imm-menacwy"
+    },
+    {
+      "reference": "Immunization/joe-imm-hpv-1"
+    },
+    {
+      "reference": "Immunization/joe-imm-hpv-2"
+    },
+    {
+      "reference": "Immunization/joe-imm-influenza-2025"
+    },
+    {
+      "reference": "Observation/joe-smoking-status"
+    },
+    {
+      "reference": "Observation/joe-vital-height"
+    },
+    {
+      "reference": "Observation/joe-vital-weight"
+    },
+    {
+      "reference": "Observation/joe-vital-bmi"
+    },
+    {
+      "reference": "Observation/joe-vital-bmi-for-age"
+    },
+    {
+      "reference": "Observation/joe-vital-bp"
+    },
+    {
+      "reference": "Observation/joe-vital-heart-rate"
+    },
+    {
+      "reference": "Observation/joe-vital-resp-rate"
+    },
+    {
+      "reference": "Observation/joe-vital-temp"
+    },
+    {
+      "reference": "Observation/joe-vital-pulse-ox"
+    },
+    {
+      "reference": "Specimen/joe-specimen-blood"
+    },
+    {
+      "reference": "Observation/joe-lab-wbc"
+    },
+    {
+      "reference": "Observation/joe-lab-hgb"
+    },
+    {
+      "reference": "Observation/joe-lab-hct"
+    },
+    {
+      "reference": "Observation/joe-lab-plt"
+    },
+    {
+      "reference": "DiagnosticReport/joe-lab-cbc"
+    }
+  ],
+  "recorded": "2026-05-12T15:00:00-05:00",
+  "agent": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+            "code": "author",
+            "display": "Author"
+          }
+        ]
+      },
+      "who": {
+        "reference": "Practitioner/joe-pract-medical",
+        "display": "Dr. Imogen Pell"
+      },
+      "onBehalfOf": {
+        "reference": "Organization/joe-org-medical",
+        "display": "Bluebonnet Hollow Pediatrics"
+      }
+    }
+  ]
+}

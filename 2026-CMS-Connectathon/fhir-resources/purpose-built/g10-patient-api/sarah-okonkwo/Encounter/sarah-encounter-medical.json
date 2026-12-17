@@ -1,0 +1,61 @@
+{
+  "resourceType": "Encounter",
+  "id": "sarah-encounter-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:mesquite-trail-family-medicine:encounter",
+      "value": "ENC-20260421"
+    }
+  ],
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "AMB",
+    "display": "ambulatory"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Annual physical examination"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/sarah-patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "participant": [
+    {
+      "individual": {
+        "reference": "Practitioner/sarah-pract-medical",
+        "display": "Dr. Tobias Wren"
+      }
+    }
+  ],
+  "period": {
+    "start": "2026-04-21T09:00:00-05:00",
+    "end": "2026-04-21T10:00:00-05:00"
+  },
+  "location": [
+    {
+      "location": {
+        "reference": "Location/sarah-loc-medical",
+        "display": "Mesquite Trail Family Medicine (office)"
+      }
+    }
+  ],
+  "serviceProvider": {
+    "reference": "Organization/sarah-org-medical",
+    "display": "Mesquite Trail Family Medicine"
+  }
+}

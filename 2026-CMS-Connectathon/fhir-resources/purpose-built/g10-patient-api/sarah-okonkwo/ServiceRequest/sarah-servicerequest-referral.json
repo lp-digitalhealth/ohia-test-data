@@ -1,0 +1,120 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "sarah-servicerequest-referral",
+  "meta": {
+    "profile": [
+      "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2026-UC04A-001"
+    }
+  ],
+  "status": "completed",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "103696004",
+          "display": "Patient referral to specialist"
+        }
+      ],
+      "text": "Consultation / Referral"
+    }
+  ],
+  "priority": "urgent",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D3310",
+        "display": "Endodontic therapy, anterior tooth (excluding final restoration)"
+      }
+    ],
+    "text": "In-office dental evaluation with radiograph and likely endodontic treatment — irreversible pulpitis, tooth #9"
+  },
+  "subject": {
+    "reference": "Patient/sarah-patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "requester": {
+    "reference": "PractitionerRole/sarah-role-webb",
+    "display": "Dr. Marcus Webb, DDS — Meridian Teledental"
+  },
+  "performer": [
+    {
+      "reference": "PractitionerRole/sarah-role-nair",
+      "display": "Dr. Priya Nair, DDS — Barton Springs Dental Group"
+    }
+  ],
+  "reasonCode": [
+    {
+      "text": "Irreversible pulpitis"
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/sarah-condition-k04-01-pulpitis"
+    }
+  ],
+  "bodySite": [
+    {
+      "extension": [
+        {
+          "url": "https://oralhealthalliance.net/fhir/StructureDefinition/ode-tooth",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "9",
+                "display": "Permanent maxillary left central incisor tooth"
+              }
+            ]
+          }
+        }
+      ],
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+          "code": "9",
+          "display": "Permanent maxillary left central incisor tooth"
+        }
+      ],
+      "text": "Tooth #9"
+    }
+  ],
+  "supportingInfo": [
+    {
+      "reference": "Observation/sarah-observation-symptoms",
+      "display": "Symptom findings, tooth #9"
+    },
+    {
+      "reference": "Observation/sarah-observation-tobacco-status",
+      "display": "Tobacco smoking status"
+    },
+    {
+      "reference": "DocumentReference/sarah-documentreference-virtual-findings",
+      "display": "Virtual assessment note"
+    },
+    {
+      "reference": "Observation/sarah-observation-dental-home",
+      "display": "Dental history: no dental home"
+    }
+  ],
+  "insurance": [
+    {
+      "reference": "Coverage/sarah-coverage-sarah-okonkwo-ppo"
+    }
+  ],
+  "authoredOn": "2026-07-14T19:56:00-05:00",
+  "occurrenceDateTime": "2026-07-15",
+  "note": [
+    {
+      "text": "STATUS SNAPSHOT NOTE: this is the Interaction 4 (2026-07-15) version of the referral ServiceRequest (same id as the Interaction 1 version), status advanced to completed once Dr. Nair's encounter summary closed the referral loop. See the Interaction 1 version for the original active status when the referral was first sent."
+    }
+  ]
+}

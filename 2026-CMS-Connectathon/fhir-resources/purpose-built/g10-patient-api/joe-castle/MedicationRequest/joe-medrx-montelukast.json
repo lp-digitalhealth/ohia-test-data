@@ -1,0 +1,48 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "joe-medrx-montelukast",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "88249",
+        "display": "montelukast"
+      }
+    ],
+    "text": "Montelukast (daily controller)"
+  },
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "encounter": {
+    "reference": "Encounter/joe-encounter-medical",
+    "display": "Well-child visit with asthma follow-up"
+  },
+  "authoredOn": "2026-05-12",
+  "requester": {
+    "reference": "Practitioner/joe-pract-medical",
+    "display": "Dr. Imogen Pell"
+  },
+  "reasonReference": [
+    {
+      "reference": "Condition/joe-condition-asthma",
+      "display": "Asthma"
+    }
+  ],
+  "dosageInstruction": [
+    {
+      "text": "By mouth, daily. Strength not recorded."
+    }
+  ],
+  "substitution": {
+    "allowedBoolean": true
+  }
+}

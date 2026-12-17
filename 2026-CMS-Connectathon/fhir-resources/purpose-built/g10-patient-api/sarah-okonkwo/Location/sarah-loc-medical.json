@@ -1,0 +1,40 @@
+{
+  "resourceType": "Location",
+  "id": "sarah-loc-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+    ]
+  },
+  "status": "active",
+  "name": "Mesquite Trail Family Medicine (office)",
+  "type": [
+    {
+      "text": "Primary care office (CMS Place of Service 11, Office)"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(512) 555-0167",
+      "use": "work"
+    }
+  ],
+  "address": {
+    "line": [
+      "4005 Banister Lane, Building C, Suite 200"
+    ],
+    "city": "Austin",
+    "state": "TX",
+    "postalCode": "78704",
+    "country": "US"
+  },
+  "position": {
+    "longitude": -97.8003,
+    "latitude": 30.2386
+  },
+  "managingOrganization": {
+    "reference": "Organization/sarah-org-medical",
+    "display": "Mesquite Trail Family Medicine"
+  }
+}

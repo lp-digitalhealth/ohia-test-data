@@ -1,0 +1,53 @@
+{
+  "resourceType": "PractitionerRole",
+  "id": "joe-role-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+  },
+  "active": true,
+  "practitioner": {
+    "reference": "Practitioner/joe-pract-medical",
+    "display": "Dr. Imogen Pell"
+  },
+  "organization": {
+    "reference": "Organization/joe-org-medical",
+    "display": "Bluebonnet Hollow Pediatrics"
+  },
+  "code": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "208000000X",
+          "display": "Pediatrics Physician"
+        }
+      ]
+    }
+  ],
+  "specialty": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "208000000X",
+          "display": "Pediatrics Physician"
+        }
+      ]
+    }
+  ],
+  "location": [
+    {
+      "reference": "Location/joe-loc-medical",
+      "display": "Bluebonnet Hollow Pediatrics"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(512) 555-0142",
+      "use": "work"
+    }
+  ]
+}

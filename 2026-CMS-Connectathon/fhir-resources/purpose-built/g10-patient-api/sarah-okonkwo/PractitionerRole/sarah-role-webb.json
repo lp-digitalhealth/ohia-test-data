@@ -1,0 +1,52 @@
+{
+  "resourceType": "PractitionerRole",
+  "id": "sarah-role-webb",
+  "active": true,
+  "practitioner": {
+    "reference": "Practitioner/sarah-pract-webb",
+    "display": "Dr. Marcus Webb, DDS"
+  },
+  "organization": {
+    "reference": "Organization/sarah-org-meridian-teledental",
+    "display": "Meridian Teledental"
+  },
+  "code": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "1223G0001X",
+          "display": "General Practice Dentistry"
+        }
+      ]
+    }
+  ],
+  "specialty": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "1223G0001X",
+          "display": "General Practice Dentistry"
+        }
+      ]
+    }
+  ],
+  "location": [
+    {
+      "reference": "Location/sarah-loc-meridian-virtual",
+      "display": "Meridian Teledental — Virtual Care (POS 02)"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "email",
+      "value": "marcus.webb@meridian-teledental.example.org"
+    }
+  ],
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+  }
+}

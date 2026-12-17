@@ -1,0 +1,53 @@
+{
+  "resourceType": "PractitionerRole",
+  "id": "sarah-role-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+  },
+  "active": true,
+  "practitioner": {
+    "reference": "Practitioner/sarah-pract-medical",
+    "display": "Dr. Tobias Wren"
+  },
+  "organization": {
+    "reference": "Organization/sarah-org-medical",
+    "display": "Mesquite Trail Family Medicine"
+  },
+  "code": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X",
+          "display": "Family Medicine Physician"
+        }
+      ]
+    }
+  ],
+  "specialty": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X",
+          "display": "Family Medicine Physician"
+        }
+      ]
+    }
+  ],
+  "location": [
+    {
+      "reference": "Location/sarah-loc-medical",
+      "display": "Mesquite Trail Family Medicine"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(512) 555-0167",
+      "use": "work"
+    }
+  ]
+}
