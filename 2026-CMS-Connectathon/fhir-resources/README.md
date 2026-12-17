@@ -17,6 +17,8 @@ graph TD
   uc --> ix["interactions/  (purpose-built per step)"]
 ```
 
+> **Also here:** [`purpose-built/g10-patient-api/`](purpose-built/g10-patient-api/) holds two complete patient charts (Joe Castle and Sarah Okonkwo) for read-only US Core patient-data testing. It is a separate copy with its own prefixed ids, not one of the three tiers below. Plain-English description: [`/documentation/g10-patient-record-what-we-added.md`](../../documentation/g10-patient-record-what-we-added.md).
+
 ## The three tiers, precisely
 
 1. **Durable** (`durable/`) - tied to a real-world institution / clinician / plan, so the same file is loaded by any use case that involves that entity. Example: `org-south-congress-dental` and `pract-maxil` are loaded by both UC02a and UC02b.

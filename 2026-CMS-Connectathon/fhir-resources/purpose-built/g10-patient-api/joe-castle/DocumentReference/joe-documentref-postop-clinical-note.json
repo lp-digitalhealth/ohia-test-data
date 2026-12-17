@@ -1,0 +1,59 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "joe-documentref-postop-clinical-note",
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34109-9",
+        "display": "Note"
+      }
+    ],
+    "text": "Clinical note — root canal therapy, build-up and crown"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "date": "2026-07-22T13:30:00-05:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/joe-practrole-max-garcia",
+      "display": "Dr. Max Garcia, DDS"
+    }
+  ],
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain",
+        "title": "Clinical note, 2026-07-22",
+        "data": "Um9vdCBjYW5hbCB0aGVyYXB5IChEMzMyMCksIGNvcmUgYnVpbGQtdXAgKEQyOTUwKSBhbmQgY3Jvd24gKEQyNzQwKSBvbiB0b290aCAjNCBjb21wbGV0ZWQgMjAyNi0wNy0yMiB3aXRob3V0IGNvbXBsaWNhdGlvbiwgdW5kZXIgcHJpb3IgYXV0aG9yaXphdGlvbiBUWC1EUS1QQS0yMDI2LTA2MTIwNC4gUG9zdC1vcGVyYXRpdmUgcGVyaWFwaWNhbCByYWRpb2dyYXBoIHNob3dzIGFkZXF1YXRlIG9idHVyYXRpb24gYW5kIGNyb3duIHNlYXRpbmcu"
+      }
+    }
+  ],
+  "context": {
+    "encounter": [
+      {
+        "reference": "Encounter/joe-encounter-treatment"
+      }
+    ]
+  },
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "docStatus": "final"
+}

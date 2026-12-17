@@ -1,0 +1,55 @@
+{
+  "resourceType": "Observation",
+  "id": "joe-lab-hct",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "encounter": {
+    "reference": "Encounter/joe-encounter-medical",
+    "display": "Well-child visit with asthma follow-up"
+  },
+  "effectiveDateTime": "2026-05-12T09:45:00-05:00",
+  "issued": "2026-05-12T13:00:00-05:00",
+  "performer": [
+    {
+      "reference": "Organization/joe-org-medical",
+      "display": "Bluebonnet Hollow Pediatrics"
+    }
+  ],
+  "valueQuantity": {
+    "value": 40.1,
+    "unit": "%",
+    "system": "http://unitsofmeasure.org",
+    "code": "%"
+  },
+  "specimen": {
+    "reference": "Specimen/joe-specimen-blood"
+  }
+}

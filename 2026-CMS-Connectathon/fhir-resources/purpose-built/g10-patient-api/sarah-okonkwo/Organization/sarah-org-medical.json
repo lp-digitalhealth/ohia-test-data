@@ -1,0 +1,51 @@
+{
+  "resourceType": "Organization",
+  "id": "sarah-org-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Invented practice for synthetic test data. Not a real business. The street address in its Location is a real Austin street location; the practice, its clinician, NPIs, and phone number are invented.</p></div>"
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "3456789122"
+    }
+  ],
+  "active": true,
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+          "code": "prov",
+          "display": "Healthcare Provider"
+        }
+      ],
+      "text": "Family medicine practice (primary care)"
+    }
+  ],
+  "name": "Mesquite Trail Family Medicine",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(512) 555-0167",
+      "use": "work"
+    }
+  ],
+  "address": [
+    {
+      "line": [
+        "4005 Banister Lane, Building C, Suite 200"
+      ],
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78704",
+      "country": "US"
+    }
+  ]
+}

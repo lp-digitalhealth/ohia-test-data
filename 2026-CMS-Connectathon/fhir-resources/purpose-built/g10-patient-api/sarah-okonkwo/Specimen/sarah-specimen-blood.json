@@ -1,0 +1,27 @@
+{
+  "resourceType": "Specimen",
+  "id": "sarah-specimen-blood",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen"
+    ]
+  },
+  "status": "available",
+  "type": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "119297000",
+        "display": "Blood specimen"
+      }
+    ],
+    "text": "Blood specimen"
+  },
+  "subject": {
+    "reference": "Patient/sarah-patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "collection": {
+    "collectedDateTime": "2026-04-21T09:45:00-05:00"
+  }
+}

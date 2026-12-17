@@ -1,0 +1,52 @@
+{
+  "resourceType": "Observation",
+  "id": "sarah-vital-bmi",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs",
+          "display": "Vital Signs"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "39156-5",
+        "display": "Body mass index (BMI) [Ratio]"
+      }
+    ],
+    "text": "Body mass index"
+  },
+  "subject": {
+    "reference": "Patient/sarah-patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "encounter": {
+    "reference": "Encounter/sarah-encounter-medical",
+    "display": "Annual physical examination"
+  },
+  "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+  "performer": [
+    {
+      "reference": "Practitioner/sarah-pract-medical",
+      "display": "Dr. Tobias Wren"
+    }
+  ],
+  "valueQuantity": {
+    "value": 23.1,
+    "unit": "kg/m2",
+    "system": "http://unitsofmeasure.org",
+    "code": "kg/m2"
+  }
+}

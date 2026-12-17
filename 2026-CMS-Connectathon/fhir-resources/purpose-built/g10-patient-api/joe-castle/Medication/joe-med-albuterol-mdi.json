@@ -1,0 +1,19 @@
+{
+  "resourceType": "Medication",
+  "id": "joe-med-albuterol-mdi",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"
+    ]
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "801092",
+        "display": "NDA020983 60 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler"
+      }
+    ],
+    "text": "Albuterol rescue inhaler (metered dose)"
+  }
+}

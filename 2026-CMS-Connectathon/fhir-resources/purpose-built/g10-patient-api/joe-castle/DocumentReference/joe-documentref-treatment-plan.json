@@ -1,0 +1,59 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "joe-documentref-treatment-plan",
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34109-9",
+        "display": "Note"
+      }
+    ],
+    "text": "Proposed treatment plan"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "date": "2026-07-08T10:15:00-05:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/joe-practrole-mary-parker",
+      "display": "Dr. Mary Parker, DDS"
+    }
+  ],
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain",
+        "title": "Proposed treatment plan, 2026-07-08",
+        "data": "VG9vdGggIzQgaXMgcmVzdG9yYWJsZS4gUHJvcG9zZWQgdHJlYXRtZW50OiByb290IGNhbmFsIHRoZXJhcHkgKEQzMzIwKSwgY29yZSBidWlsZC11cCAoRDI5NTApIGFuZCBjcm93biAoRDI3NDApLCB0byBiZSBwZXJmb3JtZWQgYnkgdGhlIHJlY2VpdmluZyByZXN0b3JhdGl2ZSBkZW50aXN0Lg=="
+      }
+    }
+  ],
+  "context": {
+    "encounter": [
+      {
+        "reference": "Encounter/joe-encounter-eval"
+      }
+    ]
+  },
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "docStatus": "final"
+}
