@@ -3636,24 +3636,8 @@
             },
             "item": [
               {
-                "reference": "Procedure/procedure-d3320",
-                "display": "D3320 root canal therapy, tooth #4"
-              },
-              {
-                "reference": "Procedure/procedure-d2950",
-                "display": "D2950 core build-up, tooth #4"
-              },
-              {
-                "reference": "Procedure/procedure-d2740",
-                "display": "D2740 crown, tooth #4"
-              },
-              {
                 "reference": "ImagingStudy/imagingstudy-postop",
                 "display": "Post-operative periapical radiograph (ARex pointer)"
-              },
-              {
-                "reference": "DocumentReference/documentref-postop-clinical-note",
-                "display": "Clinical note, 2026-07-22"
               }
             ]
           }
@@ -3672,6 +3656,22 @@
           }
         ],
         "supportingInfo": [
+          {
+            "reference": "Procedure/procedure-d3320",
+            "display": "D3320 root canal therapy, tooth #4"
+          },
+          {
+            "reference": "Procedure/procedure-d2950",
+            "display": "D2950 core build-up, tooth #4"
+          },
+          {
+            "reference": "Procedure/procedure-d2740",
+            "display": "D2740 crown, tooth #4"
+          },
+          {
+            "reference": "DocumentReference/documentref-postop-clinical-note",
+            "display": "Clinical note, 2026-07-22"
+          },
           {
             "reference": "ImagingStudy/imagingstudy-postop"
           },

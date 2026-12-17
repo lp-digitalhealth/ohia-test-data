@@ -3349,22 +3349,24 @@
             },
             "item": [
               {
-                "reference": "Procedure/procedure-extraction-tooth4",
-                "display": "Extraction, tooth #4"
-              },
-              {
-                "reference": "Procedure/procedure-extraction-tooth17",
-                "display": "Extraction, tooth #17"
-              },
-              {
-                "reference": "Procedure/procedure-extraction-implant-tooth30",
-                "display": "Extraction + immediate implant, tooth #30"
-              },
-              {
                 "reference": "Observation/observation-tooth30-radiation-dose",
                 "display": "Site-specific radiation dose at tooth #30 (52 Gy)"
               }
             ]
+          }
+        ],
+        "supportingInfo": [
+          {
+            "reference": "Procedure/procedure-extraction-tooth4",
+            "display": "Extraction, tooth #4"
+          },
+          {
+            "reference": "Procedure/procedure-extraction-tooth17",
+            "display": "Extraction, tooth #17"
+          },
+          {
+            "reference": "Procedure/procedure-extraction-implant-tooth30",
+            "display": "Extraction + immediate implant, tooth #30"
           }
         ],
         "finding": [
