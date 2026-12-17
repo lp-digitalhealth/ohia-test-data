@@ -1,0 +1,40 @@
+{
+  "resourceType": "Subscription",
+  "id": "subscription-angela-referral-status-app",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
+    ]
+  },
+  "status": "active",
+  "contact": [
+    {
+      "system": "phone",
+      "value": "513-555-0142",
+      "use": "mobile"
+    }
+  ],
+  "reason": "Notify Angela's patient app when the status of her dental clearance referral changes.",
+  "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+  "_criteria": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria",
+        "valueString": "Task?patient=Patient/patient-angela-brooks"
+      }
+    ]
+  },
+  "channel": {
+    "type": "rest-hook",
+    "endpoint": "https://uc08-patient-app.example.org/hooks/angela-brooks",
+    "payload": "application/fhir+json",
+    "_payload": {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content",
+          "valueCode": "full-resource"
+        }
+      ]
+    }
+  }
+}
