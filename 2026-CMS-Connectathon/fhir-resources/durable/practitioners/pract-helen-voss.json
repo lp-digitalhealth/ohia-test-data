@@ -1,0 +1,60 @@
+{
+  "resourceType": "Practitioner",
+  "id": "pract-helen-voss",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1000000048"
+    },
+    {
+      "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
+      "value": "uc08-helen-voss"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Voss",
+      "given": [
+        "Helen"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "suffix": [
+        "MD"
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "513-555-0140",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "helen.voss@khc.example.org",
+      "use": "work"
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://nucc.org/provider-taxonomy",
+            "code": "207RN0300X",
+            "display": "Nephrology"
+          }
+        ]
+      }
+    }
+  ]
+}

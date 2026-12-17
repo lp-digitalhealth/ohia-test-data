@@ -1,0 +1,61 @@
+{
+  "resourceType": "Organization",
+  "id": "org-northside-health-center",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+      "value": "uc08-northside-health-center"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1922154327"
+    }
+  ],
+  "active": true,
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+          "code": "prov",
+          "display": "Healthcare Provider"
+        }
+      ],
+      "text": "Municipal health center, dental clinic"
+    }
+  ],
+  "name": "Northside Health Center",
+  "alias": [
+    "Cincinnati Health Department",
+    "City of Cincinnati (Cincinnati Health Department)"
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "513-555-0150",
+      "use": "work"
+    }
+  ],
+  "address": [
+    {
+      "use": "work",
+      "line": [
+        "3917 Spring Grove Avenue"
+      ],
+      "city": "Cincinnati",
+      "state": "OH",
+      "postalCode": "45223",
+      "country": "US"
+    }
+  ],
+  "endpoint": [
+    {
+      "reference": "Endpoint/endpoint-northside-health-center"
+    }
+  ]
+}

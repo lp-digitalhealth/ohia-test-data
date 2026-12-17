@@ -1,0 +1,68 @@
+{
+  "resourceType": "Task",
+  "id": "task-dental-clearance-referral",
+  "meta": {
+    "profile": [
+      "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2027-008"
+    }
+  ],
+  "status": "requested",
+  "businessStatus": {
+    "coding": [
+      {
+        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+        "code": "referral-sent",
+        "display": "Referral Sent"
+      }
+    ]
+  },
+  "intent": "order",
+  "priority": "urgent",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill",
+        "display": "Fulfill the focal request"
+      }
+    ]
+  },
+  "focus": {
+    "reference": "ServiceRequest/servicerequest-dental-clearance-referral",
+    "display": "Referral: pre-transplant dental evaluation and clearance"
+  },
+  "for": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-nephrology-visit"
+  },
+  "authoredOn": "2027-02-02T11:00:00-05:00",
+  "lastModified": "2027-02-02T11:00:00-05:00",
+  "requester": {
+    "reference": "Organization/org-kidney-hypertension-center",
+    "display": "The Kidney and Hypertension Center"
+  },
+  "input": [
+    {
+      "type": {
+        "text": "Referral note"
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-referral-note"
+      }
+    }
+  ],
+  "note": [
+    {
+      "text": "The single coordination Task for this referral (repository CLAUDE.md section 7). Owner is intentionally not set: ownership is established only when Northside accepts (I2, 11:30). The same id is updated, not replaced, at acceptance, in-progress (I6) and completion (I6)."
+    }
+  ]
+}

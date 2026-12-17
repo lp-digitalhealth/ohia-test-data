@@ -1,0 +1,123 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "servicerequest-dental-clearance-referral",
+  "meta": {
+    "profile": [
+      "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2027-008"
+    }
+  ],
+  "status": "active",
+  "intent": "order",
+  "priority": "urgent",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "103696004",
+          "display": "Patient referral to specialist"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "text": "Pre-transplant dental evaluation and clearance"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-nephrology-visit"
+  },
+  "authoredOn": "2027-02-02T11:00:00-05:00",
+  "requester": {
+    "reference": "PractitionerRole/role-helen-voss-nephrology",
+    "display": "Helen Voss, MD"
+  },
+  "performer": [
+    {
+      "reference": "Organization/org-northside-health-center",
+      "display": "Northside Health Center"
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10-cm",
+          "code": "Z01.818",
+          "display": "Encounter for other preprocedural examination"
+        }
+      ]
+    },
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10-cm",
+          "code": "N18.6",
+          "display": "End stage renal disease"
+        }
+      ]
+    },
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10-cm",
+          "code": "Z99.2",
+          "display": "Dependence on renal dialysis"
+        }
+      ]
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/condition-angela-esrd"
+    },
+    {
+      "reference": "Condition/condition-angela-dialysis-dependence"
+    }
+  ],
+  "insurance": [
+    {
+      "reference": "Coverage/coverage-angela-brooks-humana-ma",
+      "display": "Humana Medicare Advantage"
+    },
+    {
+      "reference": "Coverage/coverage-angela-brooks-humana-dental",
+      "display": "Humana Dental (supplemental dental benefit)"
+    }
+  ],
+  "supportingInfo": [
+    {
+      "reference": "DocumentReference/documentreference-referral-note",
+      "display": "Referral note"
+    },
+    {
+      "reference": "Condition/condition-angela-t2dm-ckd"
+    },
+    {
+      "reference": "Condition/condition-angela-hypertensive-ckd"
+    },
+    {
+      "reference": "Condition/condition-angela-insulin-use"
+    },
+    {
+      "reference": "AllergyIntolerance/allergyintolerance-angela-nka"
+    }
+  ],
+  "note": [
+    {
+      "text": "PROFILE GAP (narrative, Section III): ode-medical-to-dental-referral expects a CPT or HCPCS code in code.coding. No such code describes a dental clearance, so the requested service is text only and no code is fabricated. Expect a profile validation message for the missing code slice."
+    },
+    {
+      "text": "Angela's medications are deliberately not part of this referral; they reach Northside in I3 (patient app) and I4 (Humana Provider Access API)."
+    }
+  ]
+}

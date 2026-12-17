@@ -8,18 +8,18 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 
 | Folder | Resource type(s) | Count |
 |---|---|---|
-| `organizations/` | Organization | 25 |
-| `practitioners/` | Practitioner | 17 |
-| `locations/` | Location | 14 |
-| `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 26 |
+| `organizations/` | Organization | 30 |
+| `practitioners/` | Practitioner | 19 |
+| `locations/` | Location | 16 |
+| `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 29 |
 | `healthcare-services/` | HealthcareService (Plan-Net directory entries) | 3 |
-| `insurance-plans/` | InsurancePlan | 6 |
+| `insurance-plans/` | InsurancePlan | 7 |
 | `payer-rules/plan-definitions/` | PlanDefinition (CRD ECA rules) | 6 |
 | `payer-rules/libraries/` | Library (CQL logic) | 6 |
 | `payer-rules/questionnaires/` | Questionnaire (DTR templates) | 5 |
 | `cds-hooks/` | CDS Hooks discovery configs (NOT FHIR resources) | 5 |
 
-Counts are files on disk as of the UC07 I2 change (the earlier figures had fallen behind).
+Counts are files on disk as of the UC08 I2 change (the earlier figures had fallen behind).
 
 **UC07 (Texas Medicaid pediatric root canal) added** three organizations, two locations, two practitioners and three endpoints (see [`../README.md`](../README.md)), and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule: `payer-rules/plan-definitions/plandef-dentaquest-d3320-d2950-d2740-pa-rule`, `payer-rules/libraries/lib-dentaquest-d3320-d2950-d2740-pa-logic` (a stub; the rule is in its description), `payer-rules/questionnaires/questionnaire-dentaquest-d3320-d2950-d2740-pa-dtr`, plus a second service in `cds-hooks/cds-hooks-discovery-dentaquest.json`. The rule is synthetic DentaQuest policy authored for the connectathon (owner-approved); the CDT codes themselves are real.
 
@@ -30,6 +30,8 @@ Counts are files on disk as of the UC07 I2 change (the earlier figures had falle
 **UC03's D4341 prior-authorization (fires at the treatment visit, I3) added the CTDHP PA rule set:** `payer-rules/plan-definitions/plandef-ctdhp-d4341-pa-rule`, `payer-rules/libraries/lib-ctdhp-d4341-pa-logic`, `payer-rules/questionnaires/questionnaire-ctdhp-d4341-pa-dtr`, and `cds-hooks/cds-hooks-discovery-ctdhp` (the `order-sign` discovery config). Their notes capture the Connecticut routing/adjudication split — **Connie** routes, **BeneCare** takes PA intake, **Gainwell** runs DTR/PAS and adjudicates. Durable because they are the CTDHP/HUSKY B plan's rules, not Timothy's episode.
 
 **UC04a (commercial teledentistry referral) added a net-new block:** organizations `org-meridian-teledental` (fictional teledentistry brand, POS 02), `org-barton-springs-dental` (fictional in-office practice, Austin, POS 11), `org-uc04-commercial-payer` (**Aetna Dental** — the real payer named in the source, synthetic EDI/endpoint); practitioners `pract-webb`, `pract-nair`; locations `loc-meridian-virtual` (telehealth, no physical site), `loc-barton-springs`; endpoints `endpoint-meridian-teledental`, `endpoint-barton-springs` (in-office **interim FHIR server**), `endpoint-uc04-commercial-payer`; and `insplan-uc04-commercial-ppo` (Aetna Dental PPO — teledentistry + endodontic benefit, **no PA**). No CRD payer-rule set was added: UC04a's commercial plan requires no prior authorization, so there is no PlanDefinition/Library/Questionnaire/CDS-Hooks entry for it. Meridian and Barton Springs are shared with (future) UC04b.
+
+**UC08A (kidney transplant dental clearance, Humana Medicare Advantage) added** organizations `org-kidney-hypertension-center` (referring nephrology practice; legal name and NPI not yet looked up), `org-northside-health-center` (Cincinnati Health Department dental clinic; real organization NPI), `org-uc-health` (transplant center, narrative step 10; not used by I2), `org-humana` and `org-humana-dental` (payer ID `73288` on the dental entity); practitioners `pract-helen-voss` (nephrologist) and `pract-samuel-okafor` (general dentist), both fictional with placeholder NPIs; locations `loc-kidney-hypertension-center`, `loc-northside-health-center`; endpoints `endpoint-kidney-hypertension-center`, `endpoint-northside-health-center` (interim FHIR server), `endpoint-humana` (hypothetical address from the narrative); and `insplan-humana-medicare-advantage-2027`. No payer-rule set was added: I1 (coverage requirements) is not built yet.
 
 ## What is shared across more than one use case (the reuse payoff)
 

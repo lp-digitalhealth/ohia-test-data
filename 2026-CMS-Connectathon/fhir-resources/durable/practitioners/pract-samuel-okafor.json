@@ -1,0 +1,60 @@
+{
+  "resourceType": "Practitioner",
+  "id": "pract-samuel-okafor",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1000000087"
+    },
+    {
+      "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
+      "value": "uc08-samuel-okafor"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Okafor",
+      "given": [
+        "Samuel"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "suffix": [
+        "DDS"
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "513-555-0150",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "samuel.okafor@northside-health.example.org",
+      "use": "work"
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://nucc.org/provider-taxonomy",
+            "code": "1223G0001X",
+            "display": "General Practice Dentistry"
+          }
+        ]
+      }
+    }
+  ]
+}

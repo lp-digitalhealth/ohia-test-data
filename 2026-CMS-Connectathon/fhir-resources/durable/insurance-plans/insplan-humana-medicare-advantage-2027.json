@@ -1,0 +1,111 @@
+{
+  "resourceType": "InsurancePlan",
+  "id": "insplan-humana-medicare-advantage-2027",
+  "identifier": [
+    {
+      "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/insurance-plan",
+      "value": "UC08-HUMANA-MA-2027"
+    }
+  ],
+  "status": "active",
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/insurance-plan-type",
+          "code": "medical",
+          "display": "Medical"
+        }
+      ],
+      "text": "Medicare Advantage"
+    }
+  ],
+  "name": "2027 Humana Medicare Advantage with supplemental dental — UC08 Test Plan",
+  "alias": [
+    "UC08 Connectathon test product"
+  ],
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "ownedBy": {
+    "reference": "Organization/org-humana",
+    "display": "Humana"
+  },
+  "administeredBy": {
+    "reference": "Organization/org-humana",
+    "display": "Humana"
+  },
+  "coverage": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+            "code": "plan",
+            "display": "Plan"
+          }
+        ],
+        "text": "Medical benefit"
+      },
+      "benefit": [
+        {
+          "type": {
+            "text": "Dental exam and infection treatment before kidney transplant, and for dialysis patients"
+          },
+          "requirement": "Payable under the medical benefit when the medical and dental providers' coordination is documented. Modeled from the UC08 narrative; not verified against a Humana policy."
+        },
+        {
+          "type": {
+            "text": "Prior authorization for kidney transplant"
+          },
+          "requirement": "Required; a dental clearance is listed as documentation. Assumed for testing (narrative open item)."
+        }
+      ]
+    },
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+            "code": "plan",
+            "display": "Plan"
+          }
+        ],
+        "text": "Supplemental dental benefit"
+      },
+      "benefit": [
+        {
+          "type": {
+            "text": "Periodontal maintenance"
+          },
+          "requirement": "Billed to the dental benefit. Coverage not verified (narrative open item)."
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "identifier": [
+        {
+          "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/insurance-plan",
+          "value": "UC08-HUMANA-MA-2027-MEDICAL"
+        }
+      ],
+      "type": {
+        "text": "Medicare Advantage medical benefit"
+      }
+    },
+    {
+      "identifier": [
+        {
+          "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/insurance-plan",
+          "value": "UC08-HUMANA-MA-2027-DENTAL"
+        }
+      ],
+      "type": {
+        "text": "Supplemental dental benefit"
+      }
+    }
+  ]
+}
