@@ -2,11 +2,19 @@
   "resourceType": "PractitionerRole",
   "id": "role-nandakumar",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
   },
   "active": true,
-  "practitioner": { "reference": "Practitioner/pract-nandakumar", "display": "Priya Nandakumar, MS, FACMP" },
-  "organization": { "reference": "Organization/org-fccc", "display": "Fox Chase Cancer Center" },
+  "practitioner": {
+    "reference": "Practitioner/pract-nandakumar",
+    "display": "Priya Nandakumar, MS, FACMP"
+  },
+  "organization": {
+    "reference": "Organization/org-fccc",
+    "display": "Fox Chase Cancer Center"
+  },
   "code": [
     {
       "coding": [
@@ -24,9 +32,16 @@
     }
   ],
   "location": [
-    { "reference": "Location/loc-fccc-radonc", "display": "Fox Chase Cancer Center" }
+    {
+      "reference": "Location/loc-fccc-radonc",
+      "display": "Fox Chase Cancer Center"
+    }
   ],
   "telecom": [
-    { "system": "phone", "value": "(215) 728-6900", "extension": "2865", "use": "work" }
+    {
+      "system": "phone",
+      "value": "(215) 728-6900 x2865",
+      "use": "work"
+    }
   ]
 }

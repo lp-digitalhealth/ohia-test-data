@@ -2,29 +2,51 @@
   "resourceType": "Practitioner",
   "id": "pract-whitfield",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
   },
   "identifier": [
-    { "system": "http://hl7.org/fhir/sid/us-npi", "value": "1000000021" },
-    { "system": "http://www.pa.gov/fhir/medical-license", "value": "PA-MD-000101" }
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1000000021"
+    },
+    {
+      "system": "http://www.pa.gov/fhir/medical-license",
+      "value": "PA-MD-000101"
+    }
   ],
   "active": true,
   "name": [
     {
       "use": "official",
       "family": "Whitfield",
-      "given": ["Marcus"],
-      "suffix": ["MD"]
+      "given": [
+        "Marcus"
+      ],
+      "suffix": [
+        "MD"
+      ]
     }
   ],
   "telecom": [
-    { "system": "phone", "value": "(215) 728-6900", "extension": "2847", "use": "work" },
-    { "system": "email", "value": "marcus.whitfield@example-cancercenter.org", "use": "work" }
+    {
+      "system": "phone",
+      "value": "(215) 728-6900 x2847",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "marcus.whitfield@example-cancercenter.org",
+      "use": "work"
+    }
   ],
   "address": [
     {
       "use": "work",
-      "line": ["333 Cottman Avenue"],
+      "line": [
+        "333 Cottman Avenue"
+      ],
       "city": "Philadelphia",
       "state": "PA",
       "postalCode": "19111",

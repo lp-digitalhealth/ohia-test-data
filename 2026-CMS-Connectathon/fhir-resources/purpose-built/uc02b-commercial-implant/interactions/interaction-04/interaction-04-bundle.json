@@ -1152,12 +1152,7 @@
             }
           ],
           "text": "Tooth #30"
-        },
-        "derivedFrom": [
-          {
-            "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph"
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1307,6 +1302,11 @@
         "imagingStudy": [
           {
             "reference": "ImagingStudy/imagingstudy-periapical"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/observation-periapical-radiolucency"
           }
         ]
       },

@@ -35,7 +35,7 @@
   "valueCodeableConcept": {
     "text": "Cleared for head & neck IMRT — no contraindications"
   },
-  "derivedFrom": [
+  "partOf": [
     {
       "reference": "Procedure/procedure-extraction-tooth4"
     },

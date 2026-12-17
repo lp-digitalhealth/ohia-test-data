@@ -28,14 +28,14 @@ Corresponds to the clinical Encounter #1 (2026-07-06). Conforms to `spec/api/ode
 
 ## Interaction 2 — Request for Additional Information (dental exam findings + DDC dose inquiry) — built
 
-Corresponds to the clinical Encounter #2 (2026-07-23, dental exam & radiographs). Requires Interaction 1's referral to already be open (this bundle includes it as a prerequisite — 40 resources total).
+Corresponds to the clinical Encounter #2 (2026-07-23, dental exam & radiographs). Requires Interaction 1's referral to already be open (this bundle includes it as a prerequisite — 39 resources total).
 
 - `encounter-02-dental-exam.json` — Encounter (the dental exam visit, `basedOn` the referral ServiceRequest from Interaction 1)
 - `diagnosticreport-periapical.json` — DiagnosticReport (CDT D0220 / LOINC 62443-7, verified: "Single view Teeth Document XR")
 - `diagnosticreport-panoramic.json` — DiagnosticReport (CDT D0330 / LOINC 24828-6)
 - `observation-tooth30-radiation-dose.json` — Observation, the LOINC-gap resource (52 Gy at tooth #30) — carries the note documenting the DDC info request/response
 - `task-360x-dental-referral-interim.json` — **Task update, same `id` as Interaction 1's Task — fills a previously-flagged gap.** `status: in-progress`, `businessStatus: in-progress`, `owner` set for the first time (Dr. Bellweather's PractitionerRole, correctly populated at acceptance rather than intake), `output` referencing the exam Encounter and both DiagnosticReports. Its note explicitly clarifies this corresponds to **no 360X wire-level transaction** — Interaction 2 is pure FHIR-side Task/note activity by design, not an unbuilt PCC-59.
-- `interaction-02-bundle.json` — self-contained bundle: registry + base + Interaction 1 + Interaction 2 (40 resources)
+- `interaction-02-bundle.json` — self-contained bundle: registry + base + Interaction 1 + Interaction 2 (39 resources)
 - `interaction-02-delta-bundle.json` — lightweight alternative: just Interaction 2's own 5 new/updated resources, for firms that already have Interaction 1 loaded and want only the delta
 
 **Note on the info request:** the request itself is not a standalone resource. It's captured as `.note` text on the `Observation` — confirmed as a legitimate implementation of the base COW IG's "Requesting additional information" pattern (one of three documented options: RESTful query / letter / instruction — a note maps to "letter").
@@ -50,7 +50,7 @@ Corresponds to the clinical Encounter #6 (2026-07-31). Wire-level: IHE 360X PCC-
 - `documentreference-dental-clearance-note.json` — C-CDA Consultation Note wrapper, LOINC 11488-4 (verified)
 - `servicerequest-dental-referral-completed.json` — snapshot of the referral ServiceRequest (same `id` as Interaction 1's), `status: completed`
 - `task-360x-dental-referral-completed.json` — snapshot of the referral Task (same `id` as Interaction 1's), final version: `status: completed`, `businessStatus: outcome-final`, `owner` set, `output` populated
-- `interaction-03-bundle.json` — self-contained bundle: registry + base + all three interactions (46 resources), correct temporal order
+- `interaction-03-bundle.json` — self-contained bundle: registry + base + all three interactions (45 resources), correct temporal order
 
 **Terminology caution:** the use case doc's own "SNOMED CT Clinical Codes" table was found during QA to contain at least one confirmed-invalid code and several more unconfirmed via general web search. All codes originally planned for this interaction are text-only in the actual built resources — see the use case doc Section 6 and the companion guide for full detail.
 
@@ -63,6 +63,6 @@ Corresponds to the PA submission/approval cycle (2026-08-01 – 2026-08-03), not
 - `claim-imrt-priorauth.json` — `Claim`, `use: preauthorization`, PAS profile. **For the IMRT/radiation service** (same CPT planning codes 77301/77338 as the original Interaction 1 order) — NOT for Dr. Bellweather's dental procedures. `supportingInfo` references the dental clearance (`ClinicalImpression`) and the DTR `Questionnaire` as evidence the prerequisite is satisfied.
 - `claimresponse-imrt-priorauth.json` — `ClaimResponse`, PAS profile. `outcome: complete`, `disposition: Approved`, `preAuthRef`/`preAuthPeriod` populated. No `item`/adjudication — the base fields alone convey the non-financial PA decision; avoided asserting an unverified adjudication category code.
 - `eob-imrt-priorauth-ppa.json` — `ExplanationOfBenefit`, **verified** PDex PPA profile (`http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-priorauthorization`). Patient-facing view of the PA decision, delivered via CARIN Blue Button as the access framework. No financial amounts.
-- `interaction-04-bundle.json` — self-contained bundle: registry + base + all four interactions (50 resources)
+- `interaction-04-bundle.json` — self-contained bundle: registry + base + all four interactions (48 resources)
 
 **Explicitly out of scope for this interaction** (per the use case doc itself): the actual reimbursement billing claims (837P for FCCC's IMRT delivery, 837P for Bellweather's medically-billed dental procedures, 835 remittance) — mentioned only as real-world EDI-equivalence context, not modeled as FHIR resources here. That's where the project's separately-designed claims-sharing profile (`ODEOralProfessionalEOB`) would eventually be used — a future interaction, not this one.
