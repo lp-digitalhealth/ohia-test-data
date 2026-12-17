@@ -1,0 +1,61 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "documentreference-referral-note",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57133-1",
+        "display": "Referral note"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "date": "2027-02-02T11:00:00-05:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/role-helen-voss-nephrology",
+      "display": "Helen Voss, MD"
+    }
+  ],
+  "custodian": {
+    "reference": "Organization/org-kidney-hypertension-center"
+  },
+  "description": "Referral note for pre-transplant dental evaluation and clearance",
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain",
+        "title": "Dental clearance referral note, 2027-02-02",
+        "data": "UkVGRVJSQUwgRk9SIERFTlRBTCBFVkFMVUFUSU9OIEFORCBDTEVBUkFOQ0UgLSBVUkdFTlQKRGF0ZTogMjAyNy0wMi0wMgpQYXRpZW50OiBBbmdlbGEgQnJvb2tzLCBET0IgMTk2OC0wOS0xMgpGcm9tOiBIZWxlbiBWb3NzLCBNRCwgVGhlIEtpZG5leSBhbmQgSHlwZXJ0ZW5zaW9uIENlbnRlcgpUbzogTm9ydGhzaWRlIEhlYWx0aCBDZW50ZXIgKENpbmNpbm5hdGkgSGVhbHRoIERlcGFydG1lbnQgZGVudGFsKQoKUmVxdWVzdDogUHJlLXRyYW5zcGxhbnQgZGVudGFsIGV2YWx1YXRpb24gYW5kIGNsZWFyYW5jZS4gTXMuIEJyb29rcyBpcyBiZWluZyByZWZlcnJlZCBmb3IgYSBraWRuZXkgdHJhbnNwbGFudCwgYW5kIGhlciBoZWFsdGggcGxhbiByZXF1aXJlcyBhIGRlbnRhbCBjbGVhcmFuY2UgYXMgcGFydCBvZiB0aGUgcHJpb3IgYXV0aG9yaXphdGlvbiBkb2N1bWVudGF0aW9uLiBQbGVhc2UgZXZhbHVhdGUsIHRyZWF0IGFueSBvcmFsIGluZmVjdGlvbiwgYW5kIHJldHVybiBhIHdyaXR0ZW4gY2xlYXJhbmNlIHRocm91Z2ggdGhpcyByZWZlcnJhbC4KCkRpYWdub3NlczogZW5kLXN0YWdlIHJlbmFsIGRpc2Vhc2Ugb24gaGVtb2RpYWx5c2lzIChOMTguNiwgWjk5LjIpOyB0eXBlIDIgZGlhYmV0ZXMgd2l0aCBkaWFiZXRpYyBjaHJvbmljIGtpZG5leSBkaXNlYXNlIChFMTEuMjIpOyBoeXBlcnRlbnNpdmUgY2hyb25pYyBraWRuZXkgZGlzZWFzZSB3aXRoIEVTUkQgKEkxMi4wKTsgbG9uZy10ZXJtIGluc3VsaW4gdXNlIChaNzkuNCkuCkFsbGVyZ2llczogbm8ga25vd24gZHJ1ZyBhbGxlcmdpZXMuCkRpYWx5c2lzIGFjY2VzczogbGVmdCBmb3JlYXJtIGZpc3R1bGEuIE5vIGJsb29kIHByZXNzdXJlIGN1ZmYgb3IgSVYgb24gdGhlIGxlZnQgYXJtLgpEZW50YWwgaGlzdG9yeTogbm8gZGVudGFsIGNhcmUgaW4gbW9yZSB0aGFuIHRocmVlIHllYXJzLCBwZXIgdGhlIHBhdGllbnQuCkNvdmVyYWdlOiBIdW1hbmEgTWVkaWNhcmUgQWR2YW50YWdlIHdpdGggYSBzdXBwbGVtZW50YWwgZGVudGFsIGJlbmVmaXQuCgpQbGVhc2UgY29udGFjdCBvdXIgb2ZmaWNlIHdpdGggcXVlc3Rpb25zLgo="
+      }
+    }
+  ],
+  "context": {
+    "encounter": [
+      {
+        "reference": "Encounter/encounter-nephrology-visit"
+      }
+    ]
+  }
+}

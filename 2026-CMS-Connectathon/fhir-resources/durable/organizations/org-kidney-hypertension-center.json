@@ -1,0 +1,57 @@
+{
+  "resourceType": "Organization",
+  "id": "org-kidney-hypertension-center",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+      "value": "uc08-kidney-hypertension-center"
+    }
+  ],
+  "active": true,
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+          "code": "prov",
+          "display": "Healthcare Provider"
+        }
+      ],
+      "text": "Nephrology practice"
+    }
+  ],
+  "name": "The Kidney and Hypertension Center",
+  "alias": [
+    "KHC"
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "513-555-0140",
+      "use": "work"
+    }
+  ],
+  "address": [
+    {
+      "use": "work",
+      "line": [
+        "4805 Montgomery Road",
+        "#156"
+      ],
+      "city": "Cincinnati",
+      "state": "OH",
+      "postalCode": "45212",
+      "country": "US"
+    }
+  ],
+  "endpoint": [
+    {
+      "reference": "Endpoint/endpoint-kidney-hypertension-center"
+    }
+  ]
+}

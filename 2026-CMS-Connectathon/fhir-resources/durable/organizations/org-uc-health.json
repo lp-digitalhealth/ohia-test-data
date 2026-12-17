@@ -1,0 +1,48 @@
+{
+  "resourceType": "Organization",
+  "id": "org-uc-health",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+      "value": "uc08-uc-health"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1033154026"
+    }
+  ],
+  "active": true,
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+          "code": "prov",
+          "display": "Healthcare Provider"
+        }
+      ],
+      "text": "Transplant center"
+    }
+  ],
+  "name": "University of Cincinnati Medical Center, LLC",
+  "alias": [
+    "UC Health"
+  ],
+  "address": [
+    {
+      "use": "work",
+      "line": [
+        "234 Goodman Street"
+      ],
+      "city": "Cincinnati",
+      "state": "OH",
+      "postalCode": "45219",
+      "country": "US"
+    }
+  ]
+}

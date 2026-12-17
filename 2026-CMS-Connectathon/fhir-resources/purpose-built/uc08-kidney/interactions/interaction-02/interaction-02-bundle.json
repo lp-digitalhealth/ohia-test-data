@@ -1,0 +1,1985 @@
+{
+  "resourceType": "Bundle",
+  "id": "uc08-interaction-02-bundle",
+  "type": "transaction",
+  "timestamp": "2027-02-02T11:00:00-05:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:26550e93-ced9-5c53-9b67-2aaf4a9137cd",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-kidney-hypertension-center",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+            "value": "uc08-kidney-hypertension-center"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Nephrology practice"
+          }
+        ],
+        "name": "The Kidney and Hypertension Center",
+        "alias": [
+          "KHC"
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0140",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "4805 Montgomery Road",
+              "#156"
+            ],
+            "city": "Cincinnati",
+            "state": "OH",
+            "postalCode": "45212",
+            "country": "US"
+          }
+        ],
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-kidney-hypertension-center"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/org-kidney-hypertension-center"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b24c6c8a-01e6-5f36-aeeb-f803c856b1ef",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-northside-health-center",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+            "value": "uc08-northside-health-center"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1922154327"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Municipal health center, dental clinic"
+          }
+        ],
+        "name": "Northside Health Center",
+        "alias": [
+          "Cincinnati Health Department",
+          "City of Cincinnati (Cincinnati Health Department)"
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0150",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "3917 Spring Grove Avenue"
+            ],
+            "city": "Cincinnati",
+            "state": "OH",
+            "postalCode": "45223",
+            "country": "US"
+          }
+        ],
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-northside-health-center"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/org-northside-health-center"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:51d447f9-26ce-51c7-9b86-f0eb0bd5dd5f",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-humana",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+            "value": "uc08-humana"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "pay",
+                "display": "Payer"
+              }
+            ],
+            "text": "Medicare Advantage payer"
+          }
+        ],
+        "name": "Humana",
+        "alias": [
+          "Humana Inc."
+        ],
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-humana"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/org-humana"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:39d17036-fbc3-5e77-8190-6f8d585f9d7b",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-humana-dental",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+            "value": "uc08-humana-dental"
+          },
+          {
+            "system": "urn:ohia:payer-edi-id",
+            "value": "73288"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "pay",
+                "display": "Payer"
+              }
+            ],
+            "text": "Dental benefit administrator"
+          }
+        ],
+        "name": "Humana Dental",
+        "telecom": [
+          {
+            "system": "url",
+            "value": "https://www.availity.com",
+            "use": "work"
+          }
+        ],
+        "partOf": {
+          "reference": "Organization/org-humana",
+          "display": "Humana"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/org-humana-dental"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b4b40448-6c44-585b-8d21-45330810fb16",
+      "resource": {
+        "resourceType": "Endpoint",
+        "id": "endpoint-kidney-hypertension-center",
+        "status": "active",
+        "connectionType": {
+          "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type",
+          "code": "hl7-fhir-rest",
+          "display": "HL7 FHIR"
+        },
+        "name": "The Kidney and Hypertension Center FHIR R4 endpoint (synthetic)",
+        "managingOrganization": {
+          "reference": "Organization/org-kidney-hypertension-center"
+        },
+        "payloadType": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/endpoint-payload-type",
+                "code": "any",
+                "display": "Any"
+              }
+            ]
+          }
+        ],
+        "payloadMimeType": [
+          "application/fhir+json"
+        ],
+        "address": "https://khc.example.org/fhir/r4",
+        "header": [
+          "Synthetic Connectathon endpoint; does not route to a production system"
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Endpoint/endpoint-kidney-hypertension-center"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:34a88798-e839-5857-83b0-a9a3ab9d5b32",
+      "resource": {
+        "resourceType": "Endpoint",
+        "id": "endpoint-northside-health-center",
+        "status": "active",
+        "connectionType": {
+          "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type",
+          "code": "hl7-fhir-rest",
+          "display": "HL7 FHIR"
+        },
+        "name": "Northside Health Center interim FHIR R4 endpoint (synthetic)",
+        "managingOrganization": {
+          "reference": "Organization/org-northside-health-center"
+        },
+        "payloadType": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/endpoint-payload-type",
+                "code": "any",
+                "display": "Any"
+              }
+            ]
+          }
+        ],
+        "payloadMimeType": [
+          "application/fhir+json"
+        ],
+        "address": "https://northside-health.example.org/fhir/r4",
+        "header": [
+          "Synthetic Connectathon endpoint; does not route to a production system"
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Endpoint/endpoint-northside-health-center"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1934766a-3db2-55fe-b1a4-725de1f13bf6",
+      "resource": {
+        "resourceType": "Endpoint",
+        "id": "endpoint-humana",
+        "status": "active",
+        "connectionType": {
+          "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type",
+          "code": "hl7-fhir-rest",
+          "display": "HL7 FHIR"
+        },
+        "name": "Humana FHIR R4 endpoint (hypothetical)",
+        "managingOrganization": {
+          "reference": "Organization/org-humana"
+        },
+        "payloadType": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/endpoint-payload-type",
+                "code": "any",
+                "display": "Any"
+              }
+            ]
+          }
+        ],
+        "payloadMimeType": [
+          "application/fhir+json"
+        ],
+        "address": "https://fhir.humana.example.org/r4",
+        "header": [
+          "Synthetic Connectathon endpoint; does not route to a production system"
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Endpoint/endpoint-humana"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a17879b4-fa5a-5575-9982-0a3c536ab190",
+      "resource": {
+        "resourceType": "Location",
+        "id": "loc-kidney-hypertension-center",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/location",
+            "value": "uc08-kidney-hypertension-center"
+          }
+        ],
+        "status": "active",
+        "name": "The Kidney and Hypertension Center",
+        "description": "Nephrology office. Synthetic practice details at the address given in the UC08 narrative.",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "OF",
+                "display": "Outpatient facility"
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0140",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "use": "work",
+          "line": [
+            "4805 Montgomery Road",
+            "#156"
+          ],
+          "city": "Cincinnati",
+          "state": "OH",
+          "postalCode": "45212",
+          "country": "US"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "bu",
+              "display": "Building"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/org-kidney-hypertension-center"
+        },
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-kidney-hypertension-center"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/loc-kidney-hypertension-center"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a786de91-6954-5226-b00d-de5cd088d32b",
+      "resource": {
+        "resourceType": "Location",
+        "id": "loc-northside-health-center",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/location",
+            "value": "uc08-northside-health-center"
+          }
+        ],
+        "status": "active",
+        "name": "Northside Health Center",
+        "description": "Cincinnati Health Department dental clinic.",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "OF",
+                "display": "Outpatient facility"
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0150",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "use": "work",
+          "line": [
+            "3917 Spring Grove Avenue"
+          ],
+          "city": "Cincinnati",
+          "state": "OH",
+          "postalCode": "45223",
+          "country": "US"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "bu",
+              "display": "Building"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/org-northside-health-center"
+        },
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-northside-health-center"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/loc-northside-health-center"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:15609dd0-0ca9-5827-b6a8-2e7f0bb2958b",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pract-helen-voss",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1000000048"
+          },
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
+            "value": "uc08-helen-voss"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Voss",
+            "given": [
+              "Helen"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0140",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "value": "helen.voss@khc.example.org",
+            "use": "work"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "207RN0300X",
+                  "display": "Nephrology"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/pract-helen-voss"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:65a9716e-24fb-5407-ae4e-263254a1e512",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pract-samuel-okafor",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1000000087"
+          },
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
+            "value": "uc08-samuel-okafor"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Okafor",
+            "given": [
+              "Samuel"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "DDS"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0150",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "value": "samuel.okafor@northside-health.example.org",
+            "use": "work"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "1223G0001X",
+                  "display": "General Practice Dentistry"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/pract-samuel-okafor"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da147a9e-df97-5bac-a0ae-9edfcdd3834b",
+      "resource": {
+        "resourceType": "InsurancePlan",
+        "id": "insplan-humana-medicare-advantage-2027",
+        "identifier": [
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/insurance-plan",
+            "value": "UC08-HUMANA-MA-2027"
+          }
+        ],
+        "status": "active",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/insurance-plan-type",
+                "code": "medical",
+                "display": "Medical"
+              }
+            ],
+            "text": "Medicare Advantage"
+          }
+        ],
+        "name": "2027 Humana Medicare Advantage with supplemental dental — UC08 Test Plan",
+        "alias": [
+          "UC08 Connectathon test product"
+        ],
+        "period": {
+          "start": "2027-01-01",
+          "end": "2027-12-31"
+        },
+        "ownedBy": {
+          "reference": "Organization/org-humana",
+          "display": "Humana"
+        },
+        "administeredBy": {
+          "reference": "Organization/org-humana",
+          "display": "Humana"
+        },
+        "coverage": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan",
+                  "display": "Plan"
+                }
+              ],
+              "text": "Medical benefit"
+            },
+            "benefit": [
+              {
+                "type": {
+                  "text": "Dental exam and infection treatment before kidney transplant, and for dialysis patients"
+                },
+                "requirement": "Payable under the medical benefit when the medical and dental providers' coordination is documented. Modeled from the UC08 narrative; not verified against a Humana policy."
+              },
+              {
+                "type": {
+                  "text": "Prior authorization for kidney transplant"
+                },
+                "requirement": "Required; a dental clearance is listed as documentation. Assumed for testing (narrative open item)."
+              }
+            ]
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan",
+                  "display": "Plan"
+                }
+              ],
+              "text": "Supplemental dental benefit"
+            },
+            "benefit": [
+              {
+                "type": {
+                  "text": "Periodontal maintenance"
+                },
+                "requirement": "Billed to the dental benefit. Coverage not verified (narrative open item)."
+              }
+            ]
+          }
+        ],
+        "plan": [
+          {
+            "identifier": [
+              {
+                "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/insurance-plan",
+                "value": "UC08-HUMANA-MA-2027-MEDICAL"
+              }
+            ],
+            "type": {
+              "text": "Medicare Advantage medical benefit"
+            }
+          },
+          {
+            "identifier": [
+              {
+                "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/insurance-plan",
+                "value": "UC08-HUMANA-MA-2027-DENTAL"
+              }
+            ],
+            "type": {
+              "text": "Supplemental dental benefit"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "InsurancePlan/insplan-humana-medicare-advantage-2027"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:36e6db0e-c28e-582f-adad-aa6db4f2a3c8",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-angela-brooks",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+          ]
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "Asked, Declined to Answer"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "Asked, Declined to Answer"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex",
+            "valueCode": "F"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://uc08.ohia.example.org/fhir/mrn/nephrology",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical Record Number"
+                }
+              ]
+            },
+            "value": "KHC-0061142"
+          },
+          {
+            "system": "https://uc08.ohia.example.org/fhir/mrn/dental",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical Record Number"
+                }
+              ]
+            },
+            "value": "NS-0048821"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Brooks",
+            "given": [
+              "Angela"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "513-555-0142",
+            "use": "mobile"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1968-09-12",
+        "address": [
+          {
+            "use": "home",
+            "line": [
+              "2714 Hackberry Street"
+            ],
+            "city": "Cincinnati",
+            "state": "OH",
+            "postalCode": "45206",
+            "country": "US"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/patient-angela-brooks"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bcd51342-d3fe-57af-abbb-52d3363286f7",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-angela-brooks-humana-ma",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://uc08.ohia.example.org/member-id",
+            "value": "H12345678"
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "MCPOL",
+              "display": "managed care policy"
+            }
+          ],
+          "text": "Medicare Advantage"
+        },
+        "subscriber": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "subscriberId": "H12345678",
+        "beneficiary": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "period": {
+          "start": "2027-01-01",
+          "end": "2027-12-31"
+        },
+        "payor": [
+          {
+            "reference": "Organization/org-humana",
+            "display": "Humana"
+          }
+        ],
+        "class": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan",
+                  "display": "Plan"
+                }
+              ]
+            },
+            "value": "UC08-HUMANA-MA-2027-MEDICAL",
+            "name": "2027 Humana Medicare Advantage — UC08 Test Plan (medical benefit)"
+          }
+        ],
+        "network": "UC08 test network (assumed; Humana plan and contract ID not verified)"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-angela-brooks-humana-ma"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9fe8c3fe-81ac-5e1c-8691-860b0c1f2079",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-angela-brooks-humana-dental",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://uc08.ohia.example.org/member-id",
+            "value": "H12345678"
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "EHCPOL",
+              "display": "extended healthcare"
+            }
+          ],
+          "text": "Supplemental dental benefit"
+        },
+        "subscriber": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "subscriberId": "H12345678",
+        "beneficiary": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "period": {
+          "start": "2027-01-01",
+          "end": "2027-12-31"
+        },
+        "payor": [
+          {
+            "reference": "Organization/org-humana-dental",
+            "display": "Humana Dental"
+          }
+        ],
+        "class": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan",
+                  "display": "Plan"
+                }
+              ]
+            },
+            "value": "UC08-HUMANA-MA-2027-DENTAL",
+            "name": "2027 Humana Medicare Advantage — UC08 Test Plan (supplemental dental benefit)"
+          }
+        ],
+        "network": "UC08 test network (assumed; Northside's network status with Humana Dental not verified)"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-angela-brooks-humana-dental"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:db8191bf-845e-592d-a891-77304461834c",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "role-helen-voss-nephrology",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/pract-helen-voss",
+          "display": "Helen Voss, MD"
+        },
+        "organization": {
+          "reference": "Organization/org-kidney-hypertension-center"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207RN0300X",
+                "display": "Nephrology"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207RN0300X",
+                "display": "Nephrology"
+              }
+            ],
+            "text": "Nephrology"
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/loc-kidney-hypertension-center"
+          }
+        ],
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-kidney-hypertension-center"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/role-helen-voss-nephrology"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:92f4dda6-dc4d-5bd4-8efa-e329fc439675",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "role-samuel-okafor-dental",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/pract-samuel-okafor",
+          "display": "Samuel Okafor, DDS"
+        },
+        "organization": {
+          "reference": "Organization/org-northside-health-center"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ],
+            "text": "General dentistry"
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/loc-northside-health-center"
+          }
+        ],
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-northside-health-center"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/role-samuel-okafor-dental"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:701caf14-ed20-5ba2-b5a3-d62907a90c82",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-angela-esrd",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "N18.6",
+              "display": "End stage renal disease"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-angela-esrd"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:698a7008-ddff-5464-9a96-7ef628b26fce",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-angela-dialysis-dependence",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "Z99.2",
+              "display": "Dependence on renal dialysis"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        },
+        "onsetDateTime": "2025-12",
+        "note": [
+          {
+            "text": "Hemodialysis for 14 months as of 2027-02-02 (narrative); onset month is derived (ASSUMPTION), not stated."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-angela-dialysis-dependence"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e8839995-56bc-572e-9686-6bed1ec1c96a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-angela-t2dm-ckd",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E11.22",
+              "display": "Type 2 diabetes mellitus with diabetic chronic kidney disease"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-angela-t2dm-ckd"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:08fd13c0-9218-5bfa-ab7f-eecac694dbb7",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-angela-hypertensive-ckd",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I12.0",
+              "display": "Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-angela-hypertensive-ckd"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f3d35647-d593-59a2-b635-2c463bb77e97",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-angela-insulin-use",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "Z79.4",
+              "display": "Long term (current) use of insulin"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-angela-insulin-use"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6a9ddac5-e38c-5553-9082-7010b51c7afd",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergyintolerance-angela-nka",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known drug allergies"
+        },
+        "patient": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/allergyintolerance-angela-nka"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:860d7b77-ba20-5f8e-8e8c-2270237ae044",
+      "resource": {
+        "resourceType": "Subscription",
+        "id": "subscription-angela-referral-status-khc",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
+          ]
+        },
+        "status": "active",
+        "contact": [
+          {
+            "system": "phone",
+            "value": "513-555-0140",
+            "use": "work"
+          }
+        ],
+        "reason": "Notify Dr. Voss's office when the status of Angela Brooks's dental clearance referral changes (accepted, in progress, completed).",
+        "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+        "_criteria": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria",
+              "valueString": "Task?patient=Patient/patient-angela-brooks"
+            }
+          ]
+        },
+        "channel": {
+          "type": "rest-hook",
+          "endpoint": "https://khc.example.org/fhir/hooks/referral-status",
+          "payload": "application/fhir+json",
+          "_payload": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content",
+                "valueCode": "full-resource"
+              }
+            ]
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Subscription/subscription-angela-referral-status-khc"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f991f6fe-6854-58ff-a1e6-3a2ef0c3f7e9",
+      "resource": {
+        "resourceType": "Subscription",
+        "id": "subscription-angela-referral-status-app",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
+          ]
+        },
+        "status": "active",
+        "contact": [
+          {
+            "system": "phone",
+            "value": "513-555-0142",
+            "use": "mobile"
+          }
+        ],
+        "reason": "Notify Angela's patient app when the status of her dental clearance referral changes.",
+        "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+        "_criteria": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria",
+              "valueString": "Task?patient=Patient/patient-angela-brooks"
+            }
+          ]
+        },
+        "channel": {
+          "type": "rest-hook",
+          "endpoint": "https://uc08-patient-app.example.org/hooks/angela-brooks",
+          "payload": "application/fhir+json",
+          "_payload": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content",
+                "valueCode": "full-resource"
+              }
+            ]
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Subscription/subscription-angela-referral-status-app"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:543eee96-bb0a-58fd-a366-47e08828ba07",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "encounter-nephrology-visit",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Nephrology office visit"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/role-helen-voss-nephrology",
+              "display": "Helen Voss, MD"
+            }
+          }
+        ],
+        "period": {
+          "start": "2027-02-02T09:00:00-05:00"
+        },
+        "reasonCode": [
+          {
+            "text": "Kidney transplant planning; dental referral placed"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/condition-angela-esrd"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "reference": "Location/loc-kidney-hypertension-center"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/org-kidney-hypertension-center",
+          "display": "The Kidney and Hypertension Center"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/encounter-nephrology-visit"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:44520e71-b3ab-5c38-b8de-3b3e722e1378",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "documentreference-referral-note",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "57133-1",
+              "display": "Referral note"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "date": "2027-02-02T11:00:00-05:00",
+        "author": [
+          {
+            "reference": "PractitionerRole/role-helen-voss-nephrology",
+            "display": "Helen Voss, MD"
+          }
+        ],
+        "custodian": {
+          "reference": "Organization/org-kidney-hypertension-center"
+        },
+        "description": "Referral note for pre-transplant dental evaluation and clearance",
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Dental clearance referral note, 2027-02-02",
+              "data": "UkVGRVJSQUwgRk9SIERFTlRBTCBFVkFMVUFUSU9OIEFORCBDTEVBUkFOQ0UgLSBVUkdFTlQKRGF0ZTogMjAyNy0wMi0wMgpQYXRpZW50OiBBbmdlbGEgQnJvb2tzLCBET0IgMTk2OC0wOS0xMgpGcm9tOiBIZWxlbiBWb3NzLCBNRCwgVGhlIEtpZG5leSBhbmQgSHlwZXJ0ZW5zaW9uIENlbnRlcgpUbzogTm9ydGhzaWRlIEhlYWx0aCBDZW50ZXIgKENpbmNpbm5hdGkgSGVhbHRoIERlcGFydG1lbnQgZGVudGFsKQoKUmVxdWVzdDogUHJlLXRyYW5zcGxhbnQgZGVudGFsIGV2YWx1YXRpb24gYW5kIGNsZWFyYW5jZS4gTXMuIEJyb29rcyBpcyBiZWluZyByZWZlcnJlZCBmb3IgYSBraWRuZXkgdHJhbnNwbGFudCwgYW5kIGhlciBoZWFsdGggcGxhbiByZXF1aXJlcyBhIGRlbnRhbCBjbGVhcmFuY2UgYXMgcGFydCBvZiB0aGUgcHJpb3IgYXV0aG9yaXphdGlvbiBkb2N1bWVudGF0aW9uLiBQbGVhc2UgZXZhbHVhdGUsIHRyZWF0IGFueSBvcmFsIGluZmVjdGlvbiwgYW5kIHJldHVybiBhIHdyaXR0ZW4gY2xlYXJhbmNlIHRocm91Z2ggdGhpcyByZWZlcnJhbC4KCkRpYWdub3NlczogZW5kLXN0YWdlIHJlbmFsIGRpc2Vhc2Ugb24gaGVtb2RpYWx5c2lzIChOMTguNiwgWjk5LjIpOyB0eXBlIDIgZGlhYmV0ZXMgd2l0aCBkaWFiZXRpYyBjaHJvbmljIGtpZG5leSBkaXNlYXNlIChFMTEuMjIpOyBoeXBlcnRlbnNpdmUgY2hyb25pYyBraWRuZXkgZGlzZWFzZSB3aXRoIEVTUkQgKEkxMi4wKTsgbG9uZy10ZXJtIGluc3VsaW4gdXNlIChaNzkuNCkuCkFsbGVyZ2llczogbm8ga25vd24gZHJ1ZyBhbGxlcmdpZXMuCkRpYWx5c2lzIGFjY2VzczogbGVmdCBmb3JlYXJtIGZpc3R1bGEuIE5vIGJsb29kIHByZXNzdXJlIGN1ZmYgb3IgSVYgb24gdGhlIGxlZnQgYXJtLgpEZW50YWwgaGlzdG9yeTogbm8gZGVudGFsIGNhcmUgaW4gbW9yZSB0aGFuIHRocmVlIHllYXJzLCBwZXIgdGhlIHBhdGllbnQuCkNvdmVyYWdlOiBIdW1hbmEgTWVkaWNhcmUgQWR2YW50YWdlIHdpdGggYSBzdXBwbGVtZW50YWwgZGVudGFsIGJlbmVmaXQuCgpQbGVhc2UgY29udGFjdCBvdXIgb2ZmaWNlIHdpdGggcXVlc3Rpb25zLgo="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/encounter-nephrology-visit"
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/documentreference-referral-note"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dc87d069-45fc-5b40-a3b6-94d9456c189b",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "servicerequest-dental-clearance-referral",
+        "meta": {
+          "profile": [
+            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:referral-id",
+            "value": "REF-2027-008"
+          }
+        ],
+        "status": "active",
+        "intent": "order",
+        "priority": "urgent",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "103696004",
+                "display": "Patient referral to specialist"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Pre-transplant dental evaluation and clearance"
+        },
+        "subject": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-nephrology-visit"
+        },
+        "authoredOn": "2027-02-02T11:00:00-05:00",
+        "requester": {
+          "reference": "PractitionerRole/role-helen-voss-nephrology",
+          "display": "Helen Voss, MD"
+        },
+        "performer": [
+          {
+            "reference": "Organization/org-northside-health-center",
+            "display": "Northside Health Center"
+          }
+        ],
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "Z01.818",
+                "display": "Encounter for other preprocedural examination"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "N18.6",
+                "display": "End stage renal disease"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "Z99.2",
+                "display": "Dependence on renal dialysis"
+              }
+            ]
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/condition-angela-esrd"
+          },
+          {
+            "reference": "Condition/condition-angela-dialysis-dependence"
+          }
+        ],
+        "insurance": [
+          {
+            "reference": "Coverage/coverage-angela-brooks-humana-ma",
+            "display": "Humana Medicare Advantage"
+          },
+          {
+            "reference": "Coverage/coverage-angela-brooks-humana-dental",
+            "display": "Humana Dental (supplemental dental benefit)"
+          }
+        ],
+        "supportingInfo": [
+          {
+            "reference": "DocumentReference/documentreference-referral-note",
+            "display": "Referral note"
+          },
+          {
+            "reference": "Condition/condition-angela-t2dm-ckd"
+          },
+          {
+            "reference": "Condition/condition-angela-hypertensive-ckd"
+          },
+          {
+            "reference": "Condition/condition-angela-insulin-use"
+          },
+          {
+            "reference": "AllergyIntolerance/allergyintolerance-angela-nka"
+          }
+        ],
+        "note": [
+          {
+            "text": "PROFILE GAP (narrative, Section III): ode-medical-to-dental-referral expects a CPT or HCPCS code in code.coding. No such code describes a dental clearance, so the requested service is text only and no code is fabricated. Expect a profile validation message for the missing code slice."
+          },
+          {
+            "text": "Angela's medications are deliberately not part of this referral; they reach Northside in I3 (patient app) and I4 (Humana Provider Access API)."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/servicerequest-dental-clearance-referral"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:56f0c9b9-347f-5405-85d4-be9c5247ce15",
+      "resource": {
+        "resourceType": "Task",
+        "id": "task-dental-clearance-referral",
+        "meta": {
+          "profile": [
+            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:referral-id",
+            "value": "REF-2027-008"
+          }
+        ],
+        "status": "requested",
+        "businessStatus": {
+          "coding": [
+            {
+              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+              "code": "referral-sent",
+              "display": "Referral Sent"
+            }
+          ]
+        },
+        "intent": "order",
+        "priority": "urgent",
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/CodeSystem/task-code",
+              "code": "fulfill",
+              "display": "Fulfill the focal request"
+            }
+          ]
+        },
+        "focus": {
+          "reference": "ServiceRequest/servicerequest-dental-clearance-referral",
+          "display": "Referral: pre-transplant dental evaluation and clearance"
+        },
+        "for": {
+          "reference": "Patient/patient-angela-brooks",
+          "display": "Angela Brooks"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-nephrology-visit"
+        },
+        "authoredOn": "2027-02-02T11:00:00-05:00",
+        "lastModified": "2027-02-02T11:00:00-05:00",
+        "requester": {
+          "reference": "Organization/org-kidney-hypertension-center",
+          "display": "The Kidney and Hypertension Center"
+        },
+        "input": [
+          {
+            "type": {
+              "text": "Referral note"
+            },
+            "valueReference": {
+              "reference": "DocumentReference/documentreference-referral-note"
+            }
+          }
+        ],
+        "note": [
+          {
+            "text": "The single coordination Task for this referral (repository CLAUDE.md section 7). Owner is intentionally not set: ownership is established only when Northside accepts (I2, 11:30). The same id is updated, not replaced, at acceptance, in-progress (I6) and completion (I6)."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Task/task-dental-clearance-referral"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0e58bf68-d0fe-50ae-9234-0b893b0361ea",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "provenance-dental-clearance-referral",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "target": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+          },
+          {
+            "reference": "Task/task-dental-clearance-referral"
+          },
+          {
+            "reference": "DocumentReference/documentreference-referral-note"
+          }
+        ],
+        "recorded": "2027-02-02T11:00:00-05:00",
+        "activity": {
+          "text": "Medical-to-dental referral package transmitted"
+        },
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "PractitionerRole/role-helen-voss-nephrology"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Organization/org-kidney-hypertension-center"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/provenance-dental-clearance-referral"
+      }
+    }
+  ]
+}

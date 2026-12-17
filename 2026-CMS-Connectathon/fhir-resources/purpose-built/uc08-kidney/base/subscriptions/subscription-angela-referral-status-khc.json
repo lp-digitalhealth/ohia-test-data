@@ -1,0 +1,40 @@
+{
+  "resourceType": "Subscription",
+  "id": "subscription-angela-referral-status-khc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
+    ]
+  },
+  "status": "active",
+  "contact": [
+    {
+      "system": "phone",
+      "value": "513-555-0140",
+      "use": "work"
+    }
+  ],
+  "reason": "Notify Dr. Voss's office when the status of Angela Brooks's dental clearance referral changes (accepted, in progress, completed).",
+  "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+  "_criteria": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-filter-criteria",
+        "valueString": "Task?patient=Patient/patient-angela-brooks"
+      }
+    ]
+  },
+  "channel": {
+    "type": "rest-hook",
+    "endpoint": "https://khc.example.org/fhir/hooks/referral-status",
+    "payload": "application/fhir+json",
+    "_payload": {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content",
+          "valueCode": "full-resource"
+        }
+      ]
+    }
+  }
+}

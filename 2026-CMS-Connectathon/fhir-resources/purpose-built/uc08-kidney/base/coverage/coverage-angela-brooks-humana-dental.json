@@ -1,0 +1,70 @@
+{
+  "resourceType": "Coverage",
+  "id": "coverage-angela-brooks-humana-dental",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://uc08.ohia.example.org/member-id",
+      "value": "H12345678"
+    }
+  ],
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "EHCPOL",
+        "display": "extended healthcare"
+      }
+    ],
+    "text": "Supplemental dental benefit"
+  },
+  "subscriber": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "subscriberId": "H12345678",
+  "beneficiary": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self",
+        "display": "Self"
+      }
+    ]
+  },
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "payor": [
+    {
+      "reference": "Organization/org-humana-dental",
+      "display": "Humana Dental"
+    }
+  ],
+  "class": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+            "code": "plan",
+            "display": "Plan"
+          }
+        ]
+      },
+      "value": "UC08-HUMANA-MA-2027-DENTAL",
+      "name": "2027 Humana Medicare Advantage — UC08 Test Plan (supplemental dental benefit)"
+    }
+  ],
+  "network": "UC08 test network (assumed; Northside's network status with Humana Dental not verified)"
+}
