@@ -36,13 +36,7 @@
     }
   ],
   "code": {
-    "coding": [
-      {
-        "system": "http://hl7.org/fhir/sid/icd-10-cm",
-        "code": "K02.53",
-        "display": "Dental caries on pit and fissure surface penetrating into pulp"
-      }
-    ]
+    "text": "Dental caries on pit and fissure surface penetrating into the pulp"
   },
   "bodySite": [
     {

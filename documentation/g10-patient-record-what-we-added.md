@@ -72,13 +72,13 @@ Running the HL7 validator against US Core 6.1.0 turned up problems in the origin
 - Gave the two dental `PractitionerRole`s an invented 555 phone number, because US Core requires contact details or an endpoint and the endpoints were removed with the exchange pieces.
 - Replaced `example.org` web addresses used as identifier systems with `urn:ohia:` names, because the validator rejects example URLs there.
 - Corrected the last digit of three NPIs that failed the standard check-digit test (`us-core-17`). They are still synthetic.
+- **Removed ICD-10 diagnosis codes from the dentists' own findings** (caries, pulpitis, periapical abscess). Dentists do not code diagnoses; a system adds them later when a medical claim needs one. The findings are now plain text. Joe's asthma, recorded by the pediatric practice, keeps its ICD-10 code. (Sarah's original code, K04.01, also meant "reversible" pulpitis, the opposite of her story.)
 - Removed a wrong SNOMED/RoleCode coding from Sarah's dental office `Location` ("outpatient pharmacy" was the code) and from her in-office `Encounter` ("Care regime" was what the code meant); the descriptive text stays.
 
 ## Known problems in the original dental data that we did NOT change
 
-These need a decision from the data owner (also filed as an issue):
+These need a decision from the data owner (also filed as an issue). The original UC04a, UC07 and other files still carry ICD-10 codes on dental findings; see the issue:
 
-- **Sarah's pulpitis code.** The condition is coded ICD-10-CM `K04.01`, which means *reversible* pulpitis, but the story, the display text and the root-canal treatment all say *irreversible* pulpitis (that is `K04.02`). It appears on her Condition, both Encounters and the referral. We kept the original code, so the validator still reports errors there and the two Encounters fail US Core matching as a result.
 - **A finding that points at a report.** Sarah's periapical-findings `Observation` uses `derivedFrom` to point at a `DiagnosticReport`, which FHIR does not allow there.
 - **The ODE profile and tooth extension** referenced by the referral cannot be found by the validator unless the ODE IG is loaded alongside US Core. Not a data error.
 
@@ -86,5 +86,5 @@ These need a decision from the data owner (also filed as an issue):
 
 - **Structural checks (scripted, run on the final files):** every file parses; the file name, folder and resource type match; every reference resolves inside its own patient's bundle; ids are unique; the two patients share no ids; every bundle entry is a `PUT` to its own id; the file count equals the bundle entry count; every resource declares a profile; the NPIs we invented pass the check-digit test.
 - **Codes we added** were looked up on the public terminology server (tx.fhir.org) and RxNav.
-- **HL7 validator, US Core 6.1.0, run on both bundles:** Joe 0 errors; Sarah 10 errors, every one coming from the original-data problems listed above. The warnings are mostly "resources should have narrative", unresolved ODE and CDT definitions, and a few terminology-binding notes (for example the blood specimen code is not in US Core's specimen-type list). Not all warnings were reviewed one by one.
+- **HL7 validator, US Core 6.1.0, run on both bundles:** Joe 0 errors; Sarah 2 errors, both from the original-data problems listed above (the invalid `derivedFrom` target and the ODE tooth extension that the validator cannot find). The warnings are mostly "resources should have narrative", unresolved ODE and CDT definitions, and a few terminology-binding notes (for example the blood specimen code is not in US Core's specimen-type list). Not all warnings were reviewed one by one.
 - **Not checked:** loading into a running server, and the search behaviour of any server over this data.

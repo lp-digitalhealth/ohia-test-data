@@ -255,3 +255,7 @@ The next repository-wide improvements should focus on:
 4. recording accepted validator warnings;
 5. making load isolation and logical-ID collision behavior explicit; and
 6. separating current project state from historical change logs.
+
+## Dentists do not code diagnoses (settled 2026-12-17)
+
+Dentists do not assign diagnosis codes (ICD-10-CM or otherwise). Dental-authored `Condition`, `Encounter.reasonCode`, `ServiceRequest.reasonCode` and similar carry `code.text` only. ICD-10 belongs on medical-authored data (for example a pediatric practice's asthma). Where a medical claim needs a diagnosis code, a system adds it at billing time; it is not in the dentist's record. SNODENT may be added where a dental system supports it. The older UC04a/UC07 files still carry ICD-10 on dental findings and have not been converted; `g10-patient-api/` follows this rule.
