@@ -1,0 +1,79 @@
+{
+  "resourceType": "Observation",
+  "id": "sarah-observation-periapical-findings",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam",
+          "display": "Exam"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "text": "Periapical radiographic findings — tooth #9"
+  },
+  "subject": {
+    "reference": "Patient/sarah-patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "encounter": {
+    "reference": "Encounter/sarah-encounter-03-inoffice"
+  },
+  "effectiveDateTime": "2026-07-15T10:25:00-05:00",
+  "performer": [
+    {
+      "reference": "PractitionerRole/sarah-role-nair",
+      "display": "Dr. Priya Nair, DDS"
+    }
+  ],
+  "bodySite": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+        "code": "9",
+        "display": "Permanent maxillary left central incisor tooth"
+      }
+    ],
+    "text": "Tooth #9 (maxillary left central incisor)"
+  },
+  "derivedFrom": [
+    {
+      "reference": "DiagnosticReport/sarah-diagnosticreport-periapical",
+      "display": "Periapical radiograph report, tooth #9"
+    }
+  ],
+  "component": [
+    {
+      "code": {
+        "text": "Periapical rarefaction"
+      },
+      "valueString": "Radiolucency at the apex of tooth #9, consistent with periapical abscess."
+    },
+    {
+      "code": {
+        "text": "Canal anatomy"
+      },
+      "valueString": "Root canal space identified."
+    },
+    {
+      "code": {
+        "text": "Root integrity"
+      },
+      "valueString": "No root fracture identified."
+    }
+  ],
+  "note": [
+    {
+      "text": "Periapical findings read from the in-office radiograph (DiagnosticReport/diagnosticreport-periapical), confirming what the virtual assessment had provisionally suspected. Correlated to tooth #9 via Observation.bodySite. Text-only components (no LOINC asserted for the overall finding, per project verification discipline)."
+    }
+  ]
+}

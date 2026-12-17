@@ -1,0 +1,29 @@
+{
+  "resourceType": "Location",
+  "id": "sarah-loc-barton-springs",
+  "status": "active",
+  "name": "Barton Springs Dental Group (Place of Service 11)",
+  "type": [
+    {
+      "text": "General dental office (CMS Place of Service 11, Office)"
+    }
+  ],
+  "address": {
+    "line": [
+      "2001 Barton Springs Road"
+    ],
+    "city": "Austin",
+    "state": "TX",
+    "postalCode": "78704",
+    "country": "US"
+  },
+  "managingOrganization": {
+    "reference": "Organization/sarah-org-barton-springs-dental",
+    "display": "Barton Springs Dental Group"
+  },
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+    ]
+  }
+}

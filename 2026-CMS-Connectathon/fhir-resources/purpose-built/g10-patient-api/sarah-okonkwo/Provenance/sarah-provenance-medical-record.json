@@ -1,0 +1,90 @@
+{
+  "resourceType": "Provenance",
+  "id": "sarah-provenance-medical-record",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+  },
+  "target": [
+    {
+      "reference": "AllergyIntolerance/sarah-allergy-penicillin"
+    },
+    {
+      "reference": "MedicationRequest/sarah-medrx-ibuprofen"
+    },
+    {
+      "reference": "Immunization/sarah-imm-tdap"
+    },
+    {
+      "reference": "Immunization/sarah-imm-influenza-2025"
+    },
+    {
+      "reference": "Immunization/sarah-imm-covid-2025"
+    },
+    {
+      "reference": "Observation/sarah-vital-height"
+    },
+    {
+      "reference": "Observation/sarah-vital-weight"
+    },
+    {
+      "reference": "Observation/sarah-vital-bmi"
+    },
+    {
+      "reference": "Observation/sarah-vital-bp"
+    },
+    {
+      "reference": "Observation/sarah-vital-heart-rate"
+    },
+    {
+      "reference": "Observation/sarah-vital-resp-rate"
+    },
+    {
+      "reference": "Observation/sarah-vital-temp"
+    },
+    {
+      "reference": "Observation/sarah-vital-pulse-ox"
+    },
+    {
+      "reference": "Specimen/sarah-specimen-blood"
+    },
+    {
+      "reference": "Observation/sarah-lab-wbc"
+    },
+    {
+      "reference": "Observation/sarah-lab-hgb"
+    },
+    {
+      "reference": "Observation/sarah-lab-hct"
+    },
+    {
+      "reference": "Observation/sarah-lab-plt"
+    },
+    {
+      "reference": "DiagnosticReport/sarah-lab-cbc"
+    }
+  ],
+  "recorded": "2026-04-21T15:00:00-05:00",
+  "agent": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+            "code": "author",
+            "display": "Author"
+          }
+        ]
+      },
+      "who": {
+        "reference": "Practitioner/sarah-pract-medical",
+        "display": "Dr. Tobias Wren"
+      },
+      "onBehalfOf": {
+        "reference": "Organization/sarah-org-medical",
+        "display": "Mesquite Trail Family Medicine"
+      }
+    }
+  ]
+}

@@ -71,6 +71,7 @@ FHIR fixtures use three tiers:
 | Durable | `fhir-resources/durable/` | Reusable organizations, practitioners, locations, endpoints, plans, payer rules, and CDS Hooks discovery data |
 | Use-case base | `fhir-resources/purpose-built/<scenario>/base/` | Patient- and episode-specific resources shared across the scenario |
 | Interaction | `fhir-resources/purpose-built/<scenario>/interactions/interaction-0N/` | Resources and Bundles for a specific exchange |
+| Patient charts (US Core read-only) | `fhir-resources/purpose-built/g10-patient-api/` | Two full medical-plus-dental patient records (Joe Castle, Sarah Okonkwo); see `documentation/g10-patient-record-what-we-added.md` |
 
 This design allows a participant to load an entire interaction Bundle or assemble fixtures from the durable, base, and interaction layers.
 

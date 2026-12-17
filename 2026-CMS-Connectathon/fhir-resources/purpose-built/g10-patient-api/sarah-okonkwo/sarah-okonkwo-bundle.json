@@ -1,0 +1,3294 @@
+{
+  "resourceType": "Bundle",
+  "id": "g10-sarah-okonkwo-bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Location/sarah-loc-barton-springs",
+      "resource": {
+        "resourceType": "Location",
+        "id": "sarah-loc-barton-springs",
+        "status": "active",
+        "name": "Barton Springs Dental Group (Place of Service 11)",
+        "type": [
+          {
+            "text": "General dental office (CMS Place of Service 11, Office)"
+          }
+        ],
+        "address": {
+          "line": [
+            "2001 Barton Springs Road"
+          ],
+          "city": "Austin",
+          "state": "TX",
+          "postalCode": "78704",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "Organization/sarah-org-barton-springs-dental",
+          "display": "Barton Springs Dental Group"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/sarah-loc-barton-springs"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Location/sarah-loc-medical",
+      "resource": {
+        "resourceType": "Location",
+        "id": "sarah-loc-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
+        "status": "active",
+        "name": "Mesquite Trail Family Medicine (office)",
+        "type": [
+          {
+            "text": "Primary care office (CMS Place of Service 11, Office)"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0167",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "line": [
+            "4005 Banister Lane, Building C, Suite 200"
+          ],
+          "city": "Austin",
+          "state": "TX",
+          "postalCode": "78704",
+          "country": "US"
+        },
+        "position": {
+          "longitude": -97.8003,
+          "latitude": 30.2386
+        },
+        "managingOrganization": {
+          "reference": "Organization/sarah-org-medical",
+          "display": "Mesquite Trail Family Medicine"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/sarah-loc-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Location/sarah-loc-meridian-virtual",
+      "resource": {
+        "resourceType": "Location",
+        "id": "sarah-loc-meridian-virtual",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Virtual/telehealth 'location' for Meridian Teledental's synchronous encounters — CMS Place of Service 02. There is no physical treatment site; the code above is illustrative only (FHIR R4 core has no dedicated telehealth Location.type concept, and CMS POS is not carried as a standard FHIR CodeSystem here — POS 02 is stated in the name/text per project verification discipline).</p></div>"
+        },
+        "status": "active",
+        "name": "Meridian Teledental — Virtual Care (Place of Service 02)",
+        "mode": "kind",
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "PTRES",
+                "display": "Patient's Residence"
+              }
+            ],
+            "text": "Telehealth — provided via synchronous virtual encounter (CMS Place of Service 02, Telehealth Provided Other than in Patient's Home)"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/sarah-org-meridian-teledental",
+          "display": "Meridian Teledental"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/sarah-loc-meridian-virtual"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/sarah-org-barton-springs-dental",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "sarah-org-barton-springs-dental",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional organization — not a real practice. Named for and located near the real Barton Springs area of Austin for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named (per the UC04 interactions README). The in-office general dental practice that receives Sarah Okonkwo's teledentistry referral (Place of Service 11). NPI is a synthetic test-data value.</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1487263091"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "General Dental Practice"
+          }
+        ],
+        "name": "Barton Springs Dental Group",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0164"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "2001 Barton Springs Road"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "78704",
+            "country": "US"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/sarah-org-barton-springs-dental"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/sarah-org-medical",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "sarah-org-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Invented practice for synthetic test data. Not a real business. The street address in its Location is a real Austin street location; the practice, its clinician, NPIs, and phone number are invented.</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "3456789122"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Family medicine practice (primary care)"
+          }
+        ],
+        "name": "Mesquite Trail Family Medicine",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0167",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "4005 Banister Lane, Building C, Suite 200"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "78704",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/sarah-org-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/sarah-org-meridian-teledental",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "sarah-org-meridian-teledental",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional teledentistry brand invented for UC04 — not a real business. A neutral, non-geographic name so it can serve both UC04a (commercial) and UC04b (Medicaid) virtual encounters. Delivers synchronous virtual dental assessments (Place of Service 02); has no physical treatment location and cannot generate radiographs. NPI is a synthetic test-data value.</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1629384755"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Teledentistry Provider (virtual care)"
+          }
+        ],
+        "name": "Meridian Teledental",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(888) 555-0192"
+          },
+          {
+            "system": "url",
+            "value": "https://meridian-teledental.example.org"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/sarah-org-meridian-teledental"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/sarah-org-uc04-commercial-payer",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "sarah-org-uc04-commercial-payer",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The commercial dental payer named directly in the UC04a source use case ('Aetna Dental PPO'), consistent with this project's practice of using real large national payers by name (as with Independence Blue Cross in UC01 and DentaQuest in UC02a). Distinct from UC02b's generic 'Commercial Dental PPO (Synthetic)' — UC04 has its own payer, benefit design (teledentistry + endodontic coverage), and endpoint. The EDI identifier and FHIR endpoint here are synthetic test-data values, not Aetna's real production identifiers.</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:payer-edi-id",
+            "value": "AETNA-DENTAL-EDI"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "pay",
+                "display": "Payer"
+              }
+            ],
+            "text": "Commercial Dental Payer"
+          }
+        ],
+        "name": "Aetna Dental",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/sarah-org-uc04-commercial-payer"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Patient/sarah-patient-sarah-okonkwo",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "sarah-patient-sarah-okonkwo",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:meridian-teledental:patient-id",
+            "value": "MTD-2026-004871"
+          },
+          {
+            "system": "urn:ohia:bartonspringsdental:mrn",
+            "value": "BSDG-MRN-2026-0391"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Okonkwo",
+            "given": [
+              "Sarah"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0148",
+            "use": "mobile"
+          },
+          {
+            "system": "email",
+            "value": "sarah.okonkwo@example.com",
+            "use": "home"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1991-03-17",
+        "address": [
+          {
+            "line": [
+              "1140 South 1st Street, Apt 6"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "78704",
+            "country": "US"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                  "code": "UNK",
+                  "display": "Unknown"
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "Unknown"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                  "code": "UNK",
+                  "display": "Unknown"
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "Unknown"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex",
+            "valueCode": "F"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/sarah-patient-sarah-okonkwo"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Practitioner/sarah-pract-medical",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "sarah-pract-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "4567891237"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Wren",
+            "given": [
+              "Tobias"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "text": "MD — Family Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/sarah-pract-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Practitioner/sarah-pract-nair",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "sarah-pract-nair",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1821304957"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Nair",
+            "given": [
+              "Priya"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "DDS"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "priya.nair@bartonspringsdental.example.org"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "text": "DDS — Doctor of Dental Surgery"
+            },
+            "identifier": [
+              {
+                "system": "urn:ohia:license",
+                "value": "TX-DDS-061927"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/sarah-pract-nair"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Practitioner/sarah-pract-webb",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "sarah-pract-webb",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1710293840"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Webb",
+            "given": [
+              "Marcus",
+              "James"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "DDS"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "marcus.webb@meridian-teledental.example.org"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "text": "DDS — Doctor of Dental Surgery"
+            },
+            "identifier": [
+              {
+                "system": "urn:ohia:license",
+                "value": "TX-DDS-058314"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/sarah-pract-webb"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/PractitionerRole/sarah-role-medical",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "sarah-role-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/sarah-pract-medical",
+          "display": "Dr. Tobias Wren"
+        },
+        "organization": {
+          "reference": "Organization/sarah-org-medical",
+          "display": "Mesquite Trail Family Medicine"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207Q00000X",
+                "display": "Family Medicine Physician"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207Q00000X",
+                "display": "Family Medicine Physician"
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/sarah-loc-medical",
+            "display": "Mesquite Trail Family Medicine"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0167",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/sarah-role-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/PractitionerRole/sarah-role-nair",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "sarah-role-nair",
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/sarah-pract-nair",
+          "display": "Dr. Priya Nair, DDS"
+        },
+        "organization": {
+          "reference": "Organization/sarah-org-barton-springs-dental",
+          "display": "Barton Springs Dental Group"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/sarah-loc-barton-springs",
+            "display": "Barton Springs Dental Group (POS 11)"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "priya.nair@bartonspringsdental.example.org"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/sarah-role-nair"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/PractitionerRole/sarah-role-webb",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "sarah-role-webb",
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/sarah-pract-webb",
+          "display": "Dr. Marcus Webb, DDS"
+        },
+        "organization": {
+          "reference": "Organization/sarah-org-meridian-teledental",
+          "display": "Meridian Teledental"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/sarah-loc-meridian-virtual",
+            "display": "Meridian Teledental — Virtual Care (POS 02)"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "marcus.webb@meridian-teledental.example.org"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/sarah-role-webb"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/AllergyIntolerance/sarah-allergy-penicillin",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "sarah-allergy-penicillin",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "764146007",
+              "display": "Penicillin"
+            }
+          ],
+          "text": "Penicillin"
+        },
+        "patient": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "recordedDate": "2026-04-21",
+        "recorder": {
+          "reference": "Practitioner/sarah-pract-medical",
+          "display": "Dr. Tobias Wren"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "271807003",
+                    "display": "Eruption of skin"
+                  }
+                ],
+                "text": "Rash"
+              }
+            ],
+            "severity": "moderate"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/sarah-allergy-penicillin"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/CarePlan/sarah-careplan-posttreatment",
+      "resource": {
+        "resourceType": "CarePlan",
+        "id": "sarah-careplan-posttreatment",
+        "status": "active",
+        "intent": "plan",
+        "title": "Post-treatment care plan — Sarah Okonkwo (tooth #9 root canal)",
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice"
+        },
+        "period": {
+          "start": "2026-07-15"
+        },
+        "author": {
+          "reference": "PractitionerRole/sarah-role-nair",
+          "display": "Dr. Priya Nair, DDS"
+        },
+        "addresses": [
+          {
+            "reference": "Condition/sarah-condition-k04-01-pulpitis",
+            "display": "Irreversible pulpitis, tooth #9 (confirmed)"
+          }
+        ],
+        "activity": [
+          {
+            "detail": {
+              "kind": "ServiceRequest",
+              "status": "not-started",
+              "description": "Definitive crown on tooth #9 by a dentist Sarah establishes as her dental home (she has none yet) — the endodontically treated tooth needs definitive coronal coverage; a lingual direct composite (D2330) restores the access in the interim."
+            }
+          },
+          {
+            "detail": {
+              "kind": "Appointment",
+              "status": "not-started",
+              "description": "Follow-up periapical radiograph of tooth #9 at 6 months to confirm periapical healing."
+            }
+          },
+          {
+            "detail": {
+              "kind": "ServiceRequest",
+              "status": "in-progress",
+              "description": "Post-operative discomfort: ibuprofen 400 mg by mouth as needed."
+            }
+          }
+        ],
+        "note": [
+          {
+            "text": "Post-treatment care plan surfaced to Sarah's patient-facing app alongside the referral-complete milestone at Interaction 4, and transmitted to the referring teledentistry provider as part of the closed-loop summary. The definitive crown is deliberately deferred to a dentist Sarah establishes as her dental home, because she has none yet (not Barton Springs), consistent with the operative note. ASSUMPTION: who places the crown is not stated in the narrative; the owner confirms the crown is still needed."
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan"
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+                "code": "assess-plan"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Post-treatment care plan — Sarah Okonkwo (tooth #9 root canal)</p><ul><li>Definitive crown on tooth #9 by a dentist Sarah establishes as her dental home (she has none yet) — the endodontically treated tooth needs definitive coronal coverage; a lingual direct composite (D2330) restores the access in the interim.</li><li>Follow-up periapical radiograph of tooth #9 at 6 months to confirm periapical healing.</li><li>Post-operative discomfort: ibuprofen 400 mg by mouth as needed.</li></ul></div>"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "CarePlan/sarah-careplan-posttreatment"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Condition/sarah-condition-k04-01-pulpitis",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "sarah-condition-k04-01-pulpitis",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Irreversible pulpitis, tooth #9 (confirmed radiographically in-office)"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "9",
+                "display": "Permanent maxillary left central incisor tooth"
+              }
+            ],
+            "text": "Tooth #9 (maxillary left central incisor, Universal Numbering System)"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice",
+          "display": "In-office dental evaluation and treatment, 2026-07-15"
+        },
+        "onsetString": "Approximately 3 days prior to the virtual encounter (patient-reported)",
+        "recordedDate": "2026-07-14",
+        "asserter": {
+          "reference": "PractitionerRole/sarah-role-nair",
+          "display": "Dr. Priya Nair, DDS"
+        },
+        "note": [
+          {
+            "text": "STATUS SNAPSHOT NOTE: this is the Interaction 3 (2026-07-15) version of the pulpitis Condition (same id as the Interaction 1 version), verificationStatus advanced from provisional to confirmed once the in-office periapical radiograph (DiagnosticReport/diagnosticreport-periapical) confirmed the diagnosis. The encounter reference and asserter are updated to the in-office visit/provider. See the Interaction 1 version for the original provisional state asserted by Dr. Webb during the virtual encounter. Tooth designation uses the ADA Universal Numbering System (#9); FDI notation is deliberately NOT asserted, per ADA confirmation that FDI is not used for US dental data."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/sarah-condition-k04-01-pulpitis"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Condition/sarah-condition-k04-7-periapical-abscess",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "sarah-condition-k04-7-periapical-abscess",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Periapical abscess without sinus, tooth #9 (newly confirmed in-office by radiograph)"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "9",
+                "display": "Permanent maxillary left central incisor tooth"
+              }
+            ],
+            "text": "Tooth #9 (maxillary left central incisor, Universal Numbering System)"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice",
+          "display": "In-office dental evaluation and treatment, 2026-07-15"
+        },
+        "recordedDate": "2026-07-15",
+        "asserter": {
+          "reference": "PractitionerRole/sarah-role-nair",
+          "display": "Dr. Priya Nair, DDS"
+        },
+        "note": [
+          {
+            "text": "Newly identified in-office diagnosis: the periapical radiograph revealed early periapical pathology not visible in the virtual assessment. CODE CORRECTION (project verification discipline): the source use-case document labels this 'K04.5 — Periapical abscess without sinus', but ICD-10-CM K04.5 is 'Chronic apical periodontitis'; 'Periapical abscess without sinus' is K04.7 (consistent with the code used in UC02a's claims-sharing EOB). K04.7 is used here per the clinical narrative ('periapical rarefaction consistent with periapical abscess'). Tooth #9 uses the ADA Universal Numbering System; FDI is deliberately NOT asserted."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/sarah-condition-k04-7-periapical-abscess"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Coverage/sarah-coverage-sarah-okonkwo-ppo",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "sarah-coverage-sarah-okonkwo-ppo",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Employer-sponsored commercial dental PPO coverage (Aetna Dental PPO), member AET-TX-00284711, group 847221. Verified in real time by Sarah's patient app at the start of the 2026-07-14 virtual encounter (a named UC04a test objective): teledentistry/virtual consultation covered in full, endodontic treatment covered 80% after a $50 deductible, annual maximum $2,000/plan year. NO prior authorization required for the virtual consultation (D9995), radiograph (D0220), root canal (D3310), or composite restoration (D2330) — commercial no-PA case, contrast UC02a's Texas Medicaid PA. Fixed plan-level benefit percentages and annual maximum live on InsurancePlan/insplan-uc04-commercial-ppo; point-in-time balances are returned by the real-time benefit response rather than stored here.</p></div>"
+        },
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "DENTAL",
+              "display": "dental care policy"
+            }
+          ],
+          "text": "Aetna Dental PPO"
+        },
+        "beneficiary": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "subscriber": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "subscriberId": "AET-TX-00284711",
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "payor": [
+          {
+            "reference": "Organization/sarah-org-uc04-commercial-payer",
+            "display": "Aetna Dental"
+          }
+        ],
+        "class": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "group"
+                }
+              ]
+            },
+            "value": "847221",
+            "name": "Employer group"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan"
+                }
+              ]
+            },
+            "value": "AETNA-DENTAL-PPO",
+            "name": "Aetna Dental PPO"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "urn:ohia:aetna-dental:member-id",
+            "value": "AET-TX-00284711"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/sarah-coverage-sarah-okonkwo-ppo"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DiagnosticReport/sarah-diagnosticreport-periapical",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "sarah-diagnosticreport-periapical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "LP29684-5",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "62443-7",
+              "display": "Single view Teeth Document XR"
+            }
+          ],
+          "text": "Periapical radiograph, tooth #9 (CDT D0220)"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice"
+        },
+        "effectiveDateTime": "2026-07-15",
+        "issued": "2026-07-15T10:25:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/sarah-role-nair",
+            "display": "Dr. Priya Nair, DDS"
+          }
+        ],
+        "conclusion": "Tooth #9 (maxillary left central incisor): periapical rarefaction consistent with periapical abscess; no root fracture. Findings confirm irreversible pulpitis with early periapical pathology. Endodontic treatment indicated and completed same visit."
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/sarah-diagnosticreport-periapical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DiagnosticReport/sarah-lab-cbc",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "sarah-lab-cbc",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "58410-2",
+              "display": "CBC panel - Blood by Automated count"
+            }
+          ],
+          "text": "Complete blood count"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:45:00-05:00",
+        "issued": "2026-04-21T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/sarah-org-medical",
+            "display": "Mesquite Trail Family Medicine"
+          }
+        ],
+        "specimen": [
+          {
+            "reference": "Specimen/sarah-specimen-blood"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/sarah-lab-wbc"
+          },
+          {
+            "reference": "Observation/sarah-lab-hgb"
+          },
+          {
+            "reference": "Observation/sarah-lab-hct"
+          },
+          {
+            "reference": "Observation/sarah-lab-plt"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/sarah-lab-cbc"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DocumentReference/sarah-documentreference-virtual-findings",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "sarah-documentreference-virtual-findings",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "status": "current",
+        "docStatus": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
+          "text": "Virtual dental assessment note (teledentistry consultation)"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "date": "2026-07-14T19:56:00-05:00",
+        "author": [
+          {
+            "reference": "PractitionerRole/sarah-role-webb",
+            "display": "Dr. Marcus Webb, DDS"
+          }
+        ],
+        "custodian": {
+          "reference": "Organization/sarah-org-meridian-teledental",
+          "display": "Meridian Teledental"
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "data": "VmlydHVhbCBkZW50YWwgYXNzZXNzbWVudCwgMjAyNi0wNy0xNCwgRHIuIE1hcmN1cyBXZWJiLCBERFMgKE1lcmlkaWFuIFRlbGVkZW50YWwpLiBGaW5kaW5nczogc2VlIE9ic2VydmF0aW9uL29ic2VydmF0aW9uLXN5bXB0b21zLiBQcm92aXNpb25hbCBkaWFnbm9zaXM6IGlycmV2ZXJzaWJsZSBwdWxwaXRpcyAoSUNELTEwLUNNIEswNC4wMSksIHRvb3RoICM5IChBREEgVW5pdmVyc2FsKS4=",
+              "title": "Virtual dental assessment — Sarah Okonkwo, 2026-07-14",
+              "creation": "2026-07-14"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/sarah-encounter-01-virtual",
+              "display": "Virtual dental consultation, 2026-07-14"
+            }
+          ]
+        },
+        "description": "Structured wrapper for Dr. Webb's virtual assessment findings (see Observation/observation-symptoms), transmitted with the dental-to-dental referral. This is a clinical-note wrapper, not an imaging document — the diagnostic radiograph does not exist until the in-office visit (Interaction 3). The patient-submitted intraoral photos are delivered separately by ARex reference (List/arex-manifest-intraoral-photos)."
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/sarah-documentreference-virtual-findings"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/sarah-encounter-01-virtual",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "sarah-encounter-01-virtual",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "VR",
+          "display": "virtual"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "448337001",
+                "display": "Telemedicine consultation with patient"
+              }
+            ],
+            "text": "Synchronous virtual dental consultation (Place of Service 02)"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/sarah-role-webb",
+              "display": "Dr. Marcus Webb, DDS"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-14T19:32:00-05:00",
+          "end": "2026-07-14T19:58:00-05:00"
+        },
+        "reasonCode": [
+          {
+            "text": "Acute front-tooth pain on biting, presenting complaint"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "reference": "Location/sarah-loc-meridian-virtual",
+              "display": "Meridian Teledental — Virtual Care (POS 02)"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/sarah-org-meridian-teledental",
+          "display": "Meridian Teledental"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/sarah-encounter-01-virtual"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/sarah-encounter-03-inoffice",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "sarah-encounter-03-inoffice",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "In-office dental evaluation and endodontic treatment (Place of Service 11)"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/sarah-servicerequest-referral",
+            "display": "Referral: In-office evaluation and endodontic treatment, tooth #9"
+          }
+        ],
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/sarah-role-nair",
+              "display": "Dr. Priya Nair, DDS"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-15T10:00:00-05:00",
+          "end": "2026-07-15T12:15:00-05:00"
+        },
+        "reasonCode": [
+          {
+            "text": "Front-tooth pain, referred from teledentistry for evaluation and likely endodontic treatment"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "reference": "Location/sarah-loc-barton-springs",
+              "display": "Barton Springs Dental Group (POS 11)"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/sarah-org-barton-springs-dental",
+          "display": "Barton Springs Dental Group"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/sarah-encounter-03-inoffice"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/sarah-encounter-medical",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "sarah-encounter-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:mesquite-trail-family-medicine:encounter",
+            "value": "ENC-20260421"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "185349003",
+                "display": "Encounter for check up"
+              }
+            ],
+            "text": "Annual physical examination"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/sarah-pract-medical",
+              "display": "Dr. Tobias Wren"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-04-21T09:00:00-05:00",
+          "end": "2026-04-21T10:00:00-05:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/sarah-loc-medical",
+              "display": "Mesquite Trail Family Medicine (office)"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/sarah-org-medical",
+          "display": "Mesquite Trail Family Medicine"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/sarah-encounter-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/sarah-imm-covid-2025",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "sarah-imm-covid-2025",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "309",
+              "display": "COVID-19, mRNA, LNP-S, PF, tris-sucrose, 30 mcg/0.3 mL"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "occurrenceDateTime": "2025-10-09",
+        "primarySource": true,
+        "lotNumber": "Z-CV5-SA",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/sarah-pract-medical",
+              "display": "Dr. Tobias Wren"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/sarah-imm-covid-2025"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/sarah-imm-influenza-2025",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "sarah-imm-influenza-2025",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "140",
+              "display": "Influenza, split virus, trivalent, PF"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "occurrenceDateTime": "2025-10-09",
+        "primarySource": true,
+        "lotNumber": "Z-FL5-SA",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/sarah-pract-medical",
+              "display": "Dr. Tobias Wren"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/sarah-imm-influenza-2025"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/sarah-imm-tdap",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "sarah-imm-tdap",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "115",
+              "display": "Tdap"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "occurrenceDateTime": "2019-03-12",
+        "primarySource": true,
+        "lotNumber": "Z-TD9-SA",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/sarah-pract-medical",
+              "display": "Dr. Tobias Wren"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/sarah-imm-tdap"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/MedicationRequest/sarah-medrx-ibuprofen",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "sarah-medrx-ibuprofen",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "reportedBoolean": true,
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "5640",
+              "display": "ibuprofen"
+            }
+          ],
+          "text": "Ibuprofen (over-the-counter), taken as needed for pain"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "authoredOn": "2026-04-21",
+        "requester": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "dosageInstruction": [
+          {
+            "text": "400 mg by mouth as needed for pain",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            }
+          }
+        ],
+        "substitution": {
+          "allowedBoolean": true
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/sarah-medrx-ibuprofen"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-lab-hct",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-lab-hct",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4544-3",
+              "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:45:00-05:00",
+        "issued": "2026-04-21T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/sarah-org-medical",
+            "display": "Mesquite Trail Family Medicine"
+          }
+        ],
+        "valueQuantity": {
+          "value": 40.8,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "specimen": {
+          "reference": "Specimen/sarah-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-lab-hct"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-lab-hgb",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-lab-hgb",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:45:00-05:00",
+        "issued": "2026-04-21T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/sarah-org-medical",
+            "display": "Mesquite Trail Family Medicine"
+          }
+        ],
+        "valueQuantity": {
+          "value": 13.6,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "specimen": {
+          "reference": "Specimen/sarah-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-lab-hgb"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-lab-plt",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-lab-plt",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "777-3",
+              "display": "Platelets [#/volume] in Blood by Automated count"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:45:00-05:00",
+        "issued": "2026-04-21T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/sarah-org-medical",
+            "display": "Mesquite Trail Family Medicine"
+          }
+        ],
+        "valueQuantity": {
+          "value": 262,
+          "unit": "10*3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "specimen": {
+          "reference": "Specimen/sarah-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-lab-plt"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-lab-wbc",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-lab-wbc",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "6690-2",
+              "display": "Leukocytes [#/volume] in Blood by Automated count"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:45:00-05:00",
+        "issued": "2026-04-21T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/sarah-org-medical",
+            "display": "Mesquite Trail Family Medicine"
+          }
+        ],
+        "valueQuantity": {
+          "value": 6.2,
+          "unit": "10*3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "specimen": {
+          "reference": "Specimen/sarah-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-lab-wbc"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-observation-dental-home",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-observation-dental-home",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Dental home / last dental visit (patient-reported)"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-01-virtual",
+          "display": "Virtual dental consultation, 2026-07-14"
+        },
+        "effectiveDateTime": "2026-07-14T19:36:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/sarah-role-webb",
+            "display": "Dr. Marcus Webb, DDS"
+          }
+        ],
+        "valueString": "No dental home. Sarah has not seen a dentist in some time.",
+        "note": [
+          {
+            "text": "Captured by Dr. Webb during the structured virtual assessment (UC04 narrative, revised 2026-11-04: 'He confirms Sarah has not seen a dentist in some time'). Text only: the narrative gives no date for the last visit, so none is asserted, and no code is asserted for 'dental home'. It matters downstream because the definitive crown at Interaction 4 has no existing dentist to go to."
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-observation-dental-home"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-observation-periapical-findings",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-observation-periapical-findings",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Periapical radiographic findings — tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice"
+        },
+        "effectiveDateTime": "2026-07-15T10:25:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/sarah-role-nair",
+            "display": "Dr. Priya Nair, DDS"
+          }
+        ],
+        "bodySite": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "9",
+              "display": "Permanent maxillary left central incisor tooth"
+            }
+          ],
+          "text": "Tooth #9 (maxillary left central incisor)"
+        },
+        "derivedFrom": [
+          {
+            "reference": "DiagnosticReport/sarah-diagnosticreport-periapical",
+            "display": "Periapical radiograph report, tooth #9"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "text": "Periapical rarefaction"
+            },
+            "valueString": "Radiolucency at the apex of tooth #9, consistent with periapical abscess."
+          },
+          {
+            "code": {
+              "text": "Canal anatomy"
+            },
+            "valueString": "Root canal space identified."
+          },
+          {
+            "code": {
+              "text": "Root integrity"
+            },
+            "valueString": "No root fracture identified."
+          }
+        ],
+        "note": [
+          {
+            "text": "Periapical findings read from the in-office radiograph (DiagnosticReport/diagnosticreport-periapical), confirming what the virtual assessment had provisionally suspected. Correlated to tooth #9 via Observation.bodySite. Text-only components (no LOINC asserted for the overall finding, per project verification discipline)."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-observation-periapical-findings"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-observation-symptoms",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-observation-symptoms",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Dental symptom findings (virtual assessment) — tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-01-virtual",
+          "display": "Virtual dental consultation, 2026-07-14"
+        },
+        "effectiveDateTime": "2026-07-14T19:40:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/sarah-role-webb",
+            "display": "Dr. Marcus Webb, DDS"
+          }
+        ],
+        "bodySite": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "9",
+              "display": "Permanent maxillary left central incisor tooth"
+            }
+          ],
+          "text": "Tooth #9 (maxillary left central incisor)"
+        },
+        "component": [
+          {
+            "code": {
+              "text": "Symptom duration"
+            },
+            "valueString": "Building pain over approximately 3 days; now unable to chew or bite with the front teeth."
+          },
+          {
+            "code": {
+              "text": "Pain on biting"
+            },
+            "valueString": "Sharp pain when biting on the front teeth."
+          },
+          {
+            "code": {
+              "text": "Thermal sensitivity"
+            },
+            "valueString": "Sensitive to cold; lingering discomfort after the stimulus is removed."
+          },
+          {
+            "code": {
+              "text": "Spontaneous aching"
+            },
+            "valueString": "Aches without anything touching it, including at rest."
+          }
+        ],
+        "note": [
+          {
+            "text": "Symptom findings captured as discrete components during Dr. Webb's structured virtual assessment. The finding is correlated to tooth #9 both directly (Observation.bodySite) and to the patient-submitted intraoral photos (Observation.derivedFrom -> the two ARex content entries DocumentReference/arex-entry-photo-1 and -2, listed in List/arex-manifest-intraoral-photos). This derivedFrom link is the R4 work-around for the affected tooth: R4 DocumentReference has no bodySite element, so the tooth is carried on this coded Observation, letting the receiving PMS re-associate the photos to tooth #9. No LOINC code is asserted for the overall symptom finding (text-only components, per project verification discipline)."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-observation-symptoms"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-observation-tobacco-status",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-observation-tobacco-status",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-01-virtual",
+          "display": "Virtual dental consultation, 2026-07-14"
+        },
+        "effectiveDateTime": "2026-07-14T19:40:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/sarah-role-webb",
+            "display": "Dr. Marcus Webb, DDS"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "266919005",
+              "display": "Never smoked tobacco"
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-observation-tobacco-status"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-bmi",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-bmi",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index (BMI) [Ratio]"
+            }
+          ],
+          "text": "Body mass index"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 23.1,
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-bmi"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-bp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-bp",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 116,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 72,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-bp"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-heart-rate",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-heart-rate",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 68,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-heart-rate"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-height",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-height",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-height"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8302-2",
+              "display": "Body height"
+            }
+          ],
+          "text": "Body height"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 165.0,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-height"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-pulse-ox",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-pulse-ox",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pulse-oximetry"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ],
+          "text": "Oxygen saturation (room air)"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 99,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-pulse-ox"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-resp-rate",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-resp-rate",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-resprate"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 14,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-resp-rate"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-temp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-temp",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-temperature"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 36.7,
+          "unit": "C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-temp"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/sarah-vital-weight",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "sarah-vital-weight",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-weight"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-medical",
+          "display": "Annual physical examination"
+        },
+        "effectiveDateTime": "2026-04-21T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/sarah-pract-medical",
+            "display": "Dr. Tobias Wren"
+          }
+        ],
+        "valueQuantity": {
+          "value": 63.0,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/sarah-vital-weight"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/sarah-procedure-d2330-composite",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "sarah-procedure-d2330-composite",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D2330",
+              "display": "Resin-based composite - one surface, anterior"
+            }
+          ],
+          "text": "Direct composite restoration, lingual surface, tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice"
+        },
+        "performedDateTime": "2026-07-15",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/sarah-role-nair",
+              "display": "Dr. Priya Nair, DDS"
+            }
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/sarah-condition-k04-01-pulpitis",
+            "display": "Irreversible pulpitis, tooth #9 (confirmed)"
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "9",
+                "display": "Permanent maxillary left central incisor tooth"
+              }
+            ],
+            "text": "Tooth #9 (maxillary left central incisor), lingual surface"
+          }
+        ],
+        "note": [
+          {
+            "text": "Single-surface direct composite on the lingual surface of tooth #9, placed in the same visit after the root canal therapy (UC04 narrative, revised 2026-11-04). It restores the access conservatively; it is not the definitive restoration, because a crown is still indicated (owner). The surface is carried in bodySite.text only: no surface code is asserted. The narrative gives no time of day for the restoration."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/sarah-procedure-d2330-composite"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/sarah-procedure-d3310-rootcanal",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "sarah-procedure-d3310-rootcanal",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D3310",
+              "display": "Endodontic therapy, anterior tooth (excluding final restoration)"
+            }
+          ],
+          "text": "Root canal therapy, tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice"
+        },
+        "performedDateTime": "2026-07-15",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/sarah-role-nair",
+              "display": "Dr. Priya Nair, DDS"
+            }
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/sarah-condition-k04-01-pulpitis",
+            "display": "Irreversible pulpitis, tooth #9 (confirmed)"
+          },
+          {
+            "reference": "Condition/sarah-condition-k04-7-periapical-abscess",
+            "display": "Periapical abscess without sinus, tooth #9"
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "9",
+                "display": "Permanent maxillary left central incisor tooth"
+              }
+            ],
+            "text": "Tooth #9 (maxillary left central incisor)"
+          }
+        ],
+        "note": [
+          {
+            "text": "Single-visit root canal therapy (CDT D3310, anterior tooth), tooth #9: the canal space was instrumented and obturated; patient tolerated the procedure well. The access was restored in the same visit (Procedure/procedure-d2330-composite). A definitive crown is still indicated, to be placed by a dentist the patient establishes as her dental home, because she has none (see the post-treatment CarePlan at Interaction 4). Tooth designation uses the ADA Universal Numbering System (#9); the source document's 'FDI 21' label is the separately-flagged FDI error and is deliberately NOT reproduced here, per ADA confirmation that FDI is not used for US dental data."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/sarah-procedure-d3310-rootcanal"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/sarah-procedure-d9995-teledentistry",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "sarah-procedure-d9995-teledentistry",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D9995",
+              "display": "Teledentistry — synchronous; real-time encounter"
+            }
+          ],
+          "text": "Synchronous teledentistry consultation (Place of Service 02)"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-01-virtual",
+          "display": "Virtual dental consultation, 2026-07-14"
+        },
+        "performedDateTime": "2026-07-14",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/sarah-role-webb",
+              "display": "Dr. Marcus Webb, DDS"
+            }
+          }
+        ],
+        "location": {
+          "reference": "Location/sarah-loc-meridian-virtual",
+          "display": "Meridian Teledental — Virtual Care (POS 02)"
+        },
+        "note": [
+          {
+            "text": "The billable virtual consult (CDT D9995) performed by Dr. Webb during the Interaction 1 virtual encounter (encounter-01-virtual, 2026-07-14). It is placed in the Interaction 5 folder because that is where it is billed (the teledentistry claims-sharing package), and to avoid disturbing the already-committed Interaction 1/2 bundles — clinically it belongs to the I1 virtual encounter it references. Satisfies test objective #7: both care settings' CDT codes (D9995 teledentistry, D3310 and D2330 in-office) are expressible as ODE-profiled Procedure resources for downstream 837D."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/sarah-procedure-d9995-teledentistry"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Provenance/sarah-provenance-medical-record",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "sarah-provenance-medical-record",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "target": [
+          {
+            "reference": "AllergyIntolerance/sarah-allergy-penicillin"
+          },
+          {
+            "reference": "MedicationRequest/sarah-medrx-ibuprofen"
+          },
+          {
+            "reference": "Immunization/sarah-imm-tdap"
+          },
+          {
+            "reference": "Immunization/sarah-imm-influenza-2025"
+          },
+          {
+            "reference": "Immunization/sarah-imm-covid-2025"
+          },
+          {
+            "reference": "Observation/sarah-vital-height"
+          },
+          {
+            "reference": "Observation/sarah-vital-weight"
+          },
+          {
+            "reference": "Observation/sarah-vital-bmi"
+          },
+          {
+            "reference": "Observation/sarah-vital-bp"
+          },
+          {
+            "reference": "Observation/sarah-vital-heart-rate"
+          },
+          {
+            "reference": "Observation/sarah-vital-resp-rate"
+          },
+          {
+            "reference": "Observation/sarah-vital-temp"
+          },
+          {
+            "reference": "Observation/sarah-vital-pulse-ox"
+          },
+          {
+            "reference": "Specimen/sarah-specimen-blood"
+          },
+          {
+            "reference": "Observation/sarah-lab-wbc"
+          },
+          {
+            "reference": "Observation/sarah-lab-hgb"
+          },
+          {
+            "reference": "Observation/sarah-lab-hct"
+          },
+          {
+            "reference": "Observation/sarah-lab-plt"
+          },
+          {
+            "reference": "DiagnosticReport/sarah-lab-cbc"
+          }
+        ],
+        "recorded": "2026-04-21T15:00:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Practitioner/sarah-pract-medical",
+              "display": "Dr. Tobias Wren"
+            },
+            "onBehalfOf": {
+              "reference": "Organization/sarah-org-medical",
+              "display": "Mesquite Trail Family Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/sarah-provenance-medical-record"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/ServiceRequest/sarah-servicerequest-referral",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "sarah-servicerequest-referral",
+        "meta": {
+          "profile": [
+            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:referral-id",
+            "value": "REF-2026-UC04A-001"
+          }
+        ],
+        "status": "completed",
+        "intent": "order",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "103696004",
+                "display": "Patient referral to specialist"
+              }
+            ],
+            "text": "Consultation / Referral"
+          }
+        ],
+        "priority": "urgent",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D3310",
+              "display": "Endodontic therapy, anterior tooth (excluding final restoration)"
+            }
+          ],
+          "text": "In-office dental evaluation with radiograph and likely endodontic treatment — irreversible pulpitis, tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "requester": {
+          "reference": "PractitionerRole/sarah-role-webb",
+          "display": "Dr. Marcus Webb, DDS — Meridian Teledental"
+        },
+        "performer": [
+          {
+            "reference": "PractitionerRole/sarah-role-nair",
+            "display": "Dr. Priya Nair, DDS — Barton Springs Dental Group"
+          }
+        ],
+        "reasonCode": [
+          {
+            "text": "Irreversible pulpitis"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/sarah-condition-k04-01-pulpitis"
+          }
+        ],
+        "bodySite": [
+          {
+            "extension": [
+              {
+                "url": "https://oralhealthalliance.net/fhir/StructureDefinition/ode-tooth",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                      "code": "9",
+                      "display": "Permanent maxillary left central incisor tooth"
+                    }
+                  ]
+                }
+              }
+            ],
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "9",
+                "display": "Permanent maxillary left central incisor tooth"
+              }
+            ],
+            "text": "Tooth #9"
+          }
+        ],
+        "supportingInfo": [
+          {
+            "reference": "Observation/sarah-observation-symptoms",
+            "display": "Symptom findings, tooth #9"
+          },
+          {
+            "reference": "Observation/sarah-observation-tobacco-status",
+            "display": "Tobacco smoking status"
+          },
+          {
+            "reference": "DocumentReference/sarah-documentreference-virtual-findings",
+            "display": "Virtual assessment note"
+          },
+          {
+            "reference": "Observation/sarah-observation-dental-home",
+            "display": "Dental history: no dental home"
+          }
+        ],
+        "insurance": [
+          {
+            "reference": "Coverage/sarah-coverage-sarah-okonkwo-ppo"
+          }
+        ],
+        "authoredOn": "2026-07-14T19:56:00-05:00",
+        "occurrenceDateTime": "2026-07-15",
+        "note": [
+          {
+            "text": "STATUS SNAPSHOT NOTE: this is the Interaction 4 (2026-07-15) version of the referral ServiceRequest (same id as the Interaction 1 version), status advanced to completed once Dr. Nair's encounter summary closed the referral loop. See the Interaction 1 version for the original active status when the referral was first sent."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/sarah-servicerequest-referral"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Specimen/sarah-specimen-blood",
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "sarah-specimen-blood",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen"
+          ]
+        },
+        "status": "available",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "119297000",
+              "display": "Blood specimen"
+            }
+          ],
+          "text": "Blood specimen"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "collection": {
+          "collectedDateTime": "2026-04-21T09:45:00-05:00"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Specimen/sarah-specimen-blood"
+      }
+    }
+  ]
+}

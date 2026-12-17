@@ -1,0 +1,48 @@
+{
+  "resourceType": "Immunization",
+  "id": "joe-imm-hpv-2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+    ]
+  },
+  "status": "completed",
+  "vaccineCode": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/cvx",
+        "code": "165",
+        "display": "HPV9"
+      }
+    ]
+  },
+  "patient": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "occurrenceDateTime": "2021-10-12",
+  "primarySource": true,
+  "lotNumber": "Z-HP2-JO",
+  "performer": [
+    {
+      "function": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+            "code": "AP",
+            "display": "Administering Provider"
+          }
+        ]
+      },
+      "actor": {
+        "reference": "Practitioner/joe-pract-medical",
+        "display": "Dr. Imogen Pell"
+      }
+    }
+  ],
+  "protocolApplied": [
+    {
+      "doseNumberPositiveInt": 2
+    }
+  ]
+}

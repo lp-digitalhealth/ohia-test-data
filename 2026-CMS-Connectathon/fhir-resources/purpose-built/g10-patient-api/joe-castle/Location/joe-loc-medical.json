@@ -1,0 +1,40 @@
+{
+  "resourceType": "Location",
+  "id": "joe-loc-medical",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+    ]
+  },
+  "status": "active",
+  "name": "Bluebonnet Hollow Pediatrics (office)",
+  "type": [
+    {
+      "text": "Primary care office (CMS Place of Service 11, Office)"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(512) 555-0142",
+      "use": "work"
+    }
+  ],
+  "address": {
+    "line": [
+      "3816 South 1st Street"
+    ],
+    "city": "Austin",
+    "state": "TX",
+    "postalCode": "78704",
+    "country": "US"
+  },
+  "position": {
+    "longitude": -97.7604,
+    "latitude": 30.2294
+  },
+  "managingOrganization": {
+    "reference": "Organization/joe-org-medical",
+    "display": "Bluebonnet Hollow Pediatrics"
+  }
+}

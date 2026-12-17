@@ -1,0 +1,59 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "joe-documentref-clinical-notes",
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34109-9",
+        "display": "Note"
+      }
+    ],
+    "text": "Clinical notes — limited oral evaluation"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/joe-patient-joe-castle",
+    "display": "Joe Castle"
+  },
+  "date": "2026-07-08T10:15:00-05:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/joe-practrole-mary-parker",
+      "display": "Dr. Mary Parker, DDS"
+    }
+  ],
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain",
+        "title": "Clinical notes, 2026-07-08",
+        "data": "TGltaXRlZCBvcmFsIGV2YWx1YXRpb24gKHByb2JsZW0gZm9jdXNlZCkuIDE2LXllYXItb2xkIG1hbGUgd2l0aCBwYWluIG9uIGNoZXdpbmcgYXQgdGhlIHVwcGVyIHJpZ2h0IGFuZCBzZW5zaXRpdml0eSB0byBjb2xkLiBNZXNpYWwtb2NjbHVzYWwtYnVjY2FsIGRlY2F5IGV4dGVuZGluZyB0byB0aGUgcHVscCBhbmQgcGVyaWFwaWNhbCByYWRpb2x1Y2VuY3kgd2l0aCBwZXJpYXBpY2FsIGluZmVjdGlvbiBvbiB0b290aCAjNCAobWF4aWxsYXJ5IHJpZ2h0IHNlY29uZCBwcmVtb2xhcikuIFRvb3RoICM0IGlzIHJlc3RvcmFibGUuIFBlcmlhcGljYWwgYW5kIGJpdGV3aW5nIHJhZGlvZ3JhcGhzIHRha2VuLg=="
+      }
+    }
+  ],
+  "context": {
+    "encounter": [
+      {
+        "reference": "Encounter/joe-encounter-eval"
+      }
+    ]
+  },
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "docStatus": "final"
+}

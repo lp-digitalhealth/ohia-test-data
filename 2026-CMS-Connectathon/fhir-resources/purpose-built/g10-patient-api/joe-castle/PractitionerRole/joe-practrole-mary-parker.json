@@ -1,0 +1,50 @@
+{
+  "resourceType": "PractitionerRole",
+  "id": "joe-practrole-mary-parker",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+  },
+  "active": true,
+  "practitioner": {
+    "reference": "Practitioner/joe-pract-mary-parker"
+  },
+  "organization": {
+    "reference": "Organization/joe-org-pediatric-dental-tx"
+  },
+  "code": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "1223P0221X",
+          "display": "Pediatric Dentistry"
+        }
+      ]
+    }
+  ],
+  "specialty": [
+    {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "1223P0221X",
+          "display": "Pediatric Dentistry"
+        }
+      ]
+    }
+  ],
+  "location": [
+    {
+      "reference": "Location/joe-loc-pediatric-dental-tx"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(512) 555-0111",
+      "use": "work"
+    }
+  ]
+}

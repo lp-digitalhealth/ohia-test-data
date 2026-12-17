@@ -1,0 +1,4065 @@
+{
+  "resourceType": "Bundle",
+  "id": "g10-joe-castle-bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Location/joe-loc-medical",
+      "resource": {
+        "resourceType": "Location",
+        "id": "joe-loc-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
+        "status": "active",
+        "name": "Bluebonnet Hollow Pediatrics (office)",
+        "type": [
+          {
+            "text": "Primary care office (CMS Place of Service 11, Office)"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0142",
+            "use": "work"
+          }
+        ],
+        "address": {
+          "line": [
+            "3816 South 1st Street"
+          ],
+          "city": "Austin",
+          "state": "TX",
+          "postalCode": "78704",
+          "country": "US"
+        },
+        "position": {
+          "longitude": -97.7604,
+          "latitude": 30.2294
+        },
+        "managingOrganization": {
+          "reference": "Organization/joe-org-medical",
+          "display": "Bluebonnet Hollow Pediatrics"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/joe-loc-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Location/joe-loc-pediatric-dental-tx",
+      "resource": {
+        "resourceType": "Location",
+        "id": "joe-loc-pediatric-dental-tx",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
+        "status": "active",
+        "name": "Pediatric Dental Practice — Texas (office)",
+        "description": "Place of Service 11 — Office",
+        "address": {
+          "state": "TX",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "Organization/joe-org-pediatric-dental-tx"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/joe-loc-pediatric-dental-tx"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Location/joe-loc-restorative-dental-tx",
+      "resource": {
+        "resourceType": "Location",
+        "id": "joe-loc-restorative-dental-tx",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
+        "status": "active",
+        "name": "Restorative Dental Practice — Texas (office)",
+        "description": "Place of Service 11 — Office",
+        "address": {
+          "state": "TX",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "Organization/joe-org-restorative-dental-tx"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/joe-loc-restorative-dental-tx"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/joe-org-cvs",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "joe-org-cvs",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CVS Pharmacy at a real Austin location, used as the dispensing pharmacy in synthetic test data. No dispensing record here is real.</p></div>"
+        },
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Retail pharmacy"
+          }
+        ],
+        "name": "CVS Pharmacy",
+        "address": [
+          {
+            "line": [
+              "2101 South Lamar Boulevard, Unit B"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "78704",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/joe-org-cvs"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/joe-org-dentaquest-tx",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "joe-org-dentaquest-tx",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:payer-edi-id",
+            "value": "CX014"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "pay",
+                "display": "Payer"
+              }
+            ],
+            "text": "Texas Medicaid dental plan"
+          }
+        ],
+        "name": "DentaQuest USA Insurance Company, Inc."
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/joe-org-dentaquest-tx"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/joe-org-medical",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "joe-org-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Invented practice for synthetic test data. Not a real business. The street address in its Location is a real Austin street location; the practice, its clinician, NPIs, and phone number are invented.</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1234567893"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Pediatric practice (primary care)"
+          }
+        ],
+        "name": "Bluebonnet Hollow Pediatrics",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0142",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "3816 South 1st Street"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "78704",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/joe-org-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/joe-org-pediatric-dental-tx",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "joe-org-pediatric-dental-tx",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1847736208"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "Pediatric Dental Practice"
+          }
+        ],
+        "name": "Pediatric Dental Practice — Texas (Synthetic)",
+        "address": [
+          {
+            "state": "TX",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/joe-org-pediatric-dental-tx"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Organization/joe-org-restorative-dental-tx",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "joe-org-restorative-dental-tx",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2936518473"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ],
+            "text": "General Dental Practice (Restorative/Endodontic)"
+          }
+        ],
+        "name": "Restorative Dental Practice — Texas (Synthetic)",
+        "address": [
+          {
+            "state": "TX",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/joe-org-restorative-dental-tx"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Patient/joe-patient-joe-castle",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "joe-patient-joe-castle",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:pediatricdental:mrn",
+            "value": "PEDDENT-TX-2026-0019"
+          },
+          {
+            "system": "urn:ohia:restorativedental:mrn",
+            "value": "RESTORE-TX-2026-0026"
+          },
+          {
+            "system": "http://texas.medicaid.gov/beneficiary",
+            "value": "TX-MCD-0038211"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Castle",
+            "given": [
+              "Joe"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0198",
+            "use": "mobile"
+          },
+          {
+            "system": "email",
+            "value": "linda.castle@example.com",
+            "use": "home"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "2010-03-22",
+        "address": [
+          {
+            "line": [
+              "918 South Congress Avenue, Apt 6"
+            ],
+            "city": "Austin",
+            "state": "TX",
+            "postalCode": "78704",
+            "country": "US"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "urn:oid:2.16.840.1.113883.6.238",
+                  "code": "2106-3",
+                  "display": "White"
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "White"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "ombCategory",
+                "valueCoding": {
+                  "system": "urn:oid:2.16.840.1.113883.6.238",
+                  "code": "2186-5",
+                  "display": "Not Hispanic or Latino"
+                }
+              },
+              {
+                "url": "text",
+                "valueString": "Not Hispanic or Latino"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex",
+            "valueCode": "M"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/joe-patient-joe-castle"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Practitioner/joe-pract-mary-parker",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "joe-pract-mary-parker",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1720384753"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Parker",
+            "given": [
+              "Mary",
+              "Elizabeth"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "DDS"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "text": "DDS — Pediatric Dentistry"
+            },
+            "identifier": [
+              {
+                "system": "urn:ohia:license",
+                "value": "TX-DDS-061204"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/joe-pract-mary-parker"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Practitioner/joe-pract-max-garcia",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "joe-pract-max-garcia",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1839204769"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Garcia",
+            "given": [
+              "Maximilian"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "DDS"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "text": "DDS — Doctor of Dental Surgery"
+            },
+            "identifier": [
+              {
+                "system": "urn:ohia:license",
+                "value": "TX-DDS-073392"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/joe-pract-max-garcia"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Practitioner/joe-pract-medical",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "joe-pract-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2345678918"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Pell",
+            "given": [
+              "Imogen"
+            ],
+            "prefix": [
+              "Dr."
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "text": "MD — Pediatrics"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/joe-pract-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/PractitionerRole/joe-practrole-mary-parker",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "joe-practrole-mary-parker",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/joe-pract-mary-parker"
+        },
+        "organization": {
+          "reference": "Organization/joe-org-pediatric-dental-tx"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223P0221X",
+                "display": "Pediatric Dentistry"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223P0221X",
+                "display": "Pediatric Dentistry"
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/joe-loc-pediatric-dental-tx"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0111",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/joe-practrole-mary-parker"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/PractitionerRole/joe-practrole-max-garcia",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "joe-practrole-max-garcia",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/joe-pract-max-garcia"
+        },
+        "organization": {
+          "reference": "Organization/joe-org-restorative-dental-tx"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/joe-loc-restorative-dental-tx"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0112",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/joe-practrole-max-garcia"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/PractitionerRole/joe-role-medical",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "joe-role-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/joe-pract-medical",
+          "display": "Dr. Imogen Pell"
+        },
+        "organization": {
+          "reference": "Organization/joe-org-medical",
+          "display": "Bluebonnet Hollow Pediatrics"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "208000000X",
+                "display": "Pediatrics Physician"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "208000000X",
+                "display": "Pediatrics Physician"
+              }
+            ]
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/joe-loc-medical",
+            "display": "Bluebonnet Hollow Pediatrics"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0142",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/joe-role-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/AllergyIntolerance/joe-allergy-none",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "joe-allergy-none",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergy"
+        },
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "recordedDate": "2026-05-12",
+        "recorder": {
+          "reference": "Practitioner/joe-pract-medical",
+          "display": "Dr. Imogen Pell"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/joe-allergy-none"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/CarePlan/joe-careplan-posttx",
+      "resource": {
+        "resourceType": "CarePlan",
+        "id": "joe-careplan-posttx",
+        "status": "active",
+        "intent": "plan",
+        "title": "Post-treatment care plan — Joe Castle (tooth #4)",
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-treatment"
+        },
+        "period": {
+          "start": "2026-07-22"
+        },
+        "author": {
+          "reference": "PractitionerRole/joe-practrole-max-garcia",
+          "display": "Dr. Max Garcia, DDS"
+        },
+        "addresses": [
+          {
+            "reference": "Condition/joe-condition-caries-tooth4"
+          },
+          {
+            "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+          }
+        ],
+        "activity": [
+          {
+            "detail": {
+              "kind": "Appointment",
+              "status": "not-started",
+              "description": "Routine follow-up at the pediatric practice at next recall."
+            }
+          },
+          {
+            "detail": {
+              "kind": "ServiceRequest",
+              "status": "not-started",
+              "description": "Monitor for post-restorative sensitivity on tooth #4."
+            }
+          },
+          {
+            "detail": {
+              "kind": "ServiceRequest",
+              "status": "in-progress",
+              "description": "Continue routine pediatric preventive care."
+            }
+          }
+        ],
+        "note": [
+          {
+            "text": "The three activities are the narrative's three recommendations, verbatim in substance. Sent to the referring pediatric practice in the same push as the summary."
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan"
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+                "code": "assess-plan"
+              }
+            ]
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Post-treatment care plan — Joe Castle (tooth #4)</p><ul><li>Routine follow-up at the pediatric practice at next recall.</li><li>Monitor for post-restorative sensitivity on tooth #4.</li><li>Continue routine pediatric preventive care.</li></ul></div>"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "CarePlan/joe-careplan-posttx"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Condition/joe-condition-asthma",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "joe-condition-asthma",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "J45.909",
+              "display": "Unspecified asthma, uncomplicated"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "recordedDate": "2026-07-08",
+        "recorder": {
+          "reference": "PractitionerRole/joe-practrole-mary-parker",
+          "display": "Dr. Mary Parker, DDS"
+        },
+        "asserter": {
+          "reference": "RelatedPerson/joe-relatedperson-linda-castle",
+          "display": "Linda Castle (mother and legal guardian)"
+        },
+        "note": [
+          {
+            "text": "On Joe's record at Dr. Parker's practice and sent with the referral, so Dr. Garcia can weigh it before treatment. Reported by Joe's mother. Owner-supplied fact (2026-11-30). Onset, severity and the prescriber are not recorded: none were given."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/joe-condition-asthma"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Condition/joe-condition-caries-tooth4",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "joe-condition-caries-tooth4",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Dental caries on pit and fissure surface penetrating into the pulp"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "recordedDate": "2026-07-08T09:30:00-05:00",
+        "note": [
+          {
+            "text": "Code and description as given in the UC07 narrative (MOB decay extending to the pulp, tooth #4). OPEN: the project notes K02.53 needs a dentist's confirmation (a smooth-surface code, K02.63, may fit better)."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/joe-condition-caries-tooth4"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Condition/joe-condition-periapical-abscess-tooth4",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "joe-condition-periapical-abscess-tooth4",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Periapical abscess without sinus"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "recordedDate": "2026-07-08T09:30:00-05:00"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/joe-condition-periapical-abscess-tooth4"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Coverage/joe-coverage-joe-castle-dentaquest",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "joe-coverage-joe-castle-dentaquest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://texas.medicaid.gov/beneficiary",
+            "value": "TX-MCD-0038211"
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "DENTAL",
+              "display": "dental care policy"
+            }
+          ],
+          "text": "DentaQuest — Texas Medicaid dental plan (TX HHSC Dental Services)"
+        },
+        "subscriber": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "subscriberId": "TX-MCD-0038211",
+        "beneficiary": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "payor": [
+          {
+            "reference": "Organization/joe-org-dentaquest-tx",
+            "display": "DentaQuest USA Insurance Company, Inc."
+          }
+        ],
+        "class": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
+                  "code": "plan",
+                  "display": "Plan"
+                }
+              ]
+            },
+            "value": "TX-MEDICAID-DENTAL",
+            "name": "DentaQuest — Texas Medicaid dental plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/joe-coverage-joe-castle-dentaquest"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DiagnosticReport/joe-diagnosticreport-bitewing",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "joe-diagnosticreport-bitewing",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "LP29684-5",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0270",
+              "display": "Bitewing - single radiographic image"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "46386-9",
+              "display": "XR Teeth Bitewing Views"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "effectiveDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/joe-practrole-mary-parker",
+            "display": "Dr. Mary Parker, DDS"
+          }
+        ],
+        "conclusion": "Bitewing radiograph: findings as recorded for tooth #4 in the periapical report.",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+          ]
+        },
+        "issued": "2026-07-08T09:30:00-05:00"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/joe-diagnosticreport-bitewing"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DiagnosticReport/joe-diagnosticreport-periapical",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "joe-diagnosticreport-periapical",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "LP29684-5",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0220",
+              "display": "Intraoral - periapical first radiographic image"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "62443-7",
+              "display": "Single view Teeth Document XR"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "effectiveDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/joe-practrole-mary-parker",
+            "display": "Dr. Mary Parker, DDS"
+          }
+        ],
+        "conclusion": "Periapical radiograph, tooth #4: decay extending to the pulp and periapical radiolucency, consistent with periapical infection.",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+          ]
+        },
+        "issued": "2026-07-08T09:30:00-05:00"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/joe-diagnosticreport-periapical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DiagnosticReport/joe-lab-cbc",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "joe-lab-cbc",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "58410-2",
+              "display": "CBC panel - Blood by Automated count"
+            }
+          ],
+          "text": "Complete blood count"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:45:00-05:00",
+        "issued": "2026-05-12T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/joe-org-medical",
+            "display": "Bluebonnet Hollow Pediatrics"
+          }
+        ],
+        "specimen": [
+          {
+            "reference": "Specimen/joe-specimen-blood"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/joe-lab-wbc"
+          },
+          {
+            "reference": "Observation/joe-lab-hgb"
+          },
+          {
+            "reference": "Observation/joe-lab-hct"
+          },
+          {
+            "reference": "Observation/joe-lab-plt"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/joe-lab-cbc"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DocumentReference/joe-documentref-clinical-notes",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "joe-documentref-clinical-notes",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
+          "text": "Clinical notes — limited oral evaluation"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "date": "2026-07-08T10:15:00-05:00",
+        "author": [
+          {
+            "reference": "PractitionerRole/joe-practrole-mary-parker",
+            "display": "Dr. Mary Parker, DDS"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Clinical notes, 2026-07-08",
+              "data": "TGltaXRlZCBvcmFsIGV2YWx1YXRpb24gKHByb2JsZW0gZm9jdXNlZCkuIDE2LXllYXItb2xkIG1hbGUgd2l0aCBwYWluIG9uIGNoZXdpbmcgYXQgdGhlIHVwcGVyIHJpZ2h0IGFuZCBzZW5zaXRpdml0eSB0byBjb2xkLiBNZXNpYWwtb2NjbHVzYWwtYnVjY2FsIGRlY2F5IGV4dGVuZGluZyB0byB0aGUgcHVscCBhbmQgcGVyaWFwaWNhbCByYWRpb2x1Y2VuY3kgd2l0aCBwZXJpYXBpY2FsIGluZmVjdGlvbiBvbiB0b290aCAjNCAobWF4aWxsYXJ5IHJpZ2h0IHNlY29uZCBwcmVtb2xhcikuIFRvb3RoICM0IGlzIHJlc3RvcmFibGUuIFBlcmlhcGljYWwgYW5kIGJpdGV3aW5nIHJhZGlvZ3JhcGhzIHRha2VuLg=="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/joe-encounter-eval"
+            }
+          ]
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "docStatus": "final"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/joe-documentref-clinical-notes"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DocumentReference/joe-documentref-postop-clinical-note",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "joe-documentref-postop-clinical-note",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
+          "text": "Clinical note — root canal therapy, build-up and crown"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "date": "2026-07-22T13:30:00-05:00",
+        "author": [
+          {
+            "reference": "PractitionerRole/joe-practrole-max-garcia",
+            "display": "Dr. Max Garcia, DDS"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Clinical note, 2026-07-22",
+              "data": "Um9vdCBjYW5hbCB0aGVyYXB5IChEMzMyMCksIGNvcmUgYnVpbGQtdXAgKEQyOTUwKSBhbmQgY3Jvd24gKEQyNzQwKSBvbiB0b290aCAjNCBjb21wbGV0ZWQgMjAyNi0wNy0yMiB3aXRob3V0IGNvbXBsaWNhdGlvbiwgdW5kZXIgcHJpb3IgYXV0aG9yaXphdGlvbiBUWC1EUS1QQS0yMDI2LTA2MTIwNC4gUG9zdC1vcGVyYXRpdmUgcGVyaWFwaWNhbCByYWRpb2dyYXBoIHNob3dzIGFkZXF1YXRlIG9idHVyYXRpb24gYW5kIGNyb3duIHNlYXRpbmcu"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/joe-encounter-treatment"
+            }
+          ]
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "docStatus": "final"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/joe-documentref-postop-clinical-note"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/DocumentReference/joe-documentref-treatment-plan",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "joe-documentref-treatment-plan",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
+          "text": "Proposed treatment plan"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "date": "2026-07-08T10:15:00-05:00",
+        "author": [
+          {
+            "reference": "PractitionerRole/joe-practrole-mary-parker",
+            "display": "Dr. Mary Parker, DDS"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Proposed treatment plan, 2026-07-08",
+              "data": "VG9vdGggIzQgaXMgcmVzdG9yYWJsZS4gUHJvcG9zZWQgdHJlYXRtZW50OiByb290IGNhbmFsIHRoZXJhcHkgKEQzMzIwKSwgY29yZSBidWlsZC11cCAoRDI5NTApIGFuZCBjcm93biAoRDI3NDApLCB0byBiZSBwZXJmb3JtZWQgYnkgdGhlIHJlY2VpdmluZyByZXN0b3JhdGl2ZSBkZW50aXN0Lg=="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/joe-encounter-eval"
+            }
+          ]
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "docStatus": "final"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/joe-documentref-treatment-plan"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/joe-encounter-consult",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "joe-encounter-consult",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Restorative consultation before root canal therapy, core build-up and crown, tooth #4"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/joe-practrole-max-garcia",
+              "display": "Dr. Max Garcia, DDS"
+            }
+          },
+          {
+            "individual": {
+              "reference": "RelatedPerson/joe-relatedperson-linda-castle",
+              "display": "Linda Castle (mother and legal guardian)"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-22T09:30:00-05:00",
+          "end": "2026-07-22T10:00:00-05:00"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-caries-tooth4"
+          },
+          {
+            "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/joe-servicerequest-referral"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "reference": "Location/joe-loc-restorative-dental-tx"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/joe-org-restorative-dental-tx"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/joe-encounter-consult"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/joe-encounter-eval",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "joe-encounter-eval",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Limited oral evaluation — problem focused (D0140)"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/joe-practrole-mary-parker",
+              "display": "Dr. Mary Parker, DDS"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-08T09:30:00-05:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/joe-loc-pediatric-dental-tx"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/joe-org-pediatric-dental-tx"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/joe-encounter-eval"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/joe-encounter-medical",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "joe-encounter-medical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:bluebonnet-hollow-pediatrics:encounter",
+            "value": "ENC-20260512"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "410620009",
+                "display": "Well child visit"
+              }
+            ],
+            "text": "Well-child visit with asthma follow-up"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-05-12T09:00:00-05:00",
+          "end": "2026-05-12T10:00:00-05:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/joe-loc-medical",
+              "display": "Bluebonnet Hollow Pediatrics (office)"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/joe-org-medical",
+          "display": "Bluebonnet Hollow Pediatrics"
+        },
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/joe-condition-asthma",
+              "display": "Asthma"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/joe-encounter-medical"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Encounter/joe-encounter-treatment",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "joe-encounter-treatment",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "text": "Root canal therapy, core build-up and crown (D3320, D2950, D2740)"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/joe-practrole-max-garcia",
+              "display": "Dr. Max Garcia, DDS"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-22T10:00:00-05:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/joe-loc-restorative-dental-tx"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/joe-org-restorative-dental-tx"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/joe-encounter-treatment"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/joe-imm-hpv-1",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "joe-imm-hpv-1",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "165",
+              "display": "HPV9"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "occurrenceDateTime": "2021-04-06",
+        "primarySource": true,
+        "lotNumber": "Z-HP1-JO",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/joe-imm-hpv-1"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/joe-imm-hpv-2",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "joe-imm-hpv-2",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "165",
+              "display": "HPV9"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "occurrenceDateTime": "2021-10-12",
+        "primarySource": true,
+        "lotNumber": "Z-HP2-JO",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/joe-imm-hpv-2"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/joe-imm-influenza-2025",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "joe-imm-influenza-2025",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "140",
+              "display": "Influenza, split virus, trivalent, PF"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "occurrenceDateTime": "2025-10-14",
+        "primarySource": true,
+        "lotNumber": "Z-FL5-JO",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/joe-imm-influenza-2025"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/joe-imm-menacwy",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "joe-imm-menacwy",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "203",
+              "display": "meningococcal conjugate quadrivalent, MenACWY-TT (MCV4)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "occurrenceDateTime": "2021-04-06",
+        "primarySource": true,
+        "lotNumber": "Z-MN1-JO",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/joe-imm-menacwy"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Immunization/joe-imm-tdap",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "joe-imm-tdap",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization"
+          ]
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "115",
+              "display": "Tdap"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "occurrenceDateTime": "2021-04-06",
+        "primarySource": true,
+        "lotNumber": "Z-TD1-JO",
+        "performer": [
+          {
+            "function": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0443",
+                  "code": "AP",
+                  "display": "Administering Provider"
+                }
+              ]
+            },
+            "actor": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            }
+          }
+        ],
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/joe-imm-tdap"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Medication/joe-med-albuterol-mdi",
+      "resource": {
+        "resourceType": "Medication",
+        "id": "joe-med-albuterol-mdi",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "801092",
+              "display": "NDA020983 60 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol rescue inhaler (metered dose)"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Medication/joe-med-albuterol-mdi"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/MedicationDispense/joe-dispense-albuterol",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "joe-dispense-albuterol",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense"
+          ]
+        },
+        "status": "completed",
+        "medicationReference": {
+          "reference": "Medication/joe-med-albuterol-mdi",
+          "display": "Albuterol rescue inhaler"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "Organization/joe-org-cvs",
+              "display": "CVS Pharmacy"
+            }
+          }
+        ],
+        "authorizingPrescription": [
+          {
+            "reference": "MedicationRequest/joe-medrx-albuterol"
+          }
+        ],
+        "quantity": {
+          "value": 1,
+          "unit": "inhaler"
+        },
+        "daysSupply": {
+          "value": 30,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-05-12T14:20:00-05:00",
+        "substitution": {
+          "wasSubstituted": false
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationDispense/joe-dispense-albuterol"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/MedicationRequest/joe-medrx-albuterol",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "joe-medrx-albuterol",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "435",
+              "display": "albuterol"
+            }
+          ],
+          "text": "Albuterol rescue inhaler"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "authoredOn": "2026-05-12",
+        "requester": {
+          "reference": "Practitioner/joe-pract-medical",
+          "display": "Dr. Imogen Pell"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-asthma",
+            "display": "Asthma"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "Rescue inhaler, as needed for asthma symptoms. Strength not recorded.",
+            "asNeededBoolean": true
+          }
+        ],
+        "substitution": {
+          "allowedBoolean": true
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/joe-medrx-albuterol"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/MedicationRequest/joe-medrx-fluticasone",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "joe-medrx-fluticasone",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "41126",
+              "display": "fluticasone"
+            }
+          ],
+          "text": "Fluticasone inhaler (daily controller)"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "authoredOn": "2026-05-12",
+        "requester": {
+          "reference": "Practitioner/joe-pract-medical",
+          "display": "Dr. Imogen Pell"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-asthma",
+            "display": "Asthma"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "Inhaled, daily controller. Strength and dose not recorded."
+          }
+        ],
+        "substitution": {
+          "allowedBoolean": true
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/joe-medrx-fluticasone"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/MedicationRequest/joe-medrx-montelukast",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "joe-medrx-montelukast",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "88249",
+              "display": "montelukast"
+            }
+          ],
+          "text": "Montelukast (daily controller)"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "authoredOn": "2026-05-12",
+        "requester": {
+          "reference": "Practitioner/joe-pract-medical",
+          "display": "Dr. Imogen Pell"
+        },
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-asthma",
+            "display": "Asthma"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "By mouth, daily. Strength not recorded."
+          }
+        ],
+        "substitution": {
+          "allowedBoolean": true
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/joe-medrx-montelukast"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-lab-hct",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-lab-hct",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4544-3",
+              "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:45:00-05:00",
+        "issued": "2026-05-12T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/joe-org-medical",
+            "display": "Bluebonnet Hollow Pediatrics"
+          }
+        ],
+        "valueQuantity": {
+          "value": 40.1,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "specimen": {
+          "reference": "Specimen/joe-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-lab-hct"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-lab-hgb",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-lab-hgb",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:45:00-05:00",
+        "issued": "2026-05-12T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/joe-org-medical",
+            "display": "Bluebonnet Hollow Pediatrics"
+          }
+        ],
+        "valueQuantity": {
+          "value": 13.4,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "specimen": {
+          "reference": "Specimen/joe-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-lab-hgb"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-lab-plt",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-lab-plt",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "777-3",
+              "display": "Platelets [#/volume] in Blood by Automated count"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:45:00-05:00",
+        "issued": "2026-05-12T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/joe-org-medical",
+            "display": "Bluebonnet Hollow Pediatrics"
+          }
+        ],
+        "valueQuantity": {
+          "value": 285,
+          "unit": "10*3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "specimen": {
+          "reference": "Specimen/joe-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-lab-plt"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-lab-wbc",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-lab-wbc",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "6690-2",
+              "display": "Leukocytes [#/volume] in Blood by Automated count"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:45:00-05:00",
+        "issued": "2026-05-12T13:00:00-05:00",
+        "performer": [
+          {
+            "reference": "Organization/joe-org-medical",
+            "display": "Bluebonnet Hollow Pediatrics"
+          }
+        ],
+        "valueQuantity": {
+          "value": 6.8,
+          "unit": "10*3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "specimen": {
+          "reference": "Specimen/joe-specimen-blood"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-lab-wbc"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-observation-mob-decay",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-observation-mob-decay",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Mesial-occlusal-buccal (MOB) decay, tooth #4"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "effectiveDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/joe-practrole-mary-parker",
+            "display": "Dr. Mary Parker, DDS"
+          }
+        ],
+        "bodySite": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "4",
+              "display": "Permanent maxillary right second premolar tooth"
+            }
+          ],
+          "text": "Tooth #4"
+        },
+        "valueCodeableConcept": {
+          "text": "Decay extending to the pulp"
+        },
+        "note": [
+          {
+            "text": "Uncoded finding by the ODE convention: no established code exists, so code.text is used and no coding is invented."
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-observation-mob-decay"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-observation-periapical-radiolucency",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-observation-periapical-radiolucency",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Periapical radiolucency, tooth #4"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "effectiveDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/joe-practrole-mary-parker",
+            "display": "Dr. Mary Parker, DDS"
+          }
+        ],
+        "bodySite": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "4",
+              "display": "Permanent maxillary right second premolar tooth"
+            }
+          ],
+          "text": "Tooth #4"
+        },
+        "valueCodeableConcept": {
+          "text": "Periapical radiolucency present, associated with periapical infection"
+        },
+        "note": [
+          {
+            "text": "Uncoded finding by the ODE convention: no established code exists, so code.text is used and no coding is invented."
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-observation-periapical-radiolucency"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-smoking-status",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-smoking-status",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "social-history",
+                "display": "Social History"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72166-2",
+              "display": "Tobacco smoking status"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "266919005",
+              "display": "Never smoked tobacco"
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-smoking-status"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-bmi",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-bmi",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index (BMI) [Ratio]"
+            }
+          ],
+          "text": "Body mass index"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 21.1,
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-bmi"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-bmi-for-age",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-bmi-for-age",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pediatric-bmi-for-age"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59576-9",
+              "display": "Body mass index (BMI) [Percentile] Per age and sex"
+            }
+          ],
+          "text": "BMI-for-age percentile"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 62,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-bmi-for-age"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-bp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-bp",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 112,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 70,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-bp"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-heart-rate",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-heart-rate",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 74,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-heart-rate"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-height",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-height",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-height"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8302-2",
+              "display": "Body height"
+            }
+          ],
+          "text": "Body height"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 168.0,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-height"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-pulse-ox",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-pulse-ox",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pulse-oximetry"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation in Arterial blood"
+            }
+          ],
+          "text": "Oxygen saturation (room air)"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 98,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-pulse-ox"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-resp-rate",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-resp-rate",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-resprate"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 16,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-resp-rate"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-temp",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-temp",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-temperature"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 36.8,
+          "unit": "C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-temp"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Observation/joe-vital-weight",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "joe-vital-weight",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-weight"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-medical",
+          "display": "Well-child visit with asthma follow-up"
+        },
+        "effectiveDateTime": "2026-05-12T09:30:00-05:00",
+        "performer": [
+          {
+            "reference": "Practitioner/joe-pract-medical",
+            "display": "Dr. Imogen Pell"
+          }
+        ],
+        "valueQuantity": {
+          "value": 59.5,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/joe-vital-weight"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/joe-procedure-d0140",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "joe-procedure-d0140",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0140",
+              "display": "Limited oral evaluation - problem focused"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "performedDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/joe-practrole-mary-parker",
+              "display": "Dr. Mary Parker, DDS"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/joe-procedure-d0140"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/joe-procedure-d0220",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "joe-procedure-d0220",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0220",
+              "display": "Intraoral - periapical first radiographic image"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "performedDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/joe-practrole-mary-parker",
+              "display": "Dr. Mary Parker, DDS"
+            }
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/joe-procedure-d0220"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/joe-procedure-d0270",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "joe-procedure-d0270",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0270",
+              "display": "Bitewing - single radiographic image"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "performedDateTime": "2026-07-08T09:30:00-05:00",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/joe-practrole-mary-parker",
+              "display": "Dr. Mary Parker, DDS"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/joe-procedure-d0270"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/joe-procedure-d2740",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "joe-procedure-d2740",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/joe-servicerequest-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D2740",
+              "display": "Crown - porcelain/ceramic"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-treatment"
+        },
+        "performedDateTime": "2026-07-22",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/joe-practrole-max-garcia",
+              "display": "Dr. Max Garcia, DDS"
+            }
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-caries-tooth4"
+          },
+          {
+            "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "note": [
+          {
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/joe-procedure-d2740"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/joe-procedure-d2950",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "joe-procedure-d2950",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/joe-servicerequest-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D2950",
+              "display": "Core buildup, including any pins when required"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-treatment"
+        },
+        "performedDateTime": "2026-07-22",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/joe-practrole-max-garcia",
+              "display": "Dr. Max Garcia, DDS"
+            }
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-caries-tooth4"
+          },
+          {
+            "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "note": [
+          {
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/joe-procedure-d2950"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/joe-procedure-d3320",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "joe-procedure-d3320",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/joe-servicerequest-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D3320",
+              "display": "Endodontic therapy, premolar tooth (excluding final restoration)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-treatment"
+        },
+        "performedDateTime": "2026-07-22",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/joe-practrole-max-garcia",
+              "display": "Dr. Max Garcia, DDS"
+            }
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-caries-tooth4"
+          },
+          {
+            "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "note": [
+          {
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/joe-procedure-d3320"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Provenance/joe-provenance-medical-record",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "joe-provenance-medical-record",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "target": [
+          {
+            "reference": "AllergyIntolerance/joe-allergy-none"
+          },
+          {
+            "reference": "Medication/joe-med-albuterol-mdi"
+          },
+          {
+            "reference": "MedicationRequest/joe-medrx-fluticasone"
+          },
+          {
+            "reference": "MedicationRequest/joe-medrx-montelukast"
+          },
+          {
+            "reference": "MedicationRequest/joe-medrx-albuterol"
+          },
+          {
+            "reference": "MedicationDispense/joe-dispense-albuterol"
+          },
+          {
+            "reference": "Immunization/joe-imm-tdap"
+          },
+          {
+            "reference": "Immunization/joe-imm-menacwy"
+          },
+          {
+            "reference": "Immunization/joe-imm-hpv-1"
+          },
+          {
+            "reference": "Immunization/joe-imm-hpv-2"
+          },
+          {
+            "reference": "Immunization/joe-imm-influenza-2025"
+          },
+          {
+            "reference": "Observation/joe-smoking-status"
+          },
+          {
+            "reference": "Observation/joe-vital-height"
+          },
+          {
+            "reference": "Observation/joe-vital-weight"
+          },
+          {
+            "reference": "Observation/joe-vital-bmi"
+          },
+          {
+            "reference": "Observation/joe-vital-bmi-for-age"
+          },
+          {
+            "reference": "Observation/joe-vital-bp"
+          },
+          {
+            "reference": "Observation/joe-vital-heart-rate"
+          },
+          {
+            "reference": "Observation/joe-vital-resp-rate"
+          },
+          {
+            "reference": "Observation/joe-vital-temp"
+          },
+          {
+            "reference": "Observation/joe-vital-pulse-ox"
+          },
+          {
+            "reference": "Specimen/joe-specimen-blood"
+          },
+          {
+            "reference": "Observation/joe-lab-wbc"
+          },
+          {
+            "reference": "Observation/joe-lab-hgb"
+          },
+          {
+            "reference": "Observation/joe-lab-hct"
+          },
+          {
+            "reference": "Observation/joe-lab-plt"
+          },
+          {
+            "reference": "DiagnosticReport/joe-lab-cbc"
+          }
+        ],
+        "recorded": "2026-05-12T15:00:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Practitioner/joe-pract-medical",
+              "display": "Dr. Imogen Pell"
+            },
+            "onBehalfOf": {
+              "reference": "Organization/joe-org-medical",
+              "display": "Bluebonnet Hollow Pediatrics"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/joe-provenance-medical-record"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/RelatedPerson/joe-relatedperson-linda-castle",
+      "resource": {
+        "resourceType": "RelatedPerson",
+        "id": "joe-relatedperson-linda-castle",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson"
+          ]
+        },
+        "active": true,
+        "patient": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "relationship": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "MTH",
+                "display": "mother"
+              },
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "GUARD",
+                "display": "guardian"
+              }
+            ],
+            "text": "Mother / Legal Guardian"
+          }
+        ],
+        "name": [
+          {
+            "family": "Castle",
+            "given": [
+              "Linda"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(512) 555-0198",
+            "use": "mobile"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "RelatedPerson/joe-relatedperson-linda-castle"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/ServiceRequest/joe-servicerequest-referral",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "joe-servicerequest-referral",
+        "meta": {
+          "profile": [
+            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:referral-id",
+            "value": "REF-2026-UC07-001"
+          }
+        ],
+        "status": "completed",
+        "intent": "order",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "103696004",
+                "display": "Patient referral to specialist"
+              }
+            ],
+            "text": "Consultation / Referral"
+          }
+        ],
+        "priority": "routine",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D3320",
+              "display": "Endodontic therapy, premolar tooth (excluding final restoration)"
+            }
+          ],
+          "text": "Root canal therapy, build-up, and crown — tooth #4"
+        },
+        "orderDetail": [
+          {
+            "coding": [
+              {
+                "system": "http://www.ada.org/cdt",
+                "code": "D2950",
+                "display": "Core buildup, including any pins when required"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "http://www.ada.org/cdt",
+                "code": "D2740",
+                "display": "Crown - porcelain/ceramic"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/joe-encounter-eval"
+        },
+        "authoredOn": "2026-07-08T10:15:00-05:00",
+        "requester": {
+          "reference": "PractitionerRole/joe-practrole-mary-parker",
+          "display": "Dr. Mary Parker, DDS"
+        },
+        "performer": [
+          {
+            "reference": "PractitionerRole/joe-practrole-max-garcia",
+            "display": "Dr. Max Garcia, DDS"
+          }
+        ],
+        "reasonCode": [
+          {
+            "text": "Dental caries on pit and fissure surface penetrating into the pulp"
+          },
+          {
+            "text": "Periapical abscess without sinus"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/joe-condition-caries-tooth4"
+          },
+          {
+            "reference": "Condition/joe-condition-periapical-abscess-tooth4"
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4",
+                "display": "Permanent maxillary right second premolar tooth"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "insurance": [
+          {
+            "reference": "Coverage/joe-coverage-joe-castle-dentaquest"
+          }
+        ],
+        "supportingInfo": [
+          {
+            "reference": "DocumentReference/joe-documentref-clinical-notes",
+            "display": "Clinical notes"
+          },
+          {
+            "reference": "DocumentReference/joe-documentref-treatment-plan",
+            "display": "Proposed treatment plan"
+          },
+          {
+            "reference": "Observation/joe-observation-mob-decay"
+          },
+          {
+            "reference": "Observation/joe-observation-periapical-radiolucency"
+          },
+          {
+            "reference": "Condition/joe-condition-asthma",
+            "display": "Medical history: asthma"
+          }
+        ],
+        "note": [
+          {
+            "text": "Dental-to-dental referral (pediatric dentist to general dentist) for root canal therapy, build-up and crown on tooth #4 (UC07 narrative). Modeling choices to confirm: the first requested service (D3320) is in code, and D2950 and D2740 are carried in orderDetail; the identifier REF-2026-UC07-001 and the 10:15 authoredOn time (from the narrative's transmission time) are assumptions. Images are not embedded: the ImagingStudy resources are pointers and the pixels travel in the ARex manifest arex-manifest-radiographs (decisions F24, F25)."
+          },
+          {
+            "text": "Interaction-4 version (same id as the interaction-1 version): status completed at 2026-07-22 13:35, five minutes after the closed-loop summary arrived at the referring practice. Everything else is as in interaction 1."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/joe-servicerequest-referral"
+      }
+    },
+    {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Specimen/joe-specimen-blood",
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "joe-specimen-blood",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen"
+          ]
+        },
+        "status": "available",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "119297000",
+              "display": "Blood specimen"
+            }
+          ],
+          "text": "Blood specimen"
+        },
+        "subject": {
+          "reference": "Patient/joe-patient-joe-castle",
+          "display": "Joe Castle"
+        },
+        "collection": {
+          "collectedDateTime": "2026-05-12T09:45:00-05:00"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Specimen/joe-specimen-blood"
+      }
+    }
+  ]
+}

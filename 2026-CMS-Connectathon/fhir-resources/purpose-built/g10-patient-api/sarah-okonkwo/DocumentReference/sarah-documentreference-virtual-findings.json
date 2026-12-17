@@ -1,0 +1,66 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "sarah-documentreference-virtual-findings",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "status": "current",
+  "docStatus": "final",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34109-9",
+        "display": "Note"
+      }
+    ],
+    "text": "Virtual dental assessment note (teledentistry consultation)"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/sarah-patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "date": "2026-07-14T19:56:00-05:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/sarah-role-webb",
+      "display": "Dr. Marcus Webb, DDS"
+    }
+  ],
+  "custodian": {
+    "reference": "Organization/sarah-org-meridian-teledental",
+    "display": "Meridian Teledental"
+  },
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain",
+        "data": "VmlydHVhbCBkZW50YWwgYXNzZXNzbWVudCwgMjAyNi0wNy0xNCwgRHIuIE1hcmN1cyBXZWJiLCBERFMgKE1lcmlkaWFuIFRlbGVkZW50YWwpLiBGaW5kaW5nczogc2VlIE9ic2VydmF0aW9uL29ic2VydmF0aW9uLXN5bXB0b21zLiBQcm92aXNpb25hbCBkaWFnbm9zaXM6IGlycmV2ZXJzaWJsZSBwdWxwaXRpcyAoSUNELTEwLUNNIEswNC4wMSksIHRvb3RoICM5IChBREEgVW5pdmVyc2FsKS4=",
+        "title": "Virtual dental assessment — Sarah Okonkwo, 2026-07-14",
+        "creation": "2026-07-14"
+      }
+    }
+  ],
+  "context": {
+    "encounter": [
+      {
+        "reference": "Encounter/sarah-encounter-01-virtual",
+        "display": "Virtual dental consultation, 2026-07-14"
+      }
+    ]
+  },
+  "description": "Structured wrapper for Dr. Webb's virtual assessment findings (see Observation/observation-symptoms), transmitted with the dental-to-dental referral. This is a clinical-note wrapper, not an imaging document — the diagnostic radiograph does not exist until the in-office visit (Interaction 3). The patient-submitted intraoral photos are delivered separately by ARex reference (List/arex-manifest-intraoral-photos)."
+}
