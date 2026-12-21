@@ -2157,7 +2157,7 @@
             "value": "REF-2026-UC03-001"
           }
         ],
-        "status": "completed",
+        "status": "active",
         "intent": "order",
         "priority": "routine",
         "category": [

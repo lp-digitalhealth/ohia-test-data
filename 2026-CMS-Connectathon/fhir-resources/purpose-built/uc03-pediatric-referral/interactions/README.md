@@ -72,7 +72,7 @@ Dr. Watson transmits two simultaneous structured summaries through Connie — on
 - `clinicalimpression-summary-pediatrician.json`, `clinicalimpression-summary-endocrinologist.json` — ClinicalImpression x2 (dental encounter summaries; the endocrinologist's carries the new perio→glycemic Flag)
 - `flag-perio-glycemic-risk.json` — Flag (**new** periodontal→glycemic risk — points the **opposite direction** from I1's diabetes→periodontal Flag; the two must not be conflated)
 - `careplan-perio.json` — CarePlan (post-treatment periodontal care plan: recall, hygiene, diabetes-team coordination; surfaces to the guardian app)
-- `servicerequest-referral-completed.json` — ServiceRequest (**snapshot** of the I1 referral → `status: completed`; same `id`)
+- `servicerequest-referral-completed.json` — ServiceRequest (the **referrer's** update of the I1 referral → `status: completed`; same `id`). The treating practice does not send this: the interaction 4 Bundle carries the referral unchanged (`active`), and the pediatrician's system completes it after the summaries arrive. See the CMS folder's `CLAUDE.md`, section 7
 - `task-referral-tracking-completed.json` — Task (**snapshot** of the referral Task → `completed`, `businessStatus: outcome-final`; same `id`)
 - `task-summary-delivery-pediatrician.json`, `task-summary-delivery-endocrinologist.json` — Task x2 (CDex summary-delivery, one per recipient)
 - `provenance-summary-pediatrician.json`, `provenance-summary-endocrinologist.json` — Provenance x2 (authorship + Connie transmission)

@@ -66,7 +66,7 @@ Dr. Nair pushes a structured encounter summary back to Meridian via CDex — a *
 
 - `clinicalimpression-summary.json` — ClinicalImpression (Dr. Nair → Dr. Webb; `problem` K04.01/K04.7, `investigation` → D3310 and D2330 Procedures + periapical report, full summary text)
 - `careplan-posttreatment.json` — CarePlan (definitive crown by a dentist she establishes as her dental home, 6-month follow-up radiograph, ibuprofen PRN)
-- `servicerequest-referral-completed.json` — ServiceRequest **snapshot** (same `id`) → `status: completed`
+- `servicerequest-referral-completed.json` — ServiceRequest (same `id`) → `status: completed`. This is the **referrer's** update: the interaction 4 Bundle that Barton Springs sends carries the referral unchanged (`active`), and Meridian completes it after the summary arrives. See the CMS folder's `CLAUDE.md`, section 7
 - `task-referral-tracking-completed.json` — Task **snapshot** (same `id`) → `status: completed`, `businessStatus: outcome-final`, `output` → summary + care plan + confirmed Condition + Procedure
 - `task-summary-delivery.json` — Task (single CDex summary-delivery, Barton Springs → Meridian; `focus` → the ClinicalImpression)
 - `provenance-summary.json` — Provenance (author Dr. Nair/Barton Springs; transmitter Barton Springs, CDex push to Meridian)
