@@ -2,7 +2,9 @@
   "resourceType": "Observation",
   "id": "observation-periapical-findings",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
   },
   "status": "final",
   "category": [
@@ -43,23 +45,23 @@
     ],
     "text": "Tooth #9 (maxillary left central incisor)"
   },
-  "derivedFrom": [
-    {
-      "reference": "DiagnosticReport/diagnosticreport-periapical",
-      "display": "Periapical radiograph report, tooth #9"
-    }
-  ],
   "component": [
     {
-      "code": { "text": "Periapical rarefaction" },
+      "code": {
+        "text": "Periapical rarefaction"
+      },
       "valueString": "Radiolucency at the apex of tooth #9, consistent with periapical abscess."
     },
     {
-      "code": { "text": "Canal anatomy" },
+      "code": {
+        "text": "Canal anatomy"
+      },
       "valueString": "Root canal space identified."
     },
     {
-      "code": { "text": "Root integrity" },
+      "code": {
+        "text": "Root integrity"
+      },
       "valueString": "No root fracture identified."
     }
   ],

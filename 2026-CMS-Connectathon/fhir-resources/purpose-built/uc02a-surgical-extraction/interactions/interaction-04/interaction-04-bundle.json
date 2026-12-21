@@ -46,7 +46,7 @@
         ],
         "note": [
           {
-            "text": "Fictional organization \u2014 not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named."
+            "text": "Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named."
           }
         ]
       },
@@ -99,7 +99,7 @@
         ],
         "note": [
           {
-            "text": "Real organization \u2014 a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic, not the real practice's actual NPI."
+            "text": "Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic, not the real practice's actual NPI."
           }
         ]
       },
@@ -135,7 +135,7 @@
         "name": "DentaQuest",
         "note": [
           {
-            "text": "Real organization \u2014 one of the three statewide Texas Medicaid dental plan administrators (alongside MCNA Dental and UnitedHealthcare Dental), confirmed via research earlier in this project. Same treatment as UC01's real payer (Independence Blue Cross): a large, real payer organization, not a small independent practice. Endpoint and EDI identifiers below are synthetic test-data values, not DentaQuest's actual production identifiers."
+            "text": "Real organization — one of the three statewide Texas Medicaid dental plan administrators (alongside MCNA Dental and UnitedHealthcare Dental), confirmed via research earlier in this project. Same treatment as UC01's real payer (Independence Blue Cross): a large, real payer organization, not a small independent practice. Endpoint and EDI identifiers below are synthetic test-data values, not DentaQuest's actual production identifiers."
           }
         ]
       },
@@ -180,7 +180,7 @@
         "qualification": [
           {
             "code": {
-              "text": "DDS \u2014 Doctor of Dental Surgery"
+              "text": "DDS — Doctor of Dental Surgery"
             },
             "identifier": [
               {
@@ -232,7 +232,7 @@
         "qualification": [
           {
             "code": {
-              "text": "DDS, MD \u2014 Dual degree oral and maxillofacial surgeon"
+              "text": "DDS, MD — Dual degree oral and maxillofacial surgeon"
             },
             "identifier": [
               {
@@ -248,7 +248,7 @@
         ],
         "note": [
           {
-            "text": "Fictional individual \u2014 not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case."
+            "text": "Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case."
           }
         ]
       },
@@ -301,7 +301,7 @@
         "resourceType": "Location",
         "id": "loc-austin-oral-surgery",
         "status": "active",
-        "name": "Austin Oral Surgery \u2014 Central Austin",
+        "name": "Austin Oral Surgery — Central Austin",
         "type": [
           {
             "coding": [
@@ -443,7 +443,7 @@
             ]
           }
         ],
-        "name": "Texas Medicaid \u2014 Adult Dental",
+        "name": "Texas Medicaid — Adult Dental",
         "ownedBy": {
           "reference": "Organization/org-dentaquest",
           "display": "DentaQuest"
@@ -459,7 +459,7 @@
         ],
         "note": [
           {
-            "text": "Texas Medicaid's adult dental benefit is limited to services medically necessary to control bleeding, relieve pain, and eliminate acute infection \u2014 not routine dental care. Surgical extraction (D7210) requires prior authorization under this plan."
+            "text": "Texas Medicaid's adult dental benefit is limited to services medically necessary to control bleeding, relieve pain, and eliminate acute infection — not routine dental care. Surgical extraction (D7210) requires prior authorization under this plan."
           }
         ]
       },
@@ -474,7 +474,7 @@
         "resourceType": "Questionnaire",
         "id": "questionnaire-dentaquest-d7210-pa-dtr",
         "status": "active",
-        "title": "Texas Medicaid Prior Authorization \u2014 Surgical Extraction (D7210)",
+        "title": "Texas Medicaid Prior Authorization — Surgical Extraction (D7210)",
         "subjectType": [
           "Patient"
         ],
@@ -491,7 +491,7 @@
           },
           {
             "linkId": "3",
-            "text": "Clinical justification \u2014 why is extraction, not restoration, the appropriate treatment?",
+            "text": "Clinical justification — why is extraction, not restoration, the appropriate treatment?",
             "type": "text"
           },
           {
@@ -547,7 +547,7 @@
         "id": "plandef-dentaquest-d7210-pa-rule",
         "status": "active",
         "name": "DentaQuestD7210PriorAuthRule",
-        "title": "DentaQuest \u2014 D7210 Requires Prior Authorization",
+        "title": "DentaQuest — D7210 Requires Prior Authorization",
         "type": {
           "coding": [
             {
@@ -718,7 +718,7 @@
               ]
             },
             "value": "TX-MCD-ADULT-DENTAL",
-            "name": "Texas Medicaid \u2014 Adult Dental"
+            "name": "Texas Medicaid — Adult Dental"
           }
         ],
         "identifier": [
@@ -729,7 +729,7 @@
         ],
         "note": [
           {
-            "text": "Prior authorization required for D7210 (surgical extraction) \u2014 confirmed via CRD at order entry, 2026-07-08."
+            "text": "Prior authorization required for D7210 (surgical extraction) — confirmed via CRD at order entry, 2026-07-08."
           }
         ]
       },
@@ -831,7 +831,7 @@
         "location": [
           {
             "reference": "Location/loc-austin-oral-surgery",
-            "display": "Austin Oral Surgery \u2014 Central Austin"
+            "display": "Austin Oral Surgery — Central Austin"
           }
         ],
         "telecom": [
@@ -842,7 +842,7 @@
         ],
         "note": [
           {
-            "text": "Medicaid participation confirmed via Plan-Net query before Frank's referral was created \u2014 see UC02a-I1's narrative."
+            "text": "Medicaid participation confirmed via Plan-Net query before Frank's referral was created — see UC02a-I1's narrative."
           }
         ]
       },
@@ -894,7 +894,7 @@
         },
         "note": [
           {
-            "text": "Per the HL7 FHIR Subscriptions R4 Backport IG, same pattern established for UC01: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria, not via a separate extension. This single Subscription spans both I1 (PA approval notification) and I2 (referral sent, appointment confirmed notifications) \u2014 same referral Task tracked throughout."
+            "text": "Per the HL7 FHIR Subscriptions R4 Backport IG, same pattern established for UC01: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria, not via a separate extension. This single Subscription spans both I1 (PA approval notification) and I2 (referral sent, appointment confirmed notifications) — same referral Task tracked throughout."
           }
         ]
       },
@@ -1033,7 +1033,7 @@
               "display": "Other specified disorders of teeth and supporting structures"
             }
           ],
-          "text": "Non-restorable tooth \u2014 vertical root fracture"
+          "text": "Non-restorable tooth — vertical root fracture"
         },
         "bodySite": [
           {
@@ -1057,7 +1057,7 @@
         "recordedDate": "2026-07-08",
         "note": [
           {
-            "text": "Vertical root fracture following prior root canal treatment on tooth #30. Non-restorable \u2014 surgical extraction is the appropriate treatment, not further restorative work."
+            "text": "Vertical root fracture following prior root canal treatment on tooth #30. Non-restorable — surgical extraction is the appropriate treatment, not further restorative work."
           }
         ]
       },
@@ -1112,12 +1112,7 @@
             }
           ],
           "text": "Tooth #30"
-        },
-        "derivedFrom": [
-          {
-            "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph"
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1219,7 +1214,7 @@
         ],
         "note": [
           {
-            "text": "Real image data is DICOM, not carried in this FHIR resource \u2014 this ImagingStudy is a pointer/metadata layer only, per HL7's own spec (confirmed earlier in this project). Retrieval at Interaction 2 happens via CDex -> this ImagingStudy -> a real DICOMweb WADO-RS call against the referenced endpoint's PACS, using the series Study Instance UID above. This is the dental-to-dental support-a-pull direction (not UC01's separate-push, since neither side here is a medical EHR)."
+            "text": "Real image data is DICOM, not carried in this FHIR resource — this ImagingStudy is a pointer/metadata layer only, per HL7's own spec (confirmed earlier in this project). Retrieval at Interaction 2 happens via CDex -> this ImagingStudy -> a real DICOMweb WADO-RS call against the referenced endpoint's PACS, using the series Study Instance UID above. This is the dental-to-dental support-a-pull direction (not UC01's separate-push, since neither side here is a medical EHR)."
           }
         ]
       },
@@ -1268,6 +1263,11 @@
           {
             "reference": "ImagingStudy/imagingstudy-periapical"
           }
+        ],
+        "result": [
+          {
+            "reference": "Observation/observation-periapical-radiolucency"
+          }
         ]
       },
       "request": {
@@ -1287,7 +1287,7 @@
         },
         "status": "final",
         "code": {
-          "text": "Periodontal charting \u2014 NO VERIFIED LOINC CODE. Searched twice during this project's build (both a general LOINC/periodontal search and a targeted 'LOINC periodontal chart panel' search) and found no precomposed LOINC code for periodontal charting specifically. CDT confirms separately that periodontal charting itself is not a billable procedure (it lives inside exam codes like D0180), which is consistent with it also lacking its own LOINC code. This may be this project's fourth named terminology gap, alongside the DDC dose (UC01), the pediatric periodontal risk assessment (UC03), and now this. Left as text-only pending a proper LOINC terminology browser lookup."
+          "text": "Periodontal charting — NO VERIFIED LOINC CODE. Searched twice during this project's build (both a general LOINC/periodontal search and a targeted 'LOINC periodontal chart panel' search) and found no precomposed LOINC code for periodontal charting specifically. CDT confirms separately that periodontal charting itself is not a billable procedure (it lives inside exam codes like D0180), which is consistent with it also lacking its own LOINC code. This may be this project's fourth named terminology gap, alongside the DDC dose (UC01), the pediatric periodontal risk assessment (UC03), and now this. Left as text-only pending a proper LOINC terminology browser lookup."
         },
         "subject": {
           "reference": "Patient/patient-frank-castle",
@@ -1366,7 +1366,7 @@
         },
         "note": [
           {
-            "text": "Retrieved by Austin Oral Surgery at Interaction 2 via CDex support-a-pull, same as the ImagingStudy/periapical radiograph \u2014 not pushed with the referral itself, only referenced."
+            "text": "Retrieved by Austin Oral Surgery at Interaction 2 via CDex support-a-pull, same as the ImagingStudy/periapical radiograph — not pushed with the referral itself, only referenced."
           }
         ]
       },
@@ -1415,7 +1415,7 @@
           },
           {
             "linkId": "3",
-            "text": "Clinical justification \u2014 why is extraction, not restoration, the appropriate treatment?",
+            "text": "Clinical justification — why is extraction, not restoration, the appropriate treatment?",
             "answer": [
               {
                 "valueString": "Vertical root fracture below the gumline following prior root canal treatment. Tooth is non-restorable; periapical abscess present."
@@ -1526,7 +1526,7 @@
             "sequence": 2,
             "diagnosisReference": {
               "reference": "Condition/condition-k08-89-nonrestorable",
-              "display": "Non-restorable tooth \u2014 vertical root fracture"
+              "display": "Non-restorable tooth — vertical root fracture"
             }
           }
         ],
@@ -1586,7 +1586,7 @@
         ],
         "note": [
           {
-            "text": "This is a dental-to-dental PA request (Da Vinci PAS in a dental-only benefit context, the first OHIA Connectathon test of this pattern) \u2014 bills a dental benefit plan (DentaQuest), not a medical payer. CDT is what's required here; no CPT crosswalk reasoning applies, consistent with the dental-payer direction of the claims-sharing profile designed elsewhere in this project."
+            "text": "This is a dental-to-dental PA request (Da Vinci PAS in a dental-only benefit context, the first OHIA Connectathon test of this pattern) — bills a dental benefit plan (DentaQuest), not a medical payer. CDT is what's required here; no CPT crosswalk reasoning applies, consistent with the dental-payer direction of the claims-sharing profile designed elsewhere in this project."
           }
         ]
       },
@@ -1648,246 +1648,13 @@
         },
         "note": [
           {
-            "text": "PA approval confirms medical necessity and coverage eligibility at time of review \u2014 it is NOT a guarantee of payment. Final reimbursement still depends on Frank's Medicaid eligibility on the actual date of service and a clean, complete claim submission at billing. This is standard Texas Medicaid PA language, named as a test consideration in this use case, not a defect."
+            "text": "PA approval confirms medical necessity and coverage eligibility at time of review — it is NOT a guarantee of payment. Final reimbursement still depends on Frank's Medicaid eligibility on the actual date of service and a clean, complete claim submission at billing. This is standard Texas Medicaid PA language, named as a test consideration in this use case, not a defect."
           }
         ]
       },
       "request": {
         "method": "PUT",
         "url": "ClaimResponse/claimresponse-d7210-priorauth"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:Task-task-referral-pa-tracking",
-      "resource": {
-        "resourceType": "Task",
-        "id": "task-referral-pa-tracking",
-        "meta": {
-          "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC02A-001"
-          }
-        ],
-        "status": "in-progress",
-        "businessStatus": {
-          "coding": [
-            {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-              "code": "pa-approved",
-              "display": "Prior Authorization Approved"
-            }
-          ]
-        },
-        "intent": "order",
-        "priority": "routine",
-        "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill"
-            }
-          ]
-        },
-        "focus": {
-          "reference": "QuestionnaireResponse/questionnaireresponse-pa-dtr",
-          "display": "DTR-completed PA documentation for D7210"
-        },
-        "for": {
-          "reference": "Patient/patient-frank-castle",
-          "display": "Frank Castle"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-01-limited-oral-eval"
-        },
-        "authoredOn": "2026-07-08T10:35:00-05:00",
-        "lastModified": "2026-07-14T14:00:00-05:00",
-        "requester": {
-          "reference": "Organization/org-south-congress-dental",
-          "display": "South Congress Dental Care"
-        },
-        "input": [
-          {
-            "type": {
-              "text": "PA documentation requirement \u2014 diagnosis"
-            },
-            "valueReference": {
-              "reference": "Condition/condition-k04-7-periapical-abscess"
-            }
-          },
-          {
-            "type": {
-              "text": "PA documentation requirement \u2014 diagnosis"
-            },
-            "valueReference": {
-              "reference": "Condition/condition-k08-89-nonrestorable"
-            }
-          }
-        ],
-        "output": [
-          {
-            "type": {
-              "text": "PA request submitted"
-            },
-            "valueReference": {
-              "reference": "Claim/claim-d7210-priorauth"
-            }
-          },
-          {
-            "type": {
-              "text": "PA decision"
-            },
-            "valueReference": {
-              "reference": "ClaimResponse/claimresponse-d7210-priorauth"
-            }
-          }
-        ],
-        "note": [
-          {
-            "text": "This is the ONLY Task for this referral episode \u2014 same single-Task design established for UC01, per base COW's own guidance (one Coordination Task per Request; Task.output absorbs fulfillment artifacts). At this I1 stage, this Task tracks the DTR/PA documentation requirement only \u2014 no referral exists yet (the ServiceRequest referral isn't created until I2, after PA approval, per the use case appendix's own 'Ordered Date: 2026-07-14' for that resource). status is in-progress, not completed: PA approval is a milestone within this Task's overall lifecycle, not the Task's own completion \u2014 the Task doesn't actually finish until the referral itself closes (Interaction 4, not yet built). This same Task (same id) will be updated, not replaced, at I2 to also carry the referral tracking, and its owner will be set for the first time at that point."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Task/task-referral-pa-tracking"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-referral",
-      "resource": {
-        "resourceType": "ServiceRequest",
-        "id": "servicerequest-referral",
-        "meta": {
-          "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC02A-001"
-          }
-        ],
-        "status": "active",
-        "intent": "order",
-        "category": [
-          {
-            "coding": [
-              {
-                "system": "http://snomed.info/sct",
-                "code": "103696004",
-                "display": "Patient referral to specialist"
-              }
-            ],
-            "text": "Consultation / Referral"
-          }
-        ],
-        "priority": "routine",
-        "code": {
-          "coding": [
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D7210",
-              "display": "Extraction, erupted tooth requiring removal of bone and/or sectioning of tooth"
-            }
-          ],
-          "text": "Surgical extraction \u2014 tooth #30; non-restorable following root canal failure"
-        },
-        "subject": {
-          "reference": "Patient/patient-frank-castle",
-          "display": "Frank Castle"
-        },
-        "requester": {
-          "reference": "PractitionerRole/role-parker",
-          "display": "Dr. Mary Parker, DDS"
-        },
-        "performer": [
-          {
-            "reference": "PractitionerRole/role-maxil",
-            "display": "Dr. Alex Maxil, DDS, MD"
-          }
-        ],
-        "reasonCode": [
-          {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K04.7",
-                "display": "Periapical abscess without sinus"
-              }
-            ]
-          },
-          {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K08.89",
-                "display": "Other specified disorders of teeth and supporting structures"
-              }
-            ]
-          }
-        ],
-        "reasonReference": [
-          {
-            "reference": "Condition/condition-k04-7-periapical-abscess"
-          },
-          {
-            "reference": "Condition/condition-k08-89-nonrestorable"
-          }
-        ],
-        "bodySite": [
-          {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
-                "code": "30",
-                "display": "Permanent mandibular right first molar tooth"
-              }
-            ],
-            "text": "Tooth #30"
-          }
-        ],
-        "supportingInfo": [
-          {
-            "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph"
-          },
-          {
-            "reference": "ImagingStudy/imagingstudy-periapical"
-          },
-          {
-            "reference": "DiagnosticReport/diagnosticreport-periodontal-charting"
-          },
-          {
-            "reference": "DocumentReference/documentreference-intraoral-images"
-          },
-          {
-            "reference": "Claim/claim-d7210-priorauth"
-          },
-          {
-            "reference": "ClaimResponse/claimresponse-d7210-priorauth"
-          }
-        ],
-        "insurance": [
-          {
-            "reference": "Coverage/coverage-frank-castle"
-          }
-        ],
-        "authoredOn": "2026-07-14T14:30:00-05:00",
-        "occurrenceDateTime": "2026-07-21",
-        "note": [
-          {
-            "text": "PA number TX-MCD-PA-2026-047291 carried forward from the approved Claim/ClaimResponse \u2014 see supportingInfo. Referral package includes the periapical radiograph, diagnosis, and treatment recommendation. Per the dental-to-dental direction, imaging is NOT pushed with this referral -- Austin Oral Surgery's system retrieves it separately via CDex support-a-pull, using the ImagingStudy reference in supportingInfo (which itself points to a DICOM WADO-RS endpoint). Oral surgeon to confirm diagnosis, review medical history and medications (Interaction 3, not yet built), and proceed with surgical extraction."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "ServiceRequest/servicerequest-referral"
       }
     },
     {
@@ -1948,7 +1715,7 @@
           {
             "actor": {
               "reference": "Location/loc-austin-oral-surgery",
-              "display": "Austin Oral Surgery \u2014 Central Austin"
+              "display": "Austin Oral Surgery — Central Austin"
             },
             "status": "accepted"
           }
@@ -1980,131 +1747,6 @@
       "request": {
         "method": "PUT",
         "url": "AppointmentResponse/appointmentresponse-confirmed"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:Task-task-referral-pa-tracking",
-      "resource": {
-        "resourceType": "Task",
-        "id": "task-referral-pa-tracking",
-        "meta": {
-          "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC02A-001"
-          }
-        ],
-        "status": "in-progress",
-        "businessStatus": {
-          "coding": [
-            {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-              "code": "appointment-confirmed",
-              "display": "Appointment Confirmed"
-            }
-          ]
-        },
-        "intent": "order",
-        "priority": "routine",
-        "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill"
-            }
-          ]
-        },
-        "focus": {
-          "reference": "ServiceRequest/servicerequest-referral",
-          "display": "Referral: Surgical extraction, tooth #30"
-        },
-        "for": {
-          "reference": "Patient/patient-frank-castle",
-          "display": "Frank Castle"
-        },
-        "authoredOn": "2026-07-08T10:35:00-05:00",
-        "lastModified": "2026-07-14T15:05:00-05:00",
-        "requester": {
-          "reference": "Organization/org-south-congress-dental",
-          "display": "South Congress Dental Care"
-        },
-        "owner": {
-          "reference": "PractitionerRole/role-maxil",
-          "display": "Dr. Alex Maxil, DDS, MD \u2014 Austin Oral Surgery"
-        },
-        "input": [
-          {
-            "type": {
-              "text": "PA documentation requirement \u2014 diagnosis"
-            },
-            "valueReference": {
-              "reference": "Condition/condition-k04-7-periapical-abscess"
-            }
-          },
-          {
-            "type": {
-              "text": "PA documentation requirement \u2014 diagnosis"
-            },
-            "valueReference": {
-              "reference": "Condition/condition-k08-89-nonrestorable"
-            }
-          }
-        ],
-        "output": [
-          {
-            "type": {
-              "text": "PA request submitted"
-            },
-            "valueReference": {
-              "reference": "Claim/claim-d7210-priorauth"
-            }
-          },
-          {
-            "type": {
-              "text": "PA decision"
-            },
-            "valueReference": {
-              "reference": "ClaimResponse/claimresponse-d7210-priorauth"
-            }
-          },
-          {
-            "type": {
-              "text": "Referral sent"
-            },
-            "valueReference": {
-              "reference": "ServiceRequest/servicerequest-referral"
-            }
-          },
-          {
-            "type": {
-              "text": "Appointment scheduled"
-            },
-            "valueReference": {
-              "reference": "Appointment/appointment-consultation"
-            }
-          },
-          {
-            "type": {
-              "text": "Appointment confirmed"
-            },
-            "valueReference": {
-              "reference": "AppointmentResponse/appointmentresponse-confirmed"
-            }
-          }
-        ],
-        "note": [
-          {
-            "text": "Task snapshot as of I2 (2026-07-14, 15:05) \u2014 referral sent and appointment confirmed. owner is now set for the first time (Dr. Maxil's PractitionerRole), reflecting Austin Oral Surgery's acceptance of the referral (implicit here \u2014 the appointment creation itself is the acceptance signal in this compressed dental-to-dental flow; there's no separately-modeled accept transaction, matching how tightly-timed I2 actually is per the source timeline). status remains in-progress, not completed -- the Task doesn't close until the referral itself closes at Interaction 4, not yet built. See Interaction 1's version of this Task (same id) for the intake/PA-tracking-only snapshot."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Task/task-referral-pa-tracking"
       }
     },
     {
@@ -2144,7 +1786,7 @@
           {
             "location": {
               "reference": "Location/loc-austin-oral-surgery",
-              "display": "Austin Oral Surgery \u2014 Central Austin"
+              "display": "Austin Oral Surgery — Central Austin"
             }
           }
         ],
@@ -2189,7 +1831,7 @@
         },
         "note": [
           {
-            "text": "Reviewed by Dr. Maxil for surgical risk assessment prior to extraction, per this use case's own appendix (medication review occurs at the surgical consultation, not the initial exam). The source use case doc does not specify particular medications for Frank \u2014 represented here as patient-reported, no current medications, consistent with what's actually documented rather than inventing specific drug names not in the source."
+            "text": "Reviewed by Dr. Maxil for surgical risk assessment prior to extraction, per this use case's own appendix (medication review occurs at the surgical consultation, not the initial exam). The source use case doc does not specify particular medications for Frank — represented here as patient-reported, no current medications, consistent with what's actually documented rather than inventing specific drug names not in the source."
           }
         ]
       },
@@ -2277,7 +1919,7 @@
         "id": "clinicalimpression-postop-summary",
         "status": "completed",
         "code": {
-          "text": "Post-operative summary \u2014 surgical extraction, tooth #30"
+          "text": "Post-operative summary — surgical extraction, tooth #30"
         },
         "subject": {
           "reference": "Patient/patient-frank-castle",
@@ -2289,7 +1931,7 @@
         "date": "2026-07-21T11:30:00-05:00",
         "assessor": {
           "reference": "PractitionerRole/role-maxil",
-          "display": "Dr. Alex Maxil, DDS, MD \u2014 Austin Oral Surgery"
+          "display": "Dr. Alex Maxil, DDS, MD — Austin Oral Surgery"
         },
         "problem": [
           {
@@ -2299,30 +1941,23 @@
             "reference": "Condition/condition-k08-89-nonrestorable"
           }
         ],
-        "investigation": [
+        "supportingInfo": [
           {
-            "code": {
-              "text": "Surgical extraction, tooth #30"
-            },
-            "item": [
-              {
-                "reference": "Procedure/procedure-extraction-tooth30",
-                "display": "D7210, tooth #30"
-              }
-            ]
+            "reference": "Procedure/procedure-extraction-tooth30",
+            "display": "D7210, tooth #30"
           }
         ],
         "finding": [
           {
             "itemReference": {
               "reference": "Condition/condition-k04-7-periapical-abscess",
-              "display": "Periapical abscess \u2014 confirmed"
+              "display": "Periapical abscess — confirmed"
             }
           },
           {
             "itemReference": {
               "reference": "Condition/condition-k08-89-nonrestorable",
-              "display": "Non-restorable tooth \u2014 vertical root fracture confirmed intraoperatively"
+              "display": "Non-restorable tooth — vertical root fracture confirmed intraoperatively"
             }
           }
         ],
@@ -2345,7 +1980,7 @@
         "id": "careplan-postop",
         "status": "active",
         "intent": "plan",
-        "title": "Post-operative care plan \u2014 surgical extraction, tooth #30",
+        "title": "Post-operative care plan — surgical extraction, tooth #30",
         "subject": {
           "reference": "Patient/patient-frank-castle",
           "display": "Frank Castle"
@@ -2438,7 +2073,7 @@
               "display": "Extraction, erupted tooth requiring removal of bone and/or sectioning of tooth"
             }
           ],
-          "text": "Surgical extraction \u2014 tooth #30; non-restorable following root canal failure"
+          "text": "Surgical extraction — tooth #30; non-restorable following root canal failure"
         },
         "subject": {
           "reference": "Patient/patient-frank-castle",
@@ -2523,7 +2158,7 @@
         "occurrenceDateTime": "2026-07-21",
         "note": [
           {
-            "text": "PA number TX-MCD-PA-2026-047291 carried forward from the approved Claim/ClaimResponse \u2014 see supportingInfo. Referral package includes the periapical radiograph, diagnosis, and treatment recommendation. Per the dental-to-dental direction, imaging is NOT pushed with this referral -- Austin Oral Surgery's system retrieves it separately via CDex support-a-pull, using the ImagingStudy reference in supportingInfo (which itself points to a DICOM WADO-RS endpoint). Oral surgeon to confirm diagnosis, review medical history and medications (Interaction 3, not yet built), and proceed with surgical extraction."
+            "text": "PA number TX-MCD-PA-2026-047291 carried forward from the approved Claim/ClaimResponse — see supportingInfo. Referral package includes the periapical radiograph, diagnosis, and treatment recommendation. Per the dental-to-dental direction, imaging is NOT pushed with this referral -- Austin Oral Surgery's system retrieves it separately via CDex support-a-pull, using the ImagingStudy reference in supportingInfo (which itself points to a DICOM WADO-RS endpoint). Oral surgeon to confirm diagnosis, review medical history and medications (Interaction 3, not yet built), and proceed with surgical extraction."
           },
           {
             "text": "STATUS SNAPSHOT NOTE: this file represents the Interaction 4 (2026-07-21) version of this ServiceRequest, status updated to completed once the post-operative summary closes the referral. See the Interaction 2 version of this same resource (same id) for the original active status when the referral was first sent."
@@ -2590,12 +2225,12 @@
         },
         "owner": {
           "reference": "PractitionerRole/role-maxil",
-          "display": "Dr. Alex Maxil, DDS, MD \u2014 Austin Oral Surgery"
+          "display": "Dr. Alex Maxil, DDS, MD — Austin Oral Surgery"
         },
         "input": [
           {
             "type": {
-              "text": "PA documentation requirement \u2014 diagnosis"
+              "text": "PA documentation requirement — diagnosis"
             },
             "valueReference": {
               "reference": "Condition/condition-k04-7-periapical-abscess"
@@ -2603,7 +2238,7 @@
           },
           {
             "type": {
-              "text": "PA documentation requirement \u2014 diagnosis"
+              "text": "PA documentation requirement — diagnosis"
             },
             "valueReference": {
               "reference": "Condition/condition-k08-89-nonrestorable"
@@ -2661,7 +2296,7 @@
           },
           {
             "type": {
-              "text": "Referral outcome \u2014 post-operative summary"
+              "text": "Referral outcome — post-operative summary"
             },
             "valueReference": {
               "reference": "ClinicalImpression/clinicalimpression-postop-summary"
@@ -2669,7 +2304,7 @@
           },
           {
             "type": {
-              "text": "Referral outcome \u2014 care plan"
+              "text": "Referral outcome — care plan"
             },
             "valueReference": {
               "reference": "CarePlan/careplan-postop"
@@ -2678,7 +2313,7 @@
         ],
         "note": [
           {
-            "text": "Task snapshot as of Interaction 4 (2026-07-21, 11:31) \u2014 the referral outcome closes here, same single-Task design carried through this entire episode from Interaction 1's PA-documentation tracking. status: completed, businessStatus: outcome-final. Task.output now includes every fulfillment artifact produced across all four interactions, per base COW's own guidance that Task.output absorbs the full fulfillment history, not just the most recent step. See Interaction 1's and Interaction 2's versions of this same Task (same id) for the intake and referral-sent snapshots."
+            "text": "Task snapshot as of Interaction 4 (2026-07-21, 11:31) — the referral outcome closes here, same single-Task design carried through this entire episode from Interaction 1's PA-documentation tracking. status: completed, businessStatus: outcome-final. Task.output now includes every fulfillment artifact produced across all four interactions, per base COW's own guidance that Task.output absorbs the full fulfillment history, not just the most recent step. See Interaction 1's and Interaction 2's versions of this same Task (same id) for the intake and referral-sent snapshots."
           }
         ]
       },

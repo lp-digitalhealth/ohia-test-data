@@ -548,7 +548,9 @@
           {
             "use": "official",
             "family": "Whitfield",
-            "given": ["Marcus"],
+            "given": [
+              "Marcus"
+            ],
             "suffix": [
               "MD"
             ]
@@ -557,8 +559,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2847",
+            "value": "(215) 728-6900 x2847",
             "use": "work"
           },
           {
@@ -636,7 +637,9 @@
           {
             "use": "official",
             "family": "Osei",
-            "given": ["Renata"],
+            "given": [
+              "Renata"
+            ],
             "suffix": [
               "MD",
               "FACS"
@@ -646,8 +649,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2951",
+            "value": "(215) 728-6900 x2951",
             "use": "work"
           },
           {
@@ -725,7 +727,9 @@
           {
             "use": "official",
             "family": "Bellweather",
-            "given": ["Andrew"],
+            "given": [
+              "Andrew"
+            ],
             "suffix": [
               "DMD",
               "MMSc"
@@ -822,8 +826,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2865",
+            "value": "(215) 728-6900 x2865",
             "use": "work"
           },
           {
@@ -1129,7 +1132,7 @@
         ],
         "version": "1.0.0",
         "name": "IBXImrtPriorAuthDTR",
-        "title": "IBX IMRT Prior Authorization \u2014 Documentation Requirements",
+        "title": "IBX IMRT Prior Authorization — Documentation Requirements",
         "status": "active",
         "experimental": false,
         "publisher": "Independence Blue Cross, Inc",
@@ -1306,8 +1309,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2847",
+            "value": "(215) 728-6900 x2847",
             "use": "work"
           }
         ]
@@ -1368,8 +1370,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2951",
+            "value": "(215) 728-6900 x2951",
             "use": "work"
           }
         ]
@@ -1411,7 +1412,7 @@
         ],
         "specialty": [
           {
-            "text": "Oral medicine \u2014 Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
+            "text": "Oral medicine — Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
           }
         ],
         "location": [
@@ -1477,8 +1478,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2865",
+            "value": "(215) 728-6900 x2865",
             "use": "work"
           }
         ]
@@ -1772,7 +1772,7 @@
             },
             {
               "role": {
-                "text": "Payer \u2014 prior authorization and claims support"
+                "text": "Payer — prior authorization and claims support"
               },
               "reference": {
                 "reference": "Organization/org-ibx",
@@ -2009,7 +2009,7 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "recordedDate": "2026-07-06",
         "recorder": {
@@ -2260,7 +2260,7 @@
         ],
         "note": [
           {
-            "text": "Patient-reported (reportedBoolean: true) \u2014 prescribed by referring oncology team as part of pain management for tongue cancer, entered into FCCC EHR based on patient report at intake."
+            "text": "Patient-reported (reportedBoolean: true) — prescribed by referring oncology team as part of pain management for tongue cancer, entered into FCCC EHR based on patient report at intake."
           }
         ]
       },
@@ -2364,13 +2364,13 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "occurrenceDateTime": "2026-08-10",
         "authoredOn": "2026-07-06",
         "requester": {
           "reference": "PractitionerRole/role-whitfield",
-          "display": "Dr. Marcus Whitfield \u2014 Radiation Oncology, Fox Chase Cancer Center"
+          "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
         },
         "reasonReference": [
           {
@@ -2467,18 +2467,18 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "occurrenceDateTime": "2026-07-23",
         "authoredOn": "2026-07-06",
         "requester": {
           "reference": "PractitionerRole/role-whitfield",
-          "display": "Dr. Marcus Whitfield \u2014 Radiation Oncology, Fox Chase Cancer Center"
+          "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
         },
         "performer": [
           {
             "reference": "PractitionerRole/role-bellweather",
-            "display": "Dr. Andrew Bellweather \u2014 Oral Medicine, Penn Dental Medicine"
+            "display": "Dr. Andrew Bellweather — Oral Medicine, Penn Dental Medicine"
           }
         ],
         "supportingInfo": [
@@ -2504,99 +2504,6 @@
       "request": {
         "method": "PUT",
         "url": "ServiceRequest/servicerequest-dental-referral"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:Task-task-360x-dental-referral",
-      "resource": {
-        "resourceType": "Task",
-        "id": "task-360x-dental-referral",
-        "meta": {
-          "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC01-001"
-          }
-        ],
-        "status": "requested",
-        "businessStatus": {
-          "coding": [
-            {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-              "code": "received",
-              "display": "Received"
-            }
-          ]
-        },
-        "intent": "order",
-        "priority": "urgent",
-        "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill"
-            }
-          ]
-        },
-        "focus": {
-          "reference": "ServiceRequest/servicerequest-dental-referral",
-          "display": "Referral: Pre-radiation dental clearance evaluation"
-        },
-        "for": {
-          "reference": "Patient/patient-john-smith",
-          "display": "John Smith"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
-        },
-        "authoredOn": "2026-07-06T10:30:00-04:00",
-        "requester": {
-          "reference": "Organization/org-fccc",
-          "display": "Fox Chase Cancer Center"
-        },
-        "input": [
-          {
-            "type": {
-              "text": "Referral supporting resource \u2014 diagnosis"
-            },
-            "valueReference": {
-              "reference": "Condition/condition-john-smith-tongue-cancer",
-              "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
-            }
-          },
-          {
-            "type": {
-              "text": "Referral supporting resource \u2014 medication list"
-            },
-            "valueReference": {
-              "reference": "List/list-john-smith-medications",
-              "display": "John Smith's medication list"
-            }
-          },
-          {
-            "type": {
-              "text": "Referral supporting resource \u2014 allergy"
-            },
-            "valueReference": {
-              "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
-              "display": "Penicillin allergy"
-            }
-          }
-        ],
-        "note": [
-          {
-            "text": "Per the ODE/360X adapter pattern (lp-digitalhealth/ode-360x-adapter): this Task is the single source of truth for referral state, produced by the 360X bridge from an incoming IHE PCC-55 transaction. Status transitions follow requested -> accepted -> in-progress -> completed, each mirrored outbound by the bridge as a 360X transaction (PCC-56/57/58/59). Expected: accepted upon Penn Dental's scheduling confirmation (2026-07-07), in-progress at the dental exam (2026-07-23), completed when structured dental clearance is transmitted back to FCCC (2026-07-31). This SAME Task also absorbs the payer's dental-clearance documentation requirement (opened conceptually at DTR launch, Interaction 1) -- it is NOT tracked via a second Task resource. Per base COW's own guidance (fhir-cow-ig), one Coordination Task per Request is the preferred pattern, with Task.output absorbing all fulfillment artifacts (the eventual ClinicalImpression clearance included) and businessStatus progressing to reflect documentation status alongside referral status. 'Multiple Coordination Tasks per Request' is explicitly out of scope for the 360X-adopted COW subset this project follows. NOTE: Task.owner is intentionally NOT set at this stage -- per the crosswalk's segment table, Task.owner represents the accepting provider's identity, populated at PCC-56 accept, not at PCC-55 intake. The PCC-56 acceptance step (2026-07-07, Penn Dental's scheduling confirmation) is not yet modeled as its own artifact in this project; when it is, Task.owner should be set to the accepting PractitionerRole/Organization at that point, not here."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Task/task-360x-dental-referral"
       }
     },
     {
@@ -2642,7 +2549,7 @@
             },
             "who": {
               "reference": "PractitionerRole/role-whitfield",
-              "display": "Dr. Marcus Whitfield \u2014 Radiation Oncology, Fox Chase Cancer Center"
+              "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
             }
           },
           {
@@ -2700,7 +2607,7 @@
                 "display": "Patient encounter procedure"
               }
             ],
-            "text": "Comprehensive dental evaluation and radiographic examination \u2014 pre-radiation clearance"
+            "text": "Comprehensive dental evaluation and radiographic examination — pre-radiation clearance"
           }
         ],
         "subject": {
@@ -2878,7 +2785,7 @@
             "display": "Dr. Andrew Bellweather"
           }
         ],
-        "conclusion": "Full-arch survey identifies three teeth requiring attention prior to head & neck IMRT: tooth #4 (periapical pathology, standard extraction indicated), tooth #17 (impacted, extraction indicated), tooth #30 (structurally sound but located within the planned high-dose radiation field \u2014 dose data requested from FCCC Medical Physics to determine extraction vs. preservation)."
+        "conclusion": "Full-arch survey identifies three teeth requiring attention prior to head & neck IMRT: tooth #4 (periapical pathology, standard extraction indicated), tooth #17 (impacted, extraction indicated), tooth #30 (structurally sound but located within the planned high-dose radiation field — dose data requested from FCCC Medical Physics to determine extraction vs. preservation)."
       },
       "request": {
         "method": "PUT",
@@ -2903,7 +2810,7 @@
           }
         ],
         "code": {
-          "text": "Site-specific radiation dose at tooth #30 (dosimetric dental contouring / DDC) \u2014 NO ESTABLISHED LOINC CODE. This is a named ODE IG test objective/gap: radiation dose data transmitted from a radiation planning system to a dental EHR has no established LOINC code as of this writing."
+          "text": "Site-specific radiation dose at tooth #30 (dosimetric dental contouring / DDC) — NO ESTABLISHED LOINC CODE. This is a named ODE IG test objective/gap: radiation dose data transmitted from a radiation planning system to a dental EHR has no established LOINC code as of this writing."
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
@@ -2918,7 +2825,7 @@
         "performer": [
           {
             "reference": "Practitioner/pract-nandakumar",
-            "display": "Priya Nandakumar, MS, FACMP \u2014 Medical Physicist, FCCC"
+            "display": "Priya Nandakumar, MS, FACMP — Medical Physicist, FCCC"
           }
         ],
         "valueQuantity": {
@@ -2932,12 +2839,12 @@
         },
         "interpretation": [
           {
-            "text": "Exceeds the 45 Gy safe healing threshold for pre-radiation dental extraction \u2014 informs Dr. Bellweather's decision to extract and immediately place an implant rather than delay extraction until after radiation."
+            "text": "Exceeds the 45 Gy safe healing threshold for pre-radiation dental extraction — informs Dr. Bellweather's decision to extract and immediately place an implant rather than delay extraction until after radiation."
           }
         ],
         "note": [
           {
-            "text": "This value was obtained via an informal inter-provider information request: Dr. Bellweather asked Dr. Priya Nandakumar (FCCC Medical Physics) on 2026-07-23 for site-specific dose data at tooth #30, extracted from the IMRT treatment plan already ordered in Interaction 1. Per project design decision, this request/response exchange is modeled as a note (this one), not as a formal ServiceRequest or CommunicationRequest/Communication \u2014 see fhir-resources/purpose-built/uc01-medical-to-dental/interactions/README.md for the full reasoning (a confirmed, legitimate instance of the base Clinical Order Workflows IG's 'Requesting additional information' pattern, which is not carried into the 360X-scoped crosswalk this project's referral pathway otherwise follows). Data transmitted 2026-07-25, two days after the request \u2014 this transmission date is not modeled as its own clinical encounter (see use case Appendix Section 0)."
+            "text": "This value was obtained via an informal inter-provider information request: Dr. Bellweather asked Dr. Priya Nandakumar (FCCC Medical Physics) on 2026-07-23 for site-specific dose data at tooth #30, extracted from the IMRT treatment plan already ordered in Interaction 1. Per project design decision, this request/response exchange is modeled as a note (this one), not as a formal ServiceRequest or CommunicationRequest/Communication — see fhir-resources/purpose-built/uc01-medical-to-dental/interactions/README.md for the full reasoning (a confirmed, legitimate instance of the base Clinical Order Workflows IG's 'Requesting additional information' pattern, which is not carried into the 360X-scoped crosswalk this project's referral pathway otherwise follows). Data transmitted 2026-07-25, two days after the request — this transmission date is not modeled as its own clinical encounter (see use case Appendix Section 0)."
           }
         ]
       },
@@ -3002,12 +2909,12 @@
         },
         "owner": {
           "reference": "PractitionerRole/role-bellweather",
-          "display": "Dr. Andrew Bellweather \u2014 Oral Medicine, Penn Dental Medicine"
+          "display": "Dr. Andrew Bellweather — Oral Medicine, Penn Dental Medicine"
         },
         "input": [
           {
             "type": {
-              "text": "Referral supporting resource \u2014 diagnosis"
+              "text": "Referral supporting resource — diagnosis"
             },
             "valueReference": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
@@ -3016,7 +2923,7 @@
           },
           {
             "type": {
-              "text": "Referral supporting resource \u2014 medication list"
+              "text": "Referral supporting resource — medication list"
             },
             "valueReference": {
               "reference": "List/list-john-smith-medications",
@@ -3025,7 +2932,7 @@
           },
           {
             "type": {
-              "text": "Referral supporting resource \u2014 allergy"
+              "text": "Referral supporting resource — allergy"
             },
             "valueReference": {
               "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
@@ -3045,20 +2952,20 @@
           },
           {
             "type": {
-              "text": "Exam finding \u2014 periapical radiograph"
+              "text": "Exam finding — periapical radiograph"
             },
             "valueReference": {
               "reference": "DiagnosticReport/diagnosticreport-periapical",
-              "display": "Periapical radiograph \u2014 teeth #4, #17, #30 (2026-07-23)"
+              "display": "Periapical radiograph — teeth #4, #17, #30 (2026-07-23)"
             }
           },
           {
             "type": {
-              "text": "Exam finding \u2014 panoramic radiograph"
+              "text": "Exam finding — panoramic radiograph"
             },
             "valueReference": {
               "reference": "DiagnosticReport/diagnosticreport-panoramic",
-              "display": "Panoramic radiograph \u2014 pre-radiation dental survey (2026-07-23)"
+              "display": "Panoramic radiograph — pre-radiation dental survey (2026-07-23)"
             }
           }
         ],

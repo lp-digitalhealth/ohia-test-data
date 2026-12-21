@@ -548,7 +548,9 @@
           {
             "use": "official",
             "family": "Whitfield",
-            "given": ["Marcus"],
+            "given": [
+              "Marcus"
+            ],
             "suffix": [
               "MD"
             ]
@@ -557,8 +559,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2847",
+            "value": "(215) 728-6900 x2847",
             "use": "work"
           },
           {
@@ -636,7 +637,9 @@
           {
             "use": "official",
             "family": "Osei",
-            "given": ["Renata"],
+            "given": [
+              "Renata"
+            ],
             "suffix": [
               "MD",
               "FACS"
@@ -646,8 +649,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2951",
+            "value": "(215) 728-6900 x2951",
             "use": "work"
           },
           {
@@ -725,7 +727,9 @@
           {
             "use": "official",
             "family": "Bellweather",
-            "given": ["Andrew"],
+            "given": [
+              "Andrew"
+            ],
             "suffix": [
               "DMD",
               "MMSc"
@@ -822,8 +826,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2865",
+            "value": "(215) 728-6900 x2865",
             "use": "work"
           },
           {
@@ -1129,7 +1132,7 @@
         ],
         "version": "1.0.0",
         "name": "IBXImrtPriorAuthDTR",
-        "title": "IBX IMRT Prior Authorization \u2014 Documentation Requirements",
+        "title": "IBX IMRT Prior Authorization — Documentation Requirements",
         "status": "active",
         "experimental": false,
         "publisher": "Independence Blue Cross, Inc",
@@ -1306,8 +1309,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2847",
+            "value": "(215) 728-6900 x2847",
             "use": "work"
           }
         ]
@@ -1368,8 +1370,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2951",
+            "value": "(215) 728-6900 x2951",
             "use": "work"
           }
         ]
@@ -1411,7 +1412,7 @@
         ],
         "specialty": [
           {
-            "text": "Oral medicine \u2014 Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
+            "text": "Oral medicine — Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
           }
         ],
         "location": [
@@ -1477,8 +1478,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
-            "extension": "2865",
+            "value": "(215) 728-6900 x2865",
             "use": "work"
           }
         ]
@@ -1772,7 +1772,7 @@
             },
             {
               "role": {
-                "text": "Payer \u2014 prior authorization and claims support"
+                "text": "Payer — prior authorization and claims support"
               },
               "reference": {
                 "reference": "Organization/org-ibx",
@@ -2009,7 +2009,7 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "recordedDate": "2026-07-06",
         "recorder": {
@@ -2260,7 +2260,7 @@
         ],
         "note": [
           {
-            "text": "Patient-reported (reportedBoolean: true) \u2014 prescribed by referring oncology team as part of pain management for tongue cancer, entered into FCCC EHR based on patient report at intake."
+            "text": "Patient-reported (reportedBoolean: true) — prescribed by referring oncology team as part of pain management for tongue cancer, entered into FCCC EHR based on patient report at intake."
           }
         ]
       },
@@ -2364,13 +2364,13 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "occurrenceDateTime": "2026-08-10",
         "authoredOn": "2026-07-06",
         "requester": {
           "reference": "PractitionerRole/role-whitfield",
-          "display": "Dr. Marcus Whitfield \u2014 Radiation Oncology, Fox Chase Cancer Center"
+          "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
         },
         "reasonReference": [
           {
@@ -2467,18 +2467,18 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "occurrenceDateTime": "2026-07-23",
         "authoredOn": "2026-07-06",
         "requester": {
           "reference": "PractitionerRole/role-whitfield",
-          "display": "Dr. Marcus Whitfield \u2014 Radiation Oncology, Fox Chase Cancer Center"
+          "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
         },
         "performer": [
           {
             "reference": "PractitionerRole/role-bellweather",
-            "display": "Dr. Andrew Bellweather \u2014 Oral Medicine, Penn Dental Medicine"
+            "display": "Dr. Andrew Bellweather — Oral Medicine, Penn Dental Medicine"
           }
         ],
         "supportingInfo": [
@@ -2552,7 +2552,7 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit \u2014 IMRT order & CRD trigger, 2026-07-06"
+          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
         },
         "authoredOn": "2026-07-06T10:30:00-04:00",
         "requester": {
@@ -2562,7 +2562,7 @@
         "input": [
           {
             "type": {
-              "text": "Referral supporting resource \u2014 diagnosis"
+              "text": "Referral supporting resource — diagnosis"
             },
             "valueReference": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
@@ -2571,7 +2571,7 @@
           },
           {
             "type": {
-              "text": "Referral supporting resource \u2014 medication list"
+              "text": "Referral supporting resource — medication list"
             },
             "valueReference": {
               "reference": "List/list-john-smith-medications",
@@ -2580,7 +2580,7 @@
           },
           {
             "type": {
-              "text": "Referral supporting resource \u2014 allergy"
+              "text": "Referral supporting resource — allergy"
             },
             "valueReference": {
               "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
@@ -2642,7 +2642,7 @@
             },
             "who": {
               "reference": "PractitionerRole/role-whitfield",
-              "display": "Dr. Marcus Whitfield \u2014 Radiation Oncology, Fox Chase Cancer Center"
+              "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
             }
           },
           {

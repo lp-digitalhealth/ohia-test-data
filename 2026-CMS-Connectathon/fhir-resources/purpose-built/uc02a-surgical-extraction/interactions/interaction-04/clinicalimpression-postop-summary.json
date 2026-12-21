@@ -25,17 +25,10 @@
       "reference": "Condition/condition-k08-89-nonrestorable"
     }
   ],
-  "investigation": [
+  "supportingInfo": [
     {
-      "code": {
-        "text": "Surgical extraction, tooth #30"
-      },
-      "item": [
-        {
-          "reference": "Procedure/procedure-extraction-tooth30",
-          "display": "D7210, tooth #30"
-        }
-      ]
+      "reference": "Procedure/procedure-extraction-tooth30",
+      "display": "D7210, tooth #30"
     }
   ],
   "finding": [

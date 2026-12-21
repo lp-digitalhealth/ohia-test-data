@@ -42,10 +42,5 @@
       }
     ],
     "text": "Tooth #30"
-  },
-  "derivedFrom": [
-    {
-      "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph"
-    }
-  ]
+  }
 }

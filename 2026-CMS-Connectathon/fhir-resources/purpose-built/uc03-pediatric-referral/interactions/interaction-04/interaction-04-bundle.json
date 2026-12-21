@@ -4903,33 +4903,26 @@
             "reference": "Condition/condition-k05-211-periodontitis"
           }
         ],
-        "investigation": [
+        "supportingInfo": [
           {
-            "code": {
-              "text": "Periodontal therapy delivered"
-            },
-            "item": [
-              {
-                "reference": "Procedure/procedure-d0150-comprehensive-eval",
-                "display": "D0150 comprehensive oral evaluation"
-              },
-              {
-                "reference": "Procedure/procedure-d4341-srp-lr",
-                "display": "D4341 SRP, lower right"
-              },
-              {
-                "reference": "Procedure/procedure-d4341-srp-ll",
-                "display": "D4341 SRP, lower left"
-              },
-              {
-                "reference": "Procedure/procedure-d4381-chlorhexidine",
-                "display": "D4381 chlorhexidine delivery"
-              },
-              {
-                "reference": "Procedure/procedure-d1330-oral-hygiene",
-                "display": "D1330 oral hygiene instructions"
-              }
-            ]
+            "reference": "Procedure/procedure-d0150-comprehensive-eval",
+            "display": "D0150 comprehensive oral evaluation"
+          },
+          {
+            "reference": "Procedure/procedure-d4341-srp-lr",
+            "display": "D4341 SRP, lower right"
+          },
+          {
+            "reference": "Procedure/procedure-d4341-srp-ll",
+            "display": "D4341 SRP, lower left"
+          },
+          {
+            "reference": "Procedure/procedure-d4381-chlorhexidine",
+            "display": "D4381 chlorhexidine delivery"
+          },
+          {
+            "reference": "Procedure/procedure-d1330-oral-hygiene",
+            "display": "D1330 oral hygiene instructions"
           }
         ],
         "finding": [
