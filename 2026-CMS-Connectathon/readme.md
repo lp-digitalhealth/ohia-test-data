@@ -1,6 +1,6 @@
 # OHIA Connectathon Test Materials
 
-**See `CLAUDE.md` at this folder's root for the authoritative, up-to-date project state, decisions, and session history.** This README gives a quick structural orientation only.
+**See `CLAUDE.md` at this folder's root for the project state and the settled modeling decisions (Git history is the record of past edits).** This README gives a quick structural orientation only.
 
 ```
 /
@@ -15,4 +15,4 @@
 └── companion-guides/      Prep guidance + readiness checklists per use case.
 ```
 
-**Cross-repo feedback** (proposed changes to repos this project doesn't own, e.g. `ode-360x-adapter`, `ohia-fhirr4-scratchpad`) is delivered separately, outside this repo — see `CLAUDE.md` Section 5a for pointers.
+**Cross-repo feedback** (proposed changes to repos this project doesn't own, e.g. `ode-360x-adapter`, `ohia-fhirr4-scratchpad`) is delivered separately, outside this repo — see `CLAUDE.md` section 3.

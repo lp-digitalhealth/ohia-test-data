@@ -436,7 +436,7 @@
         "clinicalStatus": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" } ] },
         "verificationStatus": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "confirmed" } ] },
         "code": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10-cm", "code": "K04.7", "display": "Periapical abscess without sinus" } ] },
-        "bodySite": [ { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "30" } ], "text": "Tooth #30" } ],
+        "bodySite": [ { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "Permanent mandibular right first molar tooth" } ], "text": "Tooth #30" } ],
         "subject": { "reference": "Patient/patient-frank-castle", "display": "Frank Castle" },
         "encounter": { "reference": "Encounter/encounter-01-limited-oral-eval" },
         "recordedDate": "2026-07-08"
@@ -454,7 +454,7 @@
           "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10-cm", "code": "K08.89", "display": "Other specified disorders of teeth and supporting structures" } ],
           "text": "Non-restorable tooth — vertical root fracture"
         },
-        "bodySite": [ { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "30" } ], "text": "Tooth #30" } ],
+        "bodySite": [ { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "Permanent mandibular right first molar tooth" } ], "text": "Tooth #30" } ],
         "subject": { "reference": "Patient/patient-frank-castle", "display": "Frank Castle" },
         "encounter": { "reference": "Encounter/encounter-01-limited-oral-eval" },
         "recordedDate": "2026-07-08",
@@ -477,7 +477,7 @@
         "effectiveDateTime": "2026-07-08",
         "performer": [ { "reference": "PractitionerRole/role-parker", "display": "Dr. Mary Parker, DDS" } ],
         "valueCodeableConcept": { "text": "Periapical radiolucency present, consistent with periapical abscess" },
-        "bodySite": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "30" } ], "text": "Tooth #30" },
+        "bodySite": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "Permanent mandibular right first molar tooth" } ], "text": "Tooth #30" },
         "derivedFrom": [ { "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph" } ]
       },
       "request": { "method": "PUT", "url": "Observation/observation-periapical-radiolucency" }
@@ -495,7 +495,7 @@
         "effectiveDateTime": "2026-07-08",
         "performer": [ { "reference": "PractitionerRole/role-parker", "display": "Dr. Mary Parker, DDS" } ],
         "valueCodeableConcept": { "text": "Vertical root fracture identified below the gumline, following prior root canal treatment. Tooth determined non-restorable." },
-        "bodySite": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "30" } ], "text": "Tooth #30" }
+        "bodySite": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "Permanent mandibular right first molar tooth" } ], "text": "Tooth #30" }
       },
       "request": { "method": "PUT", "url": "Observation/observation-vertical-root-fracture" }
     },
@@ -513,7 +513,7 @@
           {
             "uid": "1.2.826.0.1.3680043.8.498.10000000000000000000000000000030",
             "modality": { "system": "http://dicom.nema.org/resources/ontology/DCM", "code": "IO", "display": "Intra-oral Radiography" },
-            "bodySite": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "30" } ], "text": "Tooth #30" }
+            "bodySite": { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "Permanent mandibular right first molar tooth" } ], "text": "Tooth #30" }
           }
         ],
         "note": [
@@ -614,7 +614,7 @@
           { "reference": "Condition/condition-k04-7-periapical-abscess" },
           { "reference": "Condition/condition-k08-89-nonrestorable" }
         ],
-        "bodySite": [ { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "30" } ], "text": "Tooth #30" } ],
+        "bodySite": [ { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem", "code": "30", "display": "Permanent mandibular right first molar tooth" } ], "text": "Tooth #30" } ],
         "supportingInfo": [
           { "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph" },
           { "reference": "ImagingStudy/imagingstudy-periapical" },

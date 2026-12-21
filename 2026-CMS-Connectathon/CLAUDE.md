@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.0  
-**Updated:** 2026-07-14  
+**Document version:** 7.1  
+**Updated:** 2026-12-21 (sections 2, 3 and 15 brought in line with the folder; nothing else changed)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -24,19 +24,27 @@ The separate `2026-usrealm-testdata/` folder at the repository root is not part 
 
 ## 2. Current project state
 
-Loadable purpose-built FHIR fixtures currently exist for five scenario variants:
+Counted on 2026-12-21. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
 
-| Scenario | Folder | Interactions present |
-|---|---|---:|
-| UC01 | `uc01-medical-to-dental/` | 4 |
-| UC02a | `uc02a-surgical-extraction/` | 5 |
-| UC02b | `uc02b-commercial-implant/` | 5 |
-| UC03 | `uc03-pediatric-referral/` | 5 |
-| UC04a | `uc04a-teledentistry-commercial/` | 5 |
+| Scenario | Folder under `fhir-resources/purpose-built/` | Interactions present | JSON files |
+|---|---|---:|---:|
+| UC01 | `uc01-medical-to-dental/` | 4 | 40 |
+| UC02a | `uc02a-surgical-extraction/` | 5 | 35 |
+| UC02b | `uc02b-commercial-implant/` | 5 | 34 |
+| UC03 | `uc03-pediatric-referral/` | 5 | 65 |
+| UC04a | `uc04a-teledentistry-commercial/` | 5 | 46 |
+| UC05 | `uc05-sleep-apnea/` and `UC05-sleep-apnea/` (see below) | 4 | 84 in each |
+| UC07 | `uc07-pediatric-rootcanal/` | 6 | 90 |
+| UC08A | `uc08-kidney/` | 1 (interaction 2 only; draft) | 19 |
+| Patient charts | `g10-patient-api/` (Joe Castle, Sarah Okonkwo; US Core read-only) | n/a | 120 |
 
-The CMS folder currently contains 287 JSON files and 26 files whose names identify them as Bundles. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
+The CMS folder contains 743 JSON files, 44 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
 
-UC05 has narrative content but no corresponding folder under `fhir-resources/purpose-built/` at the time of this update.
+**Two UC05 folders.** `UC05-sleep-apnea/` and `uc05-sleep-apnea/` hold the same files; the only difference is a `README.md` in the upper-case one. No document links to either by path. On a file system that ignores case (Windows and macOS by default) the two collide in one checkout. Which one stays is the owner's decision; do not merge or delete either as a side effect of other work.
+
+**Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 3 to 7.
+
+**Not yet in the cross-use-case documents:** UC08 has no companion guide and no readiness checklist, and its interactions are not assessed in the stakeholder matrix. UC05's matrix row still reads "not yet designed" although its fixtures exist. UC07's companion guide is in its use-case folder, not in `companion-guides/`.
 
 Do not describe the repository as early-stage or claim that only UC01 Interaction 1 is built. Those statements are obsolete.
 
@@ -45,8 +53,9 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 ```text
 2026-CMS-Connectathon/
 ├── CLAUDE.md
-├── README.md
+├── readme.md
 ├── companion-guides/
+│   ├── README.md
 │   ├── stakeholder-matrix.md
 │   ├── UC01-companion-guide.md
 │   ├── UC01-readiness-checklist.md
@@ -56,9 +65,10 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 │   └── UC04a-companion-guide.md
 ├── fhir-resources/
 │   ├── durable/
-│   └── purpose-built/
-├── hl7v2/
-└── use-cases/
+│   ├── purpose-built/      (one folder per scenario, and g10-patient-api/)
+│   └── sample-images/      (CC BY 4.0, see ATTRIBUTION.md)
+├── hl7v2/                  (UC01 only)
+└── use-cases/              (UC01 to UC08; UC07-companion-guide.md is in the UC07 folder)
 ```
 
 Cross-repository proposals do not belong here. Changes for repositories such as `ode-360x-adapter` or `ohia-fhirr4-scratchpad` must be delivered and tracked in those repositories.
@@ -255,6 +265,8 @@ The next repository-wide improvements should focus on:
 4. recording accepted validator warnings;
 5. making load isolation and logical-ID collision behavior explicit; and
 6. separating current project state from historical change logs.
+
+Status on 2026-12-21: none of the six is done in this repository. It has no manifest files, no workflow under `.github/`, and no record of package versions or accepted warnings. For item 5, the test server's documents record that scenarios sharing logical ids overwrote each other in one HAPI store; this file's section 6 already says to assume isolated servers.
 
 ## Dentists do not code diagnoses (settled 2026-12-17)
 

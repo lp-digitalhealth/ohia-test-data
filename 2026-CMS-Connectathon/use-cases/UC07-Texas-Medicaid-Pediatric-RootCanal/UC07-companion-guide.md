@@ -10,7 +10,7 @@
 
 Joe has pain on chewing and cold sensitivity at the upper right. Dr. Parker's evaluation and radiographs show decay into the pulp and a periapical infection on tooth #4, a restorable tooth. She refers him to Dr. Garcia for root canal therapy (D3320), a build-up (D2950), and a crown (D2740). **UC07-I1** covers the evaluation, the CDex referral push, the structured notification to DentaQuest, and Dr. Garcia viewing the radiographs over DICOMweb. **UC07-I2** covers the prior authorization for the whole three-procedure plan: CRD, DTR, and PAS, with supporting notes and images delivered by ARex. **UC07-I3** is the consultation and treatment: Dr. Garcia re-verifies coverage rather than trusting a week-old authorization, Linda consents on Joe's behalf, and the work is done. **UC07-I4** closes the loop with a summary, post-operative radiograph, clinical note, and a separate thank-you note back to Dr. Parker. **UC07-I5** is the billing: both practices bill DentaQuest, and the authorization number must appear on the restorative claim.
 
-See [`../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/interactions/`](../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/interactions/) for the full narrative of all five interactions.
+See the `uc07-i1` to `uc07-i6` files [in this folder](./) for the full narrative of each interaction.
 
 ---
 

@@ -12,7 +12,7 @@ graph TD
   root["fhir-resources/"] --> dur["durable/  (reuse across use cases)"]
   root --> pb["purpose-built/  (one episode only)"]
   dur --> reg["organizations, practitioners, locations,<br/>endpoints, healthcare-services, insurance-plans, payer-rules, cds-hooks"]
-  pb --> uc["uc01 / uc02a / uc02b / uc03 / uc04a / uc07"]
+  pb --> uc["uc01 / uc02a / uc02b / uc03 / uc04a / uc05 / uc07 / uc08"]
   uc --> base["base/  (reusable WITHIN one use case:<br/>Patient, Coverage, Consent, PractitionerRole, Subscription)"]
   uc --> ix["interactions/  (purpose-built per step)"]
 ```
@@ -135,6 +135,8 @@ Not FHIR resources (flagged in-file). One `order-sign` service config per payer:
 | **UC03** | [`purpose-built/uc03-pediatric-referral/`](purpose-built/uc03-pediatric-referral/) | Pediatric dental referral, Type 1 diabetes (Timothy Jones), CT HUSKY B via **Connie HIE**; covered referral (no PA at referral) but **D4341 PA fires at treatment visit I3**, no imaging/HL7v2 | I1-I5 |
 | **UC04a** | [`purpose-built/uc04a-teledentistry-commercial/`](purpose-built/uc04a-teledentistry-commercial/) | Commercial **teledentistry** referral, acute pulpitis (Sarah Okonkwo), Aetna Dental PPO; virtual origin, **no PA**, patient-submitted intraoral photos exchanged at I1 by ARex reference (a manifest of two entries); first radiograph at I3 (in-office-only, not exchanged) + root canal and composite restoration, closed-loop summary (I4), two-organization claims-sharing (I5) | I1-I5 |
 | **UC07** | [`purpose-built/uc07-pediatric-rootcanal/`](purpose-built/uc07-pediatric-rootcanal/) | TX Medicaid pediatric dentist-to-general-dentist referral for root canal, build-up and crown on tooth #4 (Joe Castle), DentaQuest; radiographs as an **ARex manifest plus `ImagingStudy` pointers** (WADO-RS deferred); PA (CRD/DTR/PAS with an ARex manifest of the supporting documents) in I2; closed loop (summary, post-op radiograph by ARex, thank-you, referral closed) in I4 | I1, I2, I4 (I3 and I5 deferred) |
+| **UC05** | [`purpose-built/uc05-sleep-apnea/`](purpose-built/uc05-sleep-apnea/) | Medical-to-dental oral appliance therapy for obstructive sleep apnea | I1-I4 |
+| **UC08A** | [`purpose-built/uc08-kidney/`](purpose-built/uc08-kidney/) | Kidney transplant dental clearance (Angela Brooks), Humana Medicare Advantage; draft | I2 only |
 
 See [`durable/README.md`](durable/README.md) and [`purpose-built/README.md`](purpose-built/README.md) for tier-specific detail, and each use case's `interactions/README.md` for per-interaction resource lists.
 

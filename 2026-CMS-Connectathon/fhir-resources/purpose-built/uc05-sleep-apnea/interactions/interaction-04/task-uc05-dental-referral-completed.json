@@ -16,9 +16,9 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
-        "code": "loop-closed",
-        "display": "Referral loop closed"
+        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+        "code": "outcome-final",
+        "display": "Outcome Final"
       }
     ]
   },
