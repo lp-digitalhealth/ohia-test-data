@@ -3287,9 +3287,9 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
+              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
               "code": "referral-sent",
-              "display": "Referral sent"
+              "display": "Referral Sent"
             }
           ]
         },
@@ -4731,9 +4731,9 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
+              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
               "code": "pa-approved",
-              "display": "Prior authorization approved"
+              "display": "Prior Authorization Approved"
             }
           ]
         },
@@ -6895,9 +6895,9 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
-              "code": "loop-closed",
-              "display": "Referral loop closed"
+              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+              "code": "outcome-final",
+              "display": "Outcome Final"
             }
           ]
         },

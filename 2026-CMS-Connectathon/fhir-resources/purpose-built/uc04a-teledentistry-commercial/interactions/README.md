@@ -93,7 +93,7 @@ The two EOBs are tied together only by the shared referral-id (`REF-2026-UC04A-0
 **2026-11-05 R4 and profile validation.** The I1–I5 bundles were validated against FHIR R4 with US Core 6.1.0, the OHIA ODE profiles, ARex 0.2.0, Subscriptions Backport 1.1.0 and CARIN BB 2.1.0. Fixes made to pass:
 - `note`, which R4 doesn't define on Organization, Location, InsurancePlan, Coverage, Subscription or ExplanationOfBenefit, was moved into each resource's narrative (`text`, status `additional`). This covers the UC04 durable organizations, location and plan too.
 - `ImagingStudy.series.bodySite` is now a single `Coding`.
-- The referral's `bodySite` carries the `ode-tooth` extension.
+- The referral's `bodySite` carries the tooth as a coding (ADA Universal Tooth Designation System). The `ode-tooth` extension was removed: the ODE guide does not define it.
 - The Conditions (category `encounter-diagnosis`) declare `us-core-condition-encounter-diagnosis`.
 - The periapical `DiagnosticReport` has the category LOINC LP29684-5 Radiology.
 - The virtual-findings `DocumentReference` has the type LOINC 34109-9 Note and a short text attachment.

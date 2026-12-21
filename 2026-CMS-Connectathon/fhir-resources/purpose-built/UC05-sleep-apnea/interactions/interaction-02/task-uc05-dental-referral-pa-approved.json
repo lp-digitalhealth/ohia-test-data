@@ -16,9 +16,9 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
+        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
         "code": "pa-approved",
-        "display": "Prior authorization approved"
+        "display": "Prior Authorization Approved"
       }
     ]
   },
