@@ -343,7 +343,7 @@ Same core set as Interaction 1 (IHE 360X for the underlying referral state; ODE 
 | [`diagnosticreport-panoramic.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/diagnosticreport-panoramic.json) | DiagnosticReport | CDT D0330 / LOINC 24828-6 |
 | [`observation-tooth30-radiation-dose.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/observation-tooth30-radiation-dose.json) | Observation | 52 Gy dose at tooth #30; carries the DDC-request note; LOINC-gap resource |
 | [`task-360x-dental-referral-interim.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/task-360x-dental-referral-interim.json) | Task (updated version) | `businessStatus` → `in-progress`, `Task.owner` set, `Task.output` populated — fills a previously-flagged gap |
-| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-bundle.json) | Transaction bundle | Shortcut: all 40 resources (Interaction 1 + Interaction 2) in one `POST` |
+| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-bundle.json) | Transaction bundle | Shortcut: all 39 resources (Interaction 1 + Interaction 2) in one `POST` |
 | [`interaction-02-delta-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-delta-bundle.json) | Transaction bundle | Lightweight alternative: just this interaction's own 5 new/updated resources |
 | *(not yet built)* | — | Treatment-extension request note + updated `ServiceRequest.occurrenceDateTime` on the IMRT order — **gap, needs building** (this is the later, early-August moment described in the interaction writeup) |
 
@@ -374,7 +374,7 @@ Same as Interaction 1's guidance (Section 9 above) — check the interactions RE
 
 You need Interactions 1 and 2's output loaded as prerequisite state (the referral must exist and the exam/dose-finding must already have happened for the clearance to make sense). Either:
 - Load registry + base + Interaction 1 + Interaction 2 first, then follow Part A, or
-- Use the [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) shortcut, which pre-bundles all 48 resources (registry + base + all three interactions) in correct temporal order — the two Task/ServiceRequest versions are both included, sequentially, so the final `PUT` correctly represents the completed state.
+- Use the [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) shortcut, which pre-bundles all 45 resources (registry + base + all three interactions) in correct temporal order — the two Task/ServiceRequest versions are both included, sequentially, so the final `PUT` correctly represents the completed state.
 
 ### Patient-Facing App
 
@@ -396,7 +396,7 @@ During QA, the use case's own "SNOMED CT Clinical Codes" reference table was fou
 | [`documentreference-dental-clearance-note.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/documentreference-dental-clearance-note.json) | DocumentReference | C-CDA Consultation Note wrapper, LOINC 11488-4 |
 | [`servicerequest-dental-referral-completed.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/servicerequest-dental-referral-completed.json) | ServiceRequest (snapshot) | Same id as Interaction 1's, `status: completed` |
 | [`task-360x-dental-referral-completed.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/task-360x-dental-referral-completed.json) | Task (snapshot) | Same id as Interaction 1's, final version |
-| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) | Transaction bundle | Shortcut: all 48 resources, correct temporal order |
+| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) | Transaction bundle | Shortcut: all 45 resources, correct temporal order |
 
 ### What to do if something doesn't match
 
@@ -418,7 +418,7 @@ Same as Interaction 1 (Section 9) — plus, for terminology specifically, see th
 
 ### Part B — If you're starting fresh at Interaction 4
 
-You need the referral (Interaction 1) and the completed clearance (Interaction 3) loaded as prerequisite state — this PA request only makes sense if a dental clearance already exists to attach as evidence. Either load Interactions 1 and 3 individually first, or use the [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) shortcut, which pre-bundles all 51 resources (registry + base + all four interactions) in correct temporal order.
+You need the referral (Interaction 1) and the completed clearance (Interaction 3) loaded as prerequisite state — this PA request only makes sense if a dental clearance already exists to attach as evidence. Either load Interactions 1 and 3 individually first, or use the [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) shortcut, which pre-bundles all 48 resources (registry + base + all four interactions) in correct temporal order.
 
 ### Patient-Facing App
 
@@ -435,7 +435,7 @@ This is a **prior authorization** decision only. It is not a bill and does not a
 | [`claim-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claim-imrt-priorauth.json) | Claim (PAS) | PA request for IMRT — CPT 77301/77338, dental clearance as supporting evidence |
 | [`claimresponse-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claimresponse-imrt-priorauth.json) | ClaimResponse (PAS) | IBX's approval — `preAuthRef`, `preAuthPeriod` |
 | [`eob-imrt-priorauth-ppa.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/eob-imrt-priorauth-ppa.json) | ExplanationOfBenefit (PDex PPA) | Patient-facing PA status, delivered via CARIN Blue Button |
-| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) | Transaction bundle | Shortcut: all 51 resources (registry + base + all four interactions), correct temporal order |
+| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) | Transaction bundle | Shortcut: all 48 resources (registry + base + all four interactions), correct temporal order |
 
 ### What to do if something doesn't match
 

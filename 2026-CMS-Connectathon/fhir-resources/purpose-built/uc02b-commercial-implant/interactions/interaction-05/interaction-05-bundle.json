@@ -1152,12 +1152,7 @@
             }
           ],
           "text": "Tooth #30"
-        },
-        "derivedFrom": [
-          {
-            "reference": "DiagnosticReport/diagnosticreport-periapical-radiograph"
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1307,6 +1302,11 @@
         "imagingStudy": [
           {
             "reference": "ImagingStudy/imagingstudy-periapical"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/observation-periapical-radiolucency"
           }
         ]
       },
@@ -2165,21 +2165,14 @@
             "reference": "Condition/condition-k08-89-nonrestorable"
           }
         ],
-        "investigation": [
+        "supportingInfo": [
           {
-            "code": {
-              "text": "Procedures performed, tooth #30"
-            },
-            "item": [
-              {
-                "reference": "Procedure/procedure-extraction-tooth30",
-                "display": "D7210, surgical extraction, tooth #30"
-              },
-              {
-                "reference": "Procedure/procedure-implant-tooth30",
-                "display": "D6010, immediate endosteal implant, tooth #30 site"
-              }
-            ]
+            "reference": "Procedure/procedure-extraction-tooth30",
+            "display": "D7210, surgical extraction, tooth #30"
+          },
+          {
+            "reference": "Procedure/procedure-implant-tooth30",
+            "display": "D6010, immediate endosteal implant, tooth #30 site"
           }
         ],
         "finding": [

@@ -29,12 +29,25 @@
   ],
   "investigation": [
     {
-      "code": { "text": "Imaging and treatment delivered" },
+      "code": {
+        "text": "Imaging and treatment delivered"
+      },
       "item": [
-        { "reference": "DiagnosticReport/diagnosticreport-periapical", "display": "Periapical radiograph, tooth #9 (D0220)" },
-        { "reference": "Procedure/procedure-d3310-rootcanal", "display": "D3310 root canal therapy, tooth #9" },
-        { "reference": "Procedure/procedure-d2330-composite", "display": "D2330 direct composite restoration, lingual surface, tooth #9" }
+        {
+          "reference": "DiagnosticReport/diagnosticreport-periapical",
+          "display": "Periapical radiograph, tooth #9 (D0220)"
+        }
       ]
+    }
+  ],
+  "supportingInfo": [
+    {
+      "reference": "Procedure/procedure-d3310-rootcanal",
+      "display": "D3310 root canal therapy, tooth #9"
+    },
+    {
+      "reference": "Procedure/procedure-d2330-composite",
+      "display": "D2330 direct composite restoration, lingual surface, tooth #9"
     }
   ],
   "finding": [

@@ -45,12 +45,6 @@
     ],
     "text": "Tooth #9 (maxillary left central incisor)"
   },
-  "derivedFrom": [
-    {
-      "reference": "DiagnosticReport/sarah-diagnosticreport-periapical",
-      "display": "Periapical radiograph report, tooth #9"
-    }
-  ],
   "component": [
     {
       "code": {

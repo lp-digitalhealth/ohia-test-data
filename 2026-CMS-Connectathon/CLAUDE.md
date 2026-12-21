@@ -123,6 +123,23 @@ A referral request and its coordination state are distinct but related concepts:
 
 Do not create multiple coordination Tasks for one request merely to represent every sub-step. Existing scenarios generally use a single coordination Task whose status, business status, output, notes, and ownership evolve over time.
 
+### Who holds the referral and who may change it (settled 2026-12-21)
+
+The referral is **pushed as a copy**. A dental practice system cannot realistically read a referral from the referrer's server, and many referrers (a 360X medical record system, for one) have no FHIR server to read from. HL7 Clinical Order Workflows requires the request to stay on the originator's server only "where FHIR servers are prevalent and where resources are discoverable", which is not the case here; it also describes sending the Task and a copy of the request together and tracking them by a shared identifier. That is what these fixtures model, with `urn:ohia:referral-id` as the shared identifier.
+
+- The referrer's own system is the source of truth for the `ServiceRequest`, in whatever format it keeps it.
+- The referrer sends the `ServiceRequest` copy and the coordination `Task` together in one Bundle.
+- **The receiving practice never changes the `ServiceRequest`.** It reports acceptance, progress, results and completion on the `Task` (`status`, `businessStatus`, `output`).
+- **Only the referrer changes the `ServiceRequest`** (to `completed` or `revoked`), and it may send the changed copy.
+- "The receiving practice" may be a system acting for it: a vendor cloud service, a health information exchange, or the 360X bridge.
+
+What this means in the fixtures:
+
+- A Bundle the treating practice sends to close the loop carries the referral **unchanged** (`active`) beside the completed `Task`. In UC03, UC04a and UC07 that is the interaction 4 Bundle.
+- A file named `servicerequest-referral-completed.json` is the **referrer's** update, made after the closing Bundle arrives. It is not something the treating practice sends.
+- Later interactions (for example interaction 5) show the referral as `completed` because the referrer has completed it by then.
+- **Not yet brought in line:** the cumulative Bundles of UC01, UC02a, UC02b and UC05 hold both the `active` and the `completed` version of the same referral. Read the `completed` version as the referrer's update. Those Bundles do not say who sends which entry.
+
 `Task.owner` should represent the responsible accepting party only when ownership is established. Do not populate it prematurely at initial intake.
 
 Use `PractitionerRole` when requester or performer context depends on both clinician and organization.

@@ -88,6 +88,8 @@ Durable: `durable/endpoints/endpoint-dentaquest-tx-provider-access`.
 
 ## I4 content (closing the loop, 2026-07-22 13:30 to 13:35)
 
+- **The referral travels unchanged (2026-12-21).** The treating practice sends `servicerequest-referral.json` as it received it, `status: active`, beside the completed `Task`. Only the referring practice completes its own referral, which is why interaction 5 shows it `completed`. See the CMS folder's `CLAUDE.md`, section 7.
+
 - **The push from Dr. Garcia to Dr. Parker:** `clinicalimpression-posttx-summary` (the narrative's summary text, verbatim, with the three procedures, the post-op `ImagingStudy` and the note as `investigation`), `documentref-postop-clinical-note` (text note, inline like I1's), `careplan-posttx` (the narrative's three recommendations as three activities), and `communication-thank-you` (the narrative's text, verbatim).
 - **The thank-you is deliberately separate:** a `Communication` with category "provider-to-provider courtesy communication (non-clinical)". It is referenced by no clinical resource and is not a `Task.output`, so a receiving system can tell courtesy from clinical content (the test in the I4 narrative).
 - **Post-op radiograph, by ARex:** `imagingstudy-postop` (pointer) + `arex-manifest-postop` + `arex-entry-postop-periapical` (real SHA-256 over `arex-payloads/radiograph-postop.png`, an 8x8 placeholder) + `arex-provenance-postop` (placeholder signature). The requesting organization is the **pediatric** practice (the party that retrieves).

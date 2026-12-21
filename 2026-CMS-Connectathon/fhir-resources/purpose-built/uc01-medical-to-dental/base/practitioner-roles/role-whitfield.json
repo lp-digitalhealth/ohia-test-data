@@ -2,11 +2,19 @@
   "resourceType": "PractitionerRole",
   "id": "role-whitfield",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
   },
   "active": true,
-  "practitioner": { "reference": "Practitioner/pract-whitfield", "display": "Marcus Whitfield, MD" },
-  "organization": { "reference": "Organization/org-fccc", "display": "Fox Chase Cancer Center" },
+  "practitioner": {
+    "reference": "Practitioner/pract-whitfield",
+    "display": "Marcus Whitfield, MD"
+  },
+  "organization": {
+    "reference": "Organization/org-fccc",
+    "display": "Fox Chase Cancer Center"
+  },
   "code": [
     {
       "coding": [
@@ -31,9 +39,16 @@
     }
   ],
   "location": [
-    { "reference": "Location/loc-fccc-radonc", "display": "FCCC Head & Neck Radiation Oncology" }
+    {
+      "reference": "Location/loc-fccc-radonc",
+      "display": "FCCC Head & Neck Radiation Oncology"
+    }
   ],
   "telecom": [
-    { "system": "phone", "value": "(215) 728-6900", "extension": "2847", "use": "work" }
+    {
+      "system": "phone",
+      "value": "(215) 728-6900 x2847",
+      "use": "work"
+    }
   ]
 }

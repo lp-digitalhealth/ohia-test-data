@@ -43,5 +43,10 @@
       "display": "Dr. Priya Nair, DDS"
     }
   ],
-  "conclusion": "Tooth #9 (maxillary left central incisor): periapical rarefaction consistent with periapical abscess; no root fracture. Findings confirm irreversible pulpitis with early periapical pathology. Endodontic treatment indicated and completed same visit."
+  "conclusion": "Tooth #9 (maxillary left central incisor): periapical rarefaction consistent with periapical abscess; no root fracture. Findings confirm irreversible pulpitis with early periapical pathology. Endodontic treatment indicated and completed same visit.",
+  "result": [
+    {
+      "reference": "Observation/sarah-observation-periapical-findings"
+    }
+  ]
 }

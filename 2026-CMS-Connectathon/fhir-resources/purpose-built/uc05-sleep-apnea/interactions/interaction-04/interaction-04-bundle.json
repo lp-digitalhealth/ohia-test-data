@@ -5128,17 +5128,7 @@
         "occurrenceDateTime": "2026-04-06T13:45:00-04:00",
         "supplier": {
           "reference": "Organization/org-first-coast-dental-sleep"
-        },
-        "receiver": [
-          {
-            "reference": "Patient/patient-maya-torres"
-          }
-        ],
-        "basedOn": [
-          {
-            "reference": "ServiceRequest/servicerequest-oral-appliance-order"
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -5640,12 +5630,6 @@
             }
           ]
         },
-        "prescription": {
-          "reference": "ServiceRequest/servicerequest-oral-appliance-order"
-        },
-        "originalPrescription": {
-          "reference": "ServiceRequest/servicerequest-oral-appliance-order"
-        },
         "related": [
           {
             "claim": {
@@ -5751,7 +5735,10 @@
             "number": 1,
             "text": "Medical/DME claim. D9947 and D9948 remain dental-side clinical documentation and are not duplicate paid lines in this claim."
           }
-        ]
+        ],
+        "referral": {
+          "reference": "ServiceRequest/servicerequest-oral-appliance-order"
+        }
       },
       "request": {
         "method": "PUT",
