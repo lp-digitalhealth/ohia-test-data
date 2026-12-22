@@ -2,7 +2,7 @@
   "resourceType": "List",
   "id": "list-john-smith-medications",
   "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-medication-list"]
+    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-medication-list"]
   },
   "status": "current",
   "mode": "snapshot",

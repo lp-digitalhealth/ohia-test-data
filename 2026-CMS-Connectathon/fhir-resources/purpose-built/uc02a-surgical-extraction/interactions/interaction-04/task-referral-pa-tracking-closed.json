@@ -2,7 +2,7 @@
   "resourceType": "Task",
   "id": "task-referral-pa-tracking",
   "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"]
+    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"]
   },
   "identifier": [
     {
@@ -14,7 +14,7 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
         "code": "outcome-final",
         "display": "Outcome Final"
       }

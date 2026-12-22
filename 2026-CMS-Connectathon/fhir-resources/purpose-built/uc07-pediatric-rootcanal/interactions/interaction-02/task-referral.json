@@ -3,7 +3,7 @@
   "id": "task-referral",
   "meta": {
     "profile": [
-      "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
     ]
   },
   "identifier": [
@@ -16,9 +16,9 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-        "code": "appointment-confirmed",
-        "display": "Appointment Confirmed"
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+        "code": "appointment-booked",
+        "display": "Appointment Booked"
       }
     ]
   },
@@ -52,7 +52,7 @@
   },
   "note": [
     {
-      "text": "The single coordination Task for this referral (repository CLAUDE.md section 7), same id as in interaction 1: this file supersedes it. Owner is now set because the receiving practice has established ownership (it acted on the referral and booked the appointment on 2026-07-15 15:00). ASSUMPTION: the narrative has no separate 'accepted' step, so the status moves directly from referral-sent to appointment-confirmed."
+      "text": "The single coordination Task for this referral (repository CLAUDE.md section 7), same id as in interaction 1: this file supersedes it. Owner is now set because the receiving practice has established ownership (it acted on the referral and booked the appointment on 2026-07-15 15:00). ASSUMPTION: the narrative has no separate 'accepted' step, so the status moves directly from referral-sent to appointment-booked."
     }
   ],
   "owner": {

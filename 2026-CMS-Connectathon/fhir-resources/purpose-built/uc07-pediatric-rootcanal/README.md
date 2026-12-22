@@ -53,7 +53,7 @@ ARex defines no link from a `Claim` to a manifest. Two links are used and a chec
 - PA request identifier `PA-REQ-2026-UC07-001`, claim identifier `PA-CLM-2026-UC07-001`, manifest identifier `MAN-2026-0710-0001`, response identifier `PA-REQ-2026-UC07-001-R1`.
 - `QuestionnaireResponse` authored 2026-07-10 08:45 (the narrative gives 08:15 for DTR and 09:00 for submission, nothing between).
 - Appointment end 10:00 is the narrative timeline's next event (treatment completed 10:00), not a booked duration.
-- The referral `Task` moves directly from `referral-sent` to `appointment-confirmed` and gets its `owner` (Dr. Garcia) at 2026-07-15 15:00: the narrative has no separate "accepted" step.
+- The referral `Task` moves directly from `referral-sent` to `appointment-booked` and gets its `owner` (Dr. Garcia) at 2026-07-15 15:00: the narrative has no separate "accepted" step.
 - X12 codes not in the PAS package and **not verified**: item category `26` (Endodontics) and `25` (Restorative), care-team role `82` (Rendering Provider), report type `OZ`, review action `A1`. The systems and the `HS` / `I` / POS `11` values match the PAS package's own examples.
 - The ARex manifest's `requestingOrganization` is DentaQuest (the party that retrieves); in I1 it is the receiving practice.
 - The payer-rule canonical URLs use the synthetic base `https://dentaquest.example.org/fhir/`.
@@ -185,7 +185,7 @@ The three "plan pays" amounts are the ones the plan's interaction-6 EOBs already
 
 ## I5 content (billing two practices) — added 2026-11-30, owner-approved
 
-Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-05/`, in the same shape as the UC04a and UC02b claims-sharing records (profile `ode-dental-claim`, `status` `draft`, `outcome` `queued`: the claim as the practice submitted it, before the plan answers). The 837D and 835 themselves are X12 and are **not** reproduced.
+Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-05/`, in the same shape as the UC04a and UC02b claims-sharing records (no profile, `status` `draft`, `outcome` `queued`: the claim as the practice submitted it, before the plan answers). The 837D and 835 themselves are X12 and are **not** reproduced.
 
 | File | Claim | Lines and charges (USD) | Total |
 |---|---|---|---:|

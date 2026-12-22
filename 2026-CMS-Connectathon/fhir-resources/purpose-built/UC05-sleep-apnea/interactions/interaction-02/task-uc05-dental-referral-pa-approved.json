@@ -3,7 +3,7 @@
   "id": "task-uc05-dental-referral-pa-approved",
   "meta": {
     "profile": [
-      "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
     ]
   },
   "identifier": [
@@ -16,7 +16,7 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
         "code": "pa-approved",
         "display": "Prior Authorization Approved"
       }

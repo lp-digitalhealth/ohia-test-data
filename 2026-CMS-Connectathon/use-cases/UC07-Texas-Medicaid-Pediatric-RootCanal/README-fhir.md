@@ -13,7 +13,7 @@ purpose-built/uc07-pediatric-rootcanal/
 
 - Load **durable → base → interaction N**. Every file has a fixed `id`; load with `PUT [base]/{ResourceType}/{id}`.
 - Each `interaction-0N-bundle.json` is a **transaction** Bundle, **cumulative**, all entries `PUT`. It contains durable + base + the *latest version* of every logical resource through interaction N, so each logical ID appears **once** (no duplicate IDs in a transaction). It assumes no other fixtures are pre-loaded; it does **not** include external services (DICOMweb, payer CRD/DTR/PAS endpoints, ARex content server, X12 clearinghouse).
-- Resources that change keep their `id` and appear in a new-version file in the interaction that changes them: `task-referral` (I1 `-accepted`, I2 `-appointment-confirmed`, I4 `-closed`), `servicerequest-referral` (I1 active, I4 `-completed`).
+- Resources that change keep their `id` and appear in a new-version file in the interaction that changes them: `task-referral` (I1 `-accepted`, I2 `-appointment-booked`, I4 `-closed`), `servicerequest-referral` (I1 active, I4 `-completed`).
 - UC07 logical IDs differ from UC02a's, but reuse practitioner/org *names* (Dr. Mary Parker, DentaQuest). Load into an isolated/reset server, per `CLAUDE.md` §6.
 
 ## Counts (recompute before claiming parity)

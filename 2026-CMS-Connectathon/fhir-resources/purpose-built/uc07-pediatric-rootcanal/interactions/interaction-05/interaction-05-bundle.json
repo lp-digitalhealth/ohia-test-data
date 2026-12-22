@@ -4104,7 +4104,7 @@
         "id": "servicerequest-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-dental-to-dental-referral"
           ]
         },
         "identifier": [
@@ -4270,7 +4270,7 @@
         "id": "task-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
           ]
         },
         "identifier": [
@@ -4283,7 +4283,7 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
               "code": "outcome-final",
               "display": "Outcome Final"
             }
@@ -5401,11 +5401,6 @@
       "resource": {
         "resourceType": "ExplanationOfBenefit",
         "id": "eob-pediatric-claims-sharing",
-        "meta": {
-          "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-claim"
-          ]
-        },
         "identifier": [
           {
             "system": "urn:ohia:claims-sharing-id",
@@ -5650,11 +5645,6 @@
       "resource": {
         "resourceType": "ExplanationOfBenefit",
         "id": "eob-restorative-claims-sharing",
-        "meta": {
-          "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-claim"
-          ]
-        },
         "identifier": [
           {
             "system": "urn:ohia:claims-sharing-id",

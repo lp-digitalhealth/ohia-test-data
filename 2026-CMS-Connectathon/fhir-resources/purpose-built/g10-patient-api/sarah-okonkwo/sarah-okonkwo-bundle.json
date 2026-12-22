@@ -3135,7 +3135,7 @@
         "id": "sarah-servicerequest-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-dental-to-dental-referral"
           ]
         },
         "identifier": [

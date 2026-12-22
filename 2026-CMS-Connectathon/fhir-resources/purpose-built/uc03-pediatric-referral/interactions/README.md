@@ -83,7 +83,7 @@ Dr. Watson transmits two simultaneous structured summaries through Connie — on
 
 ## Interaction 5 — Billing Timothy's Visit (built) — 2026-05-29 (claims-sharing)
 
-- `eob-timothy-dental-claims-sharing.json` — ExplanationOfBenefit, `ode-dental-claim` (`ODEOralProfessionalEOB`): **five** line items (D0150, D4341 ×2 one per quadrant, D4381, D1330), diagnosis K05.211 + E10.9, `preAuthRef` **CT-HUSKYB-PA-2026-00318** on the D4341 lines, D4381 flagged coverage-uncertain; Gainwell insurer, Cornell Scott provider. Third claims-sharing payer context (after Medicaid/UC02a, commercial/UC02b) — a CHIP fiscal-agent model
+- `eob-timothy-dental-claims-sharing.json` — ExplanationOfBenefit, no profile: **five** line items (D0150, D4341 ×2 one per quadrant, D4381, D1330), diagnosis K05.211 + E10.9, `preAuthRef` **CT-HUSKYB-PA-2026-00318** on the D4341 lines, D4381 flagged coverage-uncertain; Gainwell insurer, Cornell Scott provider. Third claims-sharing payer context (after Medicaid/UC02a, commercial/UC02b) — a CHIP fiscal-agent model
 - `interaction-05-bundle.json` — self-contained transaction bundle: registry + base + I1–I5 (**79 entries**)
 
 ## Verification
