@@ -2041,7 +2041,7 @@
         "id": "servicerequest-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-dental-to-dental-referral"
           ]
         },
         "identifier": [
@@ -2204,7 +2204,7 @@
         "id": "task-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
           ]
         },
         "identifier": [
@@ -2217,7 +2217,7 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
               "code": "referral-sent",
               "display": "Referral Sent"
             }

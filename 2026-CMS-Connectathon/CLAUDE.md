@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.2  
-**Updated:** 2026-12-22 (section 7: all use cases now follow the push-a-copy rule; diagnosis-code note updated)  
+**Document version:** 7.3  
+**Updated:** 2026-12-22 (HL7 guide address and referral status codes)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -145,6 +145,10 @@ What this means in the fixtures:
 Use `PractitionerRole` when requester or performer context depends on both clinician and organization.
 
 Not every informal clinician exchange deserves a standalone `Communication` or `CommunicationRequest`. A note or annotation can be the more faithful model when the exchange is informal and embedded in an established workflow. Preserve discrete clinical results as formal resources when appropriate.
+
+### Addresses and status codes (owner, 2026-12-22)
+
+Profiles, the referral status code system and the subscription topic use the guide's address, `http://hl7.org/fhir/us/ode`. Referral `Task.businessStatus` uses `referral-sent`, `received`, `scheduled`, `accepted`, `declined`, `pa-approved`, `interim-results`, `appointment-booked`, `appointment-noshow`, `outcome-final` and `cancelled`. There is no `in-progress` business status: `Task.status` says it. The claims-sharing EOBs declare no profile: the guide has no claim profile.
 
 ## 8. Dental imaging architecture
 

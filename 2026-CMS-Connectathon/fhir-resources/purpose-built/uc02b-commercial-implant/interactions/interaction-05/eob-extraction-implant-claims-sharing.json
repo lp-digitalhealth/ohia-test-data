@@ -1,9 +1,6 @@
 {
   "resourceType": "ExplanationOfBenefit",
   "id": "eob-extraction-implant-claims-sharing",
-  "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-claim"]
-  },
   "identifier": [
     {
       "system": "urn:ohia:claims-sharing-id",

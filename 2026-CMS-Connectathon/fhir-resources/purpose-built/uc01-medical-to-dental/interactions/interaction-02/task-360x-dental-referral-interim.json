@@ -2,7 +2,7 @@
   "resourceType": "Task",
   "id": "task-360x-dental-referral",
   "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"]
+    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"]
   },
   "identifier": [
     {
@@ -14,9 +14,9 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-        "code": "in-progress",
-        "display": "In Progress"
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+        "code": "accepted",
+        "display": "Accepted"
       }
     ]
   },

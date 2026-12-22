@@ -2,7 +2,7 @@
   "resourceType": "Task",
   "id": "task-referral-tracking",
   "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"]
+    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"]
   },
   "identifier": [
     {
@@ -14,7 +14,7 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
         "code": "outcome-final",
         "display": "Outcome Final"
       }
@@ -86,7 +86,7 @@
   ],
   "note": [
     {
-      "text": "Task snapshot as of Interaction 4 (2026-07-15, 12:36) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 2 (appointment-confirmed, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Same resource id as the Interaction 1/2 versions; this is a new version (sequential PUT), not a new Task. See the I1 and I2 versions for the earlier snapshots."
+      "text": "Task snapshot as of Interaction 4 (2026-07-15, 12:36) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 2 (appointment-booked, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Same resource id as the Interaction 1/2 versions; this is a new version (sequential PUT), not a new Task. See the I1 and I2 versions for the earlier snapshots."
     }
   ]
 }

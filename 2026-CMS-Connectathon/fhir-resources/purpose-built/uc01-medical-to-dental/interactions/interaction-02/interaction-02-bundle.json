@@ -1832,7 +1832,7 @@
           }
         ],
         "reason": "Notify John Smith's patient-facing app of status changes on his dental clearance referral (Task/task-360x-dental-referral), so the app can surface milestone updates (referral sent, accepted, appointment scheduled, DDC received, clearance transmitted, PA approved) without John needing to call either office.",
-        "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+        "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
         "_criteria": {
           "extension": [
             {
@@ -2276,7 +2276,7 @@
         "id": "list-john-smith-medications",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medication-list"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medication-list"
           ]
         },
         "status": "current",
@@ -2402,7 +2402,7 @@
         "id": "servicerequest-dental-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
           ]
         },
         "identifier": [
@@ -2860,7 +2860,7 @@
         "id": "task-360x-dental-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
           ]
         },
         "identifier": [
@@ -2873,9 +2873,9 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-              "code": "in-progress",
-              "display": "In Progress"
+              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+              "code": "accepted",
+              "display": "Accepted"
             }
           ]
         },

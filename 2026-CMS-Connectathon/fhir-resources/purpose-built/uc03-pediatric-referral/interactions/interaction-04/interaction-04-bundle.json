@@ -1516,7 +1516,7 @@
           }
         ],
         "reason": "Notify Timothy Jones's guardian-facing proxy application of status changes on his pediatric dental referral (Task/task-referral-tracking), so the guardian sees milestone updates (referral created, appointment confirmed, and — at later interactions — encounter complete / care plan available) without having to call either office. Timothy is a minor; notifications go to the guardian proxy app, not to Timothy.",
-        "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+        "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
         "_criteria": {
           "extension": [
             {
@@ -2148,7 +2148,7 @@
         "id": "servicerequest-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
           ]
         },
         "identifier": [
@@ -2270,7 +2270,7 @@
         "id": "task-referral-tracking",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
           ]
         },
         "identifier": [
@@ -2283,7 +2283,7 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
               "code": "outcome-final",
               "display": "Outcome Final"
             }

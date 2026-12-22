@@ -2188,7 +2188,7 @@
           }
         ],
         "reason": "Notify Maya’s patient-facing application only when a patient-visible UC05 milestone changes.",
-        "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+        "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
         "_criteria": {
           "extension": [
             {
@@ -3176,7 +3176,7 @@
         "id": "servicerequest-sleep-to-dental-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
           ]
         },
         "identifier": [
@@ -3274,7 +3274,7 @@
         "id": "task-uc05-dental-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
           ]
         },
         "identifier": [
@@ -3287,7 +3287,7 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
+              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
               "code": "referral-sent",
               "display": "Referral Sent"
             }

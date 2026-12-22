@@ -13,7 +13,7 @@
     }
   ],
   "reason": "Notify Frank Castle's patient-facing app of status changes on his surgical extraction referral (Task/task-referral-pa-tracking), so the app can surface milestone updates (PA approved, referral sent, appointment confirmed) without Frank needing to call either office.",
-  "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+  "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
   "_criteria": {
     "extension": [
       {

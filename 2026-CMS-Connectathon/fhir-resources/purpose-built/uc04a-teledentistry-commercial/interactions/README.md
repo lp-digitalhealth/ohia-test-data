@@ -40,7 +40,7 @@ Barton Springs' interim FHIR server receives the referral within a minute, and s
 
 - `appointment-inoffice.json` — Appointment (`status: booked`, `basedOn` the referral, `start` 2026-07-15 10:00; Sarah + Dr. Nair + location; created 20:47)
 - `appointmentresponse-inoffice.json` — AppointmentResponse (accepted, returned to Meridian via CDex the same evening)
-- `task-referral-tracking-accepted.json` — Task (**snapshot** of the I1 referral Task → `businessStatus: appointment-confirmed`, `owner` = Dr. Nair; same `id` — version history)
+- `task-referral-tracking-accepted.json` — Task (**snapshot** of the I1 referral Task → `businessStatus: appointment-booked`, `owner` = Dr. Nair; same `id` — version history)
 - `provenance-appointment.json` — Provenance (author Dr. Nair/Barton Springs; transmitter Barton Springs, CDex back to Meridian)
 - `interaction-02-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 (**33 entries**; the I2 Task snapshot overrides the I1 Task by shared `id`)
 
@@ -58,7 +58,7 @@ The **first — and only — radiograph** in UC04a appears here, generated **in-
 - `condition-k04-7-periapical-abscess.json` — Condition (new in-office diagnosis, periapical abscess without sinus, text only, tooth #9)
 - `procedure-d3310-rootcanal.json` — Procedure (CDT **D3310** root canal, anterior, tooth #9 Universal — **no FDI**; completed 2026-07-15; `reasonReference` → both Conditions)
 - `procedure-d2330-composite.json` — Procedure (CDT **D2330** single-surface direct composite, lingual, tooth #9; same visit; restores the access — a crown is still indicated)
-- `interaction-03-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 + I3 (**40 entries**; confirmed Condition and appointment-confirmed Task override earlier versions by shared `id`)
+- `interaction-03-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 + I3 (**40 entries**; confirmed Condition and appointment-booked Task override earlier versions by shared `id`)
 
 ## Interaction 4 — Reporting Back (built) — 2026-07-15 closed-loop summary (12:35)
 
@@ -80,13 +80,13 @@ The referral-complete milestone ("visit summary available") fires to Sarah's app
 Two **independent** claims-sharing packages, one per submitting organization — the first time this project's profile represents two billing organizations for one coordinated episode.
 
 - `procedure-d9995-teledentistry.json` — Procedure (CDT **D9995** synchronous teledentistry, POS 02, Dr. Webb, `encounter` → the I1 virtual Encounter) — the billable virtual consult underlying EOB #1; filed here (the billing interaction) rather than churning the committed I1 bundles
-- `eob-teledentistry-claims-sharing.json` — ExplanationOfBenefit **#1** (`ode-dental-claim`): insurer Aetna, provider Meridian, rendering Dr. Webb, one line **D9995** (POS 02), diagnosis K04.01 (added at billing time), `supportingInfo` → referral; **no PA ref**
-- `eob-inoffice-claims-sharing.json` — ExplanationOfBenefit **#2** (`ode-dental-claim`): insurer Aetna, provider Barton Springs, referring Dr. Webb + rendering Dr. Nair, three lines **D0220 + D3310 + D2330** (POS 11, tooth #9), diagnoses K04.01 + K04.7 (added at billing time), `supportingInfo` → same referral; **no PA ref**
+- `eob-teledentistry-claims-sharing.json` — ExplanationOfBenefit **#1**: insurer Aetna, provider Meridian, rendering Dr. Webb, one line **D9995** (POS 02), diagnosis K04.01 (added at billing time), `supportingInfo` → referral; **no PA ref**
+- `eob-inoffice-claims-sharing.json` — ExplanationOfBenefit **#2**: insurer Aetna, provider Barton Springs, referring Dr. Webb + rendering Dr. Nair, three lines **D0220 + D3310 + D2330** (POS 11, tooth #9), diagnoses K04.01 + K04.7 (added at billing time), `supportingInfo` → same referral; **no PA ref**
 - `interaction-05-bundle.json` — self-contained transaction bundle: registry + base + I1–I5 (**48 entries**)
 
 The two EOBs are tied together only by the shared referral-id (`REF-2026-UC04A-001`), not a joint claim — CDT-only, no CPT crosswalk (dental payer), non-financial (no adjudication) by profile design.
 
-**Known limitation — the EOBs don't validate against `ode-dental-claim`, so the I5 bundle is rejected when sent with profile validation.** `ode-dental-claim` (ohia-fhirr4-scratchpad `profiles/claims.fsh`) derives from CARIN Blue Button's `C4BB-ExplanationOfBenefit-Professional-NonClinician-Basis`, and the two conflict: CARIN's required claim-type binding doesn't allow `oral`, and CARIN requires `item.adjudication` (with `benefitpaymentstatus`), while this EOB is non-financial by design. No conforming instance is possible until the profile changes there. The scratchpad's `sushi-config.yaml` also pins CARIN BB 2.0.0, which doesn't contain that parent profile; 2.1.0 is the first version that does. Validated against CARIN BB 2.1.0, the EOBs also lack `billablePeriod`, `diagnosis.type`, the `uniqueclaimid` identifier and `meta.lastUpdated`, send `item.location` as a Reference (the profile expects `locationCodeableConcept`), and EOB #1's line has no tooth `bodySite`. These were left as they are until the profile is settled. I1–I4 validate with no errors.
+**No profile.** The claims-sharing EOBs declare no `meta.profile` (2026-12-22): the guide has no dental-claim profile, and an EOB travels as unprofiled optional content. They are non-financial and do not meet CARIN Blue Button's EOB profiles.
 
 ## Verification
 

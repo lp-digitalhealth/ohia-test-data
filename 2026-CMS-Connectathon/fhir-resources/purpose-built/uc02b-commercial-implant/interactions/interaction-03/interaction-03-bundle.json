@@ -910,7 +910,7 @@
           }
         ],
         "reason": "Notify Frank Castle's patient-facing app of status changes on his surgical extraction / implant referral (Task/task-referral-tracking), so the app can surface milestone updates (referral sent, appointment confirmed, and — at Interaction 4 — referral complete) without Frank needing to call either office.",
-        "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+        "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
         "_criteria": {
           "extension": [
             {
@@ -1422,7 +1422,7 @@
         "id": "servicerequest-referral",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-dental-to-dental-referral"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-dental-to-dental-referral"
           ]
         },
         "identifier": [
@@ -1651,7 +1651,7 @@
         "id": "task-referral-tracking",
         "meta": {
           "profile": [
-            "https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
           ]
         },
         "identifier": [
@@ -1664,9 +1664,9 @@
         "businessStatus": {
           "coding": [
             {
-              "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-              "code": "appointment-confirmed",
-              "display": "Appointment Confirmed"
+              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+              "code": "appointment-booked",
+              "display": "Appointment Booked"
             }
           ]
         },
@@ -1747,7 +1747,7 @@
         ],
         "note": [
           {
-            "text": "Task snapshot as of I2 (2026-07-08, 11:35) — referral received, imaging retrieved via support-a-pull, appointment booked and confirmed. owner set for the first time (Dr. Maxil's PractitionerRole). businessStatus advances to appointment-confirmed. status remains in-progress — the Task closes only when the referral closes at Interaction 4 (not yet built). Same resource id as Interaction 1's Task; sequential PUT / new version, not a second Task."
+            "text": "Task snapshot as of I2 (2026-07-08, 11:35) — referral received, imaging retrieved via support-a-pull, appointment booked and confirmed. owner set for the first time (Dr. Maxil's PractitionerRole). businessStatus advances to appointment-booked. status remains in-progress — the Task closes only when the referral closes at Interaction 4 (not yet built). Same resource id as Interaction 1's Task; sequential PUT / new version, not a second Task."
           }
         ]
       },

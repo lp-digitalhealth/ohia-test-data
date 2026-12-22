@@ -15,7 +15,7 @@
     }
   ],
   "reason": "Notify Maya’s patient-facing application only when a patient-visible UC05 milestone changes.",
-  "criteria": "https://oralhealthalliance.net/fhir/SubscriptionTopic/ode-referral-status",
+  "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
   "_criteria": {
     "extension": [
       {

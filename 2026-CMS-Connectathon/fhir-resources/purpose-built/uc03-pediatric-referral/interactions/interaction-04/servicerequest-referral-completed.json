@@ -2,7 +2,7 @@
   "resourceType": "ServiceRequest",
   "id": "servicerequest-referral",
   "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"]
+    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"]
   },
   "identifier": [
     {

@@ -2,7 +2,7 @@
   "resourceType": "Task",
   "id": "task-referral-tracking",
   "meta": {
-    "profile": ["https://oralhealthalliance.net/fhir/StructureDefinition/ode-referral-task"]
+    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"]
   },
   "identifier": [
     {
@@ -14,9 +14,9 @@
   "businessStatus": {
     "coding": [
       {
-        "system": "http://ohia-codes.org/CodeSystem/ode-referral-sub-status",
-        "code": "appointment-confirmed",
-        "display": "Appointment Confirmed"
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+        "code": "appointment-booked",
+        "display": "Appointment Booked"
       }
     ]
   },
@@ -73,7 +73,7 @@
   ],
   "note": [
     {
-      "text": "Task snapshot as of I2 (2026-07-14, 20:47) — referral received, reviewed, and a next-morning appointment booked and confirmed. owner is now set for the first time (Dr. Nair's PractitionerRole), reflecting Barton Springs Dental Group's acceptance of the referral (the appointment creation is the acceptance signal in this compressed flow; there is no separately-modeled accept transaction). businessStatus advances to appointment-confirmed. status remains in-progress — the Task does not close until the referral itself closes at Interaction 4 (not built this pass). Same resource id as Interaction 1's Task; this is a new version (sequential PUT), not a second Task."
+      "text": "Task snapshot as of I2 (2026-07-14, 20:47) — referral received, reviewed, and a next-morning appointment booked and confirmed. owner is now set for the first time (Dr. Nair's PractitionerRole), reflecting Barton Springs Dental Group's acceptance of the referral (the appointment creation is the acceptance signal in this compressed flow; there is no separately-modeled accept transaction). businessStatus advances to appointment-booked. status remains in-progress — the Task does not close until the referral itself closes at Interaction 4 (not built this pass). Same resource id as Interaction 1's Task; this is a new version (sequential PUT), not a second Task."
     }
   ]
 }
