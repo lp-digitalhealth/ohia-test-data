@@ -126,7 +126,7 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`appointment-consultation.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-02/appointment-consultation.json) | Appointment | Created by Austin Oral Surgery (2026-07-08 11:30); consult 2026-07-15; carries both candidate procedures |
 | [`appointmentresponse-confirmed.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-02/appointmentresponse-confirmed.json) | AppointmentResponse | Returned by 11:35, same business day |
 | [`task-referral-tracking-updated.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-02/task-referral-tracking-updated.json) | Task | Same `id` as the I1 Task, new version — `owner` set for the first time (Dr. Maxil), `businessStatus: appointment-confirmed`, `output` gains Appointment/AppointmentResponse |
-| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-02/interaction-02-bundle.json) | Bundle | Self-contained: registry + base + I1 + I2 (32 resources; the referral Task is included in both its I1 and I2 versions to apply version history in order) |
+| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-02/interaction-02-bundle.json) | Bundle | Self-contained: registry + base + I1 + I2 (31 resources; the referral Task appears once, at its current version) |
 
 ### Interaction 3 — [`.../interactions/interaction-03/`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-03/)
 
@@ -137,7 +137,7 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`procedure-extraction-tooth30.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-03/procedure-extraction-tooth30.json) | Procedure | **D7210** surgical extraction, tooth #30; socket prepared for immediate implant |
 | [`procedure-implant-tooth30.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-03/procedure-implant-tooth30.json) | Procedure | **D6010** immediate endosteal implant; links the `Device` via `Procedure.focalDevice` (`action: implanted`); note carries 35 Ncm torque / healing abutment / 3–4 mo osseointegration |
 | [`device-implant-tooth30.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-03/device-implant-tooth30.json) | Device | **Project's first `Device`** — the implant: synthetic manufacturer, model `IMPL-4.0-11.5-SYN`, lot `LOT-2026-04821`, manufacture date 2025-11-01, placement torque 35 Ncm as a structured `Device.property` (UCUM `N.cm`). **Text-only `type`** (no verified SNOMED); no `bodySite` (R4 has none — site is on the Procedure); no `us-core-implantable-device` profile asserted (no UDI, text-only type) |
-| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-03/interaction-03-bundle.json) | Bundle | Self-contained: registry + base + I1 + I2 + I3 (37 resources) |
+| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-03/interaction-03-bundle.json) | Bundle | Self-contained: registry + base + I1 + I2 + I3 (36 resources) |
 
 ### Interaction 4 — [`.../interactions/interaction-04/`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/)
 
@@ -145,16 +145,16 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 |---|---|---|
 | [`clinicalimpression-postop-summary.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/clinicalimpression-postop-summary.json) | ClinicalImpression | Closed-loop post-op summary; `investigation.item` references both Procedures; the implant `Device` is named in `summary` text (R4 can't reference `Device` from `investigation.item`) |
 | [`careplan-postop.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/careplan-postop.json) | CarePlan | Osseointegration + future crown (D6065/D6066, text-only, out of scope); carries the implant `Device` via `CarePlan.supportingInfo` for restorative-phase component selection |
-| [`servicerequest-referral-completed.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/servicerequest-referral-completed.json) | ServiceRequest | Same `id` as the I1 referral, new version — `status: completed`, keeps both D7210 + D6010, still **no PA number** |
+| [`servicerequest-referral-completed.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/servicerequest-referral-completed.json) | ServiceRequest | The **referrer's** update, made after the closing Bundle arrives; not part of the I4 Bundle. Same `id` as the I1 referral, new version — `status: completed`, keeps both D7210 + D6010, still **no PA number** |
 | [`task-referral-tracking-closed.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/task-referral-tracking-closed.json) | Task | Same `id`, final version — `status: completed`, `businessStatus: outcome-final`, `owner` Dr. Maxil, `output` absorbs both Procedures + Device + ClinicalImpression + CarePlan |
-| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/interaction-04-bundle.json) | Bundle | Self-contained: registry + base + I1–I4 (41 resources; referral Task in all three versions, ServiceRequest in both versions, for version history in order) |
+| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-04/interaction-04-bundle.json) | Bundle | Self-contained: registry + base + I1–I4 (38 resources; the referral Task `completed`, the referral itself unchanged and `active`) |
 
 ### Interaction 5 — [`.../interactions/interaction-05/`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-05/)
 
 | File | Type | Purpose |
 |---|---|---|
 | [`eob-extraction-implant-claims-sharing.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-05/eob-extraction-implant-claims-sharing.json) | ExplanationOfBenefit | Claims-sharing package, `ode-dental-claim` profile, `use: claim`, `outcome: queued`, id `CS-2026-UC02B-001`; **two** line items (D7210 + D6010, tooth #30, 2026-07-15); commercial payer + Coverage; `supportingInfo` → the referral only (**no PA reference**); CDT-only, non-financial; future crown claim flagged out of scope |
-| [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-05/interaction-05-bundle.json) | Bundle | Self-contained: registry + base + I1–I5 — the complete episode (42 resources) |
+| [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc02b-commercial-implant/interactions/interaction-05/interaction-05-bundle.json) | Bundle | Self-contained: registry + base + I1–I5 — the complete episode, with the referral `completed` by the referrer (39 resources) |
 
 ---
 

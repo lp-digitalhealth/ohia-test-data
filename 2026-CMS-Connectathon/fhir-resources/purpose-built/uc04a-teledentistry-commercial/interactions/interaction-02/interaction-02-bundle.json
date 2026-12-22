@@ -896,13 +896,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "K04.01",
-              "display": "Irreversible pulpitis"
-            }
-          ],
           "text": "Irreversible pulpitis, tooth #9 (provisional \u2014 radiographic confirmation required in-office)"
         },
         "bodySite": [
@@ -1061,13 +1054,6 @@
         },
         "reasonCode": [
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K04.01",
-                "display": "Irreversible pulpitis"
-              }
-            ],
             "text": "Acute front-tooth pain on biting, presenting complaint"
           }
         ],
@@ -1435,13 +1421,7 @@
         ],
         "reasonCode": [
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K04.01",
-                "display": "Irreversible pulpitis"
-              }
-            ]
+            "text": "Irreversible pulpitis"
           }
         ],
         "reasonReference": [
@@ -1635,13 +1615,7 @@
         ],
         "reasonCode": [
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K04.01",
-                "display": "Irreversible pulpitis"
-              }
-            ]
+            "text": "Irreversible pulpitis"
           }
         ],
         "priority": 5,

@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.1  
-**Updated:** 2026-12-21 (sections 2, 3 and 15 brought in line with the folder; nothing else changed)  
+**Document version:** 7.2  
+**Updated:** 2026-12-22 (section 7: all use cases now follow the push-a-copy rule; diagnosis-code note updated)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -138,7 +138,7 @@ What this means in the fixtures:
 - A Bundle the treating practice sends to close the loop carries the referral **unchanged** (`active`) beside the completed `Task`. In UC03, UC04a and UC07 that is the interaction 4 Bundle.
 - A file named `servicerequest-referral-completed.json` is the **referrer's** update, made after the closing Bundle arrives. It is not something the treating practice sends.
 - Later interactions (for example interaction 5) show the referral as `completed` because the referrer has completed it by then.
-- **Not yet brought in line:** the cumulative Bundles of UC01, UC02a, UC02b and UC05 hold both the `active` and the `completed` version of the same referral. Read the `completed` version as the referrer's update. Those Bundles do not say who sends which entry.
+- In UC01 the closing Bundle is interaction 3 and the referrer's `completed` referral appears from interaction 4. UC05 has no later interaction, so its `completed` file is in no Bundle. A Bundle never holds two versions of one resource.
 
 `Task.owner` should represent the responsible accepting party only when ownership is established. Do not populate it prematurely at initial intake.
 
@@ -287,4 +287,4 @@ Status on 2026-12-21: none of the six is done in this repository. It has no mani
 
 ## Dentists do not code diagnoses (settled 2026-12-17)
 
-Dentists do not assign diagnosis codes (ICD-10-CM or otherwise). Dental-authored `Condition`, `Encounter.reasonCode`, `ServiceRequest.reasonCode` and similar carry `code.text` only. ICD-10 belongs on medical-authored data (for example a pediatric practice's asthma). Where a medical claim needs a diagnosis code, a system adds it at billing time; it is not in the dentist's record. SNODENT may be added where a dental system supports it. The older UC04a/UC07 files still carry ICD-10 on dental findings and have not been converted; `g10-patient-api/` follows this rule.
+Dentists do not assign diagnosis codes (ICD-10-CM or otherwise). Dental-authored `Condition`, `Encounter.reasonCode`, `ServiceRequest.reasonCode` and similar carry `code.text` only. ICD-10 belongs on medical-authored data (for example a pediatric practice's asthma). Where a medical claim needs a diagnosis code, a system adds it at billing time; it is not in the dentist's record. SNODENT may be added where a dental system supports it. UC04a, UC07 and `g10-patient-api/` follow this rule for findings, referrals, encounters and appointments; their claim and EOB files carry the codes a billing system added. UC02a, UC02b and UC03 still carry ICD-10 on dental findings.

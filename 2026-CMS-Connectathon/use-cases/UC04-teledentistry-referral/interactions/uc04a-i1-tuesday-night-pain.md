@@ -16,7 +16,7 @@ Dr. Webb runs a structured virtual assessment: how long has the pain been buildi
 
 - `Coverage` (queried, confirming active Aetna Dental PPO eligibility) and `InsurancePlan` (teledentistry + endodontic benefit detail)
 - `Encounter` (virtual, POS 02)
-- `Condition` — K04.01 (irreversible pulpitis), newly asserted by Dr. Webb as provisional (suspected)
+- `Condition` — irreversible pulpitis, newly asserted by Dr. Webb as provisional (suspected)
 - `Observation` — the symptom findings themselves (duration, thermal sensitivity, pain on biting, spontaneous aching), tooth-level
 - `Observation` — dental history: no dental home, has not seen a dentist in some time (patient-reported)
 - `MedicationStatement` — patient-reported medications

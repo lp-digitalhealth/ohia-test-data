@@ -193,7 +193,6 @@ Check this guide's Resource Index and the interaction write-ups first. If a reso
 - **I5 EOBs** are an addition to the narrative (see §4); keep or delete.
 - **Not validated.** The fixtures passed structural and reference checks only; run the HL7 FHIR Validator with the relevant IG packages before use.
 - **CDT display text.** CDT code descriptors are ADA-copyrighted; confirm what display text may be published in this public repository.
-- **K02.53 vs K02.63.** The caries code for MOB decay into the pulp needs a dentist's confirmation.
 
 ---
 

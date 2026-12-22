@@ -1,6 +1,6 @@
 {
   "resourceType": "ServiceRequest",
-  "id": "servicerequest-sleep-to-dental-referral-completed",
+  "id": "servicerequest-sleep-to-dental-referral",
   "meta": {
     "profile": [
       "https://oralhealthalliance.net/fhir/StructureDefinition/ode-medical-to-dental-referral"
@@ -32,6 +32,9 @@
   "subject": {
     "reference": "Patient/patient-maya-torres"
   },
+  "encounter": {
+    "reference": "Encounter/encounter-sleep-followup-oat-decision"
+  },
   "authoredOn": "2026-03-13",
   "requester": {
     "reference": "PractitionerRole/role-priya-nanduri-sleep"
@@ -46,18 +49,43 @@
       "reference": "Condition/condition-maya-osa"
     }
   ],
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-pcp-to-sleep-antecedent"
+    }
+  ],
   "supportingInfo": [
     {
-      "reference": "DiagnosticReport/diagnosticreport-oat-readiness"
+      "reference": "DiagnosticReport/diagnosticreport-initial-hsat"
     },
     {
-      "reference": "DiagnosticReport/diagnosticreport-dental-treatment-update"
+      "reference": "DocumentReference/documentreference-initial-hsat-report"
     },
     {
-      "reference": "DiagnosticReport/diagnosticreport-followup-hsat"
+      "reference": "Observation/observation-initial-rei"
     },
     {
-      "reference": "ClinicalImpression/clinicalimpression-oat-effectiveness"
+      "reference": "Observation/observation-initial-oxygen-nadir"
+    },
+    {
+      "reference": "Observation/observation-epworth-initial"
+    },
+    {
+      "reference": "DocumentReference/documentreference-pap-adherence"
+    },
+    {
+      "reference": "Observation/observation-pap-intolerance"
+    },
+    {
+      "reference": "ServiceRequest/servicerequest-oral-appliance-order"
+    },
+    {
+      "reference": "Coverage/coverage-maya-torres-myblue-hmo"
+    }
+  ],
+  "note": [
+    {
+      "text": "The dentist is asked to assess dental candidacy and provide oral appliance therapy. The dentist is not asked to diagnose obstructive sleep apnea."
     }
   ]
 }

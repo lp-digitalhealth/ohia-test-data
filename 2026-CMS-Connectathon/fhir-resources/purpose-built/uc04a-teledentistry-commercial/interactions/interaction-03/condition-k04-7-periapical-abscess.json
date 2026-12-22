@@ -32,13 +32,6 @@
     }
   ],
   "code": {
-    "coding": [
-      {
-        "system": "http://hl7.org/fhir/sid/icd-10-cm",
-        "code": "K04.7",
-        "display": "Periapical abscess without sinus"
-      }
-    ],
     "text": "Periapical abscess without sinus, tooth #9 (newly confirmed in-office by radiograph)"
   },
   "bodySite": [
@@ -68,7 +61,7 @@
   },
   "note": [
     {
-      "text": "Newly identified in-office diagnosis: the periapical radiograph revealed early periapical pathology not visible in the virtual assessment. CODE CORRECTION (project verification discipline): the source use-case document labels this 'K04.5 — Periapical abscess without sinus', but ICD-10-CM K04.5 is 'Chronic apical periodontitis'; 'Periapical abscess without sinus' is K04.7 (consistent with the code used in UC02a's claims-sharing EOB). K04.7 is used here per the clinical narrative ('periapical rarefaction consistent with periapical abscess'). Tooth #9 uses the ADA Universal Numbering System; FDI is deliberately NOT asserted."
+      "text": "Newly identified in-office diagnosis: the periapical radiograph revealed early periapical pathology not visible in the virtual assessment. The clinical narrative reads 'periapical rarefaction consistent with periapical abscess'. Dentists do not assign diagnosis codes, so the finding carries text only. Tooth #9 uses the ADA Universal Numbering System; FDI is deliberately NOT asserted."
     }
   ]
 }

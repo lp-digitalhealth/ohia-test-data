@@ -14,7 +14,7 @@ Sarah sees Dr. Priya Nair the next morning. Dr. Nair already has Dr. Webb's find
 
 - `Encounter` (in-office, POS 11)
 - `DiagnosticReport` (LOINC 62443-7, the periapical radiograph report) and `ImagingStudy` (the image itself referenced from it — DICOM/WADO-RS underlies this the same way it does in UC02, even though it wasn't relevant to Interaction 1 here)
-- `Condition` updated — K04.01 confirmed, K04.7 (periapical abscess without sinus) newly added
+- `Condition` updated — irreversible pulpitis confirmed, periapical abscess without sinus newly added
 - `Observation` — the periapical findings
 - `Procedure` — D3310 (root canal therapy) and `Procedure` — D2330 (single-surface lingual direct composite, resin-based composite, anterior), both tooth #9 (FDI notation 21 per the source doc's own appendix — worth flagging: this use case uses FDI notation for the procedure record, which contradicts the ADA's direct confirmation from earlier in this project that FDI isn't used for US dental data. This is a real inconsistency in the source document worth correcting, not silently following.)
 

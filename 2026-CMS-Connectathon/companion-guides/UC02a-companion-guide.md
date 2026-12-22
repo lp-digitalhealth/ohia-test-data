@@ -143,7 +143,7 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 |---|---|---|
 | [`clinicalimpression-postop-summary.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/clinicalimpression-postop-summary.json) | ClinicalImpression | The post-operative summary pushed back to Dr. Parker |
 | [`careplan-postop.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/careplan-postop.json) | CarePlan | Follow-up, future restorative options, hygiene — surfaced to the patient app |
-| [`servicerequest-referral-completed.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/servicerequest-referral-completed.json) | ServiceRequest | Same `id` as I2's version, new version — `status: completed` |
+| [`servicerequest-referral-completed.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/servicerequest-referral-completed.json) | ServiceRequest | Same `id` as I2's version. The **referrer's** update (`status: completed`), made after the I4 closing Bundle arrives. Not part of the I4 Bundle |
 | [`task-referral-pa-tracking-closed.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/task-referral-pa-tracking-closed.json) | Task | Same `id`, final version — `status: completed`, `businessStatus: outcome-final`, `output` now includes every fulfillment artifact across all four interactions |
 | [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/interaction-04-bundle.json) | Bundle | Self-contained: registry + base + I1–I4 (40 resources) |
 

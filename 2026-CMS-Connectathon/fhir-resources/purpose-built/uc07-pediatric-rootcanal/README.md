@@ -28,7 +28,7 @@ Evaluation record (`encounter-eval`, two diagnoses for tooth #4, two uncoded fin
 
 - **Payer rule (durable, synthetic DentaQuest policy, owner-approved):** `plandef-dentaquest-d3320-d2950-d2740-pa-rule`, `lib-dentaquest-d3320-d2950-d2740-pa-logic` (a **stub**: the CQL header only, like the D7210 library; the rule is stated in its description and applied by the test server's CRD service, not by executing CQL) and `questionnaire-dentaquest-d3320-d2950-d2740-pa-dtr`. Rule: the three services on one tooth are one bundled request, decided as one authorization with one result per line; clinical notes and radiographs are required.
 - **DTR:** `questionnaireresponse-dentaquest-pa` (answers all eight Questionnaire items) and `task-dtr`, a documentation-requirement `Task` (requester DentaQuest, owner the restorative practice) closed when the authorization is decided, as the narrative says. It is **not** a second coordination Task for the referral: that remains the single `task-referral`.
-- **PAS:** `claim-pa-request` (use `preauthorization`, three service lines on tooth #4, K02.53 principal and K04.7) and `claimresponse-pa-approval` (outcome `complete`, PA `TX-DQ-PA-2026-061204`, 2026-07-15 to 2027-01-11 = 180 days, one `A1` "Certified in total" result per Claim line).
+- **PAS:** `claim-pa-request` (use `preauthorization`, three service lines on tooth #4, K02.53 principal and K04.7, codes added at billing time) and `claimresponse-pa-approval` (outcome `complete`, PA `TX-DQ-PA-2026-061204`, 2026-07-15 to 2027-01-11 = 180 days, one `A1` "Certified in total" result per Claim line).
 - **ARex:** `arex-manifest-pa-docs` with three entries, `arex-entry-pa-periapical`, `arex-entry-pa-bitewing`, `arex-entry-pa-narrative` (real SHA-256 over the files in `arex-payloads/`), and `arex-provenance-pa-docs` (placeholder signature, as in I1). The entry ids carry `-pa-` because I1's `arex-entry-periapical` and `arex-entry-bitewing` are different resources (the referring practice's server); the companion guide listed the I1 ids and has been corrected.
 - **Scheduling:** `appointment-consultation` (2026-07-22 09:30) and `task-referral`, updated under the **same id** (see Bundle semantics).
 
@@ -134,7 +134,7 @@ I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6
 - **All money is synthetic**, drafted for owner review, not DentaQuest rates: pediatric claim submitted $130, benefit $88, discount $42; restorative claim submitted $2,260, benefit $1,530, discount $730; paid to provider equals the benefit; member liability $0 (Medicaid). Each EOB says so in `processNote`.
 - **Dates:** claims received 2026-07-23 (from I5), adjudicated 2026-07-27, posted to the Patient Access API and paid 2026-07-28.
 - **In network, place of service 11, `payee` = the provider, `outcome: complete`:** the simplest consistent reading of a paid Medicaid dental claim.
-- **Diagnoses:** the two ICD-10-CM codes from the I1 `Condition`s (K02.53 principal, K04.7 secondary) on both claims.
+- **Diagnoses:** two ICD-10-CM codes (K02.53 principal, K04.7 secondary) on both claims, added at billing time; the I1 `Condition`s carry text only.
 - **The online member ID** (`https://dentaquest.example.org/fhir/online-id`, `DQ-ONLINE-TX-0038211`) is synthetic. Its type is text only (`Payer online member ID`) because no standard code names it.
 - **Version:** CARIN Blue Button **2.2.0** was chosen by the owner. The repository cited the IG without a version. 2.2.0 depends on US Core 6.1.0 and 7.0.0.
 - **Guardian access** (Linda acting for Joe, 16) is **not modeled**: no payer-side `RelatedPerson`, no proxy relationship. Open item in the companion guide.
@@ -219,7 +219,6 @@ The I1 description follows.
 ## Modeling choices to confirm
 
 - **Referral code:** the first requested service (D3320) is in `ServiceRequest.code`; D2950 and D2740 are in `orderDetail`. One `ServiceRequest` carries the three-procedure plan, as the narrative describes.
-- **ICD-10 K02.53** for the caries finding is as written in the narrative; the project notes it needs a dentist's confirmation (K02.63 may fit better).
 - **Tooth code:** ADA Universal `4`, displayed as "Permanent maxillary right second premolar tooth" (the display the terminology requires, per the HL7 validator; UC02a's files display the bare number, and those files were not validated here).
 - **Guardian:** `RelatedPerson.relationship` carries v3-RoleCode `MTH` and `GUARD`.
 - **Single `Task`**, per CLAUDE.md section 7; `owner` is not set at I1.

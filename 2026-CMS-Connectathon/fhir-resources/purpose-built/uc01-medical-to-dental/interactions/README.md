@@ -48,13 +48,13 @@ Corresponds to the clinical Encounter #6 (2026-07-31). Wire-level: IHE 360X PCC-
 - `observation-dental-clearance-disposition.json` — coded disposition Observation, **text-only** (see terminology caution below)
 - `clinicalimpression-dental-clearance.json` — the clearance attestation, **text-only** assessment code
 - `documentreference-dental-clearance-note.json` — C-CDA Consultation Note wrapper, LOINC 11488-4 (verified)
-- `servicerequest-dental-referral-completed.json` — snapshot of the referral ServiceRequest (same `id` as Interaction 1's), `status: completed`
+- `servicerequest-dental-referral-completed.json` — the **referrer's** update of the referral (same `id` as Interaction 1's), `status: completed`, made after the dental results arrive. Not part of the Interaction 3 Bundle
 - `task-360x-dental-referral-completed.json` — snapshot of the referral Task (same `id` as Interaction 1's), final version: `status: completed`, `businessStatus: outcome-final`, `owner` set, `output` populated
 - `interaction-03-bundle.json` — self-contained bundle: registry + base + all three interactions (45 resources), correct temporal order
 
 **Terminology caution:** the use case doc's own "SNOMED CT Clinical Codes" table was found during QA to contain at least one confirmed-invalid code and several more unconfirmed via general web search. All codes originally planned for this interaction are text-only in the actual built resources — see the use case doc Section 6 and the companion guide for full detail.
 
-**Versioning note:** `servicerequest-dental-referral-completed.json` and `task-360x-dental-referral-completed.json` share the same resource `id` as their Interaction 1 counterparts but represent later versions (status/businessStatus progressed). Both files exist as separate snapshots — the Interaction 1 originals were NOT overwritten in place, so the intake-state can still be inspected. A cumulative bundle loads both in temporal order via sequential `PUT`s, which is correct FHIR versioning semantics (later PUT wins).
+**Versioning note:** `servicerequest-dental-referral-completed.json` and `task-360x-dental-referral-completed.json` share the same resource `id` as their Interaction 1 counterparts but represent later versions (status/businessStatus progressed). Both files exist as separate snapshots — the Interaction 1 originals were NOT overwritten in place, so the intake-state can still be inspected. A Bundle carries only one version of each resource: the Interaction 3 Bundle has the `completed` Task and the unchanged (`active`) referral, and the Interaction 4 Bundle has the referral as the referrer completed it.
 
 ## Interaction 4 — Ending the Prior Authorization — built
 
@@ -66,3 +66,13 @@ Corresponds to the PA submission/approval cycle (2026-08-01 – 2026-08-03), not
 - `interaction-04-bundle.json` — self-contained bundle: registry + base + all four interactions (48 resources)
 
 **Explicitly out of scope for this interaction** (per the use case doc itself): the actual reimbursement billing claims (837P for FCCC's IMRT delivery, 837P for Bellweather's medically-billed dental procedures, 835 remittance) — mentioned only as real-world EDI-equivalence context, not modeled as FHIR resources here. That's where the project's separately-designed claims-sharing profile (`ODEOralProfessionalEOB`) would eventually be used — a future interaction, not this one.
+
+## Who sends which copy of the referral
+
+The referral is pushed as a copy, and only the referrer changes it.
+
+| Sender | What it sends |
+|---|---|
+| Referrer | The `ServiceRequest` (`active`) with the coordination `Task` |
+| Receiving practice | Updates to the `Task` and its results. The Interaction 3 Bundle carries the referral **unchanged** (`active`) only so that the Bundle is self-contained |
+| Referrer | Its own referral as `completed` (`servicerequest-dental-referral-completed.json`; included from the Interaction 4 Bundle on) |

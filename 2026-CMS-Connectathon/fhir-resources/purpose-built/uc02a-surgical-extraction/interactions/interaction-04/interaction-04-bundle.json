@@ -2050,7 +2050,7 @@
             "value": "REF-2026-UC02A-001"
           }
         ],
-        "status": "completed",
+        "status": "active",
         "intent": "order",
         "category": [
           {
@@ -2159,9 +2159,6 @@
         "note": [
           {
             "text": "PA number TX-MCD-PA-2026-047291 carried forward from the approved Claim/ClaimResponse — see supportingInfo. Referral package includes the periapical radiograph, diagnosis, and treatment recommendation. Per the dental-to-dental direction, imaging is NOT pushed with this referral -- Austin Oral Surgery's system retrieves it separately via CDex support-a-pull, using the ImagingStudy reference in supportingInfo (which itself points to a DICOM WADO-RS endpoint). Oral surgeon to confirm diagnosis, review medical history and medications (Interaction 3, not yet built), and proceed with surgical extraction."
-          },
-          {
-            "text": "STATUS SNAPSHOT NOTE: this file represents the Interaction 4 (2026-07-21) version of this ServiceRequest, status updated to completed once the post-operative summary closes the referral. See the Interaction 2 version of this same resource (same id) for the original active status when the referral was first sent."
           }
         ]
       },

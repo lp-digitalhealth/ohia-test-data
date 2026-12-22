@@ -33,7 +33,7 @@
     ]
   },
   "focus": {
-    "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral-completed"
+    "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral"
   },
   "for": {
     "reference": "Patient/patient-maya-torres"
