@@ -69,7 +69,7 @@ Dr. Garcia completes the procedures. A **structured post-treatment summary** is 
 | What Happens (Business Language) | Implementation Guide / Standard | Key Transaction |
 |---|---|---|
 | **Evaluation and radiographs:** Dr. Parker performs a limited oral evaluation and obtains a periapical radiograph and a bitewing. | US Core / ODE (Under Development) | `Encounter` (POS 11); `Procedure` (D0140, D0220, D0270); `ImagingStudy` for each radiograph. |
-| **Findings and diagnosis documented:** MOB decay to the pulp, periapical radiolucency, and periapical infection on tooth #4 are recorded. | US Core / ODE (Under Development) | `Observation` (tooth #4 findings, uncoded text); `Condition` (K02.53, K04.7); `DiagnosticReport` per radiograph, coded with CDT. |
+| **Findings and diagnosis documented:** MOB decay to the pulp, periapical radiolucency, and periapical infection on tooth #4 are recorded. | US Core / ODE (Under Development) | `Observation` (tooth #4 findings, uncoded text); `Condition` (pulpal caries, periapical abscess); `DiagnosticReport` per radiograph, coded with CDT. |
 | **Restorability determined and treatment recommended:** Dr. Parker concludes tooth #4 is restorable and plans root canal therapy, build-up, and crown. | US Core / ODE (Under Development) | `DocumentReference` (clinical notes, proposed treatment plan). |
 | **Structured referral transmitted:** Dr. Parker sends the referral with clinical notes, radiographs, and treatment plan to Dr. Garcia. | US Core / ODE (Under Development) / Da Vinci CDex | `ServiceRequest` (referral, priority: routine); `DocumentReference`; `ImagingStudy`; `Condition`; `Bundle`; CDex provider-to-provider push to Dr. Garcia's interim FHIR server. |
 | **High-quality image viewing:** Dr. Garcia views the radiographs in DICOMweb rather than compressed embedded copies. | IHE PCC Supplement 360X (referral delivery of the imaging reference) + SMART Imaging Access (retrieval pattern) | `ImagingStudy.endpoint` → WADO-RS `Endpoint` (`requires-access-token: true`); images retrieved from the referring practice's DICOMweb service and rendered in a DICOM-capable viewer. |
@@ -125,7 +125,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `Organization` | US Core | Pediatric practice; restorative practice; DentaQuest (payer) |
 | `Location` / `Endpoint` | US Core | Practice locations (POS 11); FHIR and WADO-RS endpoints |
 | `Encounter` | US Core | Limited oral evaluation; consultation; treatment |
-| `Condition` | US Core / ODE | K02.53; K04.7 (tooth #4) |
+| `Condition` | US Core / ODE | Pulpal caries; periapical abscess (tooth #4) |
 | `Observation` | US Core / ODE | MOB decay and periapical radiolucency findings |
 | `DiagnosticReport` | US Core / ODE | Periapical and bitewing reports, coded with CDT |
 | `ImagingStudy` | US Core / SMART Imaging Access | Periapical, bitewing, and post-op radiographs retrieved via WADO-RS |
@@ -330,7 +330,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 | **Subject** | Joe Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | Pediatric dental provider |
 | **Performer** | Dr. Max Garcia, DDS | Restorative dentist |
-| **Reason Code** | K02.53; K04.7 | ICD-10 diagnoses |
+| **Reason Code** | Pulpal caries; periapical abscess | Diagnoses (text only) |
 | **Supporting Info** | `ImagingStudy` (periapical, bitewing — WADO-RS retrievable); `DocumentReference` (clinical notes, proposed treatment plan) | Referral package |
 | **Authored On** | 2026-07-08 | Referral date |
 | **Description** | MOB decay extending to the pulp and periapical infection on tooth #4; tooth determined restorable. Package includes clinical notes, periapical and bitewing radiographs, and proposed treatment plan (D3320, D2950, D2740). Receiving dentist to confirm diagnosis, review history and medications, and proceed with treatment. | Referral payload |
@@ -360,7 +360,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 | **Priority** | Normal | Routine PA |
 | **Procedure Codes** | D3320; D2950; D2740 | Bundled treatment plan |
 | **Tooth** | Tooth #4 (FDI 15) | Maxillary right second premolar |
-| **Diagnosis** | K02.53; K04.7 | Supporting diagnoses |
+| **Diagnosis** | K02.53; K04.7 | Supporting diagnoses; codes added by the system for the PA request |
 | **Supporting Info** | Reference to ARex Manifest (below) | Clinical notes documenting medical necessity and images; not inlined |
 | **Submitted Date** | 2026-07-10 | PA submission date |
 
@@ -405,7 +405,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 | **Status** | Completed | Summary complete |
 | **Date** | 2026-07-22 | Date of summary |
 | **Assessor** | Dr. Max Garcia, DDS | Restorative dentist |
-| **Summary** | Joe Castle seen 2026-07-22 per referral from Dr. Mary Parker. Pulpal caries (K02.53) and periapical infection (K04.7) confirmed on tooth #4. Guardian consent obtained. Root canal therapy (D3320), core build-up (D2950), and crown (D2740) completed without complication. Post-operative radiograph shows adequate obturation and crown seating. Healing status: no complications at completion. | Post-treatment summary |
+| **Summary** | Joe Castle seen 2026-07-22 per referral from Dr. Mary Parker. Pulpal caries and periapical infection confirmed on tooth #4. Guardian consent obtained. Root canal therapy (D3320), core build-up (D2950), and crown (D2740) completed without complication. Post-operative radiograph shows adequate obturation and crown seating. Healing status: no complications at completion. | Post-treatment summary |
 | **Supporting Info** | Post-operative periapical radiograph (`ImagingStudy`); clinical note (`DocumentReference`) | Sent in the same push |
 | **Recommendations** | 1. Routine follow-up at the pediatric practice at next recall; 2. Monitor for post-restorative sensitivity; 3. Continue routine pediatric preventive care | Follow-up plan |
 
@@ -424,7 +424,9 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes
+#### ICD-10 Diagnosis Codes (added at billing time)
+
+Dentists do not assign diagnosis codes; a system adds these at billing time. They appear only on the prior authorization request, claims and EOBs, not on the dentist-authored findings, referral, encounter or summary.
 
 | Code | Description | Application |
 |---|---|---|

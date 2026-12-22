@@ -11,7 +11,7 @@
       "reference": "Task/task-uc05-dental-referral-completed"
     },
     {
-      "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral-completed"
+      "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral"
     },
     {
       "reference": "ClinicalImpression/clinicalimpression-oat-effectiveness"

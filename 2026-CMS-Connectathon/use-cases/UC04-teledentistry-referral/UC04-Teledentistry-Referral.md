@@ -48,12 +48,12 @@ The in-office practice submits an 837D to Aetna Dental for the in-office service
 | What Happens (Business Language) | Implementation Guide / Standard | Key Transaction |
 |---|---|---|
 | **Verify Coverage:** The patient application verifies Aetna Dental eligibility and benefit status at session initiation. | US Core / Da Vinci PDex | `Coverage` resource queried against payer FHIR API; `InsurancePlan` returned with benefit details including teledentistry and endodontic coverage. |
-| **Virtual Assessment:** Dr. Webb conducts a structured synchronous virtual evaluation (POS 02), documents clinical findings as discrete FHIR resources, and reviews patient-submitted intraoral photos. | US Core / ODE (Under Development) | `Encounter` (virtual, POS 02); `Condition` (K04.01, provisional: suspected); `Observation` (symptom findings, tooth-level, `derivedFrom` → the photos); `Observation` (dental history: no dental home); `MedicationStatement` (patient-reported medications); `AllergyIntolerance` (allergies); `DocumentReference` (patient-submitted intraoral photos, `image/jpeg`, non-radiographic, delivered by ARex reference). |
+| **Virtual Assessment:** Dr. Webb conducts a structured synchronous virtual evaluation (POS 02), documents clinical findings as discrete FHIR resources, and reviews patient-submitted intraoral photos. | US Core / ODE (Under Development) | `Encounter` (virtual, POS 02); `Condition` (irreversible pulpitis, provisional: suspected); `Observation` (symptom findings, tooth-level, `derivedFrom` → the photos); `Observation` (dental history: no dental home); `MedicationStatement` (patient-reported medications); `AllergyIntolerance` (allergies); `DocumentReference` (patient-submitted intraoral photos, `image/jpeg`, non-radiographic, delivered by ARex reference). |
 | **Patient Notification — Referral Sent:** Patient is notified in-application that the referral has been transmitted. | FHIR Subscriptions Backport IG | Subscription event triggered on `ServiceRequest` creation. |
 | **Structured Referral Transmitted:** Dr. Webb transmits a structured referral with clinical context — including the intraoral photos — to the in-office dental provider. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral, priority: urgent); `DocumentReference` wrapping structured findings bundle; `AllergyIntolerance`; `DocumentReference` carrying the patient-submitted intraoral photos **by reference** (an ARex manifest of one or two `image/jpeg` entries; not inline); transmitted via CDex provider-to-provider push to in-office practice interim FHIR server. |
 | **Referral Received at In-Office Practice:** In-office practice receives referral and clinical context; schedules the patient. | US Core / ODE (Under Development) | `ServiceRequest` received and acknowledged; `Appointment` created and linked to referral; `AppointmentResponse` returned to teledentistry provider. |
 | **Patient Notification — Appointment Confirmed:** Patient receives in-application confirmation of appointment time and location. | FHIR Subscriptions Backport IG | Subscription event triggered on `AppointmentResponse`. |
-| **In-Office Evaluation & Imaging:** Dr. Nair takes a periapical radiograph and confirms diagnosis. | US Core / ODE (Under Development) | `DiagnosticReport` (LOINC 62443-7); `Condition` updated with confirmed diagnoses (K04.01, K04.7); `Observation` (periapical findings). |
+| **In-Office Evaluation & Imaging:** Dr. Nair takes a periapical radiograph and confirms diagnosis. | US Core / ODE (Under Development) | `DiagnosticReport` (LOINC 62443-7); `Condition` updated with confirmed diagnoses (irreversible pulpitis, periapical abscess); `Observation` (periapical findings). |
 | **Treatment Performed:** Dr. Nair completes root canal therapy on tooth #9 and conservatively restores it with a single-surface lingual direct composite. | US Core / ODE (Under Development) | `Procedure` (D3310, tooth #9, FDI 21); `Procedure` (D2330, tooth #9, FDI 21, lingual surface); `Encounter` (in-office, POS 11). |
 | **Encounter Summary Returned:** Dr. Nair transmits a structured post-treatment summary to the teledentistry provider. | Da Vinci CDex / ODE (Under Development) | `ClinicalImpression` (encounter summary); `Procedure` (completed); `CarePlan` (post-treatment instructions); CDex provider-to-provider push from in-office practice to teledentistry provider FHIR endpoint. |
 | **Referral Closed:** Dr. Webb reviews the encounter summary; referral marked complete. | US Core / CDex | `ServiceRequest` status updated to `completed`; open `Task` closed. |
@@ -96,7 +96,7 @@ This use case exercises a **virtual-to-in-office provider referral** spanning a 
 | `Organization` | US Core | Teledentistry provider organization; in-office dental practice; commercial payer |
 | `Location` | US Core | Teledentistry virtual location (POS 02); in-office dental practice physical location (POS 11, Austin, TX) |
 | `Encounter` | US Core | Virtual encounter (teledentistry provider, POS 02); in-office encounter (dental practice, POS 11) |
-| `Condition` | US Core / ODE | Presenting condition (K04.01) documented in virtual encounter; confirmed diagnoses (K04.01, K04.7) updated by in-office provider |
+| `Condition` | US Core / ODE | Presenting condition (irreversible pulpitis) documented in virtual encounter; confirmed diagnoses (irreversible pulpitis, periapical abscess) updated by in-office provider |
 | `Observation` | US Core / ODE | Symptom findings from virtual encounter (pain on biting, thermal sensitivity, duration); periapical findings from in-office imaging |
 | `MedicationStatement` | US Core | Patient-reported medications captured during virtual assessment; transmitted with referral |
 | `AllergyIntolerance` | US Core | Allergies captured during virtual assessment; transmitted with referral |
@@ -298,7 +298,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Subject** | Sarah Okonkwo | Patient reference |
 | **Requester** | Dr. Marcus Webb, DDS | Teledentistry provider |
 | **Performer** | Dr. Priya Nair, DDS | In-office dental provider |
-| **Reason Code** | K04.01 — Irreversible pulpitis | ICD-10 presenting diagnosis |
+| **Reason Code** | Irreversible pulpitis | Presenting diagnosis (text only) |
 | **Ordered Date** | 2026-07-14 | Virtual encounter date |
 | **Occurrence DateTime** | 2026-07-15 | Target in-office appointment |
 | **Description** | Patient presents via synchronous teledentistry encounter with acute pain on biting, thermal sensitivity, and three-day symptom duration, upper front teeth. Clinical presentation suggests irreversible pulpitis, tooth #9. Periapical involvement possible. Radiographic evaluation and endodontic assessment indicated. Patient has no dental home. Patient-submitted intraoral photos of the tooth #9 region provided by reference (ARex manifest; non-radiographic). Patient medication list and allergy list attached. No known drug allergies reported. | Referral payload |
@@ -314,7 +314,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Participant** | Dr. Marcus Webb, DDS | Teledentistry provider |
 | **Period** | 2026-07-14T19:32:00-05:00 – 2026-07-14T19:58:00-05:00 | 26 minutes |
 | **Location** | POS 02 — Telehealth | Virtual |
-| **Reason Code** | K04.01 | Presenting complaint |
+| **Reason Code** | Irreversible pulpitis | Presenting complaint (text only) |
 
 #### Condition (Virtual Assessment Finding)
 
@@ -322,7 +322,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 |---|---|---|
 | **Clinical Status** | Active | Condition active |
 | **Verification Status** | Provisional | Assessed; radiographic confirmation required |
-| **Code** | K04.01 — Irreversible pulpitis | ICD-10 |
+| **Code** | Irreversible pulpitis | Text only |
 | **Body Site** | Tooth #9 (FDI: 21) | Maxillary left central incisor |
 | **Asserter** | Dr. Marcus Webb, DDS | Documenting provider |
 | **Onset** | Approximately 3 days prior to encounter | Patient-reported |
@@ -338,7 +338,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Performer** | Dr. Priya Nair, DDS | In-office dental provider |
 | **Performed DateTime** | 2026-07-15 | Date of procedure |
 | **Body Site** | Tooth #9 (FDI: 21) | Maxillary left central incisor |
-| **Reason Reference** | K04.01 (confirmed); K04.7 (periapical abscess without sinus) | Confirmed diagnoses |
+| **Reason Reference** | Irreversible pulpitis (confirmed); periapical abscess without sinus | Confirmed diagnoses |
 | **Note** | Canal space instrumented and obturated. Pre-operative periapical radiograph confirmed periapical rarefaction. Post-operative radiograph taken. Patient tolerated procedure well. Access restored in the same visit with a single-surface lingual direct composite (D2330). A definitive crown is still indicated, to be placed by a dentist the patient establishes as her dental home. | Operative note |
 
 #### Procedure (Direct Composite Restoration — In-Office Practice, POS 11)
@@ -351,7 +351,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Performer** | Dr. Priya Nair, DDS | In-office dental provider |
 | **Performed DateTime** | 2026-07-15 | Same visit as the root canal therapy |
 | **Body Site** | Tooth #9 (FDI: 21), lingual surface | Maxillary left central incisor |
-| **Reason Reference** | K04.01 (confirmed) | Restoration of the endodontically treated tooth |
+| **Reason Reference** | Irreversible pulpitis (confirmed) | Restoration of the endodontically treated tooth |
 
 #### DiagnosticReport (Periapical Radiograph)
 
@@ -371,21 +371,23 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Date** | 2026-07-15 | Date of summary |
 | **Assessor** | Dr. Priya Nair, DDS | In-office dental provider |
 | **Summary** | Patient seen 2026-07-15 per referral from teledentistry provider. Periapical radiograph confirmed irreversible pulpitis with periapical abscess, tooth #9. Root canal therapy completed in single visit (D3310) and the access conservatively restored with a single-surface lingual direct composite (D2330). Patient tolerated procedure well. Definitive crown indicated; patient has no dental home and is advised to establish one for crown placement. Follow-up periapical radiograph recommended at 6 months. | Encounter summary |
-| **Finding** | Confirmed: K04.01; K04.7 | Confirmed diagnoses |
+| **Finding** | Confirmed: irreversible pulpitis; periapical abscess | Confirmed diagnoses |
 | **Recommendations** | 1. Definitive crown by a dentist the patient establishes as her dental home; 2. Periapical radiograph follow-up at 6 months; 3. Ibuprofen 400mg PRN for post-operative discomfort | Post-treatment plan |
 
 ---
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes
+#### ICD-10 Diagnosis Codes (added at billing time)
+
+Dentists do not assign diagnosis codes; a system adds these at billing time. They appear only on the claims and EOBs, not on the dentist-authored findings, referral, encounter or summary.
 
 | Code | Description | Application |
 |---|---|---|
 | K04.01 | Irreversible pulpitis | Presenting diagnosis (virtual); confirmed (in-office) |
 | K04.7 | Periapical abscess without sinus | Confirmed in-office (radiographic) |
 
-> **Code correction (verification discipline):** earlier drafts of this document labeled "Periapical abscess without sinus" as **K04.5**. K04.5 is actually *Chronic apical periodontitis*; the correct ICD-10-CM code for "periapical abscess without sinus" is **K04.7** (consistent with the code UC02a's claims-sharing EOB uses). All occurrences have been corrected to K04.7, and the built UC04a I3/I5 FHIR resources use K04.7.
+> **Code correction (verification discipline):** earlier drafts of this document labeled "Periapical abscess without sinus" as **K04.5**. K04.5 is actually *Chronic apical periodontitis*; the correct ICD-10-CM code for "periapical abscess without sinus" is **K04.7** (consistent with the code UC02a's claims-sharing EOB uses). All occurrences have been corrected to K04.7, and the built UC04a I5 claims-sharing EOB uses K04.7.
 
 #### CDT Codes in Scope
 
@@ -456,7 +458,7 @@ Before creating a referral, the teledentistry provider system performs a **FHIR-
 
 Dr. Torres conducts a structured synchronous virtual assessment. Darius describes throbbing pain in the upper right, sensitivity to sweets, and pain that has kept him awake, and captures a couple of **intraoral photos** of the area on his phone through the app at Dr. Torres's request. He reports he is currently taking metformin for **Type 2 diabetes** (`ICD-10: E11.9`). Dr. Torres documents these findings and creates a **`Flag` resource** communicating elevated infection and healing risk due to diabetes — a clinically relevant signal that must travel with the referral to inform the in-office care team.
 
-Based on the assessment, Dr. Torres identifies clinical indicators consistent with **irreversible pulpitis of tooth #3** (`ICD-10: K04.01`) with probable secondary caries. She creates a **structured referral** to the identified in-office dental practice, transmitting the referral as a FHIR `ServiceRequest` with supporting `Condition`, `Observation`, `MedicationStatement`, and `Flag` resources — and the patient-submitted intraoral photos as a `DocumentReference` (non-radiographic, correlated to tooth #3 via the symptom `Observation`) — via CDex provider-to-provider push. As in UC04a, the photos travel by reference using ARex (a manifest of one or two `image/jpeg` entries; nothing inline); the diagnostic radiograph does not yet exist and is taken in-office.
+Based on the assessment, Dr. Torres identifies clinical indicators consistent with **irreversible pulpitis of tooth #3** with probable secondary caries. She creates a **structured referral** to the identified in-office dental practice, transmitting the referral as a FHIR `ServiceRequest` with supporting `Condition`, `Observation`, `MedicationStatement`, and `Flag` resources — and the patient-submitted intraoral photos as a `DocumentReference` (non-radiographic, correlated to tooth #3 via the symptom `Observation`) — via CDex provider-to-provider push. As in UC04a, the photos travel by reference using ARex (a manifest of one or two `image/jpeg` entries; nothing inline); the diagnostic radiograph does not yet exist and is taken in-office.
 
 Darius receives an in-application notification that his referral has been sent. The in-office practice receives the referral via an interim FHIR server and contacts Darius that morning to schedule an appointment within 48 hours — consistent with Texas Medicaid urgent care access standards.
 
@@ -476,7 +478,7 @@ The in-office practice submits an 837D to the DBM for in-office services. The te
 |---|---|---|
 | **Verify Coverage:** Patient application verifies Texas Medicaid dental eligibility and DBM benefit at session initiation. | US Core / Da Vinci PDex | `Coverage` queried against DBM FHIR API; `InsurancePlan` returned with adult dental benefit details and annual maximum. |
 | **Provider Directory Check:** Teledentistry provider system queries DBM provider directory to identify a Medicaid-participating in-office dental practice accepting new patients in San Antonio. | Da Vinci PDex / Plan-Net IG | `PractitionerRole` and `HealthcareService` queried from DBM Plan-Net FHIR API; confirms network participation and open panel status before referral is created. |
-| **Virtual Assessment:** Dr. Torres conducts a structured synchronous evaluation (POS 02); documents clinical findings, reviews patient-submitted intraoral photos, and flags diabetes comorbidity. | US Core / ODE (Under Development) | `Encounter` (POS 02); `Condition` (K04.01, K02.9); `Observation` (symptom findings, tooth-level, `derivedFrom` → the photos); `MedicationStatement` (metformin); `DocumentReference` (patient-submitted intraoral photos, `image/jpeg`, non-radiographic); `Flag` (diabetes — elevated infection and healing risk). |
+| **Virtual Assessment:** Dr. Torres conducts a structured synchronous evaluation (POS 02); documents clinical findings, reviews patient-submitted intraoral photos, and flags diabetes comorbidity. | US Core / ODE (Under Development) | `Encounter` (POS 02); `Condition` (irreversible pulpitis, caries); `Observation` (symptom findings, tooth-level, `derivedFrom` → the photos); `MedicationStatement` (metformin); `DocumentReference` (patient-submitted intraoral photos, `image/jpeg`, non-radiographic); `Flag` (diabetes — elevated infection and healing risk). |
 | **Patient Notification — Referral Sent:** Patient notified in-application that referral has been transmitted. | FHIR Subscriptions Backport IG | Subscription event on `ServiceRequest` creation. |
 | **Structured Referral Transmitted:** Dr. Torres transmits structured referral with clinical context, intraoral photos, and diabetes flag to in-office dental practice. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (urgent); `DocumentReference` (findings bundle); `DocumentReference` carrying the patient-submitted intraoral photos **by reference** (an ARex manifest of one or two `image/jpeg` entries; not inline); `Flag` (diabetes); `MedicationStatement`; CDex provider-to-provider push to in-office practice interim FHIR server. |
 | **Referral Received at In-Office Practice:** In-office practice receives referral via interim FHIR server; contacts patient for urgent appointment. | US Core / ODE (Under Development) | `ServiceRequest` received; `Appointment` created; `AppointmentResponse` returned. |
@@ -524,7 +526,7 @@ This use case exercises a **virtual-to-in-office provider referral in a Medicaid
 | `Practitioner` | US Core | Teledentistry provider (POS 02); in-office dental provider (POS 11) |
 | `Location` | US Core / Plan-Net | Teledentistry virtual location (POS 02); in-office practice physical location (San Antonio, TX; POS 11) |
 | `Encounter` | US Core | Virtual encounter (POS 02); in-office encounter (POS 11) |
-| `Condition` | US Core / ODE | K04.01, K02.9 documented in virtual encounter; confirmed and expanded by in-office provider; E11.9 referenced as comorbidity |
+| `Condition` | US Core / ODE | Irreversible pulpitis and caries documented in virtual encounter; confirmed and expanded by in-office provider; E11.9 referenced as comorbidity |
 | `Flag` | US Core | Diabetes comorbidity alert — elevated infection and healing risk — created by teledentistry provider; transmitted with referral to alert in-office care team |
 | `MedicationStatement` | US Core | Metformin captured in virtual assessment; transmitted with referral |
 | `Observation` | US Core / ODE | Symptom findings from virtual encounter; periapical and bitewing findings from in-office imaging |
@@ -732,7 +734,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 | **Subject** | Darius Reyes | Patient reference |
 | **Requester** | Dr. Angela Torres, DDS | Teledentistry provider |
 | **Performer** | Dr. James Okafor, DDS | In-office dental provider |
-| **Reason Code** | K04.01 — Irreversible pulpitis; K02.9 — Caries, unspecified | ICD-10 presenting diagnoses |
+| **Reason Code** | Irreversible pulpitis; caries | Presenting diagnoses (text only) |
 | **Supporting Info** | `Flag`: E11.9 (Type 2 diabetes — elevated infection and healing risk); `MedicationStatement`: Metformin 500mg daily | Comorbidity and medication context |
 | **Ordered Date** | 2026-07-21 | Virtual encounter date |
 | **Occurrence DateTime** | 2026-07-23 | Target in-office appointment (within 48 hours) |
@@ -760,7 +762,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 | **Performer** | Dr. James Okafor, DDS | In-office dental provider |
 | **Performed DateTime** | 2026-07-23 | Date of procedure |
 | **Body Site** | Tooth #3 (FDI: 16) | Upper right first molar |
-| **Reason Reference** | K04.01 (confirmed); K02.9 (non-restorable caries) | Confirmed diagnoses |
+| **Reason Reference** | Irreversible pulpitis (confirmed); non-restorable caries | Confirmed diagnoses |
 | **Note** | Patient's diabetes noted; prophylactic antibiotic prescribed. Ibuprofen 400mg PRN; amoxicillin 500mg TID × 7 days. Procedure completed without complication. Patient counseled on elevated infection risk and monitoring. | Operative note |
 
 #### Procedure (Interim Restorations — In-Office Practice, POS 11)
@@ -784,7 +786,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 | **Date** | 2026-07-23 | Date of summary |
 | **Assessor** | Dr. James Okafor, DDS | In-office dental provider |
 | **Summary** | Patient seen 2026-07-23 per referral from teledentistry provider. Periapical and bitewing radiographs confirmed irreversible pulpitis with non-restorable caries, tooth #3; moderate caries on teeth #4 and #12. Surgical extraction completed, tooth #3 (D7210). Interim restorations placed, teeth #4 and #12 (D2940 ×2). Diabetes noted — prophylactic antibiotic prescribed per clinical judgment. Patient has no established dental provider; not seen in > 3 years. Given systemic diabetes-oral health connection, regular preventive dental care is strongly indicated. | Encounter summary |
-| **Finding** | Confirmed: K04.01 (resolved by extraction); K02.9 (multiple sites); E11.9 (comorbidity) | Confirmed diagnoses |
+| **Finding** | Confirmed: irreversible pulpitis (resolved by extraction); caries (multiple sites); E11.9 (comorbidity) | Confirmed diagnoses |
 | **Recommendations** | 1. Permanent restorations, teeth #4 and #12 (4–6 weeks); 2. Complete periodontal evaluation; 3. Preventive care every 6 months given diabetes; 4. Patient education on diabetes-oral health relationship; 5. HbA1c coordination with primary care provider recommended | Care plan |
 
 ---
@@ -792,6 +794,8 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 ### 6. Clinical Codes & Mappings
 
 #### ICD-10 Diagnosis Codes
+
+Dentists do not assign diagnosis codes; a system adds the dental codes below (K04.01, K02.9) at billing time. E11.9 is a medical diagnosis and stays on the comorbidity `Flag`.
 
 | Code | Description | Application |
 |---|---|---|

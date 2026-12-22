@@ -17,7 +17,7 @@ Dr. Torres assesses him virtually: throbbing pain, upper right, sensitive to swe
 - `Coverage` (queried) and `InsurancePlan` (Texas Medicaid dental benefit via the DBM)
 - `PractitionerRole` and `HealthcareService` (queried from the DBM's Plan-Net directory — read-only, confirming network participation and open-panel status *before* the referral is created, not after)
 - `Encounter` (virtual, POS 02)
-- `Condition` — K04.01 (irreversible pulpitis)
+- `Condition` — irreversible pulpitis
 - `Observation` — symptom findings
 - `MedicationStatement` — metformin
 - `Flag` — Type 2 diabetes, elevated infection/healing risk, newly created and travels with the referral

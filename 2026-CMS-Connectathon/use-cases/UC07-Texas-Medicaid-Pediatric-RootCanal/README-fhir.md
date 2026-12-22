@@ -42,5 +42,4 @@ Checks run: every file parses; expected `resourceType`; no duplicate IDs per bun
 ## Terminology notes
 
 - CDT codes use `http://www.ada.org/cdt`; display text follows the existing fixtures' precedent. Confirm CDT descriptor publication rules for the public repo.
-- ICD-10-CM `K02.53` for MOB decay into the pulp needs dentist confirmation (a smooth-surface code, `K02.63`, may fit better).
 - No LOINC anywhere: radiograph `DiagnosticReport`s are coded with CDT (`D0220`, `D0270`).

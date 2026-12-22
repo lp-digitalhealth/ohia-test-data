@@ -69,7 +69,7 @@ Dr. Garcia completes the root canal therapy, core build-up, and crown placement.
 | What Happens (Business Language) | Implementation Guide / Standard | Key Transaction |
 |---|---|---|
 | **Limited oral evaluation and radiographs:** Dr. Parker examines Joe and captures a periapical radiograph and a bitewing. | US Core / ODE (Under Development) | `Procedure` (D0140, D0220, D0270); `Encounter` (POS 11); `ImagingStudy` for each radiograph. |
-| **Findings and diagnosis documented:** Decay to the pulp, periapical radiolucency, and periapical infection on tooth #4 are recorded; tooth determined restorable. | US Core / ODE (Under Development) | `Observation` (radiographic findings, tooth #4); `Condition` (K02.53, K04.7); `DiagnosticReport` (radiographic report). |
+| **Findings and diagnosis documented:** Decay to the pulp, periapical radiolucency, and periapical infection on tooth #4 are recorded; tooth determined restorable. | US Core / ODE (Under Development) | `Observation` (radiographic findings, tooth #4); `Condition` (pulpal caries, periapical abscess); `DiagnosticReport` (radiographic report). |
 | **Real-time eligibility verification:** Dr. Parker's practice verifies Joe's Texas Medicaid/DentaQuest dental eligibility and confirms Dr. Garcia's plan participation. | US Core / Da Vinci PDex / Plan-Net | `Coverage` queried against DentaQuest FHIR API; `InsurancePlan` returned with pediatric dental benefit details; `PractitionerRole` queried to confirm Dr. Garcia's DentaQuest participation. |
 | **Structured referral transmitted with imaging:** Dr. Parker transmits the referral, clinical notes, radiographs, and treatment plan to Dr. Garcia. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral, priority: routine); `DocumentReference` (clinical notes, treatment plan); `ImagingStudy` (DICOMweb-retrievable radiographs); `Condition`; CDex provider-to-provider push to Dr. Garcia's interim FHIR server. |
 | **High-fidelity image retrieval:** Dr. Garcia's practice retrieves and views diagnostic-quality images rather than embedded/compressed copies. | IHE PCC — Supplement 360X (Cross-Community/DICOMweb imaging exchange for referrals) | `ImagingStudy.endpoint` referencing a DICOMweb (WADO-RS) endpoint; images rendered in a DICOM-capable viewer at the receiving practice. |
@@ -127,7 +127,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `PractitionerRole` | US Core / Plan-Net | Role context for each provider; Dr. Garcia's DentaQuest participation confirmed via Plan-Net query before the referral target is selected |
 | `Organization` | US Core | Pediatric dental practice; restorative dental practice; DentaQuest |
 | `Encounter` | US Core | Limited oral evaluation (pediatric practice); consultation and restorative encounter (restorative practice) |
-| `Condition` | US Core / ODE | K02.53 (dental caries penetrating into pulp, tooth #4); K04.7 (periapical abscess without sinus) |
+| `Condition` | US Core / ODE | Dental caries penetrating into pulp, tooth #4; periapical abscess without sinus |
 | `Observation` | US Core / ODE | Periapical radiolucency finding; MOB decay finding; tooth #4 clinical findings |
 | `DiagnosticReport` | US Core / ODE | Periapical and bitewing radiograph reports |
 | `ImagingStudy` | US Core | Periapical and bitewing images (referral); post-operative radiograph (summary) — retrieved via DICOMweb per IHE 360X |
@@ -338,7 +338,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 | **Subject** | Joe Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | Pediatric dental provider |
 | **Performer** | Dr. Max Garcia, DDS | Restorative dentist |
-| **Reason Code** | K02.53 (dental caries penetrating into pulp); K04.7 (periapical abscess without sinus) | ICD-10 diagnoses |
+| **Reason Code** | Dental caries penetrating into pulp; periapical abscess without sinus | Diagnoses (text only) |
 | **Supporting Info** | `ImagingStudy` (periapical, bitewing — DICOMweb-retrievable); `DocumentReference` (clinical notes, proposed treatment plan) | Referral clinical package |
 | **Description** | Patient presents with MOB decay extending to the pulp and periapical infection on tooth #4. Tooth determined restorable. Referral package includes periapical and bitewing radiographs (DICOMweb-retrievable), clinical notes, and proposed treatment plan (D3320, D2950, D2740). Restorative provider to confirm diagnosis, review medical history and medications, obtain guardian consent, and proceed with treatment. | Referral payload |
 
@@ -367,7 +367,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 | **Priority** | Normal | Routine PA |
 | **Procedure Codes** | D3320 (endodontic therapy, bicuspid); D2950 (core build-up); D2740 (crown — porcelain/ceramic) | Bundled treatment plan |
 | **Tooth** | Tooth #4 (FDI: 15) | Maxillary right first premolar |
-| **Diagnosis** | K02.53 (caries penetrating into pulp); K04.7 (periapical abscess without sinus) | Supporting diagnoses |
+| **Diagnosis** | K02.53 (caries penetrating into pulp); K04.7 (periapical abscess without sinus) | Supporting diagnoses; codes added by the system for the PA request |
 | **Supporting Info** | Periapical radiograph (LOINC 62443-7); bitewing radiograph (LOINC 62441-1); clinical narrative documenting medical necessity | Required per DTR/DentaQuest documentation rules |
 | **Submitted Date** | 2026-07-11 | PA submission date |
 
@@ -400,7 +400,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 | **Status** | Completed | Summary complete |
 | **Date** | 2026-07-22 | Date of summary |
 | **Assessor** | Dr. Max Garcia, DDS | Restorative dentist |
-| **Summary** | Joe Castle seen 2026-07-22 per referral from Dr. Mary Parker. Periapical infection (K04.7) and caries penetrating into pulp (K02.53) confirmed on tooth #4. Guardian consent obtained. Root canal therapy (D3320), core build-up (D2950), and crown placement (D2740) completed without complication. Post-operative radiograph confirms adequate obturation and crown seating. Patient tolerated the procedure well; no anesthesia/sedation complications noted. | Post-treatment summary |
+| **Summary** | Joe Castle seen 2026-07-22 per referral from Dr. Mary Parker. Periapical infection and caries penetrating into pulp confirmed on tooth #4. Guardian consent obtained. Root canal therapy (D3320), core build-up (D2950), and crown placement (D2740) completed without complication. Post-operative radiograph confirms adequate obturation and crown seating. Patient tolerated the procedure well; no anesthesia/sedation complications noted. | Post-treatment summary |
 | **Supporting Info** | Post-operative periapical radiograph (`ImagingStudy`) | Confirms treatment outcome |
 | **Recommendations** | 1. Routine follow-up at pediatric practice at next recall visit; 2. Monitor for any post-restorative sensitivity; 3. Continue routine pediatric preventive care | Follow-up plan |
 
@@ -419,7 +419,9 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes
+#### ICD-10 Diagnosis Codes (added at billing time)
+
+Dentists do not assign diagnosis codes; a system adds these at billing time. They appear only on the prior authorization request, claims and EOBs, not on the dentist-authored findings, referral, encounter or summary.
 
 | Code | Description | Application |
 |---|---|---|

@@ -3140,7 +3140,7 @@
             "value": "REF-2026-UC01-001"
           }
         ],
-        "status": "completed",
+        "status": "active",
         "intent": "order",
         "priority": "urgent",
         "category": [
@@ -3227,9 +3227,6 @@
         "note": [
           {
             "text": "Comprehensive dental evaluation, imaging, and clearance assessment prior to head & neck IMRT. Provide site-specific dosimetric dental contouring (DDC) data for tooth #30 to determine extraction vs. preservation strategy. Clearance must be returned within 21 days of this referral (by 2026-07-27) per osteoradionecrosis risk mitigation protocol. Supporting imaging to follow via a separate DocumentReference/$submit-attachment push per ODE medical-to-dental convention (this direction does not support pull)."
-          },
-          {
-            "text": "STATUS SNAPSHOT NOTE: this file represents the Interaction 3 (2026-07-31) version of this ServiceRequest, with status updated to 'completed' per the ode-360x-adapter crosswalk's PCC-57 row (Request.status: completed). See the Interaction 1 version of this same resource (same id) for the original 'active' status at intake."
           }
         ]
       },

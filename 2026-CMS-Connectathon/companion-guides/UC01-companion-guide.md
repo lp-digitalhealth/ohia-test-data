@@ -368,13 +368,13 @@ Same as Interaction 1's guidance (Section 9 above) — check the interactions RE
 1. **Load the clinical outcome resources**: 3 `Procedure`s (extractions #4, #17; extraction+implant #30 — CDT-coded D7210/D6010, confirmed real codes), a coded disposition `Observation` (text-only — see terminology caution below), and the `ClinicalImpression` (the clearance attestation, also text-only for its assessment code).
 2. **Load the `DocumentReference`** representing the C-CDA Consultation Note component of the PCC-57 transaction (LOINC `11488-4`, verified).
 3. **Load the final Task snapshot** ([`task-360x-dental-referral-completed.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/task-360x-dental-referral-completed.json)) — same `id` as the Task from Interaction 1, but now `status: completed`, `businessStatus: outcome-final`, `owner` set (Dr. Bellweather's `PractitionerRole` — populated here for the first time in a built resource, since the PCC-56 accept step itself isn't separately modeled), and `output` populated with all of the above.
-4. **Load the final ServiceRequest snapshot** ([`servicerequest-dental-referral-completed.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/servicerequest-dental-referral-completed.json)) — same `id`, `status: completed`.
+4. **As the referrer, after the dental results arrive, load the final ServiceRequest snapshot** ([`servicerequest-dental-referral-completed.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/servicerequest-dental-referral-completed.json)) — same `id`, `status: completed`.
 
 ### Part B — If you're starting fresh at Interaction 3
 
 You need Interactions 1 and 2's output loaded as prerequisite state (the referral must exist and the exam/dose-finding must already have happened for the clearance to make sense). Either:
 - Load registry + base + Interaction 1 + Interaction 2 first, then follow Part A, or
-- Use the [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) shortcut, which pre-bundles all 45 resources (registry + base + all three interactions) in correct temporal order — the two Task/ServiceRequest versions are both included, sequentially, so the final `PUT` correctly represents the completed state.
+- Use the [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) shortcut, which pre-bundles all 45 resources (registry + base + all three interactions) in correct temporal order — the Task is `completed` and the referral is unchanged (`active`), because the dental side does not change it. The referrer's `completed` referral is in the Interaction 4 Bundle.
 
 ### Patient-Facing App
 
