@@ -6,14 +6,14 @@
 
 ## What happens
 
-At 09:00 on 2027-03-17, Dr. Voss's office submits the prior authorization for the transplant to Humana, with the dental clearance from Interaction 6 attached.
+At 09:00 on 2027-03-17, Dr. Voss's office submits the prior authorization for the transplant to Humana, with the oral evaluation report from Interaction 6 attached.
 
 Humana approves it on 2027-03-19. Dr. Voss then refers Angela to the transplant center, which confirms the authorization is approved.
 
 ## Why this matters for testing
 
-1. Dr. Voss's office submits the prior authorization with the clearance attached.
-2. The clearance Humana receives identifies Dr. Okafor as its author.
+1. Dr. Voss's office submits the prior authorization with the oral evaluation report attached.
+2. The oral evaluation report Humana receives identifies Dr. Okafor as its author.
 3. Humana returns an approval with an authorization number.
 
 Humana's requirements are assumed. The attachment method is either CDex `$submit-attachment` or ARex.

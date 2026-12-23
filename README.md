@@ -26,8 +26,8 @@ Current scenarios:
 | UC05 | Medical-to-dental oral appliance therapy for obstructive sleep apnea | 4 | yes |
 | UC06 | Dental-to-medical sleep apnea screening referral | n/a | narrative only |
 | UC07 | Texas Medicaid pediatric root canal: referral, prior authorization, consent, closed loop, billing, patient access | 6 | yes |
-| UC08A | Kidney transplant dental clearance, Medicare Advantage (draft) | 7 in the narrative | interaction 2 only |
-| UC08B | Kidney transplant dental clearance, original Medicare | n/a | narrative only |
+| UC08A | Oral evaluation before kidney transplant, Medicare Advantage (draft) | 7 in the narrative | interaction 2 only |
+| UC08B | Oral evaluation before kidney transplant, original Medicare | n/a | narrative only |
 
 The Texas Medicaid pediatric bridge (UC02) is also described as narrative only. UC07 and UC04a carry their images and documents as ARex manifests (see "FHIR and imaging model").
 

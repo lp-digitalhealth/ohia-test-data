@@ -35,7 +35,7 @@
   },
   "focus": {
     "reference": "ServiceRequest/servicerequest-dental-clearance-referral",
-    "display": "Referral: pre-transplant dental evaluation and clearance"
+    "display": "Referral: pre-transplant oral evaluation and treatment"
   },
   "for": {
     "reference": "Patient/patient-angela-brooks",

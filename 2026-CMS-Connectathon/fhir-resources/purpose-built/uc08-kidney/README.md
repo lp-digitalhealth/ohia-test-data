@@ -1,4 +1,4 @@
-# UC08A FHIR test data — kidney transplant dental clearance (Angela Brooks, Humana Medicare Advantage)
+# UC08A FHIR test data — oral evaluation before kidney transplant (Angela Brooks, Humana Medicare Advantage)
 
 **Status: DRAFT. Interaction 2 only: the initial referral (2027-02-02, 11:00).** I1 and I3 to I7 are not built.
 
@@ -11,6 +11,8 @@ Narrative: [`UC08A-Kidney-Transplant-Dental-Clearance.md`](../../../use-cases/UC
 | Durable (new) | `../../durable/` | 13: five organizations, two practitioners, two locations, three endpoints, one `InsurancePlan` |
 | Base | `base/` | 13: `Patient`, two `Coverage`, two `PractitionerRole`, five `Condition`, one `AllergyIntolerance`, two `Subscription` |
 | Interaction 2 | `interactions/interaction-02/` | 5 resources + `interaction-02-bundle.json` |
+
+File names and record ids still contain "clearance". They are kept because other systems load the data by them; the text does not use the word.
 
 Folder naming: the request named the use-case folder `uc08-kidney`, with `base/` and `interactions/` inside it. Interaction folders follow the narrative's numbering (I2 is `interaction-02`), not a count of what is built.
 
@@ -29,7 +31,7 @@ Folder naming: the request named the use-case folder `uc08-kidney`, with `base/`
 
 ## Modeling decisions
 
-- **Requested service is text only.** The narrative's "Profile Gap Found": `ode-medical-to-dental-referral` expects a CPT or HCPCS code and none describes a dental clearance. `ServiceRequest.code.text` = "Pre-transplant dental evaluation and clearance"; no code is fabricated. The `ServiceRequest.note` says so.
+- **Requested service is text only.** The narrative's "Profile Gap Found": `ode-medical-to-dental-referral` expects a CPT or HCPCS code and none describes an oral evaluation before transplant. `ServiceRequest.code.text` = "Pre-transplant oral evaluation and treatment"; no code is fabricated. The `ServiceRequest.note` says so.
 - **Reason codes** `Z01.818`, `N18.6`, `Z99.2` are ICD-10-CM on a *medical*-authored referral, which the repository rule on diagnosis coding permits. `N18.6` and `Z99.2` are also linked by `reasonReference`. Dr. Okafor's later dental findings must be `code.text` only (I6 work, not here).
 - **Performer is the organization**, as in the narrative (Section 5), not a named dentist. `PractitionerRole/role-samuel-okafor-dental` is in `base/` for the later interactions.
 - **Single coordination Task** (repository `CLAUDE.md` section 7). I2's acceptance step must update this same id.

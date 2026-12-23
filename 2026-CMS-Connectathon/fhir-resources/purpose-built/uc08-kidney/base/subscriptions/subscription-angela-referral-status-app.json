@@ -14,7 +14,7 @@
       "use": "mobile"
     }
   ],
-  "reason": "Notify Angela's patient app when the status of her dental clearance referral changes.",
+  "reason": "Notify Angela's patient app when the status of her oral evaluation referral changes.",
   "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
   "_criteria": {
     "extension": [

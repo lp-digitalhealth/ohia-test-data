@@ -59,7 +59,7 @@
           "type": {
             "text": "Prior authorization for kidney transplant"
           },
-          "requirement": "Required; a dental clearance is listed as documentation. Assumed for testing (narrative open item)."
+          "requirement": "Required; an oral evaluation report is listed as documentation. Assumed for testing (narrative open item)."
         }
       ]
     },
