@@ -670,15 +670,20 @@
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-frank-castle",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Prior authorization required for D7210 (surgical extraction) — confirmed via CRD at order entry, 2026-07-08.</p></div>"
+        },
         "status": "active",
         "type": {
           "coding": [
             {
               "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-              "code": "MCD",
-              "display": "Medicaid"
+              "code": "DENTAL",
+              "display": "dental care policy"
             }
-          ]
+          ],
+          "text": "Texas Medicaid dental plan"
         },
         "beneficiary": {
           "reference": "Patient/patient-frank-castle",
@@ -688,6 +693,7 @@
           "reference": "Patient/patient-frank-castle",
           "display": "Frank Castle"
         },
+        "subscriberId": "TX-MCD-0091847",
         "relationship": {
           "coding": [
             {
@@ -725,11 +731,6 @@
           {
             "system": "http://texas.medicaid.gov/beneficiary",
             "value": "TX-MCD-0091847"
-          }
-        ],
-        "note": [
-          {
-            "text": "Prior authorization required for D7210 (surgical extraction) — confirmed via CRD at order entry, 2026-07-08."
           }
         ]
       },
@@ -861,6 +862,10 @@
             "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
           ]
         },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Per the HL7 FHIR Subscriptions R4 Backport IG, same pattern established for UC01: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria, not via a separate extension. This single Subscription spans both I1 (PA approval notification) and I2 (referral sent, appointment confirmed notifications) — same referral Task tracked throughout.</p></div>"
+        },
         "status": "active",
         "contact": [
           {
@@ -891,12 +896,7 @@
               }
             ]
           }
-        },
-        "note": [
-          {
-            "text": "Per the HL7 FHIR Subscriptions R4 Backport IG, same pattern established for UC01: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria, not via a separate extension. This single Subscription spans both I1 (PA approval notification) and I2 (referral sent, appointment confirmed notifications) — same referral Task tracked throughout."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1071,6 +1071,11 @@
       "resource": {
         "resourceType": "Observation",
         "id": "observation-periapical-radiolucency",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
         "status": "final",
         "category": [
           {
@@ -1124,6 +1129,11 @@
       "resource": {
         "resourceType": "Observation",
         "id": "observation-vertical-root-fracture",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
         "status": "final",
         "category": [
           {
@@ -1316,6 +1326,11 @@
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-intraoral-images",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-intraoral-photo-documentreference"
+          ]
+        },
         "status": "current",
         "docStatus": "final",
         "type": {
@@ -1364,11 +1379,7 @@
             }
           ]
         },
-        "note": [
-          {
-            "text": "Retrieved by Austin Oral Surgery at Interaction 2 via CDex support-a-pull, same as the ImagingStudy/periapical radiograph — not pushed with the referral itself, only referenced."
-          }
-        ]
+        "description": "Retrieved by Austin Oral Surgery at Interaction 2 via CDex support-a-pull, same as the ImagingStudy/periapical radiograph — not pushed with the referral itself, only referenced."
       },
       "request": {
         "method": "PUT",
@@ -1767,14 +1778,14 @@
           },
           {
             "reference": "Claim/claim-d7210-priorauth"
-          },
-          {
-            "reference": "ClaimResponse/claimresponse-d7210-priorauth"
           }
         ],
         "insurance": [
           {
             "reference": "Coverage/coverage-frank-castle"
+          },
+          {
+            "reference": "ClaimResponse/claimresponse-d7210-priorauth"
           }
         ],
         "authoredOn": "2026-07-14T14:30:00-05:00",
@@ -2012,12 +2023,22 @@
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-03-surgical",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
+          ]
+        },
         "status": "finished",
         "class": {
           "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
           "code": "AMB",
           "display": "ambulatory"
         },
+        "type": [
+          {
+            "text": "Surgical extraction visit"
+          }
+        ],
         "subject": {
           "reference": "Patient/patient-frank-castle",
           "display": "Frank Castle"

@@ -1,6 +1,11 @@
 {
   "resourceType": "Observation",
   "id": "observation-vertical-root-fracture",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+    ]
+  },
   "status": "final",
   "category": [
     {

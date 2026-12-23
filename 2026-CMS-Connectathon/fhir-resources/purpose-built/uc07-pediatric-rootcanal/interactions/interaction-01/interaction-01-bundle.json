@@ -1462,8 +1462,20 @@
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentref-clinical-notes",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
+          ]
+        },
         "status": "current",
         "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
           "text": "Clinical notes — limited oral evaluation"
         },
         "category": [
@@ -1509,8 +1521,20 @@
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentref-treatment-plan",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
+          ]
+        },
         "status": "current",
         "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
           "text": "Proposed treatment plan"
         },
         "category": [
@@ -1711,6 +1735,11 @@
       "resource": {
         "resourceType": "Observation",
         "id": "observation-mob-decay",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
         "status": "final",
         "category": [
           {
@@ -1769,6 +1798,11 @@
       "resource": {
         "resourceType": "Observation",
         "id": "observation-periapical-radiolucency",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
         "status": "final",
         "category": [
           {

@@ -2,10 +2,20 @@
   "resourceType": "DocumentReference",
   "id": "documentreference-oral-health-assessment",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
+    ]
   },
   "status": "current",
   "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34109-9",
+        "display": "Note"
+      }
+    ],
     "text": "Pediatric oral health assessment note (well-child visit)"
   },
   "category": [
@@ -35,7 +45,8 @@
       "attachment": {
         "contentType": "text/plain",
         "title": "Oral health assessment — Timothy Jones, 2026-02-28",
-        "creation": "2026-02-28"
+        "creation": "2026-02-28",
+        "data": "T3JhbCBoZWFsdGggYXNzZXNzbWVudCwgd2VsbC1jaGlsZCB2aXNpdCwgMjAyNi0wMi0yOC4gUGF0aWVudDogVGltb3RoeSBKb25lcy4gQXV0aG9yOiBEci4gTGF1cmEgU21pdGgsIE1ELgpHaW5naXZpdGlzOiBTaWduaWZpY2FudCBwbGFxdWUtaW5kdWNlZCBnaW5naXZpdGlzIG9ic2VydmVkIG9uIGV4YW1pbmF0aW9uLgpUb290aCBsb3NzOiBUd28gbG93ZXIgY2VudHJhbCAoYmFieSkgaW5jaXNvcnMgbG9zdDogb25lIHNpdGUgcmVtYWlucyBlZGVudHVsb3VzOyBvbmUgYWR1bHQgdG9vdGggcGFydGlhbGx5IGVydXB0ZWQuClBhaW46IFBhdGllbnQgcmVwb3J0cyBwYWluIGFyb3VuZCB0aGUgYXJlYSBvZiB0aGUgbWlzc2luZyB0ZWV0aC4KRGVudGFsIGhvbWU6IE5vIGVzdGFibGlzaGVkIGRlbnRhbCBob21lOyBwYXRpZW50IGhhcyBuZXZlciBzZWVuIGEgZGVudGFsIHByb3ZpZGVyLgo="
       }
     }
   ],

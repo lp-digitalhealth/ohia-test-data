@@ -1,6 +1,11 @@
 {
   "resourceType": "DocumentReference",
   "id": "documentreference-intraoral-images",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-intraoral-photo-documentreference"
+    ]
+  },
   "status": "current",
   "docStatus": "final",
   "type": {
@@ -49,9 +54,5 @@
       }
     ]
   },
-  "note": [
-    {
-      "text": "Retrieved by Austin Oral Surgery at Interaction 2 via CDex support-a-pull, same as the ImagingStudy/periapical radiograph — not pushed with the referral itself, only referenced."
-    }
-  ]
+  "description": "Retrieved by Austin Oral Surgery at Interaction 2 via CDex support-a-pull, same as the ImagingStudy/periapical radiograph — not pushed with the referral itself, only referenced."
 }

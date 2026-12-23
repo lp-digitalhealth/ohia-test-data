@@ -2,7 +2,14 @@
   "resourceType": "Encounter",
   "id": "encounter-03-dental-eval",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The dental treatment visit (three months after the well-child referral). Dr. Watson already has Timothy's medical record from the Interaction 2 pre-encounter push via Connie. Place of service 11 (office). This encounter is where UC03's prior-authorization machinery fires: the planned scaling and root planing (D4341) requires PA under HUSKY B, so CRD/DTR/PAS run here (see the PA-cycle resources in this interaction), unlike the covered-evaluation referral at Interaction 1 which triggered no CRD.</p></div>"
   },
   "status": "finished",
   "class": {
@@ -48,10 +55,5 @@
   "serviceProvider": {
     "reference": "Organization/org-cornell-scott",
     "display": "Cornell Scott-Hill Health Center"
-  },
-  "note": [
-    {
-      "text": "The dental treatment visit (three months after the well-child referral). Dr. Watson already has Timothy's medical record from the Interaction 2 pre-encounter push via Connie. Place of service 11 (office). This encounter is where UC03's prior-authorization machinery fires: the planned scaling and root planing (D4341) requires PA under HUSKY B, so CRD/DTR/PAS run here (see the PA-cycle resources in this interaction), unlike the covered-evaluation referral at Interaction 1 which triggered no CRD."
-    }
-  ]
+  }
 }

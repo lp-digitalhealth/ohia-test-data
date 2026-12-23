@@ -1,8 +1,20 @@
 {
   "resourceType": "DocumentReference",
   "id": "documentref-treatment-plan",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
+    ]
+  },
   "status": "current",
   "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "34109-9",
+        "display": "Note"
+      }
+    ],
     "text": "Proposed treatment plan"
   },
   "category": [

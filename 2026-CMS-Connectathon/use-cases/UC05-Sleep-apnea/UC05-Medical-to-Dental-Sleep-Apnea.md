@@ -16,7 +16,7 @@ Dr. Nanduri orders an unattended home sleep apnea test. The sleep study is repre
 | Epworth Sleepiness Scale | 15                      |
 | Comorbidity              | Hypertension            |
 
-The REI value is sent as a structured `Observation`; LOINC 97519-3 is “Respiratory event index [AASM],” and LOINC describes REI as apneas plus hypopneas per hour of monitoring time, with 15–30/hour typically categorized as moderate. The Epworth score is also structured; CDC’s archived Epworth Sleepiness Scale page describes the 0–3 scoring across eight situations and notes that a total score of 10 or greater raises concern.
+The REI value is sent as a structured `Observation`; its code is text only, because LOINC 2.83 has no code for the respiratory event index. REI is apneas plus hypopneas per hour of monitoring time, with 15–30/hour typically categorized as moderate. The Epworth score is also structured; CDC’s archived Epworth Sleepiness Scale page describes the 0–3 scoring across eight situations and notes that a total score of 10 or greater raises concern.
 
 Dr. Nanduri first recommends PAP therapy. Maya attempts APAP for three weeks but cannot tolerate it because of mask claustrophobia, air leak, and facial irritation. The PAP adherence download shows use on 9 of 21 nights, with only 3 nights over four hours. Dr. Nanduri documents PAP intolerance and discusses alternatives. Maya prefers oral appliance therapy.
 

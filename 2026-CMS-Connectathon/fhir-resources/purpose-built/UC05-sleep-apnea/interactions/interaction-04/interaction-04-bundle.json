@@ -2179,6 +2179,10 @@
             "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
           ]
         },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications.</p></div>"
+        },
         "status": "active",
         "contact": [
           {
@@ -2209,12 +2213,7 @@
               }
             ]
           }
-        },
-        "note": [
-          {
-            "text": "Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -2442,7 +2441,8 @@
         "id": "observation-initial-rei",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -2458,13 +2458,7 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "97519-3",
-              "display": "Respiratory event index [AASM]"
-            }
-          ]
+          "text": "Respiratory event index (REI)"
         },
         "subject": {
           "reference": "Patient/patient-maya-torres"
@@ -2505,7 +2499,8 @@
         "id": "observation-initial-oxygen-nadir",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -2566,7 +2561,8 @@
         "id": "observation-epworth-initial",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -2582,13 +2578,7 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "60155-3",
-              "display": "Epworth Sleepiness Scale total score"
-            }
-          ]
+          "text": "Epworth Sleepiness Scale total score"
         },
         "subject": {
           "reference": "Patient/patient-maya-torres"
@@ -2690,11 +2680,19 @@
         "id": "documentreference-initial-hsat-report",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
           ]
         },
         "status": "current",
         "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+              "code": "UNK",
+              "display": "unknown"
+            }
+          ],
           "text": "Home sleep apnea test report"
         },
         "category": [
@@ -2953,7 +2951,8 @@
         "id": "observation-pap-intolerance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3046,11 +3045,19 @@
         "id": "documentreference-pap-adherence",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
           ]
         },
         "status": "current",
         "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+              "code": "UNK",
+              "display": "unknown"
+            }
+          ],
           "text": "PAP adherence download"
         },
         "category": [
@@ -3227,6 +3234,11 @@
             "reference": "ServiceRequest/servicerequest-pcp-to-sleep-antecedent"
           }
         ],
+        "insurance": [
+          {
+            "reference": "Coverage/coverage-maya-torres-myblue-hmo"
+          }
+        ],
         "supportingInfo": [
           {
             "reference": "DiagnosticReport/diagnosticreport-initial-hsat"
@@ -3251,9 +3263,6 @@
           },
           {
             "reference": "ServiceRequest/servicerequest-oral-appliance-order"
-          },
-          {
-            "reference": "Coverage/coverage-maya-torres-myblue-hmo"
           }
         ],
         "note": [
@@ -3431,7 +3440,8 @@
         "id": "encounter-dental-oat-readiness",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
           ]
         },
         "status": "finished",
@@ -3480,7 +3490,8 @@
         "id": "observation-no-active-periodontal-infection",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3530,7 +3541,8 @@
         "id": "observation-no-unstable-dentition",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3580,7 +3592,8 @@
         "id": "observation-no-tmj-contraindication",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3630,7 +3643,8 @@
         "id": "observation-adequate-protrusive-range",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3680,7 +3694,8 @@
         "id": "observation-adequate-appliance-retention",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3730,7 +3745,8 @@
         "id": "observation-periodontal-status",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3788,7 +3804,8 @@
         "id": "observation-missing-teeth-assessment",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3838,7 +3855,8 @@
         "id": "observation-mandibular-range-of-motion",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
@@ -3982,11 +4000,19 @@
         "id": "documentreference-panoramic-report",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
           ]
         },
         "status": "current",
         "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18748-4",
+              "display": "Diagnostic imaging study"
+            }
+          ],
           "text": "Panoramic radiograph report"
         },
         "category": [
@@ -4038,11 +4064,19 @@
         "id": "documentreference-digital-intraoral-scans",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
           ]
         },
         "status": "current",
         "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+              "code": "UNK",
+              "display": "unknown"
+            }
+          ],
           "text": "Digital intraoral scan package"
         },
         "category": [
@@ -4088,11 +4122,7 @@
             }
           }
         ],
-        "note": [
-          {
-            "text": "Synthetic retrieval URLs. The proprietary scan payloads are external to the FHIR Bundle."
-          }
-        ]
+        "description": "Synthetic retrieval URLs. The proprietary scan payloads are external to the FHIR Bundle."
       },
       "request": {
         "method": "PUT",
@@ -6556,13 +6586,7 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "97519-3",
-              "display": "Respiratory event index [AASM]"
-            }
-          ]
+          "text": "Respiratory event index (REI)"
         },
         "subject": {
           "reference": "Patient/patient-maya-torres"

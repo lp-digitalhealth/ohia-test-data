@@ -6,6 +6,10 @@
       "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
     ]
   },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications.</p></div>"
+  },
   "status": "active",
   "contact": [
     {
@@ -36,10 +40,5 @@
         }
       ]
     }
-  },
-  "note": [
-    {
-      "text": "Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications."
-    }
-  ]
+  }
 }
