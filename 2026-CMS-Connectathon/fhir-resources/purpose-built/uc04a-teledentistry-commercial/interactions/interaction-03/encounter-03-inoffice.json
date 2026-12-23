@@ -2,7 +2,10 @@
   "resourceType": "Encounter",
   "id": "encounter-03-inoffice",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
+    ]
   },
   "status": "finished",
   "class": {
@@ -12,13 +15,6 @@
   },
   "type": [
     {
-      "coding": [
-        {
-          "system": "http://snomed.info/sct",
-          "code": "225365006",
-          "display": "Dental care"
-        }
-      ],
       "text": "In-office dental evaluation and endodontic treatment (Place of Service 11)"
     }
   ],

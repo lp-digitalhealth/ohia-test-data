@@ -3,7 +3,8 @@
   "id": "observation-initial-rei",
   "meta": {
     "profile": [
-      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
     ]
   },
   "status": "final",
@@ -19,13 +20,7 @@
     }
   ],
   "code": {
-    "coding": [
-      {
-        "system": "http://loinc.org",
-        "code": "97519-3",
-        "display": "Respiratory event index [AASM]"
-      }
-    ]
+    "text": "Respiratory event index (REI)"
   },
   "subject": {
     "reference": "Patient/patient-maya-torres"

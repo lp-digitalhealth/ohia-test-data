@@ -3,7 +3,8 @@
   "id": "observation-epworth-initial",
   "meta": {
     "profile": [
-      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
     ]
   },
   "status": "final",
@@ -19,13 +20,7 @@
     }
   ],
   "code": {
-    "coding": [
-      {
-        "system": "http://loinc.org",
-        "code": "60155-3",
-        "display": "Epworth Sleepiness Scale total score"
-      }
-    ]
+    "text": "Epworth Sleepiness Scale total score"
   },
   "subject": {
     "reference": "Patient/patient-maya-torres"

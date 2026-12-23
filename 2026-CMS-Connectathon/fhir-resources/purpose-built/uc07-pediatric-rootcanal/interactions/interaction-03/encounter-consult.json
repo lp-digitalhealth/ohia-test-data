@@ -3,7 +3,8 @@
   "id": "encounter-consult",
   "meta": {
     "profile": [
-      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
     ]
   },
   "status": "finished",

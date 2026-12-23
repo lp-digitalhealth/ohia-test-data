@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.3  
-**Updated:** 2026-12-22 (HL7 guide address and referral status codes)  
+**Document version:** 7.4  
+**Updated:** 2026-12-23 (guide profiles for documents, photos, visits and findings)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -149,6 +149,21 @@ Not every informal clinician exchange deserves a standalone `Communication` or `
 ### Addresses and status codes (owner, 2026-12-22)
 
 Profiles, the referral status code system and the subscription topic use the guide's address, `http://hl7.org/fhir/us/ode`. Referral `Task.businessStatus` uses `referral-sent`, `received`, `scheduled`, `accepted`, `declined`, `pa-approved`, `interim-results`, `appointment-booked`, `appointment-noshow`, `outcome-final` and `cancelled`. There is no `in-progress` business status: `Task.status` says it. The claims-sharing EOBs declare no profile: the guide has no claim profile.
+
+### Guide profiles on the records that travel with a referral (2026-12-23)
+
+| Record | Profile |
+|---|---|
+| A document sent or returned | `ode-referral-documentreference` |
+| An intraoral photo (LOINC 72170-4) | `ode-intraoral-photo-documentreference` |
+| A visit that took place because of the referral (`basedOn` points to it) | `ode-encounter` |
+| A clinical finding | `ode-observation` |
+
+- They are listed beside the US Core profile, where a record already named one.
+- Not used on: the visit before a referral, tobacco status, the UC01 radiation dose and disposition (no established code), ARex manifest entries (they follow ARex) and `g10-patient-api/` (US Core only).
+- Insurance and a decided prior authorization go in `ServiceRequest.insurance`, not `supportingInfo`. Both are optional: UC01 has neither, on purpose.
+- `DocumentReference`, `Encounter`, `Coverage` and `Subscription` have no `note` in FHIR R4. Explanations go in `description` (documents) or the narrative `text`.
+- Where US Core needs a document type and no code is verified, use its `UNK` code with `type.text`.
 
 ## 8. Dental imaging architecture
 

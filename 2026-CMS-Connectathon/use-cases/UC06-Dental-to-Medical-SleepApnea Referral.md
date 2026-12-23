@@ -228,7 +228,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | LOINC Code | Description | FHIR Resource | Use in This Case |
 |---|---|---|---|
-| `60155-3` | Epworth Sleepiness Scale | `QuestionnaireResponse`, `Observation` | Patient-completed at dental visit via Soliish platform |
+| None in LOINC 2.83 (text only) | Epworth Sleepiness Scale | `QuestionnaireResponse`, `Observation` | Patient-completed at dental visit via Soliish platform |
 | `28636-0` | AHI — Apnea-hypopnea index | `Observation` | HST result — confirms OSA diagnosis and severity |
 | `59408-5` | Oxygen saturation by pulse oximetry | `Observation` | HST oxygen desaturation nadir |
 | *(No LOINC established)* | AI-generated OSA facial scan risk score | `RiskAssessment` / `Observation` | Soliish AI screening output — **gap: no established LOINC code for AI craniofacial OSA risk score; named ODE IG test objective** |
@@ -463,7 +463,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | LOINC | Description | FHIR Resource | Status |
 |---|---|---|---|
-| `60155-3` | Epworth Sleepiness Scale | `QuestionnaireResponse`, `Observation` | Standard |
+| None in LOINC 2.83 (text only) | Epworth Sleepiness Scale | `QuestionnaireResponse`, `Observation` | Standard |
 | `28636-0` | Apnea-hypopnea index | `Observation` | Standard |
 | `59408-5` | Oxygen saturation — pulse oximetry | `Observation` | Standard |
 | *[NO CODE]* | AI craniofacial OSA risk score | `RiskAssessment` | **GAP: Named ODE IG test objective** |

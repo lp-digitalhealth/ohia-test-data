@@ -106,14 +106,14 @@
     },
     {
       "reference": "Claim/claim-d7210-priorauth"
-    },
-    {
-      "reference": "ClaimResponse/claimresponse-d7210-priorauth"
     }
   ],
   "insurance": [
     {
       "reference": "Coverage/coverage-frank-castle"
+    },
+    {
+      "reference": "ClaimResponse/claimresponse-d7210-priorauth"
     }
   ],
   "authoredOn": "2026-07-14T14:30:00-05:00",

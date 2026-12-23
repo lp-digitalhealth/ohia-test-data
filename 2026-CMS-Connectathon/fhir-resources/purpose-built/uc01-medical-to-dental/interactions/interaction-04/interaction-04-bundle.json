@@ -1823,6 +1823,10 @@
             "http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-subscription"
           ]
         },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Per the HL7 FHIR Subscriptions R4 Backport IG: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria (not via a separate topic-canonical extension, which is how some non-HL7 implementations, e.g. Carequality's, model it -- verified against the HL7 UV IG directly before building this resource). Notifications fire on changes to the referral Task (task-360x-dental-referral) -- see the use case's master 'Key FHIR Resources Exercised' table, which names Subscription/SubscriptionStatus as the mechanism for referral sent, appointment scheduled, DDC received, clearance transmitted, and PA approved milestones. This Subscription should have existed from Interaction 1 onward; it was not built until this gap was identified retroactively -- placed in base/ (not a specific interaction folder) since it's ongoing infrastructure spanning the whole use case, not tied to one moment.</p></div>"
+        },
         "status": "active",
         "contact": [
           {
@@ -1853,12 +1857,7 @@
               }
             ]
           }
-        },
-        "note": [
-          {
-            "text": "Per the HL7 FHIR Subscriptions R4 Backport IG: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria (not via a separate topic-canonical extension, which is how some non-HL7 implementations, e.g. Carequality's, model it -- verified against the HL7 UV IG directly before building this resource). Notifications fire on changes to the referral Task (task-360x-dental-referral) -- see the use case's master 'Key FHIR Resources Exercised' table, which names Subscription/SubscriptionStatus as the mechanism for referral sent, appointment scheduled, DDC received, clearance transmitted, and PA approved milestones. This Subscription should have existed from Interaction 1 onward; it was not built until this gap was identified retroactively -- placed in base/ (not a specific interaction folder) since it's ongoing infrastructure spanning the whole use case, not tied to one moment."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -2478,7 +2477,8 @@
         "id": "encounter-02-dental-exam",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
           ]
         },
         "status": "finished",
@@ -3066,6 +3066,11 @@
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-dental-clearance-note",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
+          ]
+        },
         "status": "current",
         "docStatus": "final",
         "type": {
@@ -3073,7 +3078,7 @@
             {
               "system": "http://loinc.org",
               "code": "11488-4",
-              "display": "Consultation note"
+              "display": "Consult Note"
             }
           ]
         },
@@ -3101,7 +3106,8 @@
           {
             "attachment": {
               "contentType": "application/hl7-v2",
-              "title": "PCC-57 Referral Outcome — OMG^O19 + C-CDA Consultation Note"
+              "title": "PCC-57 Referral Outcome — OMG^O19 + C-CDA Consultation Note",
+              "url": "https://penndental.example.org/fhir/Binary/consultation-note-john-smith"
             }
           }
         ],
@@ -3113,11 +3119,7 @@
             }
           ]
         },
-        "note": [
-          {
-            "text": "Represents the C-CDA Consultation Note component of the PCC-57 (Referral Outcome) 360X transaction that transmits John's dental clearance from Penn Dental to FCCC. Per the ode-360x-adapter crosswalk, PCC-57 travels as OMG^O19 + an accompanying C-CDA document; this DocumentReference is the FHIR-side representation of that document, listed as part of Task.output alongside ClinicalImpression, Procedure, and the disposition Observation."
-          }
-        ]
+        "description": "Represents the C-CDA Consultation Note component of the PCC-57 (Referral Outcome) 360X transaction that transmits John's dental clearance from Penn Dental to FCCC. Per the ode-360x-adapter crosswalk, PCC-57 travels as OMG^O19 + an accompanying C-CDA document; this DocumentReference is the FHIR-side representation of that document, listed as part of Task.output alongside ClinicalImpression, Procedure, and the disposition Observation."
       },
       "request": {
         "method": "PUT",

@@ -54,6 +54,11 @@
       "reference": "ServiceRequest/servicerequest-pcp-to-sleep-antecedent"
     }
   ],
+  "insurance": [
+    {
+      "reference": "Coverage/coverage-maya-torres-myblue-hmo"
+    }
+  ],
   "supportingInfo": [
     {
       "reference": "DiagnosticReport/diagnosticreport-initial-hsat"
@@ -78,9 +83,6 @@
     },
     {
       "reference": "ServiceRequest/servicerequest-oral-appliance-order"
-    },
-    {
-      "reference": "Coverage/coverage-maya-torres-myblue-hmo"
     }
   ],
   "note": [

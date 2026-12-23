@@ -3,11 +3,19 @@
   "id": "documentreference-digital-intraoral-scans",
   "meta": {
     "profile": [
-      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
     ]
   },
   "status": "current",
   "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+        "code": "UNK",
+        "display": "unknown"
+      }
+    ],
     "text": "Digital intraoral scan package"
   },
   "category": [
@@ -53,9 +61,5 @@
       }
     }
   ],
-  "note": [
-    {
-      "text": "Synthetic retrieval URLs. The proprietary scan payloads are external to the FHIR Bundle."
-    }
-  ]
+  "description": "Synthetic retrieval URLs. The proprietary scan payloads are external to the FHIR Bundle."
 }

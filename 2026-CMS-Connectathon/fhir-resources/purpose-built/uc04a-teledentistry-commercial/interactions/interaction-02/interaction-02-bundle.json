@@ -942,7 +942,8 @@
         "id": "documentreference-virtual-findings",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
           ]
         },
         "status": "current",
@@ -1138,7 +1139,8 @@
         "id": "observation-symptoms",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
           ]
         },
         "status": "final",
