@@ -1,4 +1,4 @@
-# UC08-I2: Dental Clearance Referral
+# UC08-I2: Oral Evaluation Referral
 
 **Corresponds to:** 2027-02-02, 11:00 through 11:30.
 
@@ -11,7 +11,7 @@ At 11:30 Northside accepts the referral and schedules Angela for 2027-02-04. Dr.
 ## Why this matters for testing
 
 1. Northside receives the referral from an unaffiliated nephrology practice and matches it to the right patient.
-2. The requested service is sent as text. No CPT or HCPCS code describes a dental clearance.
+2. The requested service is sent as text. No CPT or HCPCS code describes an oral evaluation before transplant.
 3. Dr. Voss's office receives the status change by subscription.
 
 ## What's deliberately NOT part of this interaction

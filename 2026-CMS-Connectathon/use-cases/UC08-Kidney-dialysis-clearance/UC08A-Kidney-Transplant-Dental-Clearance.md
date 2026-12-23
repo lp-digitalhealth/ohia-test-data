@@ -1,4 +1,4 @@
-# UC08A: Kidney Transplant Dental Clearance — Humana Medicare Advantage
+# UC08A: Oral Evaluation Before Kidney Transplant — Humana Medicare Advantage
 
 CMS Connectathon dental interoperability test dataset.
 
@@ -13,7 +13,7 @@ CMS Connectathon dental interoperability test dataset.
 
 Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal disease (`ICD-10: N18.6`) from type 2 diabetes. She has been on hemodialysis every Monday, Wednesday, and Friday for 14 months. She has a Humana Medicare Advantage plan with a supplemental dental benefit.
 
-Her nephrologist, Dr. Helen Voss of The Kidney and Hypertension Center, plans to refer her for a kidney transplant. Dr. Voss's office checks Angela's coverage. Humana requires a prior authorization for the transplant, and a dental clearance is part of the documentation. ⚠️
+Her nephrologist, Dr. Helen Voss of The Kidney and Hypertension Center, plans to refer her for a kidney transplant. Dr. Voss's office checks Angela's coverage. Humana requires a prior authorization for the transplant, and a dentist's oral evaluation report is part of the documentation. ⚠️
 
 Angela has not had dental care in more than three years. Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center. The referral arrives with her diagnoses, medications and allergies. In addition, Angela has those records and her medications in her app.
 
@@ -23,9 +23,9 @@ Angela shares her medications from her app. Dr. Okafor's system also retrieves h
 
 Before treating, he asks Dr. Voss's office for her dialysis schedule and recent labs. The office answers the next day and advises a five-day Plavix holiday before the extractions. ⚠️ She receives heparin only during dialysis. All treatment is scheduled on non-dialysis days.
 
-Over the next six weeks, Dr. Okafor extracts tooth #19 (`D7140`), removes the roots at #3 (`D7140`), and completes scaling and root planing in all four quadrants (`D4341` × 4: upper right 10, upper left 20, lower left 30, lower right 40). Four weeks later he finds no active infection and sends the dental clearance to Dr. Voss as structured data (`D0170`).
+Over the next six weeks, Dr. Okafor extracts tooth #19 (`D7140`), removes the roots at #3 (`D7140`), and completes scaling and root planing in all four quadrants (`D4341` × 4: upper right 10, upper left 20, lower left 30, lower right 40). Four weeks later he finds no active infection and sends the oral evaluation report to Dr. Voss as structured data (`D0170`).
 
-Dr. Voss's office submits the prior authorization to Humana with the clearance attached. Humana approves it. Dr. Voss then refers Angela to UC Health for transplant evaluation, where the transplant team confirms the authorization is approved.
+Dr. Voss's office submits the prior authorization to Humana with the oral evaluation report attached. Humana approves it. Dr. Voss then refers Angela to UC Health for transplant evaluation, where the transplant team confirms the authorization is approved.
 
 Northside bills the exam and infection treatment to Humana's medical benefit. Angela continues periodontal maintenance (`D4910`) every three months, which Northside bills to her dental plan.
 
@@ -44,7 +44,7 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | Step | What Happens | Standard | Key Transaction |
 |---|---|---|---|
 | I1 | Dr. Voss's office checks coverage requirements for the transplant | Da Vinci CRD / DTR | CDS Hook (`order-sign`); `Questionnaire` |
-| I2 | Dr. Voss refers Angela for dental clearance | ODE / US Core | Transaction `Bundle`: `ODEMedicalToDentalReferral`, `ODEReferralTask`, clinical context |
+| I2 | Dr. Voss refers Angela for an oral evaluation | ODE / US Core | Transaction `Bundle`: `ODEMedicalToDentalReferral`, `ODEReferralTask`, clinical context |
 | I2 | Northside accepts and schedules | ODE | `Task` → `accepted` |
 | I2 | Dr. Voss's office and Angela's app are notified | Subscriptions Backport | Subscription on `Task` status |
 | I3 | Angela's app retrieves her records; she shares her medications | US Core / SMART App Launch | Certified EHR API, §170.315(g)(10), with Angela's authorization |
@@ -52,8 +52,8 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | | Dr. Okafor examines and diagnoses | ODE / US Core | `Encounter`, `Condition`, `ODEPeriodontalObservation`, `DocumentReference` |
 | I5 | Dr. Okafor asks Dr. Voss's office for labs and guidance; the office answers | Da Vinci CDex | Task-based data request; lab `Observation` resources |
 | I6 | Dr. Okafor treats | ODE | `ODEDentalProcedure`; `Task` → `in-progress` |
-| I6 | Dr. Okafor sends the clearance | ODE / CDex | `ClinicalImpression` on `Task.output`; `Task` → `completed` |
-| I7 | Dr. Voss's office submits the prior authorization with the clearance | Da Vinci PAS / CDex | `Claim` (PA); `$submit-attachment`; `ClaimResponse` |
+| I6 | Dr. Okafor sends the oral evaluation report | ODE / CDex | `ClinicalImpression` on `Task.output`; `Task` → `completed` |
+| I7 | Dr. Voss's office submits the prior authorization with the oral evaluation report | Da Vinci PAS / CDex | `Claim` (PA); `$submit-attachment`; `ClaimResponse` |
 | 8 | Northside bills the medical plan | X12 | 837D. Out of scope |
 | 9 | Northside bills the dental plan | X12 | 837D. Out of scope |
 | 10 | Dr. Voss refers Angela to the transplant center | Outside ODE | Out of scope |
@@ -67,8 +67,8 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | Implementation Guide | Role |
 |---|---|
 | US Core | Patient, conditions, medications, allergies, labs, coverage |
-| ODE (under development; HL7 PIE Work Group, PSS-2714) | Referral, Task, dental procedures, clearance |
-| Da Vinci CDex | Information request; clearance return; attachments |
+| ODE (under development; HL7 PIE Work Group, PSS-2714) | Referral, Task, dental procedures, oral evaluation report |
+| Da Vinci CDex | Information request; report return; attachments |
 | Da Vinci PDex | Provider Access API |
 | SMART App Launch | Authorization |
 | Subscriptions Backport | Status notifications |
@@ -79,14 +79,14 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | Resource | Profile | Purpose |
 |---|---|---|
 | `ServiceRequest` | `ODEMedicalToDentalReferral` | The referral |
-| `Task` | `ODEReferralTask` | Tracks the referral through the clearance |
+| `Task` | `ODEReferralTask` | Tracks the referral through the oral evaluation report |
 | `Condition`, `AllergyIntolerance` | US Core | Sent with the referral |
 | `MedicationRequest`, `MedicationDispense` | US Core / PDex | Medications from Angela's app and from the payer |
 | `Observation` (lab) | US Core | Returned labs |
 | `Observation` (periodontal) | `ODEPeriodontalObservation` | Probing depths, bleeding |
 | `DocumentReference` | `ODEReferralDocumentReference` | Referral note, radiographs |
 | `Procedure` | `ODEDentalProcedure` | Dental treatment |
-| `ClinicalImpression` | ODE | The clearance |
+| `ClinicalImpression` | ODE | The oral evaluation report |
 | `Coverage` | US Core | Medical benefit and supplemental dental benefit |
 | `Claim` (PA), `ClaimResponse`, `Questionnaire` | Da Vinci PAS / DTR | Prior authorization |
 
@@ -99,14 +99,14 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | I3 | Northside receives a medication list from Angela's app and stores it separately from the payer's medication history. |
 | I4 | Northside retrieves Angela's medication history from Humana. |
 | I5 | Northside requests labs and guidance from Dr. Voss's office and receives them as data. |
-| I6 | Dr. Voss's office receives the clearance as structured data and closes the referral. |
-| I7 | Dr. Voss's office submits the prior authorization with the clearance attached, and Humana approves it. |
+| I6 | Dr. Voss's office receives the oral evaluation report as structured data and closes the referral. |
+| I7 | Dr. Voss's office submits the prior authorization with the oral evaluation report attached, and Humana approves it. |
 
 Each interaction has its own write-up in `interactions/`.
 
 ### Profile Gap Found
 
-- `ODEMedicalToDentalReferral` expects a CPT or HCPCS code. No such code describes a dental clearance.
+- `ODEMedicalToDentalReferral` expects a CPT or HCPCS code. No such code describes an oral evaluation before transplant.
 
 ---
 
@@ -125,13 +125,13 @@ FHIR is additive to EDI. Claims move by X12 and are out of scope for this test.
 
 | CDT | Description | Use | Site | Billed to |
 |---|---|---|---|---|
-| `D0150` | Comprehensive oral evaluation | Clearance exam | None | Medical plan |
-| `D0210` | Full-mouth radiographic series | Clearance exam | None | Medical plan |
-| `D0330` | Panoramic radiograph | Clearance exam | None | Medical plan |
+| `D0150` | Comprehensive oral evaluation | Oral evaluation | None | Medical plan |
+| `D0210` | Full-mouth radiographic series | Oral evaluation | None | Medical plan |
+| `D0330` | Panoramic radiograph | Oral evaluation | None | Medical plan |
 | `D7140` | Extraction, erupted tooth or exposed root | Teeth #19 and #3 | Tooth | Medical plan |
 | `D4341` | Scaling and root planing, 4+ teeth per quadrant | Four quadrants | Quadrant (10, 20, 30, 40) | Medical plan |
-| `D0170` | Re-evaluation, limited, problem-focused | Clearance visit | None | Medical plan |
-| `D4910` | Periodontal maintenance | After clearance | None | Dental plan |
+| `D0170` | Re-evaluation, limited, problem-focused | Re-evaluation visit | None | Medical plan |
+| `D4910` | Periodontal maintenance | After the report | None | Dental plan |
 
 Lines billed to the medical plan carry the KX modifier and ICD-10 diagnosis codes. ⚠️
 
@@ -159,7 +159,7 @@ Lines billed to the medical plan carry the KX modifier and ICD-10 diagnosis code
 | 3 | 2027-02-11 | Thu | Extraction #19; root removal #3 | Northside |
 | 4 | 2027-02-16 | Tue | Scaling and root planing, right side | Northside |
 | 5 | 2027-02-18 | Thu | Scaling and root planing, left side | Northside |
-| 6 | 2027-03-16 | Tue | Re-evaluation; clearance | Northside |
+| 6 | 2027-03-16 | Tue | Re-evaluation; report | Northside |
 | 7 | 2027-06-15 | Tue | Periodontal maintenance | Northside |
 
 Seven encounters, all ambulatory, all on non-dialysis days. Dialysis sessions and the 2027-02-05 data return are not encounters.
@@ -233,7 +233,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 | NPI ⚠️ | Not looked up | 1922154327 | 1033154026 |
 | Address | 4805 Montgomery Road #156, Cincinnati, OH 45212 | 3917 Spring Grove Avenue, Cincinnati, OH 45223 | 234 Goodman Street, Cincinnati, OH 45219 |
 | System | EHR ⚠️ | Practice management system ⚠️, interim FHIR server | EHR ⚠️ |
-| Role | Sends the dental referral; receives the clearance; requests the prior authorization | Examines, treats, clears | Receives the transplant referral (step 10) |
+| Role | Sends the dental referral; receives the oral evaluation report; requests the prior authorization | Examines, treats, reports | Receives the transplant referral (step 10) |
 
 | Element | Humana (payer) |
 |---|---|
@@ -256,7 +256,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 |---|---|
 | Date | 2027-02-02 |
 | From / to | Dr. Voss's office / Humana |
-| Result | Prior authorization required for the transplant; dental clearance listed as documentation ⚠️ |
+| Result | Prior authorization required for the transplant; oral evaluation report listed as documentation ⚠️ |
 
 **Referral (I2)**
 
@@ -264,7 +264,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 |---|---|
 | Identifier | `urn:ohia:referral-id` \| `REF-2027-008` |
 | Status / intent / priority | active / order / urgent |
-| Code | Text: "Pre-transplant dental evaluation and clearance" |
+| Code | Text: "Pre-transplant oral evaluation and treatment" |
 | Reason codes | `Z01.818`, `N18.6`, `Z99.2` |
 | Requester | Dr. Voss |
 | Performer | Northside Health Center |
@@ -321,14 +321,14 @@ Universal tooth numbering.
 | 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30) |
 | 2027-06-15 | `D4910` | Periodontal maintenance | Full mouth |
 
-**Clearance (I6, `ClinicalImpression`)**
+**Oral evaluation report (I6, `ClinicalImpression`)**
 
 | Element | Value |
 |---|---|
 | Date | 2027-03-16 |
 | Assessor | Dr. Okafor |
-| Code | Text: "Dental clearance for kidney transplant" |
-| Summary | Cleared for kidney transplant. Tooth #19 extracted, roots at #3 removed, scaling and root planing completed. Extraction sites healed. No active oral infection. |
+| Code | Text: "Oral evaluation report before kidney transplant" |
+| Summary | Treatment complete. Tooth #19 extracted, roots at #3 removed, scaling and root planing completed. Extraction sites healed. No active oral infection. |
 | Recommendation | Periodontal maintenance every three months |
 | Delivery | To Dr. Voss, on `Task.output` of `REF-2027-008`; `Task` → `completed` |
 
@@ -337,7 +337,7 @@ Universal tooth numbering.
 | Element | Value |
 |---|---|
 | Submitted | 2027-03-17, by Dr. Voss's office |
-| Attachment | The dental clearance from I6 |
+| Attachment | The oral evaluation report from I6 |
 | Decision | Approved, 2027-03-19 |
 
 ### 6. Timeline
@@ -358,10 +358,10 @@ Universal tooth numbering.
 | 2027-02-16 | Tue | 10:00 | Scaling and root planing, right side | I6 | |
 | 2027-02-18 | Thu | 10:00 | Scaling and root planing, left side | I6 | |
 | 2027-03-16 | Tue | 10:00 | Re-evaluation | I6 | |
-| 2027-03-16 | Tue | 11:30 | Clearance sent to Dr. Voss | I6 | `ClinicalImpression` |
+| 2027-03-16 | Tue | 11:30 | Oral evaluation report sent to Dr. Voss | I6 | `ClinicalImpression` |
 | 2027-03-16 | Tue | 11:35 | Referral closed | I6 | `Task` → `completed` |
 | 2027-03-16 | Tue | 15:00 | Claim to the medical plan | 8 | 837D |
-| 2027-03-17 | Wed | 09:00 | Prior authorization submitted with the clearance | I7 | PAS `Claim` |
+| 2027-03-17 | Wed | 09:00 | Prior authorization submitted with the oral evaluation report | I7 | PAS `Claim` |
 | 2027-03-19 | Fri | 13:00 | Prior authorization approved | I7 | `ClaimResponse` |
 | 2027-03-22 | Mon | | Dr. Voss refers Angela to the transplant center | 10 | |
 | 2027-06-15 | Tue | 10:00 | Periodontal maintenance | | |
@@ -372,13 +372,13 @@ Universal tooth numbering.
 **Clinical review**
 
 - Treatment sequence and visit spacing
-- `D7140` for both teeth; `D0170` for the clearance visit
+- `D7140` for both teeth; `D0170` for the re-evaluation visit
 - `D0210` and `D0330` on the same date
 - Stage II, Grade B staging with an HbA1c of 7.4%; `K05.322`
 - Clopidogrel indication; the five-day hold and who advises it (pending nephrologist interviews)
 - Antibiotic prophylaxis and medication guidance
 - Lab values
-- Clearance wording
+- Report wording
 
 **Verify**
 
@@ -391,7 +391,7 @@ Universal tooth numbering.
 - OK-CARE statistics before external use
 - Content of the patient-supplied list and of the payer's medication history
 - KX and diagnosis coding rules for the medical-plan claim
-- Humana's prior authorization requirement, and the dental clearance as documentation
+- Humana's prior authorization requirement, and the oral evaluation report as documentation
 - Whether the nephrologist or the transplant center requests the prior authorization
 - Humana plan, contract ID, and dental plan code
 - `D4910` coverage under the dental benefit

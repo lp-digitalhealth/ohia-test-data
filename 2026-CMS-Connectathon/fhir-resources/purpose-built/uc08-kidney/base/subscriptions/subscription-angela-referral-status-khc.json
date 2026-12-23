@@ -14,7 +14,7 @@
       "use": "work"
     }
   ],
-  "reason": "Notify Dr. Voss's office when the status of Angela Brooks's dental clearance referral changes (accepted, in progress, completed).",
+  "reason": "Notify Dr. Voss's office when the status of Angela Brooks's oral evaluation referral changes (accepted, in progress, completed).",
   "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
   "_criteria": {
     "extension": [
