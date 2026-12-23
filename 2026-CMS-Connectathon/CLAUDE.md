@@ -67,7 +67,8 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 │   ├── durable/
 │   ├── purpose-built/      (one folder per scenario, and g10-patient-api/)
 │   └── sample-images/      (CC BY 4.0, see ATTRIBUTION.md)
-├── hl7v2/                  (UC01 only)
+├── 360x/                   (UC08A: messages, documents, packages, and the checks that run on them)
+├── hl7v2/                  (UC01 only, one order)
 └── use-cases/              (UC01 to UC08; UC07-companion-guide.md is in the UC07 folder)
 ```
 

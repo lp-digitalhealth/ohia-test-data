@@ -6,7 +6,7 @@
 
 At check-in, Angela shares her medications with Northside from her app. Her app retrieved them from Dr. Voss's certified EHR through its §170.315(g)(10) API.
 
-Her list shows Plavix and daily low-dose aspirin. It does not show the heparin and epoetin alfa she receives at dialysis.
+Her list shows Plavix and daily low-dose aspirin. It does not show the heparin and epoetin alfa she receives at dialysis, which are in Dr. Voss's referral.
 
 The dental providers consulted for this use case accept a patient's list when it comes from a definitive source. They also want data from a second source. That is Interaction 4.
 

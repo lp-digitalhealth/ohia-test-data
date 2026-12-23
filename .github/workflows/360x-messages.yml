@@ -1,0 +1,32 @@
+name: 360X messages
+on:
+  pull_request:
+    paths: &paths
+      - "2026-CMS-Connectathon/360x/**"
+      - "2026-CMS-Connectathon/hl7v2/**"
+      - "2026-CMS-Connectathon/fhir-resources/purpose-built/uc08-kidney/**"
+      - ".github/workflows/360x-messages.yml"
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 2026-CMS-Connectathon/360x/tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install lxml==6.2.1
+      - name: Fetch HL7's rules
+        run: ./get_rules.sh "$RUNNER_TEMP/rules"
+      - name: Check the messages
+        run: python check.py --rules "$RUNNER_TEMP/rules"
+      - name: Check that mistakes are caught
+        run: python test_check.py --rules "$RUNNER_TEMP/rules"

@@ -58,8 +58,8 @@ Two pathways, no shared FHIR dependency between them:
 
 | File | Why you need it |
 |---|---|
-| [`OMG_O19-dental-referral-request.hl7`](../hl7v2/uc01-medical-to-dental/interaction-01/OMG_O19-dental-referral-request.hl7) | Input: the HL7v2 message your bridge must ingest |
-| [`OMG_O19-dental-referral-request-QA-notes.md`](../hl7v2/uc01-medical-to-dental/interaction-01/OMG_O19-dental-referral-request-QA-notes.md) | Read first — field-by-field notes on referral ID placement, no `IN1` segment, corrections applied |
+| [`OMG_O19-dental-referral-request.hl7`](../hl7v2/uc01-medical-to-dental/interaction-01/OMG_O19-dental-referral-request.hl7) | Input: the HL7v2 order your bridge must ingest. A real 360X request also carries a clinical document; see [`360x/`](../360x/README.md) for complete ones |
+| [`OMG_O19-dental-referral-request-QA-notes.md`](../hl7v2/uc01-medical-to-dental/interaction-01/OMG_O19-dental-referral-request-QA-notes.md) | Read first: what the message carries, what it leaves out, and what changed |
 | [`servicerequest-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/servicerequest-dental-referral.json) | Expected bridge output: `ODEMedicalToDentalReferral` ServiceRequest |
 | [`task-360x-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral.json) | Expected bridge output: `ODEReferralTask` with `businessStatus: received` |
 | [`provenance-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/provenance-dental-referral.json) | Expected bridge output: Provenance (required in bundle — easy to miss) |

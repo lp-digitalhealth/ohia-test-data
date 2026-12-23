@@ -1,0 +1,3 @@
+# HL7 v2 needs carriage returns, and the checks compare exact bytes.
+*.hl7 -text
+2026-CMS-Connectathon/360x/uc08-kidney/** -text

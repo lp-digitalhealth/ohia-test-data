@@ -2,7 +2,7 @@
 
 **Status: DRAFT. Interaction 2 only: the initial referral (2027-02-02, 11:00).** I1 and I3 to I7 are not built.
 
-Narrative: [`UC08A-Kidney-Transplant-Dental-Clearance.md`](../../../use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md). Interaction write-up: [`uc08-i2-dental-clearance-referral.md`](../../../use-cases/UC08-Kidney-dialysis-clearance/Interactions/uc08-i2-dental-clearance-referral.md).
+Narrative: [`UC08A-Kidney-Transplant-Dental-Clearance.md`](../../../use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md). The same referral as 360X messages: [`360x/`](../../../360x/README.md). Interaction write-up: [`uc08-i2-dental-clearance-referral.md`](../../../use-cases/UC08-Kidney-dialysis-clearance/Interactions/uc08-i2-dental-clearance-referral.md).
 
 ## What is here
 
@@ -19,7 +19,7 @@ Folder naming: the request named the use-case folder `uc08-kidney`, with `base/`
 | Resource | File | Notes |
 |---|---|---|
 | `Encounter` | `encounter-nephrology-visit` | Narrative encounter 1, 2027-02-02 09:00, at the Kidney and Hypertension Center. No end time (the narrative gives none). |
-| `DocumentReference` | `documentreference-referral-note` | LOINC `57133-1` Referral note, plain text, inline base64. Carries diagnoses, allergies, fistula precaution, coverage. |
+| `DocumentReference` | `documentreference-referral-note` | LOINC `57133-1` Referral note, plain text, inline base64. Carries diagnoses, medications, allergies, fistula and bleeding precautions, coverage. |
 | `ServiceRequest` | `servicerequest-dental-clearance-referral` | `ode-medical-to-dental-referral`. `REF-2027-008`, active / order / urgent, authored 11:00, requester Dr. Voss, performer Northside (organization). |
 | `Task` | `task-dental-clearance-referral` | `ode-referral-task`. `requested`, `referral-sent`, **no `owner`** (set at acceptance, 11:30). |
 | `Provenance` | `provenance-dental-clearance-referral` | Author Dr. Voss, transmitter the practice. |
@@ -33,7 +33,8 @@ Folder naming: the request named the use-case folder `uc08-kidney`, with `base/`
 - **Reason codes** `Z01.818`, `N18.6`, `Z99.2` are ICD-10-CM on a *medical*-authored referral, which the repository rule on diagnosis coding permits. `N18.6` and `Z99.2` are also linked by `reasonReference`. Dr. Okafor's later dental findings must be `code.text` only (I6 work, not here).
 - **Performer is the organization**, as in the narrative (Section 5), not a named dentist. `PractitionerRole/role-samuel-okafor-dental` is in `base/` for the later interactions.
 - **Single coordination Task** (repository `CLAUDE.md` section 7). I2's acceptance step must update this same id.
-- **Medications, dialysis schedule and labs are deliberately not in the referral.** The I2 write-up leaves medications to I3/I4, and the narrative has Dr. Okafor *request* the schedule and labs in I5.
+- **Medications are in the referral note, as text** (product owner, 2026-12-23), without doses, because the narrative gives none. There are no medication resources in I2. The bleeding sentence needs clinical review.
+- **Dialysis schedule and labs are deliberately not in the referral.** The narrative has Dr. Okafor *request* them in I5.
 - **Subscriptions** (`base/subscriptions/`): one for Dr. Voss's office, one for Angela's app, both on the `ode-referral-status` topic, filtered `Task?patient=Patient/patient-angela-brooks`. Channel endpoints are synthetic placeholders. They are in `base/` because they span I2 through I6. The R4 `Subscription` has no `note` element, so reasoning lives here.
 - **Two `Coverage` resources** (medical, supplemental dental) share member ID `H12345678`, as the narrative does. Both are on the `ServiceRequest` so Northside can see the dental benefit before the later billing.
 

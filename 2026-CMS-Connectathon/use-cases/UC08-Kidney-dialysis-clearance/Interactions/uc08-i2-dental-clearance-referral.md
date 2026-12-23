@@ -4,7 +4,7 @@
 
 ## What happens
 
-Angela has not had dental care in more than three years. At 11:00 Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center. The referral includes her diagnoses and allergies.
+Angela has not had dental care in more than three years. At 11:00 Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center. The referral includes her diagnoses, medications and allergies.
 
 At 11:30 Northside accepts the referral and schedules Angela for 2027-02-04. Dr. Voss's office and Angela's app are notified.
 
@@ -16,6 +16,6 @@ At 11:30 Northside accepts the referral and schedules Angela for 2027-02-04. Dr.
 
 ## What's deliberately NOT part of this interaction
 
-- Angela's medications. They reach Northside in Interactions 3 and 4.
+- Medication lists from Angela's app and her health plan (Interactions 3 and 4). Northside compares them with the list in the referral.
 - Coverage requirements and prior authorization (Interactions 1 and 7).
 - Imaging.
