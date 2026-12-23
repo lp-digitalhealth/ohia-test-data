@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Proves that check.py can fail: breaks one thing at a time and expects the right complaint.
+
+Usage: python3 test_check.py --rules DIR
+"""
+import argparse
+import io
+import shutil
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+import check
+
+GOOD = check.HERE.parent / "uc08-kidney"
+
+def replace(old, new):
+    def change(path):
+        data = path.read_bytes()
+        assert old in data, f"{old} is not in {path.name}: this test no longer tests anything"
+        path.write_bytes(data.replace(old, new))
+    return change
+
+def in_package(inside, change):
+    def edit(path):
+        with zipfile.ZipFile(path) as z:
+            files = {n: z.read(n) for n in z.namelist()}
+        files = change(files, inside)
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as z:
+            for n, c in files.items():
+                z.writestr(n, c)
+        path.write_bytes(out.getvalue())
+    return edit
+
+BASE = "IHE_XDM/SUBSET01/"
+swap = lambda old, new: lambda files, n: {**files, n: files[n].replace(old, new)}
+drop = lambda files, n: {k: v for k, v in files.items() if k != n}
+M, D, P = "message.hl7", "document.xml", "package.zip"
+CASES = [  # what is broken, folder, file, how, words the complaint must contain
+    ("outcome sent as an order", "07-outcome", M, replace(b"OSU^O51^OSU_O51", b"OMG^O19^OMG_O19"), "MSH-9"),
+    ("accept with the wrong code", "04-accept", M, replace(b"ORC|OK", b"ORC|SC"), "ORC-1"),
+    ("provider named in an accept", "04-accept", M, replace(b"|IP\r", b"|IP|||||||1000000087^Okafor\r"), "ORC-12"),
+    ("decline without a reason", "08a-decline", M, replace(b"^Unable to schedule the patient within the time requested", b""), "ORC-16"),
+    ("referral id without its authority", "01-request-coded", M, replace(b"REF-2027-008^^2.999.360.8.1.2^ISO", b"REF-2027-008"), "ORC-2"),
+    ("appointment without a referral id", "05-appointment-booked", M, replace(b"|REF-2027-008^^2.999.360.8.1.2^ISO", b""), "SCH-26"),
+    ("no-show with action A", "08e-no-show", M, replace(b"RGS|1|D", b"RGS|1|A"), "RGS-2"),
+    ("rescheduled with a new appointment id", "08c-appointment-rescheduled", M, replace(b"20270204-01", b"20270204-02"), "SCH-2"),
+    ("line feeds between segments", "04-accept", M, replace(b"\r", b"\r\n"), "carriage return"),
+    ("allergy put in the order", "01-request-coded", M, replace(b"ORC|NW", b"AL1|1|DA|x\rORC|NW"), "clinical document"),
+    ("C-CDA section missing its code", "01-request-coded", D, replace(b'<code code="11450-4" codeSystem="2.16.840.1.113883.6.1" displayName="Problem list"/>', b""), "C-CDA:"),
+    ("code outside HL7's value set", "01-request-coded", D, replace(b'<code code="57133-1" codeSystem="2.16.840.1.113883.6.1" displayName="Referral note"/>', b'<code code="99999-9" codeSystem="2.16.840.1.113883.6.1" displayName="Referral note"/>'), "99999-9 is not on HL7's list"),
+    ("a medication coded by ingredient only", "01-request-coded", D, replace(b'code="1163766"', b'code="32968"'), "32968 is not on HL7's list"),
+    ("element out of place", "07-outcome", D, replace(b'<realmCode code="US"/>', b'<wrong/>'), "schema:"),
+    ("text note called a Referral Note", "02-request-semi-structured", D, replace(b"10.20.22.1.9", b"10.20.22.1.14"), "entries required"),
+    ("a medication lost", "02-request-semi-structured", D, replace(b"Clopidogrel (Plavix)", b""), "fact missing: Clopidogrel"),
+    ("a diagnosis code changed", "01-request-coded", D, replace(b"N18.6", b"N18.5"), "FHIR fixtures"),
+    ("a dentist's diagnosis code", "06-interim-result", D, replace(b'nullFlavor="OTH"', b'code="K04.7" codeSystem="2.16.840.1.113883.6.90"'), "ICD-10-CM"),
+    ("a CDT code", "07-outcome", D, replace(b"Extraction of tooth #19.", b"Extraction of tooth #19. D9999"), "CDT"),
+    ('the word "clearance"', "07-outcome", D, replace(b"Treatment is complete.", b"Clearance. Treatment is complete."), "clearance"),
+    ("a fact lost from the letter", "03c-request-plain-letter", "letter.txt", replace(b"No known drug allergies.", b""), "allergies"),
+    ("a package that is not a ZIP", "04-accept", P, lambda p: p.write_bytes(b"not a zip"), "cannot be read"),
+    ("a file missing from the package", "07-outcome", P, in_package(BASE + "DOC00002.XML", drop), "unexpected files"),
+    ("a file changed after packing", "01-request-coded", P, in_package(BASE + "DOC00001.HL7", swap(b"Angela", b"Andrea")), "hash"),
+    ("wrong referral id in the metadata", "04-accept", P, in_package(BASE + "METADATA.XML", swap(b"REF-2027-008^", b"REF-2027-009^")), "referral id"),
+    ("wrong patient in the metadata", "04-accept", P, in_package(BASE + "METADATA.XML", swap(b"KHC-0061142", b"KHC-0000000")), "patient id"),
+]
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)
+    rules, failures = check.Rules(a.parse_args().rules), 0
+    assert not list(check.check_all(GOOD, rules)), "the good set must pass before it is broken"
+    for title, folder, name, change, words in CASES:
+        with tempfile.TemporaryDirectory() as t:
+            copy = Path(t) / "set"
+            shutil.copytree(GOOD, copy)
+            change(copy / folder / name)
+            found = [text for where, text in check.check_all(copy, rules, folder)]
+        ok = any(words in text for text in found)
+        failures += not ok
+        print(("caught  " if ok else "MISSED  ") + title + ("" if ok else f"; got {found[:3]}"))
+    print(f"{len(CASES) - failures} of {len(CASES)} deliberate mistakes caught")
+    sys.exit(bool(failures))

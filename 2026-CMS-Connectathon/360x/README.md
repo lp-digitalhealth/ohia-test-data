@@ -1,0 +1,78 @@
+# 360X messages
+
+IHE 360X is how many medical record systems send referrals today: an HL7 v2 message and a clinical document (C-CDA), packed in a ZIP file and sent by secure email. This folder holds realistic examples for testing a system, or a bridge to FHIR, that has to read and answer them.
+
+**All people are synthetic. Not yet reviewed by a clinician** (see "To review").
+
+## The kidney referral (UC08A)
+
+Dr. Voss, a kidney specialist, refers Angela Brooks to a dentist before a kidney transplant. Story: [UC08A](../use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md). Every v2 message in readable form: [`uc08-kidney/MESSAGES.md`](uc08-kidney/MESSAGES.md).
+
+| Folder in `uc08-kidney/` | What it is | v2 message | Clinical document |
+|---|---|---|---|
+| `01-request-coded` | The referral, with coded problems, medications and allergies | `OMG^O19` | Referral Note |
+| `02-request-semi-structured` | The same facts, as text under headings | `OMG^O19` | Progress Note |
+| `03a-request-text-in-ccda` | The same facts, as one block of text. **Not standard 360X** | `OMG^O19` | Unstructured Document, text |
+| `03b-request-pdf-in-ccda` | The same facts, as a PDF. **Not standard 360X** | `OMG^O19` | Unstructured Document, PDF |
+| `03c-request-plain-letter` | The same facts, as a plain letter with no package. **Not standard 360X** | `OMG^O19` | none; `letter.txt` |
+| `04-accept` | The dentist accepts | `OSU^O51` | |
+| `05-appointment-booked` | The first visit is booked | `SIU^S12` | |
+| `06-interim-result` | Findings, plan and questions for Dr. Voss | `OSU^O51` | Consultation Note |
+| `07-outcome` | Treatment complete, no active oral infection | `OSU^O51` | Consultation Note |
+| `08a` to `08g` | Declined; declined after accepting; appointment moved; appointment cancelled; no-show; cancellation asked for; cancellation confirmed | `OSU^O51`, `SIU^S13`, `S15`, `S26` | |
+
+Each folder holds `message.hl7`, `document.xml` where there is one, and `package.zip`, which is what is really sent and holds the same files plus an index.
+
+**Why two kinds of request.** A sender's note may be coded or only text under headings. C-CDA's Referral Note must have coded problems, medications and allergies, so a text note cannot be one. 360X also accepts a Progress Note, which may be text only.
+
+**The dentist's findings are text**, because dentists do not code diagnoses. There are no CDT codes.
+
+Not built: appointment messages for the later visits, and the secure email around the package.
+
+## Check the messages
+
+Everything is written by `tools/build.py` from one list of facts, `tools/facts.py`. Change the facts, not the messages.
+
+```bash
+pip install lxml==6.2.1
+```
+
+```bash
+tools/get_rules.sh /tmp/ccda-rules
+```
+
+```bash
+python3 tools/build.py && python3 tools/check.py --rules /tmp/ccda-rules && python3 tools/test_check.py --rules /tmp/ccda-rules
+```
+
+`check.py` looks at the 360X fields, HL7's C-CDA R2.1 rules and schema, HL7's code lists, the package index, and whether each version of the request says the same things. `test_check.py` makes deliberate mistakes and expects each to be caught. GitHub runs all of it on every change here.
+
+What the checks do not show: that a real product accepts these messages. No outside 360X tool or partner system has been tried. The code lists are those shipped with HL7's rules, not the latest release.
+
+## Assumptions
+
+| Item | What was assumed |
+|---|---|
+| Date to be seen by | 2027-02-16. The story says "urgent"; 360X requires a date |
+| Medication strength and dose | Not stated, because the story gives none. The codes name the drug and form only, for example "clopidogrel Oral Product" |
+| Diagnosis `I12.0` | Sent with its ICD-10-CM code only. No exact SNOMED CT code was found |
+| Organization and patient number authorities | Numbers under `2.999`, the range reserved for examples |
+| Variants `08a` to `08g` | Reasons and times are invented |
+| Dr. Voss's NPI | `1000000048`, the story's placeholder. It fails the NPI check digit |
+
+## To review
+
+- **A nephrologist:** the medication list, and this sentence in the referral: "She takes clopidogrel and low-dose aspirin. Please contact our office about bleeding risk before any extraction."
+- **A dentist:** the findings, plan, questions and final report.
+
+## Sources
+
+| Source | Used for |
+|---|---|
+| [IHE 360X, Rev. 1.2](https://www.ihe.net/uploadedFiles/Documents/PCC/IHE_PCC_Suppl_360X.pdf) | Messages, required fields, codes, package metadata |
+| [IHE XDM, ITI-32](https://profiles.ihe.net/ITI/TF/Volume2/ITI-32.html) | The layout of the ZIP file |
+| [360X implementation guide](https://oncprojectracking.healthit.gov/wiki/display/TechLab360X/360X+Implementation+Guide) and its sample package | Package metadata examples |
+| [HL7 C-CDA R2.1 rules](https://github.com/HL7/CDA-ccda-2.1) and [CDA schema](https://github.com/HL7/CDA-core-2.0) | Checking the documents. Downloaded when needed, not copied here |
+| [HL7 C-CDA examples](https://github.com/HL7/c-cda-examples) | How to write problems, "no known allergies" and medications |
+| [RxNav, US National Library of Medicine](https://lhncbc.nlm.nih.gov/RxNav/) | Medication codes |
+| UC08A narrative and FHIR fixtures in this repository | Every clinical fact |

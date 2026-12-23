@@ -16,7 +16,7 @@ The history shows Plavix and her other prescriptions. It does not show her daily
 1. Northside retrieves a patient's data from her medical health plan.
 2. The plan returns data because Northside has a treatment relationship with Angela.
 3. Northside's system shows the plan's medication history apart from Angela's list.
-4. Aspirin appears on Angela's list and not in the plan's history.
+4. Aspirin appears in Dr. Voss's referral and on Angela's list, and not in the plan's history.
 
 The content of the history is assumed. The Provider Access API in the CMS rule does not apply to Original Medicare, so the path in UC08B is not confirmed.
 

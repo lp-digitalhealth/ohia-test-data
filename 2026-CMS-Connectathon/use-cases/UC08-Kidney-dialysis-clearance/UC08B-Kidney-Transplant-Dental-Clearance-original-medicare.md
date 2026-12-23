@@ -15,11 +15,11 @@ Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal dise
 
 Her nephrologist, Dr. Helen Voss of The Kidney and Hypertension Center, plans to refer her for a kidney transplant. The transplant program requires a dental evaluation and clearance before it reviews a candidate. Original Medicare does not require a prior authorization. ⚠️
 
-Angela has not had dental care in more than three years. Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center. The referral arrives with her diagnoses and allergies. In addition, Angela has those records and her medications in her app.
+Angela has not had dental care in more than three years. Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center. The referral arrives with her diagnoses, medications and allergies. In addition, Angela has those records and her medications in her app.
 
 Dr. Samuel Okafor, a general dentist, examines her two days later (`D0150`) and takes radiographs (`D0210`, `D0330`). He finds stage II, grade B periodontitis, an abscess on tooth #19 that is non-restorable, and retained roots at tooth #3.
 
-Angela shares her medications from her app. Dr. Okafor's system also retrieves her medication history from Medicare. Both show Plavix. Only Angela's list shows her daily low-dose aspirin, which she buys over the counter. ⚠️
+Angela shares her medications from her app. Dr. Okafor's system also retrieves her medication history from Medicare. Both show Plavix, as does the referral. The referral and Angela's list show her daily low-dose aspirin, which she buys over the counter. Medicare's history does not. ⚠️
 
 Before treating, he asks Dr. Voss's office for her dialysis schedule and recent labs. The office answers the next day and advises a five-day Plavix holiday before the extractions. ⚠️ She receives heparin only during dialysis. All treatment is scheduled on non-dialysis days.
 
@@ -204,6 +204,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 
 | Source | Path | Compared with the list above |
 |---|---|---|
+| Dr. Voss | Referral note (I2) | Complete, without doses |
 | Angela's app | §170.315(g)(10) patient access from Dr. Voss's practice | No heparin or epoetin alfa |
 | Medicare | Provider data API ⚠️ | No aspirin; no heparin or epoetin alfa |
 
