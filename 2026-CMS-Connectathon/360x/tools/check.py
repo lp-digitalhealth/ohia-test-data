@@ -9,7 +9,7 @@ import argparse, base64, hashlib, io, json, re, sys, tempfile, zipfile
 from datetime import datetime
 from pathlib import Path
 from lxml import etree, isoschematron
-import build, facts
+import build, facts, records
 
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE.parent.parent / "fhir-resources"
@@ -312,12 +312,37 @@ def check_reproducible(folder):
         if ours.get(p) != fresh.get(p) and p.name != "README.md":
             yield str(p.parent), f"{p.name}: differs from what build.py writes"
 
+def check_records(folder):
+    """The practice's own records: as written by records.py, every fact of the request, and no broken link."""
+    try:
+        tables = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("*.json")}
+    except ValueError as e:
+        yield folder.name, f"cannot be read: {e}"
+        return
+    if tables != records.tables():
+        yield folder.name, "differs from what records.py writes"
+    if set(tables) != set(records.tables()):
+        yield folder.name, f"tables missing or unexpected: {sorted(set(tables) ^ set(records.tables()))}"
+        return
+    ids = {row["id"] for rows in tables.values() for row in rows}
+    text = squash(" ".join(str(v) for rows in tables.values() for row in rows for v in row.values()))
+    for name, rows in tables.items():
+        for row in rows:
+            for column, value in row.items():
+                if column.endswith("_id") and column != "member_id" and value not in ids:
+                    yield folder.name, f"{name}.{column} names a row that is not there: {value}"
+    wanted = [facts.REQUEST, facts.HISTORY, facts.ALLERGY, facts.MEMBER_ID, facts.REFERRAL_ID, facts.VOSS["npi"],
+              facts.PATIENT["kidney_mrn"], *facts.PRECAUTIONS, *(p[0] for p in facts.PROBLEMS), *(p[2] for p in facts.PROBLEMS),
+              *(m[0] for m in facts.MEDICATIONS), *(plan for _, plan, _ in facts.COVERAGE)]
+    yield from ((folder.name, f"fact missing: {w}") for w in wanted if w not in text)
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("folder", nargs="?", type=Path, default=HERE.parent / "uc08-kidney")
     a.add_argument("--rules", type=Path)
     a = a.parse_args()
-    problems = [*check_all(a.folder, Rules(a.rules) if a.rules else None), *check_reproducible(a.folder), *check_uc01()]
+    problems = [*check_all(a.folder, Rules(a.rules) if a.rules else None), *check_reproducible(a.folder), *check_uc01(),
+                *check_records(HERE.parent / "uc08-kidney-records")]
     for where, text in problems:
         print(f"{where}: {text}")
     print(f"{len(problems)} problem(s) in {len(REQUEST) + len(STATUS) + len(APPOINTMENT)} messages")

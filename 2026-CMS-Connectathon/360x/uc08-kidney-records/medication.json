@@ -1,0 +1,92 @@
+[
+  {
+    "id": "medication-1",
+    "patient_id": "angela-brooks",
+    "position": 1,
+    "name": "Insulin glargine",
+    "rxnorm": "1157459",
+    "rxnorm_name": "insulin glargine Injectable Product",
+    "note": null
+  },
+  {
+    "id": "medication-2",
+    "patient_id": "angela-brooks",
+    "position": 2,
+    "name": "Amlodipine",
+    "rxnorm": "1152291",
+    "rxnorm_name": "amlodipine Oral Product",
+    "note": null
+  },
+  {
+    "id": "medication-3",
+    "patient_id": "angela-brooks",
+    "position": 3,
+    "name": "Carvedilol",
+    "rxnorm": "1160589",
+    "rxnorm_name": "carvedilol Oral Product",
+    "note": null
+  },
+  {
+    "id": "medication-4",
+    "patient_id": "angela-brooks",
+    "position": 4,
+    "name": "Aspirin",
+    "rxnorm": "1154069",
+    "rxnorm_name": "aspirin Oral Product",
+    "note": "low dose, daily, over the counter"
+  },
+  {
+    "id": "medication-5",
+    "patient_id": "angela-brooks",
+    "position": 5,
+    "name": "Clopidogrel",
+    "rxnorm": "1163766",
+    "rxnorm_name": "clopidogrel Oral Product",
+    "note": "Plavix"
+  },
+  {
+    "id": "medication-6",
+    "patient_id": "angela-brooks",
+    "position": 6,
+    "name": "Atorvastatin",
+    "rxnorm": "1158284",
+    "rxnorm_name": "atorvastatin Oral Product",
+    "note": null
+  },
+  {
+    "id": "medication-7",
+    "patient_id": "angela-brooks",
+    "position": 7,
+    "name": "Sevelamer carbonate",
+    "rxnorm": "1159078",
+    "rxnorm_name": "sevelamer Oral Product",
+    "note": null
+  },
+  {
+    "id": "medication-8",
+    "patient_id": "angela-brooks",
+    "position": 8,
+    "name": "Cinacalcet",
+    "rxnorm": "1163139",
+    "rxnorm_name": "cinacalcet Oral Product",
+    "note": null
+  },
+  {
+    "id": "medication-9",
+    "patient_id": "angela-brooks",
+    "position": 9,
+    "name": "Heparin",
+    "rxnorm": "1856274",
+    "rxnorm_name": "heparin Injectable Product",
+    "note": "during dialysis only"
+  },
+  {
+    "id": "medication-10",
+    "patient_id": "angela-brooks",
+    "position": 10,
+    "name": "Epoetin alfa",
+    "rxnorm": "1163895",
+    "rxnorm_name": "epoetin alfa Injectable Product",
+    "note": "at dialysis"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "problem-1",
+    "patient_id": "angela-brooks",
+    "position": 1,
+    "name": "End-stage renal disease",
+    "icd10": "N18.6",
+    "snomed": "46177005",
+    "snomed_name": "End-stage renal disease",
+    "onset": null
+  },
+  {
+    "id": "problem-2",
+    "patient_id": "angela-brooks",
+    "position": 2,
+    "name": "Dependence on renal dialysis",
+    "icd10": "Z99.2",
+    "snomed": "105502003",
+    "snomed_name": "Dependence on renal dialysis",
+    "onset": "2025-12"
+  },
+  {
+    "id": "problem-3",
+    "patient_id": "angela-brooks",
+    "position": 3,
+    "name": "Type 2 diabetes with diabetic chronic kidney disease",
+    "icd10": "E11.22",
+    "snomed": "771000119108",
+    "snomed_name": "Chronic kidney disease due to type 2 diabetes mellitus",
+    "onset": null
+  },
+  {
+    "id": "problem-4",
+    "patient_id": "angela-brooks",
+    "position": 4,
+    "name": "Hypertensive chronic kidney disease, stage 5 or end-stage renal disease",
+    "icd10": "I12.0",
+    "snomed": null,
+    "snomed_name": null,
+    "onset": null
+  },
+  {
+    "id": "problem-5",
+    "patient_id": "angela-brooks",
+    "position": 5,
+    "name": "Long-term insulin use",
+    "icd10": "Z79.4",
+    "snomed": "710815001",
+    "snomed_name": "Long-term current use of insulin",
+    "onset": null
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "voss",
+    "practice_id": "kidney",
+    "npi": "1000000048",
+    "prefix": "Dr.",
+    "given_name": "Helen",
+    "family_name": "Voss",
+    "suffix": "MD",
+    "specialty_nucc": "207RN0300X",
+    "specialty": "Nephrology"
+  },
+  {
+    "id": "okafor",
+    "practice_id": "northside",
+    "npi": "1000000087",
+    "prefix": "Dr.",
+    "given_name": "Samuel",
+    "family_name": "Okafor",
+    "suffix": "DDS",
+    "specialty_nucc": "1223G0001X",
+    "specialty": "General Practice Dentistry"
+  }
+]

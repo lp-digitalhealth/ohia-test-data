@@ -29,9 +29,23 @@ Each folder holds `message.hl7`, `document.xml` where there is one, and `package
 
 Not built: appointment messages for the later visits, and the secure email around the package.
 
+## The kidney practice's own records
+
+`uc08-kidney-records/` holds what Dr. Voss's system keeps in its database before any message exists. Plain records: no FHIR, no 360X. One JSON file per table, each a list of rows; a column that ends in `_id` names a row in another file.
+
+| File | Holds |
+|---|---|
+| `practice`, `clinician` | Both practices, Dr. Voss and Dr. Okafor |
+| `patient`, `coverage` | Angela Brooks and her two plans |
+| `problem`, `medication`, `allergy` | Her chart, in the order the note lists them (`position`) |
+| `visit`, `document` | The visit of 2027-02-02 and its note |
+| `referral_order` | The referral |
+
+Use them to test a system that must *build* message 01 from its own data.
+
 ## Check the messages
 
-Everything is written by `tools/build.py` from one list of facts, `tools/facts.py`. Change the facts, not the messages.
+Everything is written from one list of facts, `tools/facts.py`: the messages by `tools/build.py`, the records by `tools/records.py`. Change the facts, not the files.
 
 ```bash
 pip install lxml==6.2.1
@@ -42,10 +56,10 @@ tools/get_rules.sh /tmp/ccda-rules
 ```
 
 ```bash
-python3 tools/build.py && python3 tools/check.py --rules /tmp/ccda-rules && python3 tools/test_check.py --rules /tmp/ccda-rules
+python3 tools/build.py && python3 tools/records.py && python3 tools/check.py --rules /tmp/ccda-rules && python3 tools/test_check.py --rules /tmp/ccda-rules
 ```
 
-`check.py` looks at the 360X fields, HL7's C-CDA R2.1 rules and schema, HL7's code lists, the package index, and whether each version of the request says the same things. `test_check.py` makes deliberate mistakes and expects each to be caught. GitHub runs all of it on every change here.
+`check.py` looks at the 360X fields, HL7's C-CDA R2.1 rules and schema, HL7's code lists, the package index, and whether each version of the request, and the practice's records, say the same things. `test_check.py` makes deliberate mistakes and expects each to be caught. GitHub runs all of it on every change here.
 
 What the checks do not show: that a real product accepts these messages. No outside 360X tool or partner system has been tried. The code lists are those shipped with HL7's rules, not the latest release.
 

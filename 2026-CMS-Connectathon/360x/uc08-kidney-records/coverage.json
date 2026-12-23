@@ -1,0 +1,32 @@
+[
+  {
+    "id": "coverage-1",
+    "patient_id": "angela-brooks",
+    "position": 1,
+    "kind": "Medical",
+    "payer": "Humana",
+    "plan": "Humana Medicare Advantage",
+    "member_id": "H12345678",
+    "relationship": "self",
+    "payer_number": "HUMANA",
+    "payer_number_type": "XX",
+    "payer_number_oid": "2.999.360.8.3",
+    "valid_from": "2027-01-01",
+    "valid_to": "2027-12-31"
+  },
+  {
+    "id": "coverage-2",
+    "patient_id": "angela-brooks",
+    "position": 2,
+    "kind": "Dental",
+    "payer": "Humana Dental",
+    "plan": "Supplemental dental benefit",
+    "member_id": "H12345678",
+    "relationship": "self",
+    "payer_number": "73288",
+    "payer_number_type": "NIIP",
+    "payer_number_oid": "2.999.360.8.3",
+    "valid_from": "2027-01-01",
+    "valid_to": "2027-12-31"
+  }
+]
