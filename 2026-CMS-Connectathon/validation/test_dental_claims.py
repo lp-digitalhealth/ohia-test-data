@@ -56,6 +56,19 @@ class DentalClaims(unittest.TestCase):
             files = list((v.DATA / "purpose-built" / folder).rglob("*.json"))
             self.assertTrue(files, folder)
             self.assertEqual([], [p.name for p in files if TOOTH_ICD.search(p.read_text(encoding="utf-8"))])
+    def test_the_dentist_in_uc03_writes_no_icd_code(self):
+        """UC03 mixes a pediatrician's records, which keep ICD-10, with a dentist's, which have none."""
+        def writer(r):
+            who = [r.get(k) for k in ("recorder", "asserter", "assessor", "requester", "author")] + [r.get("performer") if r["resourceType"] == "Observation" else None]
+            return json.dumps(who)
+        dental, found = set(), []
+        for path in (v.DATA / "purpose-built" / "uc03-pediatric-referral").rglob("*.json"):
+            for r in objects(json.loads(path.read_text(encoding="utf-8"))):
+                if "resourceType" in r and "role-watson" in writer(r):
+                    dental.add(r["id"])
+                    found += [f"{path.name}: {r['id']}"] * bool(ICD.search(json.dumps(r)))
+        self.assertGreaterEqual(len(dental), 5)
+        self.assertEqual([], found)
     def test_a_relapse_is_caught(self):
         claim = lambda **more: {"resourceType": "Claim", "id": "c", "insurer": {"reference": "Organization/org-dentaquest"}, **more}
         form = lambda answer: {"resourceType": "QuestionnaireResponse", "questionnaire": "https://x/questionnaire-ctdhp-d4341-pa-dtr", "item": [{"answer": [answer]}]}

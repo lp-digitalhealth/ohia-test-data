@@ -43,13 +43,13 @@ A week before the appointment, Dr. Smith's practice pushes Timothy's pre-encount
 
 ## Interaction 3 — Three Months Later (built) — 2026-05-28 (the treatment visit; PA cycle fires here)
 
-Dr. Watson does a comprehensive oral eval + periodontal risk assessment, confirms **aggressive periodontitis, localized, slight (K05.211)**, and plans **scaling & root planing (D4341) across two quadrants** — which requires prior authorization under HUSKY B. Signing the SRP order fires the full CRD → DTR → PAS cycle (routed via Connie; PA intake at BeneCare; DTR/PAS + adjudication by Gainwell), then he performs the work.
+Dr. Watson does a comprehensive oral eval + periodontal risk assessment, confirms **aggressive periodontitis, localized, slight**, and plans **scaling & root planing (D4341) across two quadrants** — which requires prior authorization under HUSKY B. Signing the SRP order fires the full CRD → DTR → PAS cycle (routed via Connie; PA intake at BeneCare; DTR/PAS + adjudication by Gainwell), then he performs the work.
 
 - `encounter-03-dental-eval.json` — Encounter (dental evaluation & treatment, Dr. Watson, Cornell Scott, POS 11)
-- `condition-k05-211-periodontitis.json` — Condition (confirmed diagnosis, ICD-10-CM **K05.211** aggressive periodontitis, localized, slight)
+- `condition-periodontitis.json` — Condition (confirmed diagnosis, in words: aggressive periodontitis, localized, slight)
 - `observation-periodontal-findings.json`, `observation-tooth-development.json` — Observation x2 (periodontal findings by site; mixed-dentition status)
 - `diagnosticreport-perio-risk-assessment.json` — DiagnosticReport (Periodontal Risk Assessment — medical-necessity backing for the PA)
-- `servicerequest-srp-order.json` — ServiceRequest, D4341 SRP order (`SRP-2026-UC03-001`) — **triggers CRD**; `reasonCode` K05.211, `supportingInfo` → PRA
+- `servicerequest-srp-order.json` — ServiceRequest, D4341 SRP order (`SRP-2026-UC03-001`) — **triggers CRD**; `reasonCode` in words, `supportingInfo` → PRA
 - `questionnaireresponse-srp-pa-dtr.json` — QuestionnaireResponse (completed **DTR**, answers the durable CTDHP D4341 Questionnaire)
 - `claim-d4341-priorauth.json` — Claim (**PAS** PA request, `use: preauthorization`, two D4341 quadrants)
 - `claimresponse-d4341-priorauth.json` — ClaimResponse (**approved**; `preAuthRef` **CT-HUSKYB-PA-2026-00318**, carried to I5; Gainwell insurer)
@@ -88,4 +88,4 @@ Dr. Watson transmits two simultaneous structured summaries through Connie — on
 
 ## Verification
 
-All resources were verified programmatically: JSON validity, cross-reference id resolution (every `reference` resolves), and date/code consistency; all five transaction bundles plus the I2 collection bundle were assembled and validated (**44 / 48 / 68 / 78 / 79** transaction entries + 11-member collection confirmed). The I3+ bundles include the durable CTDHP D4341 PA trio (`PlanDefinition` / `Library` / `Questionnaire`), matching UC02a's PA-bundle pattern. Cumulative snapshots override earlier versions of the same `id` (referral `Task`: sent → in-progress → completed; referral `ServiceRequest`: active → completed). Per project discipline, codes not confidently verified are **text-only** (no `coding`): the oral-health assessment code, the insulin medication (no RxNorm in the source), and both `Device` `type`s. Standard codes used: ICD-10-CM K05.00 / Z77.22 / E10.9 / **K05.211**, LOINC 72166-2, CDT D0150 / D1330 / D4341 / D4381, and NUCC taxonomies 208000000X / 1223P0221X / 2080P0205X.
+All resources were verified programmatically: JSON validity, cross-reference id resolution (every `reference` resolves), and date/code consistency; all five transaction bundles plus the I2 collection bundle were assembled and validated (**44 / 48 / 68 / 78 / 79** transaction entries + 11-member collection confirmed). The I3+ bundles include the durable CTDHP D4341 PA trio (`PlanDefinition` / `Library` / `Questionnaire`), matching UC02a's PA-bundle pattern. Cumulative snapshots override earlier versions of the same `id` (referral `Task`: sent → in-progress → completed; referral `ServiceRequest`: active → completed). Per project discipline, codes not confidently verified are **text-only** (no `coding`): the oral-health assessment code, the insulin medication (no RxNorm in the source), and both `Device` `type`s. Standard codes used: ICD-10-CM K05.00 / Z77.22 / E10.9 (medical records only), LOINC 72166-2, CDT D0150 / D1330 / D4341 / D4381, and NUCC taxonomies 208000000X / 1223P0221X / 2080P0205X.

@@ -2352,7 +2352,7 @@
               "text": "Confirmed diagnosis"
             },
             "valueReference": {
-              "reference": "Condition/condition-k05-211-periodontitis"
+              "reference": "Condition/condition-periodontitis"
             }
           },
           {
@@ -3470,7 +3470,7 @@
       "fullUrl": "urn:uuid:5032cc3b-2fc8-5a9f-ad95-370b779a440a",
       "resource": {
         "resourceType": "Condition",
-        "id": "condition-k05-211-periodontitis",
+        "id": "condition-periodontitis",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
@@ -3504,13 +3504,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "K05.211",
-              "display": "Aggressive periodontitis, localized, slight"
-            }
-          ],
           "text": "Aggressive periodontitis, localized, slight"
         },
         "subject": {
@@ -3528,13 +3521,13 @@
         },
         "note": [
           {
-            "text": "Confirmed at the dental visit: the plaque-induced gingivitis (K05.00) found at the well-child visit has progressed. Coded as aggressive periodontitis, localized, slight (ICD-10-CM K05.211, verified against the 2026 ICD-10-CM). 'Aggressive' rather than 'chronic' is deliberate and clinically correct: chronic periodontitis is a slow adult disease, whereas the rapid breakdown in a six-year-old with poorly controlled Type 1 diabetes (E10.9) is the aggressive pattern. This Condition is linked to the diabetes as a contributing systemic condition and is transmitted in the Interaction 4 bidirectional summaries."
+            "text": "Confirmed at the dental visit: the plaque-induced gingivitis found at the well-child visit has progressed to aggressive periodontitis, localized, slight. 'Aggressive' rather than 'chronic' is deliberate and clinically correct: chronic periodontitis is a slow adult disease, whereas the rapid breakdown in a six-year-old with poorly controlled Type 1 diabetes is the aggressive pattern. This Condition is linked to the diabetes as a contributing systemic condition and is transmitted in the Interaction 4 bidirectional summaries."
           }
         ]
       },
       "request": {
         "method": "PUT",
-        "url": "Condition/condition-k05-211-periodontitis"
+        "url": "Condition/condition-periodontitis"
       }
     },
     {
@@ -3693,7 +3686,7 @@
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           }
         ],
         "request": {
@@ -3788,7 +3781,7 @@
         ],
         "note": [
           {
-            "text": "Per-site periodontal findings supporting the K05.211 diagnosis and the D4341 scaling and root planing plan. Findings captured as text-valued components; no LOINC/SNOMED codes asserted for the individual periodontal measures (text-only per project verification discipline)."
+            "text": "Per-site periodontal findings supporting the periodontitis diagnosis and the D4341 scaling and root planing plan. Findings captured as text-valued components; no LOINC/SNOMED codes asserted for the individual periodontal measures (text-only per project verification discipline)."
           }
         ]
       },
@@ -3993,7 +3986,7 @@
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           }
         ],
         "basedOn": [
@@ -4056,7 +4049,7 @@
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           }
         ],
         "basedOn": [
@@ -4114,7 +4107,7 @@
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           }
         ],
         "note": [
@@ -4256,18 +4249,12 @@
         },
         "reasonCode": [
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K05.211",
-                "display": "Aggressive periodontitis, localized, slight"
-              }
-            ]
+            "text": "Aggressive periodontitis, localized, slight"
           }
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis",
+            "reference": "Condition/condition-periodontitis",
             "display": "Aggressive periodontitis, localized, slight"
           }
         ],
@@ -4348,7 +4335,7 @@
               "text": "PA documentation — diagnosis"
             },
             "valueReference": {
-              "reference": "Condition/condition-k05-211-periodontitis"
+              "reference": "Condition/condition-periodontitis"
             }
           },
           {
@@ -4764,7 +4751,7 @@
         },
         "addresses": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           }
         ],
         "activity": [
@@ -4824,7 +4811,7 @@
         },
         "problem": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           },
           {
             "reference": "Condition/condition-e10-9-diabetes"
@@ -4833,12 +4820,12 @@
         "finding": [
           {
             "itemReference": {
-              "reference": "Condition/condition-k05-211-periodontitis",
+              "reference": "Condition/condition-periodontitis",
               "display": "Aggressive periodontitis, localized, slight — confirmed"
             }
           }
         ],
-        "summary": "Timothy Jones, six-year-old male with Type 1 diabetes (E10.9), seen 2026-05-28 for dental evaluation. Aggressive periodontitis (K05.211), localized, slight, confirmed. Periodontal disease progression accelerated by poorly controlled glycemia - this relationship is bidirectional: periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing performed (D4341 x2). Chlorhexidine 2.5% chip placed at affected periodontal sites (D4381). Most recent HbA1c requested from chart if available - not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
+        "summary": "Timothy Jones, six-year-old male with Type 1 diabetes, seen 2026-05-28 for dental evaluation. Aggressive periodontitis, localized, slight, confirmed. Periodontal disease progression accelerated by poorly controlled glycemia - this relationship is bidirectional: periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing performed (D4341 x2). Chlorhexidine 2.5% chip placed at affected periodontal sites (D4381). Most recent HbA1c requested from chart if available - not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
         "note": [
           {
             "text": "Structured summary to the pediatric endocrinologist (Yale Children's Diabetes Program) via Connie — the second of the two simultaneous Interaction 4 summaries. Its clinical point is the bidirectional oral-systemic relationship: it carries the NEW periodontal->glycemic risk Flag (flag-perio-glycemic-risk), which points in the OPPOSITE direction from the Interaction 1 diabetes->periodontal Flag. The two Flags must not be conflated."
@@ -4873,7 +4860,7 @@
         },
         "problem": [
           {
-            "reference": "Condition/condition-k05-211-periodontitis"
+            "reference": "Condition/condition-periodontitis"
           }
         ],
         "supportingInfo": [
@@ -4901,12 +4888,12 @@
         "finding": [
           {
             "itemReference": {
-              "reference": "Condition/condition-k05-211-periodontitis",
+              "reference": "Condition/condition-periodontitis",
               "display": "Aggressive periodontitis, localized, slight — confirmed"
             }
           }
         ],
-        "summary": "Timothy Jones seen 2026-05-28 per referral from Northeast Medical Group. Comprehensive oral evaluation and periodontal risk assessment completed. Gingivitis has progressed to early-stage aggressive periodontitis (K05.211), localized, slight - consistent with the accelerated periodontitis trajectory in Type 1 diabetes. Scaling and root planing performed in two quadrants (D4341 x2). Chlorhexidine chip placed at affected sites (D4381). Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
+        "summary": "Timothy Jones seen 2026-05-28 per referral from Northeast Medical Group. Comprehensive oral evaluation and periodontal risk assessment completed. Gingivitis has progressed to early-stage aggressive periodontitis, localized, slight - consistent with the accelerated periodontitis trajectory in Type 1 diabetes. Scaling and root planing performed in two quadrants (D4341 x2). Chlorhexidine chip placed at affected sites (D4381). Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
         "note": [
           {
             "text": "Structured encounter summary returned to the referring pediatrician (Dr. Smith, NEMG) via Connie — one of two simultaneous summaries at Interaction 4 (the other goes to the endocrinologist). This summary closes the referral loop (see the completed referral Task and ServiceRequest). Transmitted as discrete FHIR, not a PDF."

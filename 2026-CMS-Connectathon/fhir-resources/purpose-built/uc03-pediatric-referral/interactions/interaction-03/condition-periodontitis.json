@@ -1,6 +1,6 @@
 {
   "resourceType": "Condition",
-  "id": "condition-k05-211-periodontitis",
+  "id": "condition-periodontitis",
   "meta": {
     "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"]
   },
@@ -32,13 +32,6 @@
     }
   ],
   "code": {
-    "coding": [
-      {
-        "system": "http://hl7.org/fhir/sid/icd-10-cm",
-        "code": "K05.211",
-        "display": "Aggressive periodontitis, localized, slight"
-      }
-    ],
     "text": "Aggressive periodontitis, localized, slight"
   },
   "subject": {
@@ -56,7 +49,7 @@
   },
   "note": [
     {
-      "text": "Confirmed at the dental visit: the plaque-induced gingivitis (K05.00) found at the well-child visit has progressed. Coded as aggressive periodontitis, localized, slight (ICD-10-CM K05.211, verified against the 2026 ICD-10-CM). 'Aggressive' rather than 'chronic' is deliberate and clinically correct: chronic periodontitis is a slow adult disease, whereas the rapid breakdown in a six-year-old with poorly controlled Type 1 diabetes (E10.9) is the aggressive pattern. This Condition is linked to the diabetes as a contributing systemic condition and is transmitted in the Interaction 4 bidirectional summaries."
+      "text": "Confirmed at the dental visit: the plaque-induced gingivitis found at the well-child visit has progressed to aggressive periodontitis, localized, slight. 'Aggressive' rather than 'chronic' is deliberate and clinically correct: chronic periodontitis is a slow adult disease, whereas the rapid breakdown in a six-year-old with poorly controlled Type 1 diabetes is the aggressive pattern. This Condition is linked to the diabetes as a contributing systemic condition and is transmitted in the Interaction 4 bidirectional summaries."
     }
   ]
 }

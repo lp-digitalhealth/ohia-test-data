@@ -47,7 +47,7 @@
   "input": [
     {
       "type": { "text": "PA documentation — diagnosis" },
-      "valueReference": { "reference": "Condition/condition-k05-211-periodontitis" }
+      "valueReference": { "reference": "Condition/condition-periodontitis" }
     },
     {
       "type": { "text": "PA documentation — periodontal risk assessment" },
