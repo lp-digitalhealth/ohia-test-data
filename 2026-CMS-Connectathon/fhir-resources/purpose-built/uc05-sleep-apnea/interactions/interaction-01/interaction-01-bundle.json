@@ -2205,7 +2205,7 @@
         },
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral Task at the dental practice. Milestones shown to Maya: referral sent, prior authorization approved, and dental treatment complete. Acceptance of the referral, provider-to-provider notes and payer processing must not produce a message.</p></div>"
         },
         "status": "active",
         "contact": [
@@ -2242,6 +2242,36 @@
       "request": {
         "method": "PUT",
         "url": "Subscription/subscription-maya-uc05-milestones"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Subscription-subscription-maya-uc05-referral-closed",
+      "resource": {
+        "resourceType": "Subscription",
+        "id": "subscription-maya-uc05-referral-closed",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral request at the sleep practice. The app shows a message only when the request becomes completed, which the referring physician does after the second sleep test. This is a plain FHIR R4 Subscription: the ODE referral status topic covers the Task only.</p></div>"
+        },
+        "status": "active",
+        "contact": [
+          {
+            "system": "phone",
+            "value": "904-555-0164",
+            "use": "mobile"
+          }
+        ],
+        "reason": "Notify Maya’s patient-facing application when the referring physician closes the referral.",
+        "criteria": "ServiceRequest?identifier=urn:ohia:referral-id|REF-2026-UC05-001",
+        "channel": {
+          "type": "rest-hook",
+          "endpoint": "https://uc05-patient-app.example.org/hooks/maya-torres",
+          "payload": "application/fhir+json"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Subscription/subscription-maya-uc05-referral-closed"
       }
     },
     {

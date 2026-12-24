@@ -63,14 +63,14 @@ That was the missing piece. Dr. Mercer's practice sends the prior authorization 
 
 The practice did dental work, but the bill goes to a **medical** plan. In the dentist's record the appliance has a dental code (`D9947`). On the claim it has a medical equipment code (`E0486`). It is one device and must be paid once.
 
-By May 18 Maya sleeps better and is less sleepy. Dr. Mercer reports this to Dr. Nanduri, who orders a second sleep test, this time with the appliance in place:
+By May 18 Maya sleeps better and is less sleepy. Dr. Mercer reports this to Dr. Nanduri. The dental work is finished, and Maya's app says so. The referral itself stays open, because nobody has measured the result yet. Dr. Nanduri orders a second sleep test, this time with the appliance in place:
 
 | | Before | With the appliance |
 |---|---|---|
 | Respiratory event index | 22.6 per hour | **7.8 per hour** |
 | Lowest oxygen saturation | 83% | **90%** |
 
-The treatment works. Mild sleep apnea remains, so Dr. Nanduri keeps Maya on the appliance with a yearly check. She records the outcome, and the referral is closed.
+The treatment works. Mild sleep apnea remains, so Dr. Nanduri keeps Maya on the appliance with a yearly check. Dr. Nanduri records the outcome and closes the referral.
 
 ### What is real and what is not
 
@@ -87,6 +87,7 @@ The treatment works. Mild sleep apnea remains, so Dr. Nanduri keeps Maya on the 
 | **Check requirements:** the sleep physician signs the appliance order and the plan says what it needs. | Da Vinci CRD | CDS Hook (`order-sign`) from the sleep EHR for `E0486` | 1 |
 | **Refer to the dentist:** the order, sleep study and PAP record go with the referral. | ODE (under development) / US Core | `ServiceRequest` (medical-to-dental referral) and its `Task` | 1 |
 | **Tell Maya:** the referral was sent. | FHIR Subscriptions Backport | Notification on the referral `Task` | 1 |
+| **Accept the referral.** | ODE / HL7 Clinical Order Workflows (COW) | The same `Task`, now `accepted`, with Dr. Mercer as owner | 2 |
 | **Assess the candidate:** the dentist examines, takes a radiograph and scans. | US Core / ODE | `Encounter`, eight `Observation`s, `DiagnosticReport`, `ImagingStudy`, `DocumentReference` | 2 |
 | **Complete the plan's form** with answers from both offices. | Da Vinci DTR | `Questionnaire` → `QuestionnaireResponse` | 2 |
 | **Ask for authorization and get an answer.** | Da Vinci PAS | `Claim` (`use: preauthorization`) → `ClaimResponse` | 2 |
@@ -95,8 +96,10 @@ The treatment works. Mild sleep apnea remains, so Dr. Nanduri keeps Maya on the 
 | **Deliver and adjust it.** | US Core | `Procedure` (`D9947`, then `D9948` three times), `SupplyDelivery` | 3 |
 | **Prepare the bill:** a dental service on a medical claim. | OHIA claims-sharing package, derived from CARIN Blue Button | `ExplanationOfBenefit` without amounts, `E0486` beside `D9947` | 3 |
 | **The plan pays**, and Maya can see it. | CARIN Blue Button (patient access) | `Claim`, `ClaimResponse`, `ExplanationOfBenefit` with amounts | 3 (optional) |
-| **Report to the physician.** | US Core (records inside); base FHIR | `Communication` carrying a `DiagnosticReport` | 4 |
-| **Test again and close the referral.** | US Core / ODE | Second sleep test, `ClinicalImpression`, `Task` completed | 4 |
+| **Report to the physician and finish the dental work.** | US Core (records inside); ODE / COW | `Communication` carrying a `DiagnosticReport`; the `Task` is `completed` by the dental practice | 4 |
+| **Tell Maya:** the dental treatment is complete. | FHIR Subscriptions Backport | Notification on the referral `Task` (`outcome-final`) | 4 |
+| **Test again and close the referral.** | US Core / ODE / COW | Second sleep test, `ClinicalImpression`; the physician completes the `ServiceRequest` | 4 |
+| **Tell Maya:** the referral is complete. | FHIR R4 Subscription | Notification on the `ServiceRequest` | 4 |
 
 ---
 
@@ -106,7 +109,7 @@ UC05 moves a patient from medicine to dentistry and back. What makes it differen
 
 - **The evidence for one authorization comes from two professions.** Neither office can complete the request alone.
 - **A dental service is paid by a medical plan**, as equipment.
-- **The outcome is measured.** The referral closes on a result (a second sleep test), not only on "treatment done".
+- **The work and the referral end on different days.** The dentist finishes on May 18. The physician closes the referral on May 25, on a measured result.
 
 ### Implementation Guides
 
@@ -131,7 +134,7 @@ UC05 moves a patient from medicine to dentistry and back. What makes it differen
 | `Condition` | US Core | Sleep apnea (by the physician), high blood pressure, obesity |
 | `ServiceRequest` (referral) | ODE medical-to-dental referral | Asks the dentist to assess and treat |
 | `ServiceRequest` (order) | none | The physician's order for the appliance, `E0486` |
-| `Task` | ODE referral task | Where the referral stands |
+| `Task` | ODE referral task, built on the COW coordination task | Where the referral stands |
 | `Observation` | US Core, most also ODE | Sleep results, PAP use, dental findings, progress |
 | `DiagnosticReport` | US Core note (sleep tests); none (dental) | Sleep tests, readiness assessment, treatment update |
 | `DocumentReference` | US Core and ODE referral document | PDF reports and scan files, by link |
@@ -154,7 +157,7 @@ UC05 moves a patient from medicine to dentistry and back. What makes it differen
 4. **Roles stay clear.** The diagnosis is the physician's. No dental record in this use case makes one.
 5. **Approval comes before fabrication.** The lab order points to the approval.
 6. **One device, two code systems, one payment.** `D9947` and `E0486` describe the same appliance. `D9948` never becomes a paid line.
-7. **The loop closes on an outcome.** The referral stays open through delivery and all adjustments, until the second sleep test.
+7. **Each side closes its own part.** The dental practice completes the one `Task` with its update. The physician completes the `ServiceRequest` after the second sleep test. See [how the referral follows COW](../../companion-guides/UC05-companion-guide.md#3-how-the-referral-follows-clinical-order-workflows-cow).
 8. **Maya hears about milestones, not about office traffic.**
 
 ---
@@ -344,6 +347,7 @@ Local time in Jacksonville.
 | 2026-02-20 to 03-12 | — | PAP trial, 21 nights | background |
 | 2026-03-13 | 09:00 | Follow-up visit; appliance ordered | 1 |
 | 2026-03-13 | 09:30 | **Referral sent** | 1 |
+| 2026-03-16 | 10:00 | Dental practice accepts the referral (date chosen for testing) | 2 |
 | 2026-03-18 | 14:00 | Dental assessment | 2 |
 | 2026-03-18 | 15:05 | Readiness report issued | 2 |
 | 2026-03-19 | 10:20 | Prior authorization request | 2 |
@@ -354,21 +358,20 @@ Local time in Jacksonville.
 | 2026-04-07 | 08:55 | Billing package; claim at 09:00 | 3 |
 | 2026-04-20, 05-04, 05-18 | 10:00 | Adjustments | 3 |
 | 2026-04-21 | 07:30 | Claim paid (payment dated 04-22) | 3 |
-| 2026-05-18 | 11:02 | Dentist reports to the physician | 4 |
+| 2026-05-18 | 11:02 | **Dentist reports to the physician; dental work complete** | 4 |
 | 2026-05-19 | — | Second sleep test ordered | 4 |
 | 2026-05-23 | 22:10 | Second sleep test, until 06:05 | 4 |
 | 2026-05-25 | 08:20 | Result: 7.8 events per hour | 4 |
-| 2026-05-25 | 09:10 | **Referral closed** | 4 |
+| 2026-05-25 | 09:11 | **Physician closes the referral** | 4 |
 
 ### 8. Open Items
 
 | # | Item | What it means for a tester |
 |---|---|---|
 | 1 | **How the referral travels is not decided.** The files are FHIR. In UC01 and UC08 a medical practice may send IHE 360X instead, through the bridge. UC05 has no 360X message | Test with FHIR |
-| 2 | **Three `Task`s for one referral.** Each step has its own `id`. In the other use cases one `Task` changes over time, which is also this repository's rule | Match on `REF-2026-UC05-001`, not on the `id` |
-| 3 | **No step for "accepted" or "scheduled".** The `Task` goes from sent to authorization approved | There is no file for the appointment |
-| 4 | **The plan's answer at `order-sign` has no sample file.** The rule and the service description are there | Write your own card from the rule |
-| 5 | **Amounts of zero** in the authorization request and approval are placeholders, not prices | Do not test on them |
+| 2 | **No step for "scheduled".** | There is no file for the appointment |
+| 3 | **The plan's answer at `order-sign` has no sample file.** The rule and the service description are there | Write your own card from the rule |
+| 4 | **Amounts of zero** in the authorization request and approval are placeholders, not prices | Do not test on them |
 
 ---
 

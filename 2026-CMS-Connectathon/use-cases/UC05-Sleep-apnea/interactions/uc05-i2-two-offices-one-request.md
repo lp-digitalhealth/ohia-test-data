@@ -1,10 +1,14 @@
 # UC05-I2: Two Offices, One Request
 
-**Corresponds to:** 2026-03-18, 14:00 (dental assessment) through 2026-03-20, 09:14 (approval received).
+**Corresponds to:** 2026-03-16, 10:00 (referral accepted) through 2026-03-20, 09:14 (approval received).
 
 **Setting:** First Coast Dental Sleep Center ↔ Florida Blue HMO (test payer)
 
 ## What happens
+
+### The dental practice accepts, March 16
+
+First Coast Dental Sleep Center accepts the referral, and Dr. Mercer takes responsibility for it. The sleep practice can see that somebody is now looking after Maya. The date was chosen for testing.
 
 ### The assessment, March 18
 
@@ -26,7 +30,7 @@ At 09:12 the plan approves. The answer carries an authorization number, `AUTH-UC
 
 📱 **Notification:** *"Oral appliance approved — ready for fabrication."*
 
-She gets one message, for the decision. She does not see the form, the request or the plan's internal notes.
+She gets one message, for the decision. She does not see the acceptance, the form, the request or the plan's internal notes.
 
 ## Key resources exchanged in this interaction
 
@@ -37,7 +41,7 @@ She gets one message, for the decision. She does not see the form, the request o
 | `QuestionnaireResponse` | The 18 answers |
 | `Claim` (`use: preauthorization`) | The request, with links to all evidence |
 | `ClaimResponse` | The approval and its number |
-| `Task` | `in-progress`, `pa-approved`; Dr. Mercer is now the owner |
+| `Task` | First `accepted`, with Dr. Mercer as owner. Then `in-progress`, `pa-approved`. It is the same `Task` as in interaction 1 |
 
 ## Why this matters for testing
 

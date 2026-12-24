@@ -60,4 +60,4 @@ If her app also reads the plan's records, the paid claim appears after April 21.
 
 - A dental claim, or an X12 file of any kind.
 - Real prices. All amounts are invented.
-- Closing the referral. The appliance is delivered, but nobody knows yet whether it works.
+- Completing the dental work or closing the referral. The appliance is delivered, but it still has to be adjusted, and nobody knows yet whether it works.

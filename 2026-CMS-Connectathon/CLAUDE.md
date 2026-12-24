@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
 **Document version:** 7.6  
-**Updated:** 2026-12-24 (UC05 documents)  
+**Updated:** 2026-12-24 (UC05 documents; one UC05 data folder; UC05 referral follows COW)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -33,18 +33,14 @@ Counted on 2026-12-21. Loadable purpose-built FHIR fixtures exist for eight scen
 | UC02b | `uc02b-commercial-implant/` | 5 | 34 |
 | UC03 | `uc03-pediatric-referral/` | 5 | 65 |
 | UC04a | `uc04a-teledentistry-commercial/` | 5 | 46 |
-| UC05 | `uc05-sleep-apnea/` and `UC05-sleep-apnea/` (see below) | 4 | 84 in each |
+| UC05 | `uc05-sleep-apnea/` | 4 | 86 |
 | UC07 | `uc07-pediatric-rootcanal/` | 6 | 90 |
 | UC08A | `uc08-kidney/` | 1 (interaction 2 only; draft) | 19 |
 | Patient charts | `g10-patient-api/` (Joe Castle, Sarah Okonkwo; US Core read-only) | n/a | 120 |
 
-The CMS folder contains 743 JSON files, 44 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
-
-**Two UC05 folders.** `UC05-sleep-apnea/` and `uc05-sleep-apnea/` hold the same files; the only difference is a `README.md` in the upper-case one. No document links to either by path. On a file system that ignores case (Windows and macOS by default) the two collide in one checkout. Which one stays is the owner's decision; do not merge or delete either as a side effect of other work.
+The CMS folder contains 673 JSON files, 40 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
 
 **Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 3 to 7.
-
-**UC05 has three referral `Task`s with different ids**, one per step, and its later Bundles carry all of them. This differs from section 7 and is not decided; its companion guide tells testers to match on `urn:ohia:referral-id`.
 
 **Not yet in the cross-use-case documents:** UC08 has no companion guide and no readiness checklist, and its interactions are not assessed in the stakeholder matrix. UC07's companion guide is in its use-case folder, not in `companion-guides/`.
 
@@ -144,7 +140,7 @@ What this means in the fixtures:
 - A Bundle the treating practice sends to close the loop carries the referral **unchanged** (`active`) beside the completed `Task`. In UC03, UC04a and UC07 that is the interaction 4 Bundle.
 - A file named `servicerequest-referral-completed.json` is the **referrer's** update, made after the closing Bundle arrives. It is not something the treating practice sends.
 - Later interactions (for example interaction 5) show the referral as `completed` because the referrer has completed it by then.
-- In UC01 the closing Bundle is interaction 3 and the referrer's `completed` referral appears from interaction 4. UC05 has no later interaction, so its `completed` file is in no Bundle. A Bundle never holds two versions of one resource.
+- In UC01 the closing Bundle is interaction 3 and the referrer's `completed` referral appears from interaction 4. UC05 has no later interaction, so its `completed` file is in no Bundle. In UC05 the dental practice completes the `Task` on May 18 and the referrer completes the `ServiceRequest` on May 25, after its own follow-up test: results the referrer produces do not go in `Task.output`. A Bundle never holds two versions of one resource.
 
 `Task.owner` should represent the responsible accepting party only when ownership is established. Do not populate it prematurely at initial intake.
 

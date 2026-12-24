@@ -1,6 +1,6 @@
 {
   "resourceType": "Task",
-  "id": "task-uc05-dental-referral-completed",
+  "id": "task-uc05-dental-referral",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
@@ -23,6 +23,7 @@
     ]
   },
   "intent": "order",
+  "priority": "routine",
   "code": {
     "coding": [
       {
@@ -38,14 +39,43 @@
   "for": {
     "reference": "Patient/patient-maya-torres"
   },
-  "owner": {
-    "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
+  "encounter": {
+    "reference": "Encounter/encounter-sleep-followup-oat-decision"
   },
   "authoredOn": "2026-03-13T09:30:00-04:00",
-  "lastModified": "2026-05-25T09:10:00-04:00",
+  "lastModified": "2026-05-18T11:02:00-04:00",
   "requester": {
     "reference": "Organization/org-river-city-sleep-medicine"
   },
+  "owner": {
+    "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
+  },
+  "input": [
+    {
+      "type": {
+        "text": "Oral appliance order"
+      },
+      "valueReference": {
+        "reference": "ServiceRequest/servicerequest-oral-appliance-order"
+      }
+    },
+    {
+      "type": {
+        "text": "Initial sleep-study report"
+      },
+      "valueReference": {
+        "reference": "DiagnosticReport/diagnosticreport-initial-hsat"
+      }
+    },
+    {
+      "type": {
+        "text": "PAP intolerance evidence"
+      },
+      "valueReference": {
+        "reference": "Observation/observation-pap-intolerance"
+      }
+    }
+  ],
   "output": [
     {
       "type": {
@@ -57,26 +87,18 @@
     },
     {
       "type": {
+        "text": "Prior authorization approval"
+      },
+      "valueReference": {
+        "reference": "ClaimResponse/claimresponse-e0486-priorauth-approved"
+      }
+    },
+    {
+      "type": {
         "text": "Appliance and titration update"
       },
       "valueReference": {
         "reference": "DiagnosticReport/diagnosticreport-dental-treatment-update"
-      }
-    },
-    {
-      "type": {
-        "text": "Follow-up sleep-study result"
-      },
-      "valueReference": {
-        "reference": "DiagnosticReport/diagnosticreport-followup-hsat"
-      }
-    },
-    {
-      "type": {
-        "text": "Final treatment effectiveness assessment"
-      },
-      "valueReference": {
-        "reference": "ClinicalImpression/clinicalimpression-oat-effectiveness"
       }
     }
   ]

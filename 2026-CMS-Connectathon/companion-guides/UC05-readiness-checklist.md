@@ -10,7 +10,8 @@ Use this before the event. It says what your system must be able to do, interact
 
 - [ ] The FHIR server is empty, or UC05 has its own partition.
 - [ ] The bundle for your starting state loads without errors.
-- [ ] You match the referral on its number `REF-2026-UC05-001`, not on a `Task` `id`.
+- [ ] You match the referral on its number `REF-2026-UC05-001`.
+- [ ] You update one referral `Task`. You never create a second one.
 - [ ] You know that all people, prices and plan rules are invented.
 
 ---
@@ -42,14 +43,18 @@ This interaction has **two separate paths**. One can work while the other fails.
 
 ---
 
-## Interaction 2: assessment and prior authorization (2026-03-18 to 03-20)
+## Interaction 2: assessment and prior authorization (2026-03-16 to 03-20)
 
 **Dental practice / PMS**
+- [ ] Accepts the referral: `Task` `accepted`, with an owner
 - [ ] Records each finding separately, including the ones that are `false`
 - [ ] Opens the plan's form (DTR) and fills in what is already known
 - [ ] Sends the request (PAS) with links to evidence from both offices
 - [ ] Reads the approval and stores its number and validity period
-- [ ] Updates the `Task` to `in-progress`, `pa-approved`, with an owner
+- [ ] Updates the same `Task` to `in-progress`, `pa-approved`
+
+**Sleep practice / EHR**
+- [ ] Shows that the referral was accepted, and by whom
 
 **Payer**
 - [ ] Serves [`questionnaire-florida-blue-e0486-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-florida-blue-e0486-pa-dtr.json)
@@ -80,22 +85,24 @@ This interaction has **two separate paths**. One can work while the other fails.
 
 **Dental practice / PMS**
 - [ ] Sends the treatment update to the physician
+- [ ] Completes the `Task` with that update, and leaves the referral alone
 - [ ] Does not state that the sleep apnea is controlled
 
 **Sleep practice / EHR**
 - [ ] Receives the update and files it for the physician
 - [ ] Records the second sleep test so that it can be compared with the first
 - [ ] Records its own conclusion
-- [ ] Completes its own copy of the referral
+- [ ] Keeps the referral open when the `Task` completes
+- [ ] Closes the referral itself, after the second sleep test
 
 ---
 
 ## Patient App (all interactions)
 
-- [ ] Subscribed before interaction 1
-- [ ] Shows a message for `referral-sent`, `pa-approved` and `outcome-final`
-- [ ] Shows **nothing** for the assessment, the request, the lab order or the dentist's update
-- [ ] Shows one referral, not three
+- [ ] Both subscriptions are in place before interaction 1
+- [ ] Shows a message for `referral-sent`, `pa-approved` and `outcome-final`, and one when the referral itself is completed
+- [ ] Shows **nothing** for the acceptance, the assessment, the request, the lab order or the dentist's letter
+- [ ] Shows one referral, and does not call it complete before May 25
 - [ ] Uses plain words, never a code
 
 ---

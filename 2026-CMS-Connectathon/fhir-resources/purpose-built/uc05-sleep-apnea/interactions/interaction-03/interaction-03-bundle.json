@@ -2205,7 +2205,7 @@
         },
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral Task at the dental practice. Milestones shown to Maya: referral sent, prior authorization approved, and dental treatment complete. Acceptance of the referral, provider-to-provider notes and payer processing must not produce a message.</p></div>"
         },
         "status": "active",
         "contact": [
@@ -2242,6 +2242,36 @@
       "request": {
         "method": "PUT",
         "url": "Subscription/subscription-maya-uc05-milestones"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Subscription-subscription-maya-uc05-referral-closed",
+      "resource": {
+        "resourceType": "Subscription",
+        "id": "subscription-maya-uc05-referral-closed",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral request at the sleep practice. The app shows a message only when the request becomes completed, which the referring physician does after the second sleep test. This is a plain FHIR R4 Subscription: the ODE referral status topic covers the Task only.</p></div>"
+        },
+        "status": "active",
+        "contact": [
+          {
+            "system": "phone",
+            "value": "904-555-0164",
+            "use": "mobile"
+          }
+        ],
+        "reason": "Notify Maya’s patient-facing application when the referring physician closes the referral.",
+        "criteria": "ServiceRequest?identifier=urn:ohia:referral-id|REF-2026-UC05-001",
+        "channel": {
+          "type": "rest-hook",
+          "endpoint": "https://uc05-patient-app.example.org/hooks/maya-torres",
+          "payload": "application/fhir+json"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Subscription/subscription-maya-uc05-referral-closed"
       }
     },
     {
@@ -3316,13 +3346,13 @@
             "value": "REF-2026-UC05-001"
           }
         ],
-        "status": "requested",
+        "status": "in-progress",
         "businessStatus": {
           "coding": [
             {
               "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-              "code": "referral-sent",
-              "display": "Referral Sent"
+              "code": "pa-approved",
+              "display": "Prior Authorization Approved"
             }
           ]
         },
@@ -3347,8 +3377,12 @@
           "reference": "Encounter/encounter-sleep-followup-oat-decision"
         },
         "authoredOn": "2026-03-13T09:30:00-04:00",
+        "lastModified": "2026-03-20T09:14:00-04:00",
         "requester": {
           "reference": "Organization/org-river-city-sleep-medicine"
+        },
+        "owner": {
+          "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
         },
         "input": [
           {
@@ -3373,6 +3407,24 @@
             },
             "valueReference": {
               "reference": "Observation/observation-pap-intolerance"
+            }
+          }
+        ],
+        "output": [
+          {
+            "type": {
+              "text": "Dental readiness assessment"
+            },
+            "valueReference": {
+              "reference": "DiagnosticReport/diagnosticreport-oat-readiness"
+            }
+          },
+          {
+            "type": {
+              "text": "Prior authorization approval"
+            },
+            "valueReference": {
+              "reference": "ClaimResponse/claimresponse-e0486-priorauth-approved"
             }
           }
         ]
@@ -4766,80 +4818,6 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-uc05-dental-referral-pa-approved",
-      "resource": {
-        "resourceType": "Task",
-        "id": "task-uc05-dental-referral-pa-approved",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC05-001"
-          }
-        ],
-        "status": "in-progress",
-        "businessStatus": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-              "code": "pa-approved",
-              "display": "Prior Authorization Approved"
-            }
-          ]
-        },
-        "intent": "order",
-        "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill",
-              "display": "Fulfill the focal request"
-            }
-          ]
-        },
-        "focus": {
-          "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral"
-        },
-        "for": {
-          "reference": "Patient/patient-maya-torres"
-        },
-        "owner": {
-          "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
-        },
-        "authoredOn": "2026-03-13T09:30:00-04:00",
-        "lastModified": "2026-03-20T09:14:00-04:00",
-        "requester": {
-          "reference": "Organization/org-river-city-sleep-medicine"
-        },
-        "output": [
-          {
-            "type": {
-              "text": "Dental readiness assessment"
-            },
-            "valueReference": {
-              "reference": "DiagnosticReport/diagnosticreport-oat-readiness"
-            }
-          },
-          {
-            "type": {
-              "text": "Prior authorization approval"
-            },
-            "valueReference": {
-              "reference": "ClaimResponse/claimresponse-e0486-priorauth-approved"
-            }
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Task/task-uc05-dental-referral-pa-approved"
-      }
-    },
-    {
       "fullUrl": "urn:uuid:Provenance-provenance-dental-pa-submission",
       "resource": {
         "resourceType": "Provenance",
@@ -4972,6 +4950,12 @@
       "resource": {
         "resourceType": "Task",
         "id": "task-lab-fabrication",
+        "identifier": [
+          {
+            "system": "https://uc05.ohia.example.org/lab-order-id",
+            "value": "LAB-2026-UC05-001"
+          }
+        ],
         "status": "completed",
         "intent": "order",
         "code": {

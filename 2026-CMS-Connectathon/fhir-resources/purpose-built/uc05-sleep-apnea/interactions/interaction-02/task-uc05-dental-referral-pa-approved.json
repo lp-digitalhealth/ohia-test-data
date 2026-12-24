@@ -1,6 +1,6 @@
 {
   "resourceType": "Task",
-  "id": "task-uc05-dental-referral-pa-approved",
+  "id": "task-uc05-dental-referral",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
@@ -23,6 +23,7 @@
     ]
   },
   "intent": "order",
+  "priority": "routine",
   "code": {
     "coding": [
       {
@@ -38,14 +39,43 @@
   "for": {
     "reference": "Patient/patient-maya-torres"
   },
-  "owner": {
-    "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
+  "encounter": {
+    "reference": "Encounter/encounter-sleep-followup-oat-decision"
   },
   "authoredOn": "2026-03-13T09:30:00-04:00",
   "lastModified": "2026-03-20T09:14:00-04:00",
   "requester": {
     "reference": "Organization/org-river-city-sleep-medicine"
   },
+  "owner": {
+    "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
+  },
+  "input": [
+    {
+      "type": {
+        "text": "Oral appliance order"
+      },
+      "valueReference": {
+        "reference": "ServiceRequest/servicerequest-oral-appliance-order"
+      }
+    },
+    {
+      "type": {
+        "text": "Initial sleep-study report"
+      },
+      "valueReference": {
+        "reference": "DiagnosticReport/diagnosticreport-initial-hsat"
+      }
+    },
+    {
+      "type": {
+        "text": "PAP intolerance evidence"
+      },
+      "valueReference": {
+        "reference": "Observation/observation-pap-intolerance"
+      }
+    }
+  ],
   "output": [
     {
       "type": {

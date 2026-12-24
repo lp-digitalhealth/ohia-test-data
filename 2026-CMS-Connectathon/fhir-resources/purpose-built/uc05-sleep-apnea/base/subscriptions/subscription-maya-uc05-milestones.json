@@ -8,7 +8,7 @@
   },
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral Task at the dental practice. Milestones shown to Maya: referral sent, prior authorization approved, and dental treatment complete. Acceptance of the referral, provider-to-provider notes and payer processing must not produce a message.</p></div>"
   },
   "status": "active",
   "contact": [

@@ -5,7 +5,7 @@ The [use case](../UC05-Medical-to-Dental-Sleep-Apnea.md) tells Maya's whole stor
 | Interaction | Dates | Who exchanges | FHIR files |
 |---|---|---|---|
 | [UC05-I1: The Mask Didn't Work](uc05-i1-the-mask-didnt-work.md) | 2026-03-13 | Sleep medicine → dental practice; sleep medicine ↔ payer | built |
-| [UC05-I2: Two Offices, One Request](uc05-i2-two-offices-one-request.md) | 2026-03-18 to 03-20 | Dental practice ↔ payer | built |
+| [UC05-I2: Two Offices, One Request](uc05-i2-two-offices-one-request.md) | 2026-03-16 to 03-20 | Dental practice → sleep medicine (accepts); dental practice ↔ payer | built |
 | [UC05-I3: One Device, Two Codes](uc05-i3-one-device-two-codes.md) | 2026-03-23 to 05-18 | Dental practice → lab; dental practice → billing | built |
 | [UC05-I4: Did It Work?](uc05-i4-did-it-work.md) | 2026-05-18 to 05-25 | Dental practice ↔ sleep medicine | built |
 
