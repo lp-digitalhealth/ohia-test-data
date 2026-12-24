@@ -111,13 +111,5 @@
     {
       "reference": "AllergyIntolerance/allergyintolerance-angela-nka"
     }
-  ],
-  "note": [
-    {
-      "text": "PROFILE GAP (narrative, Section III): ode-medical-to-dental-referral expects a CPT or HCPCS code in code.coding. No such code describes an oral evaluation before transplant, so the requested service is text only and no code is fabricated. Expect a profile validation message for the missing code slice."
-    },
-    {
-      "text": "Angela's medications are deliberately not part of this referral; they reach Northside in I3 (patient app) and I4 (Humana Provider Access API)."
-    }
   ]
 }

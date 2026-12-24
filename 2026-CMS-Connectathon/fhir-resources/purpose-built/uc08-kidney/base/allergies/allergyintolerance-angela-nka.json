@@ -28,8 +28,8 @@
     "coding": [
       {
         "system": "http://snomed.info/sct",
-        "code": "716186003",
-        "display": "No known allergy"
+        "code": "409137002",
+        "display": "No known drug allergy"
       }
     ],
     "text": "No known drug allergies"

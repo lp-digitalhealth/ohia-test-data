@@ -1,0 +1,80 @@
+{
+  "resourceType": "List",
+  "id": "list-angela-app-medications",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medication-list"
+    ]
+  },
+  "status": "current",
+  "mode": "snapshot",
+  "title": "Medications shared from the patient app",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "10160-0",
+        "display": "History of Medication use Narrative"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "date": "2027-02-04T09:45:00-05:00",
+  "source": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "entry": [
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-insulin-glargine",
+        "display": "Insulin glargine"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-amlodipine",
+        "display": "Amlodipine"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-carvedilol",
+        "display": "Carvedilol"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-aspirin",
+        "display": "Aspirin, low dose, daily, over the counter"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-clopidogrel",
+        "display": "Clopidogrel (Plavix)"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-atorvastatin",
+        "display": "Atorvastatin"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-sevelamer",
+        "display": "Sevelamer carbonate"
+      }
+    },
+    {
+      "item": {
+        "reference": "MedicationRequest/medicationrequest-angela-app-cinacalcet",
+        "display": "Cinacalcet"
+      }
+    }
+  ]
+}

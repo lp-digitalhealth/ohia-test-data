@@ -1,0 +1,56 @@
+{
+  "resourceType": "Task",
+  "id": "task-clinical-information-request",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-cdex/StructureDefinition/cdex-task-data-request"
+    ]
+  },
+  "partOf": [
+    {
+      "reference": "Task/task-dental-clearance-referral"
+    }
+  ],
+  "status": "requested",
+  "intent": "order",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/us/davinci-cdex/CodeSystem/cdex-temp",
+        "code": "data-request-code"
+      }
+    ]
+  },
+  "for": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "authoredOn": "2027-02-04T11:15:00-05:00",
+  "lastModified": "2027-02-04T11:15:00-05:00",
+  "requester": {
+    "reference": "PractitionerRole/role-samuel-okafor-dental",
+    "display": "Samuel Okafor, DDS"
+  },
+  "owner": {
+    "reference": "Organization/org-kidney-hypertension-center",
+    "display": "The Kidney and Hypertension Center"
+  },
+  "reasonCode": {
+    "text": "Needed before dental extractions"
+  },
+  "input": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-hrex/CodeSystem/hrex-temp",
+            "code": "data-code"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "text": "Dialysis schedule, recent laboratory results, and guidance on blood thinners"
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "resourceType": "Task",
+  "id": "task-dental-clearance-referral",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2027-008"
+    }
+  ],
+  "status": "accepted",
+  "businessStatus": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+        "code": "scheduled",
+        "display": "Scheduled"
+      }
+    ]
+  },
+  "intent": "order",
+  "priority": "urgent",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill",
+        "display": "Fulfill the focal request"
+      }
+    ]
+  },
+  "focus": {
+    "reference": "ServiceRequest/servicerequest-dental-clearance-referral",
+    "display": "Referral: pre-transplant oral evaluation and treatment"
+  },
+  "for": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-nephrology-visit"
+  },
+  "authoredOn": "2027-02-02T11:00:00-05:00",
+  "lastModified": "2027-02-02T11:30:00-05:00",
+  "requester": {
+    "reference": "Organization/org-kidney-hypertension-center",
+    "display": "The Kidney and Hypertension Center"
+  },
+  "input": [
+    {
+      "type": {
+        "text": "Referral note"
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-referral-note"
+      }
+    }
+  ],
+  "owner": {
+    "reference": "Organization/org-northside-health-center",
+    "display": "Northside Health Center"
+  },
+  "note": [
+    {
+      "text": "Oral evaluation scheduled 2027-02-04, 10:00."
+    }
+  ]
+}

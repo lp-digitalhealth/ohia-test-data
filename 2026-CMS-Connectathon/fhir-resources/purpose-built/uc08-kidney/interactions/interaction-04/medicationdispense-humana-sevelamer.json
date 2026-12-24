@@ -1,0 +1,25 @@
+{
+  "resourceType": "MedicationDispense",
+  "id": "medicationdispense-angela-humana-sevelamer",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense"
+    ]
+  },
+  "status": "completed",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1159078",
+        "display": "sevelamer Oral Product"
+      }
+    ],
+    "text": "Sevelamer carbonate"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "whenHandedOver": "2027-01-12"
+}

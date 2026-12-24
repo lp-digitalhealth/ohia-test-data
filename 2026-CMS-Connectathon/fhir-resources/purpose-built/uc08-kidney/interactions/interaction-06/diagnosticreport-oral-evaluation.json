@@ -1,0 +1,71 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "diagnosticreport-angela-oral-evaluation",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-oral-evaluation-report"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+    }
+  ],
+  "status": "final",
+  "category": [
+    {
+      "text": "Dental"
+    }
+  ],
+  "code": {
+    "text": "Oral evaluation report before kidney transplant"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-re-evaluation"
+  },
+  "effectiveDateTime": "2027-03-16T10:00:00-04:00",
+  "issued": "2027-03-16T11:30:00-04:00",
+  "performer": [
+    {
+      "reference": "PractitionerRole/role-samuel-okafor-dental",
+      "display": "Samuel Okafor, DDS"
+    }
+  ],
+  "result": [
+    {
+      "reference": "Observation/observation-angela-periodontal-findings"
+    },
+    {
+      "reference": "Observation/observation-angela-dentition"
+    },
+    {
+      "reference": "Observation/observation-angela-active-oral-infection"
+    },
+    {
+      "reference": "Observation/observation-angela-extraction-sites"
+    }
+  ],
+  "conclusion": "Treatment complete. Tooth #19 extracted, roots at #3 removed, scaling and root planing completed in four quadrants. Extraction sites healed. No active oral infection. Periodontal maintenance recommended every three months.",
+  "conclusionCode": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-oral-evaluation-outcome",
+          "code": "findings-treatment-complete",
+          "display": "Findings, treatment complete"
+        }
+      ]
+    }
+  ],
+  "presentedForm": [
+    {
+      "contentType": "text/plain; charset=utf-8",
+      "data": "T1JBTCBFVkFMVUFUSU9OIFJFUE9SVCBCRUZPUkUgS0lETkVZIFRSQU5TUExBTlQKUGF0aWVudDogQW5nZWxhIEJyb29rcywgRE9CIDE5NjgtMDktMTIKUmVmZXJyYWw6IFJFRi0yMDI3LTAwOApEYXRlOiAyMDI3LTAzLTE2CkZyb206IFNhbXVlbCBPa2Fmb3IsIEREUywgTm9ydGhzaWRlIEhlYWx0aCBDZW50ZXIKVG86IEhlbGVuIFZvc3MsIE1ELCBUaGUgS2lkbmV5IGFuZCBIeXBlcnRlbnNpb24gQ2VudGVyCgpGaW5kaW5ncywgMjAyNy0wMi0wNApHZW5lcmFsaXplZCBwZXJpb2RvbnRpdGlzLCBTdGFnZSBJSSwgR3JhZGUgQi4gUHJvYmluZyBkZXB0aHMgNC01IG1tLCBnZW5lcmFsaXplZCBibGVlZGluZywgaG9yaXpvbnRhbCBib25lIGxvc3MuClRvb3RoICMxOTogcGVyaWFwaWNhbCBhYnNjZXNzLCBub24tcmVzdG9yYWJsZS4KVG9vdGggIzM6IHJldGFpbmVkIHJvb3RzLgoKVHJlYXRtZW50CjIwMjctMDItMTEgIFRvb3RoICMxOSBleHRyYWN0ZWQuIFJvb3RzIGF0IHRvb3RoICMzIHJlbW92ZWQuCjIwMjctMDItMTYgIFNjYWxpbmcgYW5kIHJvb3QgcGxhbmluZywgdXBwZXIgcmlnaHQgYW5kIGxvd2VyIHJpZ2h0IHF1YWRyYW50cy4KMjAyNy0wMi0xOCAgU2NhbGluZyBhbmQgcm9vdCBwbGFuaW5nLCB1cHBlciBsZWZ0IGFuZCBsb3dlciBsZWZ0IHF1YWRyYW50cy4KClJlLWV2YWx1YXRpb24sIDIwMjctMDMtMTYKVHJlYXRtZW50IGNvbXBsZXRlLiBFeHRyYWN0aW9uIHNpdGVzIGhlYWxlZC4gTm8gYWN0aXZlIG9yYWwgaW5mZWN0aW9uLgoKUmVjb21tZW5kYXRpb24KUGVyaW9kb250YWwgbWFpbnRlbmFuY2UgZXZlcnkgdGhyZWUgbW9udGhzLgo=",
+      "title": "Oral evaluation report"
+    }
+  ]
+}
