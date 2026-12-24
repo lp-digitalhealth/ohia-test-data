@@ -24,7 +24,7 @@ The separate `2026-usrealm-testdata/` folder at the repository root is not part 
 
 ## 2. Current project state
 
-Counted on 2026-12-21. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
+Counted on 2026-12-24. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
 
 | Scenario | Folder under `fhir-resources/purpose-built/` | Interactions present | JSON files |
 |---|---|---:|---:|
@@ -35,14 +35,14 @@ Counted on 2026-12-21. Loadable purpose-built FHIR fixtures exist for eight scen
 | UC04a | `uc04a-teledentistry-commercial/` | 5 | 46 |
 | UC05 | `uc05-sleep-apnea/` | 4 | 90 |
 | UC07 | `uc07-pediatric-rootcanal/` | 6 | 90 |
-| UC08A | `uc08-kidney/` | 1 (interaction 2 only; draft) | 19 |
+| UC08A | `uc08-kidney/` | 5 (interactions 2 to 6) | 78 |
 | Patient charts | `g10-patient-api/` (Joe Castle, Sarah Okonkwo; US Core read-only) | n/a | 120 |
 
-The CMS folder contains 677 JSON files, 40 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
+The CMS folder contains 736 JSON files, 44 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
 
-**Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 3 to 7.
+**Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 7.
 
-**Not yet in the cross-use-case documents:** UC08 has no companion guide and no readiness checklist, and its interactions are not assessed in the stakeholder matrix. UC07's companion guide is in its use-case folder, not in `companion-guides/`.
+UC07's companion guide is in its use-case folder, not in `companion-guides/`.
 
 Do not describe the repository as early-stage or claim that only UC01 Interaction 1 is built. Those statements are obsolete.
 
