@@ -131,7 +131,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `ImagingStudy` | US Core / SMART Imaging Access | Periapical, bitewing, and post-op radiographs retrieved via WADO-RS |
 | `DocumentReference` | US Core | Clinical notes, proposed treatment plan, post-treatment clinical note |
 | `MedicationStatement` | US Core | Current medications sent with the referral and reviewed for surgical risk: fluticasone, montelukast, albuterol (rescue inhaler) |
-| `Condition` (medical history) | US Core | Asthma, sent with the referral |
+| `Condition` (medical history) | US Core | Asthma (J45.909), sent with the referral |
 | `ServiceRequest` | US Core / ODE | Dental-to-dental referral; lifecycle `active` → `completed` |
 | `Communication` | US Core / CDex | Payer awareness notification; thank-you note to the referring dentist |
 | `Questionnaire` / `QuestionnaireResponse` | Da Vinci DTR | DentaQuest documentation requirements and pre-populated responses |
@@ -425,7 +425,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 #### Diagnoses
 
-Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
+Medical diagnoses have a code: Joe's asthma is J45.909. The dental findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
 

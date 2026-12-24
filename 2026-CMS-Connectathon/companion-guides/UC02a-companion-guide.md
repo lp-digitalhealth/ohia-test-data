@@ -108,7 +108,9 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`encounter-01-limited-oral-eval.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/encounter-01-limited-oral-eval.json) | Encounter | The 2026-07-08 exam |
 | [`condition-periapical-abscess.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/condition-periapical-abscess.json), [`condition-nonrestorable.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/condition-nonrestorable.json) | Condition | The two diagnoses |
 | [`observation-periapical-radiolucency.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/observation-periapical-radiolucency.json), [`observation-vertical-root-fracture.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/observation-vertical-root-fracture.json) | Observation | Exam findings |
-| [`diagnosticreport-periapical-radiograph.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/diagnosticreport-periapical-radiograph.json) | DiagnosticReport | LOINC 62443-7 (verified) |
+| [`diagnosticreport-periapical-radiograph.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/diagnosticreport-periapical-radiograph.json) | DiagnosticReport | LOINC 62443-7 (verified) / CDT D0220 |
+| [`procedure-limited-oral-evaluation.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/procedure-limited-oral-evaluation.json) | Procedure | **D0140** Dr. Parker's limited oral evaluation |
+| [`procedure-periapical-radiograph.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/procedure-periapical-radiograph.json) | Procedure | **D0220** Dr. Parker's periapical radiograph, tooth #30 |
 | [`diagnosticreport-periodontal-charting.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/diagnosticreport-periodontal-charting.json) | DiagnosticReport | **Text-only code — no verified LOINC found.** This project's fourth named terminology gap, alongside the DDC dose (UC01) and the pediatric PRA (UC03) |
 | [`documentreference-intraoral-images.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/documentreference-intraoral-images.json) | DocumentReference | LOINC 72170-4 (verified) |
 | [`imagingstudy-periapical.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/imagingstudy-periapical.json) | ImagingStudy | The radiograph itself — retrieved by Austin Oral Surgery at I2 via support-a-pull, not pushed |
@@ -116,7 +118,7 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`task-referral-pa-tracking.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/task-referral-pa-tracking.json) | Task | **Single Task, same design as UC01** — `focus` on the `QuestionnaireResponse` (no referral exists yet), `status: in-progress` |
 | [`claim-d7210-priorauth.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/claim-d7210-priorauth.json) | Claim | The PA request (PAS) |
 | [`claimresponse-d7210-priorauth.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/claimresponse-d7210-priorauth.json) | ClaimResponse | Approval, PA number `TX-MCD-PA-2026-047291` |
-| [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/interaction-01-bundle.json) | Bundle | Self-contained: registry + base + I1 (32 resources) |
+| [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-01/interaction-01-bundle.json) | Bundle | Self-contained: registry + base + I1 (34 resources) |
 
 ### Interaction 2 — [`.../interactions/interaction-02/`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-02/)
 
@@ -126,7 +128,7 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`task-referral-pa-tracking-updated.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-02/task-referral-pa-tracking-updated.json) | Task | Same `id` as the I1 Task, new version — referral sent and appointment confirmed both reflected here, `owner` set for the first time |
 | [`appointment-consultation.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-02/appointment-consultation.json) | Appointment | Created by Austin Oral Surgery |
 | [`appointmentresponse-confirmed.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-02/appointmentresponse-confirmed.json) | AppointmentResponse | Returned same-day |
-| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-02/interaction-02-bundle.json) | Bundle | Self-contained: registry + base + I1 + I2 (35 resources) |
+| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-02/interaction-02-bundle.json) | Bundle | Self-contained: registry + base + I1 + I2 (37 resources) |
 
 ### Interaction 3 — [`.../interactions/interaction-03/`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-03/)
 
@@ -135,7 +137,7 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`encounter-03-surgical.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-03/encounter-03-surgical.json) | Encounter | The 2026-07-21 surgical visit |
 | [`medicationstatement-frank-castle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-03/medicationstatement-frank-castle.json) | MedicationStatement | Patient-reported, reviewed for surgical risk — the source doc places this review here, not I1; no specific medications given in the source, represented honestly as "none reported" rather than invented |
 | [`procedure-extraction-tooth30.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-03/procedure-extraction-tooth30.json) | Procedure | D7210, tooth #30, full operative note; traceable to the PA number via `basedOn` → the referral → its `insurance`, not a redundant direct field |
-| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-03/interaction-03-bundle.json) | Bundle | Self-contained: registry + base + I1–I3 (38 resources) |
+| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-03/interaction-03-bundle.json) | Bundle | Self-contained: registry + base + I1–I3 (40 resources) |
 
 ### Interaction 4 — [`.../interactions/interaction-04/`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/)
 
@@ -145,14 +147,14 @@ The patient-facing app does the same thing throughout — subscribe once, displa
 | [`careplan-postop.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/careplan-postop.json) | CarePlan | Follow-up, future restorative options, hygiene — surfaced to the patient app |
 | [`servicerequest-referral-completed.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/servicerequest-referral-completed.json) | ServiceRequest | Same `id` as I2's version. The **referrer's** update (`status: completed`), made after the I4 closing Bundle arrives. Not part of the I4 Bundle |
 | [`task-referral-pa-tracking-closed.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/task-referral-pa-tracking-closed.json) | Task | Same `id`, final version — `status: completed`, `businessStatus: outcome-final`, `output` now includes every fulfillment artifact across all four interactions |
-| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/interaction-04-bundle.json) | Bundle | Self-contained: registry + base + I1–I4 (40 resources) |
+| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-04/interaction-04-bundle.json) | Bundle | Self-contained: registry + base + I1–I4 (42 resources) |
 
 ### Interaction 5 — [`.../interactions/interaction-05/`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-05/)
 
 | File | Type | Purpose |
 |---|---|---|
 | [`eob-d7210-claims-sharing.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-05/eob-d7210-claims-sharing.json) | ExplanationOfBenefit | `ODEDentalClaim` profile — CDT-only (no KX modifier; that's a CMS medical-billing mechanism, doesn't apply to this dental-to-dental payer relationship), PA number carried forward a final time |
-| [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-05/interaction-05-bundle.json) | Bundle | Self-contained: registry + base + I1–I5 (41 resources) — the complete episode |
+| [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc02a-surgical-extraction/interactions/interaction-05/interaction-05-bundle.json) | Bundle | Self-contained: registry + base + I1–I5 (43 resources) — the complete episode |
 
 ---
 

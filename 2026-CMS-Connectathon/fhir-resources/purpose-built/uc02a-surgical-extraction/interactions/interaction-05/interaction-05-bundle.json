@@ -1232,6 +1232,11 @@
               "system": "http://loinc.org",
               "code": "62443-7",
               "display": "Single view Teeth Document XR"
+            },
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0220",
+              "display": "Intraoral - periapical first radiographic image"
             }
           ]
         },
@@ -1265,6 +1270,102 @@
       "request": {
         "method": "PUT",
         "url": "DiagnosticReport/diagnosticreport-periapical-radiograph"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c8e5e409-49eb-5c7e-9af1-2b50d33d31e6",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "procedure-limited-oral-evaluation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0140",
+              "display": "Limited oral evaluation - problem focused"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-frank-castle",
+          "display": "Frank Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-01-limited-oral-eval"
+        },
+        "performedDateTime": "2026-07-08",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/role-parker",
+              "display": "Dr. Mary Parker, DDS"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/procedure-limited-oral-evaluation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:06747895-654e-55d2-951c-6c8c7755596f",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "procedure-periapical-radiograph",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0220",
+              "display": "Intraoral - periapical first radiographic image"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-frank-castle",
+          "display": "Frank Castle"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-01-limited-oral-eval"
+        },
+        "performedDateTime": "2026-07-08",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/role-parker",
+              "display": "Dr. Mary Parker, DDS"
+            }
+          }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "30",
+                "display": "Permanent mandibular right first molar tooth"
+              }
+            ],
+            "text": "Tooth #30"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/procedure-periapical-radiograph"
       }
     },
     {

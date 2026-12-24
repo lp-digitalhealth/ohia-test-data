@@ -1208,6 +1208,11 @@
               "system": "http://loinc.org",
               "code": "62443-7",
               "display": "Single view Teeth Document XR"
+            },
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0220",
+              "display": "Intraoral - periapical first radiographic image"
             }
           ],
           "text": "Periapical radiograph, tooth #9 (CDT D0220)"
