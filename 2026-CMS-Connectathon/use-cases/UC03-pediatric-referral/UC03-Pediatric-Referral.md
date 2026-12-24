@@ -472,7 +472,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 |---|---|---|
 | **Clinical Status** | Active | Condition active |
 | **Verification Status** | Confirmed | Confirmed by clinical examination and PRA |
-| **Diagnosis** | Aggressive periodontitis, localized, slight | Confirmed dental diagnosis, in words |
+| **Code** | Aggressive periodontitis, localized, slight | Confirmed dental diagnosis (text only) |
 | **Body Site** | Lower anterior sextant; primary dentition sites | Affected periodontal sites |
 | **Asserter** | Dr. David Watson, DDS | Confirming dental provider |
 | **Onset** | Estimated — gingivitis present at 2026-02-28; periodontitis confirmed 2026-05-28 | Progression within three-month referral window |

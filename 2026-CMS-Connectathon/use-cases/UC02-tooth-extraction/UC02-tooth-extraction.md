@@ -323,7 +323,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Subject** | Frank Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | General dental provider |
 | **Performer** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
-| **Reason** | Periapical abscess without sinus; non-restorable tooth | Diagnoses, in words |
+| **Reason Code** | Periapical abscess without sinus; non-restorable tooth | Diagnoses (text only) |
 | **Insurance** | Coverage reference — Texas Medicaid; PA Number: TX-MCD-PA-2026-047291 | PA number carried in referral |
 | **Ordered Date** | 2026-07-14 | PA approval date |
 | **Occurrence DateTime** | 2026-07-21 | Surgical consultation date |
@@ -641,7 +641,7 @@ Frank's dental benefit is a **commercial dental PPO**. All services are billed v
 | **Subject** | Frank Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | General dental provider |
 | **Performer** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
-| **Reason** | Periapical abscess without sinus; non-restorable tooth | Diagnoses, in words |
+| **Reason Code** | Periapical abscess without sinus; non-restorable tooth | Diagnoses (text only) |
 | **Insurance** | Coverage reference — Commercial Dental PPO; no PA required | Benefit verification confirmed |
 | **Ordered Date** | 2026-07-08 | Referral date |
 | **Occurrence DateTime** | 2026-07-15 | Surgical consultation date |
