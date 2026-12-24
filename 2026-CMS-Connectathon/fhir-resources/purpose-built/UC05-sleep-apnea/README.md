@@ -6,12 +6,12 @@ This package contains the patient-episode and interaction-specific FHIR R4 resou
 
 - **Interaction 1:** sleep medicine sends the complete medical-to-dental referral package. The preceding PCP referral and internal sleep testing are context, not separate tested interactions.
 - **Interaction 2:** the dental practice sends the readiness assessment and E0486 prior-authorization package to the test payer; the payer approves it.
-- **Interaction 3:** after fabrication and delivery, the dental practice creates the non-financial `ODEDentalClaim` claims-sharing package for E0486. Optional downstream Claim/ClaimResponse/EOB fixtures demonstrate medical-payer submission and adjudication, but the tested repository artifact remains the interoperable claims-ready package.
+- **Interaction 3:** after fabrication and delivery, the dental practice creates the non-financial claims-sharing package (an `ExplanationOfBenefit` that declares no profile) for E0486. Optional downstream Claim/ClaimResponse/EOB fixtures demonstrate medical-payer submission and adjudication, but the tested repository artifact remains the interoperable claims-ready package.
 - **Interaction 4:** the dental practice returns treatment and titration status to sleep medicine; follow-up HSAT establishes effectiveness and the referral loop closes.
 
 ## Tiers
 
-- `durable-addendum/` contains four PCP registry dependencies that were absent from the first durable package but are required to represent the payer's PCP-referral-chain rule without unresolved references.
+- Four primary care files (`org-`, `loc-`, `endpoint-riverbend-family-health` and `pract-elena-ruiz`) are in `../../durable/endpoints/`. They are required to represent the payer's PCP-referral-chain rule without unresolved references.
 - `base/` contains Maya, her coverage, consent, chronic conditions, care team, practitioner roles, patient subscription, and the antecedent PCP-to-sleep referral.
 - `interactions/interaction-0N/` contains only resources created or materially updated for that tested exchange, plus a cumulative self-contained transaction Bundle.
 
@@ -27,6 +27,8 @@ This package contains the patient-episode and interaction-specific FHIR R4 resou
 
 ## Counts
 
-- Individual FHIR resource files: 84
+- Individual FHIR resource files: 80
 - Transaction Bundles: 4
-- Total JSON files in manifest: 88
+- Total JSON files: 84
+
+What each file is for: [UC05 companion guide](../../../companion-guides/UC05-companion-guide.md).

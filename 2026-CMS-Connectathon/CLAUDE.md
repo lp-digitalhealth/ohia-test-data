@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.5  
-**Updated:** 2026-12-24 (one registry for NPIs)  
+**Document version:** 7.6  
+**Updated:** 2026-12-24 (UC05 documents)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -44,7 +44,9 @@ The CMS folder contains 743 JSON files, 44 of them with "bundle" in the name. Tr
 
 **Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 3 to 7.
 
-**Not yet in the cross-use-case documents:** UC08 has no companion guide and no readiness checklist, and its interactions are not assessed in the stakeholder matrix. UC05's matrix row still reads "not yet designed" although its fixtures exist. UC07's companion guide is in its use-case folder, not in `companion-guides/`.
+**UC05 has three referral `Task`s with different ids**, one per step, and its later Bundles carry all of them. This differs from section 7 and is not decided; its companion guide tells testers to match on `urn:ohia:referral-id`.
+
+**Not yet in the cross-use-case documents:** UC08 has no companion guide and no readiness checklist, and its interactions are not assessed in the stakeholder matrix. UC07's companion guide is in its use-case folder, not in `companion-guides/`.
 
 Do not describe the repository as early-stage or claim that only UC01 Interaction 1 is built. Those statements are obsolete.
 
@@ -62,7 +64,9 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 │   ├── UC02a-companion-guide.md
 │   ├── UC02b-companion-guide.md
 │   ├── UC03-companion-guide.md
-│   └── UC04a-companion-guide.md
+│   ├── UC04a-companion-guide.md
+│   ├── UC05-companion-guide.md
+│   └── UC05-readiness-checklist.md
 ├── fhir-resources/
 │   ├── durable/
 │   ├── purpose-built/      (one folder per scenario, and g10-patient-api/)
