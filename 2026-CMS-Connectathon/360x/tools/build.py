@@ -128,7 +128,7 @@ def document(name, when, writer, reader, templates, kind, title, body, encounter
            f'<recordTarget><patientRole>{ids}{address(PATIENT, "HP")}{phone(PATIENT, "HP")}'
            f'<patient><name use="L"><given>{PATIENT["given"]}</given><family>{PATIENT["family"]}</family></name>'
            f'{code("F", "2.16.840.1.113883.5.1", "Female", "administrativeGenderCode")}<birthTime value="{PATIENT["birth"]}"/>'
-           '<raceCode nullFlavor="ASKU"/><ethnicGroupCode nullFlavor="ASKU"/>'
+           '<raceCode nullFlavor="NI"/><ethnicGroupCode nullFlavor="NI"/>'
            '<languageCommunication><languageCode code="en"/><preferenceInd value="true"/></languageCommunication>'
            f'</patient>{organization(o, "providerOrganization")}</patientRole></recordTarget>',
            f'<author><time value="{cda_time(when)}"/><assignedAuthor><id root="{NPI}" extension="{writer["npi"]}"/>'
