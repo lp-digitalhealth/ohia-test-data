@@ -22,7 +22,7 @@
   ],
   "note": [
     {
-      "text": "From Timothy's personal health record, in the app his family chose. This record does not name the prescriber. Pre-existing active medication (part of Timothy's standing diabetes management), transmitted to the dental practice in the Interaction 2 pre-encounter records bundle — relevant to dental treatment planning (healing/infection risk). Medication is text-only (no RxNorm coding asserted): the source use-case doc provides no RxNorm code, and per project verification discipline an unverified code is not fabricated. Add a verified RxNorm code (e.g. the appropriate insulin lispro product) before production use if required."
+      "text": "From Timothy's personal health record, in the app his family chose. This record does not name the prescriber. Pre-existing active medication (part of Timothy's standing diabetes management), sent to the dental practice with the referral, and again in the Interaction 2 pre-encounter records bundle — relevant to dental treatment planning (healing/infection risk). Medication is text-only (no RxNorm coding asserted): the source use-case doc provides no RxNorm code, and per project verification discipline an unverified code is not fabricated. Add a verified RxNorm code (e.g. the appropriate insulin lispro product) before production use if required."
     }
   ]
 }

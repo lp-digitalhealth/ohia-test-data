@@ -4,50 +4,65 @@ import unittest
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "fhir-resources" / "purpose-built"
-REFERRALS = {
-    "uc01-medical-to-dental": ["medrequest-john-smith-lisinopril", "medrequest-john-smith-atorvastatin", "medrequest-john-smith-oxycodone-apap"],
-    "uc03-pediatric-referral": ["medicationrequest-insulin-lispro"],
+UC01, UC03 = "uc01-medical-to-dental", "uc03-pediatric-referral"
+MEDICINES = {
+    UC01: ["medrequest-john-smith-lisinopril", "medrequest-john-smith-atorvastatin",
+           "medrequest-john-smith-oxycodone-apap"],
+    UC03: ["medicationrequest-insulin-lispro"],
 }
+REFERRAL_FILES = {
+    UC01: ["interaction-01/servicerequest-dental-referral", "interaction-03/servicerequest-dental-referral-completed"],
+    UC03: ["interaction-01/servicerequest-referral", "interaction-04/servicerequest-referral-completed"],
+}
+REFERRAL_IDS = {UC01: "servicerequest-dental-referral", UC03: "servicerequest-referral"}
+BUNDLES = {UC01: 4, UC03: 5}
 
 
-def resources(node):
-    if isinstance(node, dict):
-        if "resourceType" in node:
-            yield node
-        for value in node.values():
-            yield from resources(value)
-    elif isinstance(node, list):
-        for value in node:
-            yield from resources(value)
+def read(path):
+    return json.loads(path.read_text())
+
+
+def by_reference(resources):
+    return {f"{r['resourceType']}/{r['id']}": r for r in resources}
 
 
 class ReportedMedicines(unittest.TestCase):
-    def test_travel_with_the_referral(self):
-        for folder, medicines in REFERRALS.items():
-            for bundle in [None, *sorted((DATA / folder).glob("interactions/*/interaction-??-bundle.json"))]:
-                paths = [bundle] if bundle else sorted((DATA / folder).rglob("*.json"))
-                found = [r for p in paths for r in resources(json.loads(p.read_text()))]
-                lists = {f"List/{r['id']}": [e["item"]["reference"] for e in r.get("entry", [])]
-                         for r in found if r["resourceType"] == "List"}
-                referrals = [r for r in found if r["resourceType"] == "ServiceRequest"
-                             and any("dental-referral" in p for p in r.get("meta", {}).get("profile", []))]
-                self.assertTrue(referrals, bundle or folder)
-                for referral in referrals:
-                    carried = [i.get("reference") for i in referral.get("supportingInfo", [])]
-                    carried += [m for c in carried for m in lists.get(c, [])]
-                    for medicine in medicines:
-                        with self.subTest(where=str(bundle or folder), medicine=medicine):
-                            self.assertIn(f"MedicationRequest/{medicine}", carried)
+    def check(self, where, referral, available, medicines):
+        """The referral names each medicine, directly or through a List, and the medicine is there, marked as reported."""
+        carried = [i.get("reference") for i in referral.get("supportingInfo", [])]
+        for reference in list(carried):
+            if str(reference).startswith("List/"):
+                self.assertIn(reference, available, where)
+                carried += [e["item"]["reference"] for e in available[reference].get("entry", [])]
+        for medicine in medicines:
+            with self.subTest(where=where, medicine=medicine):
+                self.assertIn(f"MedicationRequest/{medicine}", carried)
+                self.check_medicine(available, medicine)
 
-    def test_are_marked_as_reported(self):
-        for folder, medicines in REFERRALS.items():
-            for path in (DATA / folder).rglob("*.json"):
-                for r in resources(json.loads(path.read_text())):
-                    if r["resourceType"] == "MedicationRequest" and r["id"] in medicines:
-                        with self.subTest(file=path.name, medicine=r["id"]):
-                            self.assertEqual("plan", r["intent"])
-                            self.assertIs(True, r["reportedBoolean"])
-                            self.assertNotIn("requester", r)
+    def check_medicine(self, available, medicine):
+        self.assertIn(f"MedicationRequest/{medicine}", available)
+        record = available[f"MedicationRequest/{medicine}"]
+        self.assertEqual(("plan", True), (record["intent"], record["reportedBoolean"]))
+        self.assertNotIn("requester", record)
+
+    def test_files(self):
+        for folder, medicines in MEDICINES.items():
+            available = by_reference(r for r in map(read, sorted((DATA / folder).rglob("*.json")))
+                                     if r.get("resourceType") not in (None, "Bundle") and "id" in r)
+            for name in REFERRAL_FILES[folder]:
+                self.check(name, read(DATA / folder / "interactions" / f"{name}.json"), available, medicines)
+
+    def test_bundles(self):
+        for folder, medicines in MEDICINES.items():
+            for number in range(1, BUNDLES[folder] + 1):
+                name = f"interaction-{number:02}"
+                bundle = read(DATA / folder / "interactions" / name / f"{name}-bundle.json")
+                available = by_reference(e["resource"] for e in bundle["entry"])
+                self.check(f"{folder} {name}", available[f"ServiceRequest/{REFERRAL_IDS[folder]}"], available, medicines)
+
+    def test_records_sent_before_the_visit(self):
+        path = DATA / UC03 / "interactions" / "interaction-02" / "bundle-preencounter-records.json"
+        self.check_medicine(by_reference(e["resource"] for e in read(path)["entry"]), MEDICINES[UC03][0])
 
 
 if __name__ == "__main__":

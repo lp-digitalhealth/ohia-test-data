@@ -4,7 +4,7 @@
 
 ## What happens
 
-Timothy's appointment is a week away. He'll be accompanied by his grandparents, who know he has diabetes and who his pediatrician is — and not much else. Without something changing that, Dr. Watson would start the visit blind: no idea what medications Timothy is on, no idea about the insulin pump or the CGM, no record of the gingivitis Dr. Smith found three months earlier.
+Timothy's appointment is a week away. He'll be accompanied by his grandparents, who know he has diabetes and who his pediatrician is — and not much else. Without something changing that, Dr. Watson would have only what came with the referral in February: the gingivitis, the diabetes risk, the insulin, the pump and the CGM. The care team, the tobacco exposure and the visit record would be missing.
 
 Northeast Medical Group's Epic system — the Yale New Haven Health instance, with Care Everywhere enabled — makes Timothy's record available. Connie, Connecticut's statewide health information exchange and the central hub that already routed the referral in Interaction 1, routes the records too: not a document, not a PDF summary, but discrete FHIR data pulled from Epic and pushed through to Dr. Watson's practice at Cornell Scott-Hill Health Center, a full week before Timothy ever walks in. Diagnoses, active medications, the devices he's wearing, his full care team, and the oral health findings from February — all of it arrives in time to actually inform how Dr. Watson prepares.
 

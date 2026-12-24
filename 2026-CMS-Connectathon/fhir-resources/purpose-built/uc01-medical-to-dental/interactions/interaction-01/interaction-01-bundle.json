@@ -2648,7 +2648,7 @@
           {
             "role": "source",
             "what": {
-              "display": "OMG^O19 HL7 v2.5.1 message (PCC-55 Referral Request), translated by the ODE/360X bridge into this FHIR referral bundle"
+              "display": "OMG^O19 HL7 v2.5.1 message (PCC-55 Referral Request), translated by the ODE/360X bridge into this FHIR referral bundle. The medicines are patient-reported: John shared them with the cancer center from his personal health record app."
             }
           }
         ]
