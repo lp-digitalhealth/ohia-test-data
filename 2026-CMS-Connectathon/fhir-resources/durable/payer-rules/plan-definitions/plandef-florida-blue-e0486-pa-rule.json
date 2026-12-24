@@ -45,10 +45,10 @@
           }
         }
       ],
-      "definitionCanonical": "Questionnaire/questionnaire-florida-blue-e0486-pa-dtr"
+      "definitionCanonical": "https://uc05.ohia.example.org/fhir/Questionnaire/florida-blue-e0486-pa-dtr"
     }
   ],
   "library": [
-    "Library/lib-florida-blue-e0486-pa-logic"
+    "https://uc05.ohia.example.org/fhir/Library/florida-blue-e0486-pa-logic"
   ]
 }

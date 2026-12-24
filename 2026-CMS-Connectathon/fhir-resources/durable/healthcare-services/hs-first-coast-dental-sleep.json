@@ -23,7 +23,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "1223G0001X",
-          "display": "Dentist, General Practice"
+          "display": "General Practice Dentistry"
         }
       ],
       "text": "Dental sleep medicine and custom oral appliance therapy"
@@ -35,7 +35,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "1223G0001X",
-          "display": "Dentist, General Practice"
+          "display": "General Practice Dentistry"
         }
       ]
     }
@@ -59,9 +59,5 @@
       }
     }
   ],
-  "note": [
-    {
-      "text": "Synthetic provider-directory entry. Network and DME supplier status are Connectathon assumptions and must not be used for real-world credentialing or billing."
-    }
-  ]
+  "comment": "Synthetic provider-directory entry. Network and DME supplier status are Connectathon assumptions and must not be used for real-world credentialing or billing."
 }
