@@ -111,6 +111,11 @@ DICOM / DICOMweb / WADO-RS retrieval of image content
 
 `ImagingStudy` describes and locates imaging data; it does not contain the DICOM pixel data itself. WADO-RS and DICOMweb remain the intended model there; ARex is what the November 2026 connectathon exercises.
 
+For the layered model, the transport pattern depends on the participants:
+
+- Medical-involved referrals use a separate attachment push when the medical endpoint does not support inbound pull.
+- Dental-to-dental referrals use a support-a-pull pattern in which the receiver retrieves the requested content.
+
 ### Why ARex
 
 ARex is the Attachment Reference Exchange, written by Onyx Technology. ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. It sends a signed list of links to the files instead of the files themselves.
@@ -121,12 +126,7 @@ We use it for:
 - any document that needs to be transferred, such as clinical notes
 - an image that is not DICOM, such as the phone photos in UC04a's teledentistry visit
 
-DICOM images stay DICOM and are retrieved through WADO-RS. ARex is still a draft (v0.2.0) and may change on its way through HL7.
-
-For the layered model, the transport pattern depends on the participants:
-
-- Medical-involved referrals use a separate attachment push when the medical endpoint does not support inbound pull.
-- Dental-to-dental referrals use a support-a-pull pattern in which the receiver retrieves the requested content.
+At this event UC07's radiographs between the two dentists also go by ARex, as PNG copies. Retrieving DICOM images through WADO-RS comes later. ARex is still a draft (v0.2.0) and may change on its way through HL7.
 
 ## Using the test data
 

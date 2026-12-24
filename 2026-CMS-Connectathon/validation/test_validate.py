@@ -147,5 +147,18 @@ class UsCoreVersion(unittest.TestCase):
                 v.run("x.jar", guide, data, ["a.json"], report)
             self.assertTrue(all("|6.1.0" in s for s in seen) and len(seen) == 2)
 
+class ArexFiles(unittest.TestCase):
+    def test_each_names_its_profile(self):      # without one, the validator says nothing
+        seen = 0
+        for path in v.DATA.rglob("*.json"):
+            content = json.loads(path.read_text(encoding="utf-8"))
+            entries = [e.get("resource", {}) for e in content.get("entry", [])] if isinstance(content, dict) and content.get("resourceType") == "Bundle" else [content]
+            for r in entries:
+                if isinstance(r, dict) and str(r.get("id", "")).startswith("arex-"):
+                    seen += 1
+                    with self.subTest(file=path.name, id=r["id"]):
+                        self.assertTrue(any(p.startswith("http://fhir.onyxhealth.io/us/arex/") for p in r.get("meta", {}).get("profile", [])))
+        self.assertGreater(seen, 0)
+
 if __name__ == "__main__":
     unittest.main()
