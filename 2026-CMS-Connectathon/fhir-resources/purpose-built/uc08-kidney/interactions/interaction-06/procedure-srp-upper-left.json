@@ -1,0 +1,50 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-angela-srp-upper-left",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D4341"
+      }
+    ],
+    "text": "Scaling and root planing, upper left quadrant"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-srp-left"
+  },
+  "performedDateTime": "2027-02-18",
+  "performer": [
+    {
+      "actor": {
+        "reference": "PractitionerRole/role-samuel-okafor-dental",
+        "display": "Samuel Okafor, DDS"
+      }
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/condition-angela-periodontitis"
+    }
+  ],
+  "bodySite": [
+    {
+      "text": "Upper left quadrant (20)"
+    }
+  ]
+}

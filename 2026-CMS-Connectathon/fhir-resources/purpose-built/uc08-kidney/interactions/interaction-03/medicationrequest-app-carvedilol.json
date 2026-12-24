@@ -1,0 +1,29 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "medicationrequest-angela-app-carvedilol",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1160589",
+        "display": "carvedilol Oral Product"
+      }
+    ],
+    "text": "Carvedilol"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "requester": {
+    "reference": "PractitionerRole/role-helen-voss-nephrology",
+    "display": "Helen Voss, MD"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "resourceType": "MedicationDispense",
+  "id": "medicationdispense-angela-humana-atorvastatin",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense"
+    ]
+  },
+  "status": "completed",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1158284",
+        "display": "atorvastatin Oral Product"
+      }
+    ],
+    "text": "Atorvastatin"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "whenHandedOver": "2027-01-12"
+}

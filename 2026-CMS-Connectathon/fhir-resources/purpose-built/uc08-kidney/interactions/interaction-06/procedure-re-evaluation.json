@@ -1,0 +1,34 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-angela-re-evaluation",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "text": "Re-evaluation, limited, problem-focused"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-re-evaluation"
+  },
+  "performedDateTime": "2027-03-16",
+  "performer": [
+    {
+      "actor": {
+        "reference": "PractitionerRole/role-samuel-okafor-dental",
+        "display": "Samuel Okafor, DDS"
+      }
+    }
+  ]
+}
