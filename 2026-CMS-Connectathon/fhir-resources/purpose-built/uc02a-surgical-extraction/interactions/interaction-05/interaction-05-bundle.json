@@ -475,7 +475,7 @@
           },
           {
             "linkId": "2",
-            "text": "Diagnosis (ICD-10)",
+            "text": "Diagnosis",
             "type": "string"
           },
           {
@@ -1417,10 +1417,10 @@
           },
           {
             "linkId": "2",
-            "text": "Diagnosis (ICD-10)",
+            "text": "Diagnosis",
             "answer": [
               {
-                "valueString": "K04.7, K08.89"
+                "valueString": "Periapical abscess without sinus; non-restorable tooth, vertical root fracture"
               }
             ]
           },
@@ -1526,22 +1526,6 @@
                   "display": "Rendering provider"
                 }
               ]
-            }
-          }
-        ],
-        "diagnosis": [
-          {
-            "sequence": 1,
-            "diagnosisReference": {
-              "reference": "Condition/condition-k04-7-periapical-abscess",
-              "display": "Periapical abscess without sinus"
-            }
-          },
-          {
-            "sequence": 2,
-            "diagnosisReference": {
-              "reference": "Condition/condition-k08-89-nonrestorable",
-              "display": "Non-restorable tooth — vertical root fracture"
             }
           }
         ],
@@ -2413,33 +2397,6 @@
                   "display": "Rendering provider"
                 }
               ]
-            }
-          }
-        ],
-        "diagnosis": [
-          {
-            "sequence": 1,
-            "diagnosisCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                  "code": "K04.7",
-                  "display": "Periapical abscess without sinus"
-                }
-              ]
-            }
-          },
-          {
-            "sequence": 2,
-            "diagnosisCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                  "code": "K08.89",
-                  "display": "Other specified disorders of teeth and supporting structures"
-                }
-              ],
-              "text": "Non-restorable tooth — vertical root fracture"
             }
           }
         ],

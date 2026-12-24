@@ -77,7 +77,7 @@ Dr. Garcia completes the procedures. A **structured post-treatment summary** is 
 | **Clinical review of the referral:** Dr. Garcia reviews documentation, imaging, and plan to confirm diagnosis and course of care. | US Core / ODE (Under Development) | `ServiceRequest` received via interim FHIR server; `Task` (open referral) tracked. |
 | **Coverage requirements discovered:** Dr. Garcia's EHR determines that prior authorization is needed. | Da Vinci Coverage Requirements Discovery (CRD) | CDS Hook (`order-sign`) at treatment-plan order entry; returns PA requirement and documentation needs for D3320, D2950, D2740. |
 | **Documentation requirements identified:** DTR determines what is needed for approval; DentaQuest requires clinical notes documenting medical necessity and images. | Da Vinci Documentation Templates and Rules (DTR) | `Questionnaire` retrieved from DentaQuest; `QuestionnaireResponse` pre-populated from EHR data; `Task` (documentation requirement). |
-| **Prior authorization submitted:** Dr. Garcia's office submits the PA electronically to DentaQuest with the required notes and images. | Da Vinci PAS + Attachment Reference Exchange (ARex) | `Claim` (use: preauthorization) with CDT codes, tooth number, and diagnoses; supporting notes and images delivered as an ARex Manifest referenced from the `Claim`. |
+| **Prior authorization submitted:** Dr. Garcia's office submits the PA electronically to DentaQuest with the required notes and images. | Da Vinci PAS + Attachment Reference Exchange (ARex) | `Claim` (use: preauthorization) with CDT codes and tooth number; supporting notes and images delivered as an ARex Manifest referenced from the `Claim`. |
 | **Prior authorization approved:** DentaQuest reviews and approves. | Da Vinci PAS | `ClaimResponse` with PA number, approved services, and validity period; DTR `Task` closed. |
 | **Appointment set:** Dr. Garcia's office schedules Joe. | US Core | `Appointment`. |
 | **Consultation:** Dr. Garcia reviews records, confirms the diagnosis, reviews history and medications for surgical risk, and has staff confirm active coverage and benefits used. | US Core / ODE (Under Development) | `Encounter` (consultation, POS 11); `MedicationStatement`; `Condition` confirmed; eligibility re-verified via 270/271. |
@@ -360,7 +360,6 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 | **Priority** | Normal | Routine PA |
 | **Procedure Codes** | D3320; D2950; D2740 | Bundled treatment plan |
 | **Tooth** | Tooth #4 (FDI 15) | Maxillary right second premolar |
-| **Diagnosis** | K02.53; K04.7 | Supporting diagnoses; codes added by the system for the PA request |
 | **Supporting Info** | Reference to ARex Manifest (below) | Clinical notes documenting medical necessity and images; not inlined |
 | **Submitted Date** | 2026-07-10 | PA submission date |
 
@@ -424,14 +423,9 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes (added at billing time)
+#### Diagnoses
 
-Dentists do not assign diagnosis codes; a system adds these at billing time. They appear only on the prior authorization request, claims and EOBs, not on the dentist-authored findings, referral, encounter or summary.
-
-| Code | Description | Application |
-|---|---|---|
-| K02.53 | Dental caries on pit and fissure surface penetrating into the pulp | MOB decay extending to the pulp, tooth #4 |
-| K04.7 | Periapical abscess without sinus | Periapical infection, tooth #4 |
+Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
 

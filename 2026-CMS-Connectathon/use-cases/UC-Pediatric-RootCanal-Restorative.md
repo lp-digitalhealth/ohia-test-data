@@ -76,7 +76,7 @@ Dr. Garcia completes the root canal therapy, core build-up, and crown placement.
 | **Structured referral awareness notification sent to payer:** Dr. Parker's practice notifies DentaQuest of the coordinated referral in parallel with the provider-to-provider push. | Da Vinci CDex (provider-to-payer notification) | `Communication` / `Task` referencing the `ServiceRequest`, pushed to DentaQuest's FHIR endpoint ahead of claims submission. |
 | **Coverage requirements discovered:** Dr. Garcia's EHR surfaces a prior authorization requirement for the proposed endodontic/restorative procedures under DentaQuest. | Da Vinci Coverage Requirements Discovery (CRD) | CDS Hook (`order-sign`) triggered at treatment-plan order entry; returns PA requirement and documentation needs for D3320, D2950, and D2740. |
 | **Documentation requirements identified:** Practice retrieves the PA questionnaire and pre-populates clinical data; DentaQuest specifies clinical notes documenting medical necessity and images are required. | Da Vinci Documentation Templates and Rules (DTR) | `Questionnaire` retrieved from DentaQuest; pre-populated with EHR data (diagnosis, radiographic findings, tooth number, clinical justification). |
-| **Prior authorization submitted:** Dr. Garcia's practice submits the PA request to DentaQuest. | Da Vinci Prior Authorization Support (PAS) | `Claim` (PA request) submitted to DentaQuest FHIR endpoint; includes diagnosis codes, CDT codes (D3320, D2950, D2740), tooth number, and supporting clinical documentation and images. |
+| **Prior authorization submitted:** Dr. Garcia's practice submits the PA request to DentaQuest. | Da Vinci Prior Authorization Support (PAS) | `Claim` (PA request) submitted to DentaQuest FHIR endpoint; includes CDT codes (D3320, D2950, D2740), tooth number, and supporting clinical documentation and images. |
 | **Prior authorization approved:** DentaQuest returns PA approval with a PA number. | Da Vinci PAS | `ClaimResponse` returned; PA number included; approved service details confirmed; `Task` (DTR documentation requirement) closed. |
 | **Guardian/patient notified — PA approved:** Linda Castle's proxy application receives notification of PA approval on Joe's behalf. | FHIR Subscriptions Backport IG / SMART App Launch (represented-patient/proxy access) | Subscription event on `ClaimResponse` receipt; PA status surfaced in guardian-facing application. |
 | **Consultation:** Dr. Garcia reviews records, confirms diagnosis, reviews medical history and medications for anesthesia/sedation risk, confirms active coverage. | US Core / ODE (Under Development) | `Encounter` (consultation, POS 11); eligibility re-verified via 270/271; `MedicationStatement`; `Condition` confirmed. |
@@ -367,7 +367,6 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 | **Priority** | Normal | Routine PA |
 | **Procedure Codes** | D3320 (endodontic therapy, bicuspid); D2950 (core build-up); D2740 (crown — porcelain/ceramic) | Bundled treatment plan |
 | **Tooth** | Tooth #4 (FDI: 15) | Maxillary right first premolar |
-| **Diagnosis** | K02.53 (caries penetrating into pulp); K04.7 (periapical abscess without sinus) | Supporting diagnoses; codes added by the system for the PA request |
 | **Supporting Info** | Periapical radiograph (LOINC 62443-7); bitewing radiograph (LOINC 62441-1); clinical narrative documenting medical necessity | Required per DTR/DentaQuest documentation rules |
 | **Submitted Date** | 2026-07-11 | PA submission date |
 
@@ -419,14 +418,9 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes (added at billing time)
+#### Diagnoses
 
-Dentists do not assign diagnosis codes; a system adds these at billing time. They appear only on the prior authorization request, claims and EOBs, not on the dentist-authored findings, referral, encounter or summary.
-
-| Code | Description | Application |
-|---|---|---|
-| K02.53 | Dental caries on pit and fissure surface penetrating into the pulp | Presenting diagnosis — decay to pulp, tooth #4 |
-| K04.7 | Periapical abscess without sinus | Periapical infection associated with tooth #4 |
+Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
 

@@ -295,7 +295,7 @@ if args.c4bb:
                 for v in values:
                     ok(any((c["system"], c["code"]) in allowed for c in v.get("coding", [])), f"{key}: {path} has a code outside {vs}")
             chk("C4BBClaimProfessionalAndNonClinicianCareTeamRole", [c["role"] for c in r["careTeam"]], "careTeam.role")
-            chk("C4BBClaimProfessionalAndNonClinicianDiagnosisType", [t for dg in r["diagnosis"] for t in dg["type"]], "diagnosis.type")
+            ok("diagnosis" not in r, f"{key}: a dental claim carries CDT codes only")
             chk("C4BBPayeeType", [r["payee"]["type"]], "payee.type")
             chk("C4BBPayerClaimPaymentStatusCode", [r["payment"]["type"]], "payment.type")
             for a in r["adjudication"] + [a for i in r["item"] for a in i["adjudication"]]:

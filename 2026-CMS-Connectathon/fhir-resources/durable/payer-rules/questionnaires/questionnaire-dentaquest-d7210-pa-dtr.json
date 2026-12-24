@@ -15,7 +15,7 @@
     },
     {
       "linkId": "2",
-      "text": "Diagnosis (ICD-10)",
+      "text": "Diagnosis",
       "type": "string"
     },
     {

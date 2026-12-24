@@ -67,22 +67,6 @@
       }
     }
   ],
-  "diagnosis": [
-    {
-      "sequence": 1,
-      "diagnosisReference": {
-        "reference": "Condition/condition-k04-7-periapical-abscess",
-        "display": "Periapical abscess without sinus"
-      }
-    },
-    {
-      "sequence": 2,
-      "diagnosisReference": {
-        "reference": "Condition/condition-k08-89-nonrestorable",
-        "display": "Non-restorable tooth — vertical root fracture"
-      }
-    }
-  ],
   "insurance": [
     {
       "sequence": 1,

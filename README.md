@@ -8,6 +8,14 @@ The repository supports dental and medical-dental interoperability workflows usi
 
 > **CDT code usage notice:** CDT procedure codes in this repository are used with permission from the American Dental Association solely for OHIA Connectathon testing and interoperability demonstrations. Use outside OHIA testing or HL7 Connectathon events requires prior written approval from ADA and OHIA leadership. Contact [Mark Marciante](mailto:mmarciante@leavittpartners.com) before reuse.
 
+## Dental diagnoses: no ICD codes
+
+ICD codes are not wanted for dental. The dentist states the diagnosis in words and recommends a procedure with a CDT code. Dental claims carry CDT codes only.
+
+The direction is an open terminology code set for dental diagnoses, with SNOMED CT as the candidate. A code would be optional, beside the text, and never required.
+
+Claims to a medical plan carry ICD-10 codes.
+
 ## Datasets
 
 ### `2026-CMS-Connectathon/`

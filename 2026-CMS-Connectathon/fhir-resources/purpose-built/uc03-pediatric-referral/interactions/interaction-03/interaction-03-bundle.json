@@ -3256,22 +3256,6 @@
             }
           }
         ],
-        "diagnosis": [
-          {
-            "sequence": 1,
-            "diagnosisReference": {
-              "reference": "Condition/condition-k05-211-periodontitis",
-              "display": "Aggressive periodontitis, localized, slight"
-            }
-          },
-          {
-            "sequence": 2,
-            "diagnosisReference": {
-              "reference": "Condition/condition-e10-9-diabetes",
-              "display": "Type 1 diabetes mellitus (contributing systemic condition)"
-            }
-          }
-        ],
         "insurance": [
           {
             "sequence": 1,
@@ -4153,10 +4137,10 @@
           },
           {
             "linkId": "2",
-            "text": "Periodontal diagnosis (ICD-10-CM)",
+            "text": "Periodontal diagnosis",
             "answer": [
               {
-                "valueString": "K05.211 — Aggressive periodontitis, localized, slight"
+                "valueString": "Aggressive periodontitis, localized, slight"
               }
             ]
           },
@@ -4174,7 +4158,7 @@
             "text": "Relevant systemic condition affecting periodontal risk (e.g., Type 1 diabetes)?",
             "answer": [
               {
-                "valueString": "Type 1 diabetes mellitus (E10.9), insulin-pump managed with CGM — materially elevates periodontal/infection/healing risk and drives the aggressive periodontitis pattern."
+                "valueString": "Type 1 diabetes mellitus, insulin-pump managed with CGM — materially elevates periodontal/infection/healing risk and drives the aggressive periodontitis pattern."
               }
             ]
           },
@@ -4409,7 +4393,7 @@
           },
           {
             "linkId": "2",
-            "text": "Periodontal diagnosis (ICD-10-CM)",
+            "text": "Periodontal diagnosis",
             "type": "string"
           },
           {

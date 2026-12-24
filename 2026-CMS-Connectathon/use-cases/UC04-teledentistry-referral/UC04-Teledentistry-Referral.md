@@ -378,16 +378,9 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes (added at billing time)
+#### Diagnoses
 
-Dentists do not assign diagnosis codes; a system adds these at billing time. They appear only on the claims and EOBs, not on the dentist-authored findings, referral, encounter or summary.
-
-| Code | Description | Application |
-|---|---|---|
-| K04.01 | Irreversible pulpitis | Presenting diagnosis (virtual); confirmed (in-office) |
-| K04.7 | Periapical abscess without sinus | Confirmed in-office (radiographic) |
-
-> **Code correction (verification discipline):** earlier drafts of this document labeled "Periapical abscess without sinus" as **K04.5**. K04.5 is actually *Chronic apical periodontitis*; the correct ICD-10-CM code for "periapical abscess without sinus" is **K04.7** (consistent with the code UC02a's claims-sharing EOB uses). All occurrences have been corrected to K04.7, and the built UC04a I5 claims-sharing EOB uses K04.7.
+Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
 
@@ -795,12 +788,10 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 
 #### ICD-10 Diagnosis Codes
 
-Dentists do not assign diagnosis codes; a system adds the dental codes below (K04.01, K02.9) at billing time. E11.9 is a medical diagnosis and stays on the comorbidity `Flag`.
+Dentists do not code diagnoses. The dental findings are text, and the claims carry CDT codes only. E11.9 is a medical diagnosis and stays on the comorbidity `Flag`.
 
 | Code | Description | Application |
 |---|---|---|
-| K04.01 | Irreversible pulpitis | Presenting diagnosis (virtual); confirmed (in-office); resolved by extraction |
-| K02.9 | Dental caries, unspecified | Secondary caries tooth #3; moderate caries teeth #4 and #12 |
 | E11.9 | Type 2 diabetes mellitus, without complications | Comorbidity; `Flag` resource; elevated healing and infection risk |
 
 #### CDT Codes in Scope
