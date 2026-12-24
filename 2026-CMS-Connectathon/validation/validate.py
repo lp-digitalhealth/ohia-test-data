@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Runs HL7's FHIR validator on the files in fhir-resources/ and compares the errors with accepted.json.
+
+Usage: python3 validate.py --jar validator_cli.jar --guide ode-ig/fsh-generated/resources [--folder NAME] [--report FILE]
+       python3 validate.py --read FILE [--folder NAME]     reads a report that is already there
+       python3 validate.py --folders                       the folders, as JSON: together they hold every file
+Ends with 1 on an error that is not in accepted.json, on an accepted error that is gone, and on a file without a result.
+"""
+import argparse
+import collections
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "fhir-resources"
+PACKAGES = ["hl7.fhir.us.core#6.1.0", "hl7.fhir.uv.cow#1.0.0-ballot", "hl7.fhir.us.davinci-cdex#2.0.0"]
+FILE = "http://hl7.org/fhir/StructureDefinition/operationoutcome-file"
+MESSAGE_ID = "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id"
+NOT_FHIR = {  # CDS Hooks discovery answers, and tables that match ids
+    "durable/cds-hooks/cds-hooks-discovery-commercial.json",
+    "durable/cds-hooks/cds-hooks-discovery-ctdhp.json",
+    "durable/cds-hooks/cds-hooks-discovery-dentaquest.json",
+    "durable/cds-hooks/cds-hooks-discovery-florida-blue-e0486.json",
+    "durable/cds-hooks/cds-hooks-discovery-ibx.json",
+    "purpose-built/uc07-pediatric-rootcanal/interactions/interaction-02/provider-access/crosswalk.json",
+    "purpose-built/uc07-pediatric-rootcanal/interactions/interaction-06/crosswalk.json",
+}
+
+def fhir_files(data):
+    """Every FHIR file, and a complaint for each JSON file that is neither FHIR nor on the list above."""
+    files, problems = [], []
+    for path in sorted(data.rglob("*.json")):
+        name = path.relative_to(data).as_posix()
+        if name in NOT_FHIR:
+            continue
+        try:
+            content = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as e:
+            problems.append(f"{name}: not JSON: {e}")
+            continue
+        if isinstance(content, dict) and content.get("resourceType"):
+            files.append(name)
+        else:
+            problems.append(f"{name}: no resourceType. If it is not FHIR, add it to NOT_FHIR")
+    return files, problems
+
+def run(jar, guide, data, files, report):
+    command = ["java", "-Xmx6g", "-jar", str(jar), *(str(data / f) for f in files), "-version", "4.0.1", "-ig", str(guide)]
+    for package in PACKAGES:
+        command += ["-ig", package]
+    command += ["-allow-example-urls", "true", "-output", str(report)]
+    with open(report.with_suffix(".log"), "w", encoding="utf-8") as log:
+        subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)   # its exit code only says that there are errors
+
+def value(resource, url):
+    return next((e.get("valueString") or e.get("valueCode") for e in resource.get("extension", []) if e["url"] == url), None)
+
+def place(expression):
+    """Bundle.entry[3].resource/*Claim/x*/.item[0] -> Claim.item: the same mistake reads the same in a file and in a Bundle."""
+    inside = re.search(r"/\*(\w+)/[^*]*\*/(.*)$", expression)
+    return re.sub(r"\[\d+\]", "", inside.group(1) + inside.group(2) if inside else expression)
+
+def errors(report, data, files):
+    """{file: [(message id, place, text)]}, and a complaint for each file that has no result."""
+    content = json.loads(report.read_text(encoding="utf-8"))
+    outcomes = [e["resource"] for e in content["entry"]] if content["resourceType"] == "Bundle" else [content]
+    found = {}
+    for outcome in outcomes:
+        name = value(outcome, FILE).replace("\\", "/").split(data.name + "/", 1)[-1]
+        found[name] = [(value(i, MESSAGE_ID) or "?", place((i.get("expression") or ["?"])[0]),
+                        (i.get("details") or {}).get("text") or i.get("diagnostics") or "")
+                       for i in outcome.get("issue", []) if i["severity"] in ("error", "fatal")]
+    return found, [f"{f}: the validator gave no result" for f in files if f not in found]
+
+def folder_of(name):
+    """durable, or the use case: purpose-built/uc05-sleep-apnea."""
+    parts = name.split("/")
+    return "/".join(parts[:2]) if parts[0] == "purpose-built" else parts[0]
+
+def accepted_errors(path):
+    """{(file, message id, place): how many}, from groups that each give a reason."""
+    counts = collections.Counter()
+    for group in json.loads(path.read_text(encoding="utf-8"))["groups"]:
+        if group["kind"] not in ("open", "accepted", "planned ODE extension") or not group["reason"]:
+            raise ValueError(f"a group in {path.name} needs a kind and a reason")
+        for e in group["errors"]:
+            counts[e["file"], e["id"], e["place"]] += e["count"]
+    return counts
+
+def compare(found, accepted):
+    """What is new, and what is on the list but no longer there."""
+    texts, counts = collections.defaultdict(list), collections.Counter()
+    for file, rows in found.items():
+        for kind, where, text in rows:
+            counts[file, kind, where] += 1
+            texts[file, kind, where].append(text)
+    for key in sorted(set(counts) | set(accepted)):
+        new = counts[key] - accepted[key]
+        if new > 0:
+            yield f"NEW ERROR: {key[0]}: {key[2]}: {new} more than accepted: " + " / ".join(sorted(set(texts[key])))
+        elif new < 0:
+            yield f"GONE, take it off accepted.json: {key[0]}: {key[2]}: {key[1]}: {-new}"
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("--jar", type=Path); a.add_argument("--guide", type=Path); a.add_argument("--data", type=Path, default=DATA)
+    a.add_argument("--folder"); a.add_argument("--folders", action="store_true")
+    a.add_argument("--report", type=Path); a.add_argument("--read", type=Path)
+    a = a.parse_args()
+    files, problems = fhir_files(a.data)
+    if a.folders:
+        sys.exit("\n".join(problems)) if problems else print(json.dumps(sorted({folder_of(f) for f in files})))
+        sys.exit()
+    accepted = accepted_errors(HERE / "accepted.json")
+    if a.folder:
+        files = [f for f in files if folder_of(f) == a.folder]
+        accepted = collections.Counter({k: n for k, n in accepted.items() if folder_of(k[0]) == a.folder})
+    if not files:
+        sys.exit(f"no files in {a.folder}")
+    report = a.read or a.report or Path(tempfile.mkdtemp()) / "report.json"
+    if not a.read:
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.unlink(missing_ok=True)      # an old report must not pass for a new one
+        run(a.jar, a.guide, a.data, files, report)
+    if not report.exists():
+        sys.exit("the validator wrote no report:\n" + report.with_suffix(".log").read_text(encoding="utf-8")[-3000:])
+    found, missing = errors(report, a.data, files)
+    problems += missing + list(compare(found, accepted))
+    print("\n".join(problems))
+    total = sum(map(len, found.values()))
+    print(f"{len(files)} files, {total} errors, {sum(accepted.values())} on the list, {len(problems)} problem(s)")
+    sys.exit(bool(problems))
