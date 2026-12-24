@@ -245,7 +245,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 
 | Name | Role | Organization | Placeholder NPI | Taxonomy |
 |---|---|---|---|---|
-| Helen Voss, MD | Nephrologist; referring | The Kidney and Hypertension Center | 1000000048 | `207RN0300X` |
+| Helen Voss, MD | Nephrologist; referring | The Kidney and Hypertension Center | 1000000046 | `207RN0300X` |
 | Samuel Okafor, DDS | General dentist; rendering | Northside | 1000000087 | `1223G0001X` |
 
 ### 5. Workflow Data

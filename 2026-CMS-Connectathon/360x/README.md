@@ -72,7 +72,6 @@ What the checks do not show: that a real product accepts these messages. No outs
 | Diagnosis `I12.0` | Sent with its ICD-10-CM code only. No exact SNOMED CT code was found |
 | Organization and patient number authorities | Numbers under `2.999`, the range reserved for examples |
 | Variants `08a` to `08g` | Reasons and times are invented |
-| Dr. Voss's NPI | `1000000048`, the story's placeholder. It fails the NPI check digit |
 
 ## To review
 

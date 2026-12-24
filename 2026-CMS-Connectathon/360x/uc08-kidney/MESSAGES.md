@@ -11,9 +11,9 @@ MSH|^~\&||The Kidney and Hypertension Center^2.999.360.8.1^ISO||Northside Health
 PID|1||KHC-0061142^^^&2.999.360.8.1.1&ISO^MR||Brooks^Angela^^^^^L||19680912|F|||2714 Hackberry Street^^Cincinnati^OH^45206^USA^H||^PRN^PH^^1^513^5550142
 IN1|1|^Humana Medicare Advantage|HUMANA^^^&2.999.360.8.3&ISO^XX|Humana||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
 IN1|2|^Supplemental dental benefit|73288^^^&2.999.360.8.3&ISO^NIIP|Humana Dental||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
-ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
+ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
 TQ1||||||||20270216
-OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
+OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
 ```
 
 ## The same request: text in the sections
@@ -25,9 +25,9 @@ MSH|^~\&||The Kidney and Hypertension Center^2.999.360.8.1^ISO||Northside Health
 PID|1||KHC-0061142^^^&2.999.360.8.1.1&ISO^MR||Brooks^Angela^^^^^L||19680912|F|||2714 Hackberry Street^^Cincinnati^OH^45206^USA^H||^PRN^PH^^1^513^5550142
 IN1|1|^Humana Medicare Advantage|HUMANA^^^&2.999.360.8.3&ISO^XX|Humana||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
 IN1|2|^Supplemental dental benefit|73288^^^&2.999.360.8.3&ISO^NIIP|Humana Dental||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
-ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
+ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
 TQ1||||||||20270216
-OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
+OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
 ```
 
 ## The same request: one block of text in a C-CDA. Not standard 360X
@@ -39,9 +39,9 @@ MSH|^~\&||The Kidney and Hypertension Center^2.999.360.8.1^ISO||Northside Health
 PID|1||KHC-0061142^^^&2.999.360.8.1.1&ISO^MR||Brooks^Angela^^^^^L||19680912|F|||2714 Hackberry Street^^Cincinnati^OH^45206^USA^H||^PRN^PH^^1^513^5550142
 IN1|1|^Humana Medicare Advantage|HUMANA^^^&2.999.360.8.3&ISO^XX|Humana||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
 IN1|2|^Supplemental dental benefit|73288^^^&2.999.360.8.3&ISO^NIIP|Humana Dental||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
-ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
+ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
 TQ1||||||||20270216
-OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
+OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
 ```
 
 ## The same request: a PDF in a C-CDA. Not standard 360X
@@ -53,9 +53,9 @@ MSH|^~\&||The Kidney and Hypertension Center^2.999.360.8.1^ISO||Northside Health
 PID|1||KHC-0061142^^^&2.999.360.8.1.1&ISO^MR||Brooks^Angela^^^^^L||19680912|F|||2714 Hackberry Street^^Cincinnati^OH^45206^USA^H||^PRN^PH^^1^513^5550142
 IN1|1|^Humana Medicare Advantage|HUMANA^^^&2.999.360.8.3&ISO^XX|Humana||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
 IN1|2|^Supplemental dental benefit|73288^^^&2.999.360.8.3&ISO^NIIP|Humana Dental||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
-ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
+ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
 TQ1||||||||20270216
-OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
+OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
 ```
 
 ## The same request: a plain letter beside the order. Not standard 360X
@@ -67,9 +67,9 @@ MSH|^~\&||The Kidney and Hypertension Center^2.999.360.8.1^ISO||Northside Health
 PID|1||KHC-0061142^^^&2.999.360.8.1.1&ISO^MR||Brooks^Angela^^^^^L||19680912|F|||2714 Hackberry Street^^Cincinnati^OH^45206^USA^H||^PRN^PH^^1^513^5550142
 IN1|1|^Humana Medicare Advantage|HUMANA^^^&2.999.360.8.3&ISO^XX|Humana||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
 IN1|2|^Supplemental dental benefit|73288^^^&2.999.360.8.3&ISO^NIIP|Humana Dental||||||||20270101|20271231||||SEL^Self^HL70063|||||||||||||||||||H12345678
-ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
+ORC|NW|REF-2027-008^^2.999.360.8.1.2^ISO||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
 TQ1||||||||20270216
-OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
+OBR||REF-2027-008^^2.999.360.8.1.2^ISO||57133-1^Referral note^LN^^^^^^^^^^^2.16.840.1.113883.6.1||||||||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI|||||||||||||||^Oral evaluation before kidney transplant. Please examine, treat any oral infection, and report your findings and treatment through this referral.
 ```
 
 ## The dentist accepts
@@ -181,7 +181,7 @@ AIP|1|D|1000000087^Okafor^Samuel^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI
 ```
 MSH|^~\&||The Kidney and Hypertension Center^2.999.360.8.1^ISO||Northside Health Center^2.999.360.8.2^ISO|20270203140000+0000||OSU^O51^OSU_O51|KHC-1101|P|2.5.1|||NE|NE|||||360X
 PID|1||KHC-0061142^^^&2.999.360.8.1.1&ISO^MR||Brooks^Angela^^^^^L||19680912|F|||2714 Hackberry Street^^Cincinnati^OH^45206^USA^H||^PRN^PH^^1^513^5550142
-ORC|CA|REF-2027-008^^2.999.360.8.1.2^ISO|||CA|||||||1000000048^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI||||^Patient chose another dentist
+ORC|CA|REF-2027-008^^2.999.360.8.1.2^ISO|||CA|||||||1000000046^Voss^Helen^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI||||^Patient chose another dentist
 ```
 
 ## Variant: the dentist confirms the cancellation
