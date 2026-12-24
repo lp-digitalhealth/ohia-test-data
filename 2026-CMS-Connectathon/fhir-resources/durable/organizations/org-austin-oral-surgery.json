@@ -36,9 +36,8 @@
       "country": "US"
     }
   ],
-  "note": [
-    {
-      "text": "Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic, not the real practice's actual NPI."
-    }
-  ]
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic, not the real practice's actual NPI.</p></div>"
+  }
 }

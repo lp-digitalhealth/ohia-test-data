@@ -44,9 +44,8 @@
       "value": "alex.maxil@austinoralsurgery.example.org"
     }
   ],
-  "note": [
-    {
-      "text": "Commercial dental PPO network participation confirmed via Plan-Net query before Frank's referral was created — see UC02b-I1's narrative. (In UC02a the same clinician's Medicaid participation was confirmed instead; here it is the commercial PPO network.)"
-    }
-  ]
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Commercial dental PPO network participation confirmed via Plan-Net query before Frank's referral was created — see UC02b-I1's narrative. (In UC02a the same clinician's Medicaid participation was confirmed instead; here it is the commercial PPO network.)</p></div>"
+  }
 }

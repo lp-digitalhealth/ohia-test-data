@@ -36,9 +36,8 @@
       "country": "US"
     }
   ],
-  "note": [
-    {
-      "text": "Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named."
-    }
-  ]
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named.</p></div>"
+  }
 }

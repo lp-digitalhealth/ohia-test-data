@@ -44,11 +44,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named. Shared with UC02a."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named. Shared with UC02a.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -97,11 +96,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic. Shared with UC02a."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic. Shared with UC02a.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -133,11 +131,10 @@
           }
         ],
         "name": "Commercial Dental PPO",
-        "note": [
-          {
-            "text": "Synthetic placeholder payer, per the UC02b source appendix. Unlike UC02a's DentaQuest or UC01's Independence Blue Cross (real payers), no real commercial dental PPO is named here — a deliberate choice. EDI and endpoint identifiers are synthetic."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Synthetic placeholder payer, per the UC02b source appendix. Unlike UC02a's DentaQuest or UC01's Independence Blue Cross (real payers), no real commercial dental PPO is named here — a deliberate choice. EDI and endpoint identifiers are synthetic.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -246,11 +243,10 @@
             ]
           }
         ],
-        "note": [
-          {
-            "text": "Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -879,11 +875,10 @@
             "value": "alex.maxil@austinoralsurgery.example.org"
           }
         ],
-        "note": [
-          {
-            "text": "Commercial dental PPO network participation confirmed via Plan-Net query before Frank's referral was created — see UC02b-I1's narrative."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Commercial dental PPO network participation confirmed via Plan-Net query before Frank's referral was created — see UC02b-I1's narrative.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",

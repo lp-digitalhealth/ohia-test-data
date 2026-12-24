@@ -44,11 +44,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional organization — not a real practice. Named for and located near Frank Castle's own Austin neighborhood (South Congress Avenue) for narrative grounding, consistent with this project's practice of using fictional-but-locally-grounded organizations where a real business isn't being named.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -97,11 +96,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic, not the real practice's actual NPI."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Real, publicly-published Central Austin address. The treating surgeon in this use case (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. NPI shown is synthetic, not the real practice's actual NPI.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -133,11 +131,10 @@
           }
         ],
         "name": "DentaQuest",
-        "note": [
-          {
-            "text": "Real organization — one of the three statewide Texas Medicaid dental plan administrators (alongside MCNA Dental and UnitedHealthcare Dental), confirmed via research earlier in this project. Same treatment as UC01's real payer (Independence Blue Cross): a large, real payer organization, not a small independent practice. Endpoint and EDI identifiers below are synthetic test-data values, not DentaQuest's actual production identifiers."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real organization — one of the three statewide Texas Medicaid dental plan administrators (alongside MCNA Dental and UnitedHealthcare Dental), confirmed via research earlier in this project. Same treatment as UC01's real payer (Independence Blue Cross): a large, real payer organization, not a small independent practice. Endpoint and EDI identifiers below are synthetic test-data values, not DentaQuest's actual production identifiers.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -246,11 +243,10 @@
             ]
           }
         ],
-        "note": [
-          {
-            "text": "Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -841,11 +837,10 @@
             "value": "alex.maxil@austinoralsurgery.example.org"
           }
         ],
-        "note": [
-          {
-            "text": "Medicaid participation confirmed via Plan-Net query before Frank's referral was created — see UC02a-I1's narrative."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Medicaid participation confirmed via Plan-Net query before Frank's referral was created — see UC02a-I1's narrative.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
