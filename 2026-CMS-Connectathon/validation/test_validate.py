@@ -52,7 +52,7 @@ class Reading(unittest.TestCase):
         found, _ = self.read(outcome(A[0], ("error", "e", "Claim.item[2]"), ("fatal", "f", "Claim"), ("warning", "w", "Claim")), files=[A[0]])
         self.assertEqual([("e", "Claim.item[2]", "t"), ("f", "Claim", "t")], found[A[0]])
     def test_profile_that_was_not_checked_is_reported(self):
-        for profile, count in (("http://hl7.org/fhir/us/core/StructureDefinition/no-such", 1), (v.CANNOT_BE_CHECKED + "x", 0)):
+        for profile, count in (("http://hl7.org/fhir/us/core/StructureDefinition/no-such", 1), ("http://fhir.onyxhealth.io/us/arex/StructureDefinition/no-such", 1)):
             entry = outcome(A[0], ("warning", "w", "Patient"))
             entry["resource"]["issue"][0]["details"]["text"] = f"Profile reference '{profile}' has not been checked because it could not be found"
             self.assertEqual(count, len(self.read(entry, files=[A[0]])[1]))

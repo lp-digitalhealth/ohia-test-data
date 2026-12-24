@@ -13,7 +13,7 @@ Clinician-readable writeups for UC07 (DentaQuest Texas Medicaid dental plan — 
 - **Dental-to-dental direction:** imaging uses **support-a-pull** (the referral carries the `ImagingStudy` pointer; the receiver retrieves via WADO-RS), per the standing rule in `CLAUDE.md` §8.
 - **Prior authorization uses Da Vinci PAS only.** DentaQuest is the payer throughout (payer type, Payer ID `CX014`, no NPI).
 - **No patient-facing notification sections.** Unlike UC01–UC03, the UC07 narrative defines no patient or guardian app, so none is invented here.
-- **ARex is a draft/provisional IG** (Onyx Technology, v0.2.0). Attachment delivery in I2 should be read as a pilot of that draft, not settled practice.
+- **ARex is a draft** (Onyx Technology, v0.2.0). ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. I2 uses it to send notes and radiographs to the payer.
 - **Open question carried from the narrative:** whether I2's single PAS `Claim` should carry three line items (the narrative's intent) or whether DentaQuest requires per-procedure requests. The test is written to the narrative.
 
 ## Build status

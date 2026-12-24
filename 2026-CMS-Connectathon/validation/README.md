@@ -23,10 +23,11 @@ Warnings do not fail it.
 | Clinical Order Workflows | 1.0.0-ballot | `validate.py` |
 | Da Vinci CDex, PAS, PDex | 2.0.0, 2.2.1, 2.2.0 | `validate.py` |
 | CARIN Blue Button | 2.2.0 | `validate.py` |
+| ARex | 0.2.0, a copy in [`arex/`](arex/), because it is in no package registry | `validate.py` |
 
 Codes are checked by HL7's public terminology server, `tx.fhir.org`. It is not ours and its code lists change, so an error can appear without a change here. If it is away or fails during a run, the check tries three times and then fails.
 
-**Not checked:** the ARex profiles, because ARex is a draft without a published package; CDT and X12 codes, which the terminology server does not have; the codes in our own two code systems; whether a drug is in US Core's medication value set, which asks for an RxNorm version the server does not hold (the RxNorm code itself is checked); and whether the content is clinically right.
+**Not checked:** CDT and X12 codes, which the terminology server does not have; the codes in our own two code systems; whether a drug is in US Core's medication value set, which asks for an RxNorm version the server does not hold (the RxNorm code itself is checked); and whether the content is clinically right.
 
 ## The accepted list
 

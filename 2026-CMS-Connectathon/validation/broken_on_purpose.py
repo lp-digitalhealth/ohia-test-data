@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 import validate as v
 
+UC07 = "purpose-built/uc07-pediatric-rootcanal/interactions/"
 UC08 = "purpose-built/uc08-kidney/interactions/"
 CASES = [  # what is wrong, file, how, a word in the complaint
     ("an element that FHIR does not have", UC08 + "interaction-06/interaction-06-bundle.json",
@@ -22,6 +23,8 @@ CASES = [  # what is wrong, file, how, a word in the complaint
      lambda r: r["code"]["coding"][0].update(code="2823-9"), "2823-9"),
     ("a LOINC code with the wrong name (terminology server)", UC08 + "interaction-05/observation-lab-inr.json",
      lambda r: r["code"]["coding"][0].update(display="Sodium"), "Wrong Display Name 'Sodium'"),
+    ("a file sent through ARex without its digest (ARex)", UC07 + "interaction-02/arex-entry-pa-periapical.json",
+     lambda r: r["content"][0]["attachment"].pop("extension"), "arex-content-entry"),
 ]
 
 if __name__ == "__main__":
