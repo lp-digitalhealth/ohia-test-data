@@ -58,7 +58,7 @@ class Reading(unittest.TestCase):
             self.assertEqual(count, len(self.read(entry, files=[A[0]])[1]))
     def test_code_system_without_a_list_is_reported(self):
         for system, count in (("http://hl7.org/fhir/CodeSystem/device-action", 1), ("http://www.ada.org/cdt", 0), ("http://www.ada.org/cdt-x", 1),
-                              ("http://x' version '1.0", 1), ("' version '".join(v.US_CORE_ASKS_FOR), 0)):
+                              ("http://x' version '1.0", 1), (v.RXNORM + "' version '09022025", 0), (v.RXNORM, 1)):
             entry = outcome(A[0], ("warning", "UNKNOWN_CODESYSTEM", "Claim"))
             entry["resource"]["issue"][0]["details"]["text"] = f"A definition for CodeSystem '{system}' could not be found, so the code cannot be validated"
             self.assertEqual(count, len(self.read(entry, files=[A[0]])[1]), system)

@@ -30,7 +30,7 @@ NOT_CONFIRMED = re.compile("terminology_tx_(error|nosvc|binding_noserver|confirm
                            "|error_validating_code_running_without|unable_to_check_if_the_provided_codes_are_in_the_value_set_$", re.I)
 NO_CODE_LIST = {"http://www.ada.org/cdt", "urn:ohia:claim-supporting-info-category", "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
                 *(f"https://codesystem.x12.org/005010/{n}" for n in (98, 306, 755, 1322, 1365, 1525))}    # licensed, or our own
-US_CORE_ASKS_FOR = ("http://www.nlm.nih.gov/research/umls/rxnorm", "06052023")     # its medication value set names a version nobody holds
+RXNORM = "http://www.nlm.nih.gov/research/umls/rxnorm"     # US Core's medication value set asks for an old version; our files name none
 NOT_FHIR = {  # CDS Hooks discovery answers, and tables that match ids
     "durable/cds-hooks/cds-hooks-discovery-commercial.json",
     "durable/cds-hooks/cds-hooks-discovery-ctdhp.json",
@@ -132,7 +132,7 @@ def errors(report, data, files):
             if skipped and not skipped[1].startswith(CANNOT_BE_CHECKED):
                 complaints.append(f"{name}: not checked against {skipped[1]}, which the validator cannot find")
             unknown = re.search(r"definition for (?:CodeSystem|the code system) '([^']+)'(?: version '([^']+)')? could not be found", text)
-            if unknown and unknown[1] not in NO_CODE_LIST and unknown.groups() != US_CORE_ASKS_FOR and not unknown[1].startswith(CANNOT_BE_CHECKED):
+            if unknown and unknown[1] not in NO_CODE_LIST and not (unknown[1] == RXNORM and unknown[2]) and not unknown[1].startswith(CANNOT_BE_CHECKED):
                 complaints.append(f"{name}: no code list for {unknown[1]} {unknown[2] or ''}. If the address is right, add it to NO_CODE_LIST")
     return found, sorted(set(complaints)) + [f"{f}: the validator gave no result" for f in files if f not in found]
 

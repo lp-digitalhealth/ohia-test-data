@@ -26,7 +26,7 @@ Warnings do not fail it.
 
 Codes are checked by HL7's public terminology server, `tx.fhir.org`. It is not ours and its code lists change, so an error can appear without a change here. If it is away or fails during a run, the check tries three times and then fails.
 
-**Not checked:** the ARex profiles, because ARex is a draft without a published package; CDT and X12 codes, which the terminology server does not have; the codes in our own two code systems; and whether the content is clinically right.
+**Not checked:** the ARex profiles, because ARex is a draft without a published package; CDT and X12 codes, which the terminology server does not have; the codes in our own two code systems; whether a drug is in US Core's medication value set, which asks for an RxNorm version the server does not hold (the RxNorm code itself is checked); and whether the content is clinically right.
 
 ## The accepted list
 
