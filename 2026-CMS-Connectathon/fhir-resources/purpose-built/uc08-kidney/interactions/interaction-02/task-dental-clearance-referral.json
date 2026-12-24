@@ -59,10 +59,5 @@
         "reference": "DocumentReference/documentreference-referral-note"
       }
     }
-  ],
-  "note": [
-    {
-      "text": "The single coordination Task for this referral (repository CLAUDE.md section 7). Owner is intentionally not set: ownership is established only when Northside accepts (I2, 11:30). The same id is updated, not replaced, at acceptance, in-progress (I6) and completion (I6)."
-    }
   ]
 }

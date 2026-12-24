@@ -1,0 +1,29 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "medicationrequest-angela-app-sevelamer",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1159078",
+        "display": "sevelamer Oral Product"
+      }
+    ],
+    "text": "Sevelamer carbonate"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "requester": {
+    "reference": "PractitionerRole/role-helen-voss-nephrology",
+    "display": "Helen Voss, MD"
+  }
+}

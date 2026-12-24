@@ -1,0 +1,40 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-angela-comprehensive-evaluation",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D0150"
+      }
+    ],
+    "text": "Comprehensive oral evaluation"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-dental-evaluation"
+  },
+  "performedDateTime": "2027-02-04",
+  "performer": [
+    {
+      "actor": {
+        "reference": "PractitionerRole/role-samuel-okafor-dental",
+        "display": "Samuel Okafor, DDS"
+      }
+    }
+  ]
+}

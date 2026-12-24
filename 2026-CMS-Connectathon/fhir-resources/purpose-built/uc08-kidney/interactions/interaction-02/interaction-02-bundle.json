@@ -1474,8 +1474,8 @@
           "coding": [
             {
               "system": "http://snomed.info/sct",
-              "code": "716186003",
-              "display": "No known allergy"
+              "code": "409137002",
+              "display": "No known drug allergy"
             }
           ],
           "text": "No known drug allergies"
@@ -1835,14 +1835,6 @@
           {
             "reference": "AllergyIntolerance/allergyintolerance-angela-nka"
           }
-        ],
-        "note": [
-          {
-            "text": "PROFILE GAP (narrative, Section III): ode-medical-to-dental-referral expects a CPT or HCPCS code in code.coding. No such code describes an oral evaluation before transplant, so the requested service is text only and no code is fabricated. Expect a profile validation message for the missing code slice."
-          },
-          {
-            "text": "Angela's medications are deliberately not part of this referral; they reach Northside in I3 (patient app) and I4 (Humana Provider Access API)."
-          }
         ]
       },
       "request": {
@@ -1912,11 +1904,6 @@
             "valueReference": {
               "reference": "DocumentReference/documentreference-referral-note"
             }
-          }
-        ],
-        "note": [
-          {
-            "text": "The single coordination Task for this referral (repository CLAUDE.md section 7). Owner is intentionally not set: ownership is established only when Northside accepts (I2, 11:30). The same id is updated, not replaced, at acceptance, in-progress (I6) and completion (I6)."
           }
         ]
       },

@@ -1,0 +1,30 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "medicationrequest-angela-app-aspirin",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "plan",
+  "reportedBoolean": true,
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1154069",
+        "display": "aspirin Oral Product"
+      }
+    ],
+    "text": "Aspirin, low dose, daily, over the counter"
+  },
+  "subject": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  },
+  "requester": {
+    "reference": "Patient/patient-angela-brooks",
+    "display": "Angela Brooks"
+  }
+}
