@@ -2200,7 +2200,7 @@
           "coding": [
             {
               "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-              "code": "1049223",
+              "code": "1049221",
               "display": "acetaminophen 325 MG / oxycodone hydrochloride 5 MG Oral Tablet"
             }
           ]
