@@ -1,0 +1,9 @@
+[
+  {
+    "id": "allergy-1",
+    "patient_id": "angela-brooks",
+    "position": 1,
+    "name": "No known drug allergies",
+    "none_known": true
+  }
+]

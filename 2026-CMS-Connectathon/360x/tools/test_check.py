@@ -65,10 +65,21 @@ CASES = [  # what is broken, folder, file, how, words the complaint must contain
     ("wrong referral id in the metadata", "04-accept", P, in_package(BASE + "METADATA.XML", swap(b"REF-2027-008^", b"REF-2027-009^")), "referral id"),
     ("wrong patient in the metadata", "04-accept", P, in_package(BASE + "METADATA.XML", swap(b"KHC-0061142", b"KHC-0000000")), "patient id"),
 ]
+RECORDS = [  # the practice's own records: file, how, words the complaint must contain
+    ("a medication lost from the records", "medication.json", replace(b'"Clopidogrel"', b'"X"'), "fact missing: Clopidogrel"),
+    ("a referral for a patient who is not there", "referral_order.json", replace(b'"angela-brooks"', b'"nobody"'), "not there: nobody"),
+    ("a table that is not JSON", "patient.json", lambda p: p.write_bytes(b"{"), "cannot be read"),
+    ("a table that is missing", "allergy.json", lambda p: p.unlink(), "missing or unexpected"),
+]
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)
-    rules, failures = check.Rules(a.parse_args().rules), 0
+    rules, missed = check.Rules(a.parse_args().rules), []
+    def report(title, words, found):
+        ok = any(words in text for text in found)
+        print(("caught  " if ok else "MISSED  ") + title + ("" if ok else f"; got {found[:3]}"))
+        if not ok:
+            missed.append(title)
     assert not list(check.check_all(GOOD, rules)), "the good set must pass before it is broken"
     for title, folder, name, change, words in CASES:
         with tempfile.TemporaryDirectory() as t:
@@ -76,8 +87,15 @@ if __name__ == "__main__":
             shutil.copytree(GOOD, copy)
             change(copy / folder / name)
             found = [text for where, text in check.check_all(copy, rules, folder)]
-        ok = any(words in text for text in found)
-        failures += not ok
-        print(("caught  " if ok else "MISSED  ") + title + ("" if ok else f"; got {found[:3]}"))
-    print(f"{len(CASES) - failures} of {len(CASES)} deliberate mistakes caught")
-    sys.exit(bool(failures))
+        report(title, words, found)
+    good = check.HERE.parent / "uc08-kidney-records"
+    assert not list(check.check_records(good)), "the good records must pass before they are broken"
+    for title, name, change, words in RECORDS:
+        with tempfile.TemporaryDirectory() as t:
+            copy = Path(t) / "records"
+            shutil.copytree(good, copy)
+            change(copy / name)
+            report(title, words, [text for _, text in check.check_records(copy)])
+    total = len(CASES) + len(RECORDS)
+    print(f"{total - len(missed)} of {total} deliberate mistakes caught")
+    sys.exit(bool(missed))

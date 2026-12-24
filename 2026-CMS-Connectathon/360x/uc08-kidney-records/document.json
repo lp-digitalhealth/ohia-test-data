@@ -1,0 +1,11 @@
+[
+  {
+    "id": "note-2027-02-02",
+    "visit_id": "visit-2027-02-02",
+    "clinician_id": "voss",
+    "kind": "visit note",
+    "written_at": "2027-02-02T11:00:00-05:00",
+    "history": "Ms. Brooks is a 58-year-old woman with end-stage renal disease from type 2 diabetes. She has been on hemodialysis for 14 months. We plan to refer her for a kidney transplant. She reports no dental care in more than three years.",
+    "assessment": "Dialysis access is a left forearm fistula. No blood pressure cuff or IV on the left arm.\nShe takes clopidogrel and low-dose aspirin. Please contact our office about bleeding risk before any extraction."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "angela-brooks",
+    "practice_id": "kidney",
+    "patient_number": "KHC-0061142",
+    "given_name": "Angela",
+    "family_name": "Brooks",
+    "birth_date": "1968-09-12",
+    "sex": "F",
+    "street": "2714 Hackberry Street",
+    "city": "Cincinnati",
+    "state": "OH",
+    "zip": "45206",
+    "phone": "513-555-0142",
+    "language": "en"
+  }
+]

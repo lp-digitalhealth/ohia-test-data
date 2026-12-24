@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kidney",
+    "name": "The Kidney and Hypertension Center",
+    "oid": "2.999.360.8.1",
+    "patient_number_oid": "2.999.360.8.1.1",
+    "referral_number_oid": "2.999.360.8.1.2",
+    "street": "4805 Montgomery Road #156",
+    "city": "Cincinnati",
+    "state": "OH",
+    "zip": "45212",
+    "phone": "513-555-0140",
+    "direct_address": "referrals@direct.khc.example.org",
+    "practice_type_snomed": "394589003",
+    "practice_type": "Nephrology"
+  },
+  {
+    "id": "northside",
+    "name": "Northside Health Center",
+    "oid": "2.999.360.8.2",
+    "patient_number_oid": null,
+    "referral_number_oid": null,
+    "street": "3917 Spring Grove Avenue",
+    "city": "Cincinnati",
+    "state": "OH",
+    "zip": "45223",
+    "phone": "513-555-0150",
+    "direct_address": "referrals@direct.northside-health.example.org",
+    "practice_type_snomed": "394812008",
+    "practice_type": "Dental medicine specialties"
+  }
+]
