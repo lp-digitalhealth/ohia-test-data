@@ -38,18 +38,12 @@
   },
   "reasonCode": [
     {
-      "coding": [
-        {
-          "system": "http://hl7.org/fhir/sid/icd-10-cm",
-          "code": "K05.211",
-          "display": "Aggressive periodontitis, localized, slight"
-        }
-      ]
+      "text": "Aggressive periodontitis, localized, slight"
     }
   ],
   "reasonReference": [
     {
-      "reference": "Condition/condition-k05-211-periodontitis",
+      "reference": "Condition/condition-periodontitis",
       "display": "Aggressive periodontitis, localized, slight"
     }
   ],

@@ -79,7 +79,7 @@
     },
     {
       "type": { "text": "Confirmed diagnosis" },
-      "valueReference": { "reference": "Condition/condition-k05-211-periodontitis" }
+      "valueReference": { "reference": "Condition/condition-periodontitis" }
     },
     {
       "type": { "text": "Referral outcome — care plan" },

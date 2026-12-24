@@ -69,7 +69,7 @@ Dr. Smith recommends that Timothy follow up with a **pediatric dental provider**
 
 **With structured record exchange:** Dr. Watson receives Timothy's medical records from Northeast Medical Group **prior to the dental encounter**, transmitted through **Connie** (Connecticut Health Information Exchange) using a FHIR-based provider-to-provider push via CDex. The records — routed by Connie from the Epic FHIR endpoint at Yale New Haven Health — include Timothy's diagnoses, active medications, CGM device, care team, and the oral health assessment findings documented by Dr. Smith. The records arrive in time for Dr. Watson to review before Timothy's appointment.
 
-**The dental encounter:** Dr. Watson conducts a **comprehensive oral evaluation** (`D0150`) and a **periodontal risk assessment (PRA)**. He finds that Timothy's gingivitis has progressed to **early-stage periodontitis** (`ICD-10: K05.211` — aggressive periodontitis, localized, slight) in the three months since the well-child visit — consistent with the accelerated periodontal disease trajectory associated with poorly controlled Type 1 diabetes. Given Timothy's age and dental development, this is a clinically significant finding.
+**The dental encounter:** Dr. Watson conducts a **comprehensive oral evaluation** (`D0150`) and a **periodontal risk assessment (PRA)**. He finds that Timothy's gingivitis has progressed to **early-stage periodontitis** (aggressive periodontitis, localized, slight) in the three months since the well-child visit — consistent with the accelerated periodontal disease trajectory associated with poorly controlled Type 1 diabetes. Given Timothy's age and dental development, this is a clinically significant finding.
 
 Dr. Watson's treatment plan and actions include:
 
@@ -100,10 +100,10 @@ Timothy's patient record — accessible through the Husky B patient application 
 | **Patient notification — referral sent:** Timothy's patient application (or guardian proxy application) receives notification that the referral has been created. | FHIR Subscriptions Backport IG | Subscription event triggered on `ServiceRequest` creation. |
 | **Medical records transmitted to dental provider — via Connie:** Northeast Medical Group transmits Timothy's medical records to Dr. Watson's practice prior to the dental encounter, routed through Connie (Connecticut HIE). | Da Vinci CDex / US Core / Connie HIE | `Bundle` (patient summary): `Patient`, `Condition` (E10.9, K05.00, Z77.22), `MedicationRequest` (insulin lispro), `Device` (CGM, insulin pump), `CareTeam` (pediatrician, endocrinologist, dietitian), `Observation` (oral health findings); transmitted via CDex provider-to-provider push, routed through Connie FHIR endpoint. |
 | **Medical records received at dental practice:** Dr. Watson reviews Timothy's full medical context — diabetes status, medications, CGM device, care team, oral health findings — before the encounter begins. | US Core / ODE (Under Development) | `Bundle` received via interim FHIR server at pediatric dental practice; surfaced in dental provider workflow prior to appointment. |
-| **Comprehensive oral evaluation and periodontal risk assessment:** Dr. Watson completes a full evaluation and PRA, confirming periodontitis progression. | US Core / ODE (Under Development) | `Encounter` (in-office, POS 11); `Condition` (K05.211 — aggressive periodontitis, localized, slight); `Observation` (periodontal findings per site, tooth development status); `DiagnosticReport` (PRA). |
+| **Comprehensive oral evaluation and periodontal risk assessment:** Dr. Watson completes a full evaluation and PRA, confirming periodontitis progression. | US Core / ODE (Under Development) | `Encounter` (in-office, POS 11); `Condition` (aggressive periodontitis, localized, slight); `Observation` (periodontal findings per site, tooth development status); `DiagnosticReport` (PRA). |
 | **Treatment performed:** Dr. Watson performs scaling and root planing and applies local chlorhexidine delivery. | US Core / ODE (Under Development) | `Procedure` (D4341 — scaling and root planing, per quadrant); `Procedure` (D4381 — local delivery of chlorhexidine); `MedicationAdministration` (chlorhexidine 2.5% chip). |
 | **Oral hygiene education:** Dental hygienist provides oral hygiene education to patient and grandmother. | US Core / ODE (Under Development) | `Procedure` (D1330 — oral hygiene instructions); `Communication` (education delivered to guardian); oral hygiene supplies documented in encounter notes. |
-| **Encounter summary returned to pediatrician — via Connie:** Dr. Watson transmits a structured summary to Dr. Smith at Northeast Medical Group, routed through Connie. | Da Vinci CDex / ODE (Under Development) / Connie HIE | `ClinicalImpression` (encounter summary); `Condition` (K05.211, confirmed); `Procedure` (completed); `CarePlan` (post-treatment oral hygiene, recall frequency); CDex provider-to-provider push routed through Connie to Epic FHIR endpoint at Yale New Haven Health. |
+| **Encounter summary returned to pediatrician — via Connie:** Dr. Watson transmits a structured summary to Dr. Smith at Northeast Medical Group, routed through Connie. | Da Vinci CDex / ODE (Under Development) / Connie HIE | `ClinicalImpression` (encounter summary); `Condition` (aggressive periodontitis, confirmed); `Procedure` (completed); `CarePlan` (post-treatment oral hygiene, recall frequency); CDex provider-to-provider push routed through Connie to Epic FHIR endpoint at Yale New Haven Health. |
 | **Encounter summary returned to endocrinologist — via Connie:** Dr. Watson transmits a structured summary to Timothy's pediatric endocrinologist, including diabetes-periodontal relationship and chlorhexidine treatment. | Da Vinci CDex / ODE (Under Development) / Connie HIE | Separate `ClinicalImpression` push to endocrinologist FHIR endpoint via Connie; includes diabetes-periodontal bidirectional risk notation; `Flag` recommending glycemic review given periodontal disease progression. |
 | **Patient application updated:** Timothy's Husky B patient application (guardian proxy) shows the dental encounter complete with care plan. | FHIR Subscriptions Backport IG / US Core | Subscription event on `ServiceRequest` status change; `CarePlan` surfaced to guardian proxy application via SMART App Launch. |
 | **Claims submission:** Pediatric dental practice submits 837D to Gainwell (CMAP) for dental services rendered. | X12 837D | 837D: D0150, D4341 ×2 (quadrants), D4381, D1330; POS 11; Dr. Watson as rendering provider; Timothy's Husky B Medicaid ID on claim; adjudicated and paid by Gainwell, not BeneCare. |
@@ -151,7 +151,7 @@ The core interoperability problem this use case addresses: a pediatric dental pr
 | `Organization` | US Core / Plan-Net | Northeast Medical Group (Yale New Haven Health, Epic instance); Cornell Scott-Hill Health Center (dental); Connie HIE (routing hub); CTDHP dental plan + BeneCare ASO; Gainwell/CMAP (fiscal agent/payer); Yale Children's Diabetes Program (endocrinology) |
 | `Location` | US Core | Northeast Medical Group (POS 11); pediatric dental practice (POS 11); both in Connecticut |
 | `Encounter` | US Core | Well-child exam (Northeast Medical Group, Dr. Smith, POS 11); dental encounter (pediatric dental practice, Dr. Watson, POS 11) |
-| `Condition` | US Core / ODE | E10.9 (Type 1 diabetes, without complications); K05.00 (acute gingivitis, plaque-induced — documented at well-child visit); K05.211 (aggressive periodontitis, localized, slight — confirmed at dental encounter); Z77.22 (tobacco smoke exposure) |
+| `Condition` | US Core / ODE | E10.9 (Type 1 diabetes, without complications); K05.00 (acute gingivitis, plaque-induced — documented at well-child visit); aggressive periodontitis, localized, slight, in words (confirmed at dental encounter); Z77.22 (tobacco smoke exposure) |
 | `Flag` | US Core | Type 1 diabetes — elevated periodontal risk flag created by Dr. Smith and transmitted with referral and medical records bundle to dental practice; post-encounter flag from Dr. Watson to endocrinologist noting periodontitis-glycemic dysregulation relationship |
 | `Observation` | US Core / ODE | Oral health assessment findings from well-child visit (gingivitis, tooth loss, pain); periodontal findings per site from dental examination; CGM device readings (if available — surfaced from Epic via Care Everywhere); tooth development status (primary vs. permanent tooth eruption) |
 | `MedicationRequest` | US Core | Insulin lispro — prescribed medication transmitted in medical records bundle to dental practice; relevant to dental treatment planning (healing risk, infection risk) |
@@ -186,7 +186,7 @@ The core interoperability problem this use case addresses: a pediatric dental pr
 
 6. **Bidirectional summary return to two medical providers simultaneously** — Dr. Watson transmits separate `ClinicalImpression` bundles to two distinct medical providers — the pediatrician and the endocrinologist — via Connie. The test validates whether a dental practice can initiate two simultaneous CDex provider-to-provider pushes to two different organizations through a single HIE routing layer, and whether Connie can route them to the correct endpoints.
 
-7. **Diabetes-periodontal clinical relationship as structured data** — The oral-systemic relationship between Type 1 diabetes and accelerated periodontal disease is the clinical core of this use case. The test validates whether this relationship can be expressed as structured FHIR data — a `Flag` resource to the endocrinologist, a `Condition` reference linking K05.211 to E10.9 as a contributing condition — rather than a clinical note paragraph that cannot be acted on by a receiving system.
+7. **Diabetes-periodontal clinical relationship as structured data** — The oral-systemic relationship between Type 1 diabetes and accelerated periodontal disease is the clinical core of this use case. The test validates whether this relationship can be expressed as structured FHIR data — a `Flag` resource to the endocrinologist, a `Condition` reference linking the periodontitis to the diabetes (E10.9) as a contributing condition — rather than a clinical note paragraph that cannot be acted on by a receiving system.
 
 8. **`MedicationAdministration` for in-office dental treatment** — Local delivery of chlorhexidine is an in-office dental medication administration that must be communicated to both the pediatrician and the endocrinologist (antibiotic stewardship context; clinical coordination). This use case tests whether `MedicationAdministration` resources from a dental encounter can be transmitted in a CDex summary push to medical providers.
 
@@ -472,7 +472,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 |---|---|---|
 | **Clinical Status** | Active | Condition active |
 | **Verification Status** | Confirmed | Confirmed by clinical examination and PRA |
-| **Code** | K05.211 — Aggressive periodontitis, localized, slight | ICD-10 confirmed dental diagnosis |
+| **Code** | Aggressive periodontitis, localized, slight | Confirmed dental diagnosis (text only) |
 | **Body Site** | Lower anterior sextant; primary dentition sites | Affected periodontal sites |
 | **Asserter** | Dr. David Watson, DDS | Confirming dental provider |
 | **Onset** | Estimated — gingivitis present at 2026-02-28; periodontitis confirmed 2026-05-28 | Progression within three-month referral window |
@@ -488,7 +488,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Performer** | Dr. David Watson, DDS | Performing dental provider |
 | **Performed DateTime** | 2026-05-28 | Date of procedure |
 | **Body Site** | Two quadrants (lower anterior; upper anterior) | Affected periodontal quadrants |
-| **Reason Reference** | K05.211 (aggressive periodontitis, localized, slight); E10.9 (Type 1 diabetes — elevated periodontal risk) | Linked diagnoses |
+| **Reason Reference** | Aggressive periodontitis, localized, slight; Type 1 diabetes, E10.9 (elevated periodontal risk) | Linked diagnoses |
 | **Note** | Supragingival and subgingival scaling and root planing completed in two quadrants. Chlorhexidine chip placed at affected sites following SRP. Patient tolerance good. | Operative note |
 
 #### Procedure (Local Antimicrobial Delivery)
@@ -512,7 +512,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Performer** | Dr. David Watson, DDS | Administering provider |
 | **Effective DateTime** | 2026-05-28 | Date of administration |
 | **Dosage** | Per periodontal site — number of chips documented in operative note | Site-specific |
-| **Reason Reference** | K05.211 (aggressive periodontitis); E10.9 (diabetes — elevated bacterial risk) | Clinical indication |
+| **Reason Reference** | Aggressive periodontitis; diabetes, E10.9 (elevated bacterial risk) | Clinical indication |
 | **Note** | Transmitted to pediatrician and endocrinologist in encounter summary for antibiotic stewardship awareness and care coordination. | Coordination note |
 
 #### ClinicalImpression (Encounter Summary — to Pediatrician, via Connie)
@@ -523,7 +523,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Date** | 2026-05-28 | Date of summary |
 | **Assessor** | Dr. David Watson, DDS | Dental provider |
 | **Recipient** | Dr. Laura Smith, MD — Northeast Medical Group | Via Connie routing |
-| **Summary** | Timothy Jones seen 2026-05-28 per referral from Northeast Medical Group. Comprehensive oral evaluation and periodontal risk assessment completed. Gingivitis has progressed to early-stage aggressive periodontitis (K05.211), localized, slight — consistent with accelerated periodontitis trajectory in Type 1 diabetes. Scaling and root planing performed in two quadrants (D4341 ×2). Chlorhexidine chip placed at affected sites (D4381). Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. | Encounter summary |
+| **Summary** | Timothy Jones seen 2026-05-28 per referral from Northeast Medical Group. Comprehensive oral evaluation and periodontal risk assessment completed. Gingivitis has progressed to early-stage aggressive periodontitis, localized, slight — consistent with accelerated periodontitis trajectory in Type 1 diabetes. Scaling and root planing performed in two quadrants (D4341 ×2). Chlorhexidine chip placed at affected sites (D4381). Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. | Encounter summary |
 | **Recommendations** | 1. Six-month dental recall with periodontal reassessment; 2. Reinforce oral hygiene at medical visits; 3. Periodontal disease and glycemic control are bidirectionally linked — coordination with endocrinologist recommended | Care plan |
 
 #### ClinicalImpression (Encounter Summary — to Endocrinologist, via Connie)
@@ -534,7 +534,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Date** | 2026-05-28 | Date of summary |
 | **Assessor** | Dr. David Watson, DDS | Dental provider |
 | **Recipient** | Pediatric Endocrinologist — Connecticut | Via Connie routing |
-| **Summary** | Timothy Jones, six-year-old male with Type 1 diabetes (E10.9), seen 2026-05-28 for dental evaluation. Aggressive periodontitis (K05.211), localized, slight, confirmed. Periodontal disease progression accelerated by poorly controlled glycemia — this relationship is bidirectional: periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing performed (D4341 ×2). Chlorhexidine 2.5% chip placed at affected periodontal sites (D4381). Most recent HbA1c requested from chart if available — not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management. | Encounter summary |
+| **Summary** | Timothy Jones, six-year-old male with Type 1 diabetes (E10.9), seen 2026-05-28 for dental evaluation. Aggressive periodontitis, localized, slight, confirmed. Periodontal disease progression accelerated by poorly controlled glycemia — this relationship is bidirectional: periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing performed (D4341 ×2). Chlorhexidine 2.5% chip placed at affected periodontal sites (D4381). Most recent HbA1c requested from chart if available — not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management. | Encounter summary |
 | **Flag Transmitted** | Periodontitis-glycemic dysregulation risk — recommend HbA1c review and diabetes management reassessment | Diabetes-oral health clinical advisory |
 | **Recommendations** | 1. Review HbA1c trend in context of periodontitis diagnosis; 2. Advise family on oral-systemic connection — improved glycemic control supports periodontal healing; 3. Coordinate recall with dental provider at six months | Clinical advisory |
 
@@ -544,11 +544,12 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 #### ICD-10 Diagnosis Codes
 
+Medical diagnoses have a code. Dr. Watson's dental diagnosis is text.
+
 | Code | Description | Application |
 |---|---|---|
 | E10.9 | Type 1 diabetes mellitus, without complications | Systemic comorbidity; driver of elevated periodontal risk; transmitted to dental provider in pre-encounter medical bundle |
 | K05.00 | Acute gingivitis, plaque-induced | Documented at well-child visit by Dr. Smith; transmitted with referral |
-| K05.211 | Aggressive periodontitis, localized, slight | Confirmed at dental encounter by Dr. Watson; transmitted in bidirectional summaries |
 | Z77.22 | Contact with and (suspected) exposure to tobacco smoke | Environmental risk factor documented at well-child visit; transmitted with referral |
 
 #### SNOMED CT Codes
