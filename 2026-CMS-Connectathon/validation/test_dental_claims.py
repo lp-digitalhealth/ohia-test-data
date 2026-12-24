@@ -1,4 +1,5 @@
-"""Dental claims are CDT only: no diagnosis and no ICD code on a claim, prior authorization or EOB for a dental plan, nor in its forms or notes."""
+"""Dental claims are CDT only: no diagnosis and no ICD code on a claim, prior authorization, EOB or form for a dental plan.
+A dental diagnosis is text everywhere. A medical diagnosis, such as asthma or diabetes, keeps its ICD-10 code, whoever recorded it."""
 import base64
 import json
 import re
@@ -8,12 +9,10 @@ import validate as v
 MEDICAL_PLANS = {"Organization/org-ibx", "Organization/org-florida-blue-hmo", "Organization/org-humana"}     # every other payer is a dental plan
 MEDICAL_FORMS = ("questionnaire-ibx-imrt-pa-dtr", "florida-blue-e0486-pa-dtr")
 MEDICAL_RULES = {"plandef-ibx-imrt-pa-rule", "lib-ibx-imrt-pa-logic", "plandef-florida-blue-e0486-pa-rule", "lib-florida-blue-e0486-pa-logic"}
-DENTAL_FOLDERS = ("uc02a-surgical-extraction", "uc02b-commercial-implant", "uc03-pediatric-referral", "uc04a-teledentistry-commercial", "uc07-pediatric-rootcanal", "g10-patient-api")
-# Records of physicians in those folders. They keep ICD-10; every other record there is a dentist's or a dental plan's.
-MEDICAL_RECORDS = {"condition-e10-9-diabetes", "condition-k05-00-gingivitis", "condition-z77-22-tobacco", "observation-tobacco-smoke", "servicerequest-referral", "condition-asthma", "joe-condition-asthma"}
+GINGIVITIS = {"condition-k05-00-gingivitis", "servicerequest-referral"}     # UC03: a pediatrician's own finding and referral, which keep K05.00
 CDT = "http://www.ada.org/cdt"
 ICD = re.compile(r"(?i:icd-?10|\bICD\b)|2\.16\.840\.1\.113883\.6\.90|\b[A-TV-Z]\d[0-9AB]\.\d")
-TOOTH_ICD = re.compile(r"\bK(0\d|1[0-4])\.\d", re.I)      # the ICD-10 codes for teeth, gums and jaws
+TOOTH_ICD = re.compile(r"\bK(0\d|1[0-4])(\.\d|\d)|\bS02\.?5|\bS03\.?2|\bM2[67]\.?\d")      # the ICD-10 codes for teeth, gums and jaws, with or without the dot
 
 def objects(x):
     """Every object in it, at any depth."""
@@ -65,12 +64,22 @@ class DentalClaims(unittest.TestCase):
         for path in v.DATA.rglob("*.json"):
             found += [path.name for text in attached(json.loads(path.read_text(encoding="utf-8"))) if TOOTH_ICD.search(text)]
         self.assertEqual([], found)
-    def test_no_icd_code_in_a_dental_record(self):
-        for folder in DENTAL_FOLDERS:
-            records = [(path.name, r) for path in (v.DATA / "purpose-built" / folder).rglob("*.json") for r in objects(json.loads(path.read_text(encoding="utf-8")))
-                       if "resourceType" in r and r["resourceType"] != "Bundle" and not (r.get("id") in MEDICAL_RECORDS and (r["id"] != "servicerequest-referral" or folder.startswith("uc03")))]
-            self.assertTrue(records, folder)
-            self.assertEqual([], [f"{name}: {r.get('id')}: {icd(r)}" for name, r in records if icd(r)])
+    def test_a_dental_diagnosis_has_no_icd_code(self):
+        found, medical = [], 0
+        for path in v.DATA.rglob("*.json"):
+            for r in objects(json.loads(path.read_text(encoding="utf-8"))):
+                if r.get("resourceType", "Bundle") == "Bundle":
+                    continue
+                medical += r["resourceType"] == "Condition" and bool(icd(r))
+                if (code := TOOTH_ICD.search(json.dumps(r))) and not ("uc03-pediatric-referral" in path.parts and r["id"] in GINGIVITIS and code[0].startswith("K05.0")):
+                    found.append(f"{path.name}: {r.get('id')}: {code[0]}")
+        self.assertEqual([], found)
+        self.assertGreater(medical, 0)
+    def test_a_medical_diagnosis_keeps_its_code(self):
+        for path in v.DATA.rglob("*.json"):
+            for r in objects(json.loads(path.read_text(encoding="utf-8"))):
+                if r.get("resourceType") == "Condition" and re.search("asthma|diabetes|hypertens|cancer|carcinoma|sleep apnea", r["code"].get("text", ""), re.I):
+                    self.assertTrue(any("icd-10" in c["system"] for c in r["code"].get("coding", [])), f"{path.name}: {r['id']}")
     def test_a_relapse_is_caught(self):
         claim = lambda **more: {"resourceType": "Claim", "id": "c", "insurer": {"reference": "Organization/org-dentaquest"}, **more}
         form = lambda answer: {"resourceType": "QuestionnaireResponse", "questionnaire": "https://x/questionnaire-ctdhp-d4341-pa-dtr", "item": [{"answer": [answer]}]}
