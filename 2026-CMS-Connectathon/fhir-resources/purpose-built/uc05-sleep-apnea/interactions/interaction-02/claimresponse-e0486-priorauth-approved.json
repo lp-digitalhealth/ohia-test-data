@@ -70,7 +70,7 @@
       "reference": "CommunicationRequest/communicationrequest-patient-pa-approved"
     }
   ],
-  "note": [
+  "processNote": [
     {
       "number": 1,
       "text": "Connectathon test approval only. This resource does not represent actual Florida Blue policy or network participation."
