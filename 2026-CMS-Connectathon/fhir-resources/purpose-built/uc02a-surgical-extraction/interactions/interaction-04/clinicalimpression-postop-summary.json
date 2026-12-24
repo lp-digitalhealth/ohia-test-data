@@ -19,10 +19,10 @@
   },
   "problem": [
     {
-      "reference": "Condition/condition-k04-7-periapical-abscess"
+      "reference": "Condition/condition-periapical-abscess"
     },
     {
-      "reference": "Condition/condition-k08-89-nonrestorable"
+      "reference": "Condition/condition-nonrestorable"
     }
   ],
   "supportingInfo": [
@@ -34,18 +34,18 @@
   "finding": [
     {
       "itemReference": {
-        "reference": "Condition/condition-k04-7-periapical-abscess",
+        "reference": "Condition/condition-periapical-abscess",
         "display": "Periapical abscess — confirmed"
       }
     },
     {
       "itemReference": {
-        "reference": "Condition/condition-k08-89-nonrestorable",
+        "reference": "Condition/condition-nonrestorable",
         "display": "Non-restorable tooth — vertical root fracture confirmed intraoperatively"
       }
     }
   ],
-  "summary": "Frank Castle seen 2026-07-21 per referral from South Congress Dental Care. Diagnosis of periapical abscess (K04.7) and non-restorable tooth #30 confirmed. Vertical root fracture confirmed intraoperatively. Surgical extraction of tooth #30 completed without complication (D7210). Socket curetted; primary closure achieved. Post-operative instructions provided. Follow-up in 1 week to assess healing. Patient tolerated procedure well. Case returned to general dental provider for ongoing management and future restorative planning.",
+  "summary": "Frank Castle seen 2026-07-21 per referral from South Congress Dental Care. Diagnosis of periapical abscess and non-restorable tooth #30 confirmed. Vertical root fracture confirmed intraoperatively. Surgical extraction of tooth #30 completed without complication (D7210). Socket curetted; primary closure achieved. Post-operative instructions provided. Follow-up in 1 week to assess healing. Patient tolerated procedure well. Case returned to general dental provider for ongoing management and future restorative planning.",
   "note": [
     {
       "text": "Recommendations: (1) Follow-up at 1 week for healing assessment; (2) Future restorative options (implant, bridge, or space maintenance) to be discussed with general dental provider after healing; (3) Patient advised to maintain oral hygiene at extraction site."

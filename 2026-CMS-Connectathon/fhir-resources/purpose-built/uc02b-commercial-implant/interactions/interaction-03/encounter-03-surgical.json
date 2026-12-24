@@ -53,10 +53,10 @@
   },
   "reasonReference": [
     {
-      "reference": "Condition/condition-k04-7-periapical-abscess"
+      "reference": "Condition/condition-periapical-abscess"
     },
     {
-      "reference": "Condition/condition-k08-89-nonrestorable"
+      "reference": "Condition/condition-nonrestorable"
     }
   ]
 }

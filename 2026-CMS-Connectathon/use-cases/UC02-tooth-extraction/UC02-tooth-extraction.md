@@ -52,7 +52,7 @@ Dr. Garcia completes the procedures. A structured post-treatment is transmitted 
 | **Prior authorization submitted:** Dr. Parker's practice submits PA request to Texas Medicaid. | Da Vinci Prior Authorization Support (PAS) | `Claim` (PA request) submitted to Texas Medicaid payer FHIR endpoint; includes CDT procedure code (D7210), tooth number, supporting clinical documentation. |
 | **Prior authorization approved:** Texas Medicaid returns PA approval with PA number. | Da Vinci PAS | `ClaimResponse` returned; PA number included; approved service details confirmed; `Task` (DTR documentation requirement) closed. |
 | **Patient notified — PA approved:** Frank's patient application receives notification of PA approval. | FHIR Subscriptions Backport IG | Subscription event on `ClaimResponse` receipt; PA status surfaced in patient application. |
-| **Structured referral transmitted:** Dr. Parker transmits referral with full clinical package to oral surgeon. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral, priority: routine); `DocumentReference` (radiographs, periodontal charting, intraoral images); `Condition` (K04.7, K08.89); CDex provider-to-provider push to oral surgeon interim FHIR server; PA number included in referral. |
+| **Structured referral transmitted:** Dr. Parker transmits referral with full clinical package to oral surgeon. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral, priority: routine); `DocumentReference` (radiographs, periodontal charting, intraoral images); `Condition` (periapical abscess; non-restorable tooth); CDex provider-to-provider push to oral surgeon interim FHIR server; PA number included in referral. |
 | **Referral received at oral surgery practice:** Dr. Maxil's practice receives referral and clinical package; schedules Frank. | US Core / ODE (Under Development) | `ServiceRequest` received via interim FHIR server; `Appointment` created and linked to referral; `AppointmentResponse` returned to general practice. |
 | **Patient notified — referral sent and appointment confirmed:** Frank's application receives notifications at referral creation and appointment confirmation. | FHIR Subscriptions Backport IG | Subscription events on `ServiceRequest` creation and `AppointmentResponse`. |
 | **Surgical consultation:** Dr. Maxil reviews records, confirms diagnosis, reviews medical history and medications, confirms active Medicaid coverage. | US Core / ODE (Under Development) | `Encounter` (consultation, POS 11); eligibility re-verified via 270/271; `MedicationStatement` (patient-reported medications reviewed for surgical risk); `Condition` confirmed. |
@@ -101,7 +101,7 @@ This is the first OHIA Connectathon use case to exercise **Da Vinci CRD, DTR, an
 | `PractitionerRole` | US Core / Plan-Net | Role context for each provider; oral surgeon Medicaid participation confirmed via Plan-Net query before referral target is selected |
 | `Organization` | US Core | General dental practice; oral surgery practice; Texas Medicaid dental plan |
 | `Encounter` | US Core | Limited oral evaluation (general dental practice); surgical consultation (oral surgery practice); surgical encounter (oral surgery practice) |
-| `Condition` | US Core / ODE | K04.7 (periapical abscess without sinus); K08.89 (other specified disorder of teeth — vertical root fracture, non-restorable) |
+| `Condition` | US Core / ODE | Periapical abscess without sinus; non-restorable tooth, vertical root fracture |
 | `Observation` | US Core / ODE | Periapical radiolucency finding; vertical root fracture finding; tooth #30 clinical findings |
 | `DiagnosticReport` | US Core / ODE | Periapical radiograph report (LOINC 62443-7); periodontal charting report |
 | `ImagingStudy` | US Core | Periapical radiographic image — transmitted with referral package |
@@ -323,7 +323,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Subject** | Frank Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | General dental provider |
 | **Performer** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
-| **Reason Code** | K04.7 (periapical abscess without sinus); K08.89 (non-restorable tooth) | ICD-10 diagnoses |
+| **Reason** | Periapical abscess without sinus; non-restorable tooth | Diagnoses, in words |
 | **Insurance** | Coverage reference — Texas Medicaid; PA Number: TX-MCD-PA-2026-047291 | PA number carried in referral |
 | **Ordered Date** | 2026-07-14 | PA approval date |
 | **Occurrence DateTime** | 2026-07-21 | Surgical consultation date |
@@ -339,7 +339,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Performer** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
 | **Performed DateTime** | 2026-07-21 | Date of procedure |
 | **Body Site** | Tooth #30 (ADA Universal Tooth Designation System) | Lower right first molar |
-| **Reason Reference** | K04.7 (periapical abscess, confirmed); K08.89 (non-restorable, vertical root fracture confirmed) | Confirmed diagnoses |
+| **Reason Reference** | Periapical abscess, confirmed; non-restorable tooth, vertical root fracture confirmed | Confirmed diagnoses |
 | **Note** | Surgical extraction completed without complication. Flap reflected; tooth sectioned for removal. Socket curetted; irrigated. Primary closure achieved. Local anesthesia: inferior alveolar nerve block + long buccal block, 2% lidocaine with 1:100,000 epinephrine. Post-operative instructions provided; follow-up in 1 week. | Operative note |
 
 #### ClinicalImpression (Post-Operative Summary — Oral Surgery Practice to General Dental Practice)
@@ -349,20 +349,17 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Status** | Completed | Summary complete |
 | **Date** | 2026-07-21 | Date of summary |
 | **Assessor** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
-| **Summary** | Frank Castle seen 2026-07-21 per referral from general dental practice. Diagnosis of periapical abscess (K04.7) and non-restorable tooth #30 confirmed. Vertical root fracture confirmed intraoperatively. Surgical extraction of tooth #30 completed without complication (D7210). Socket curetted; primary closure achieved. Post-operative instructions provided. Follow-up in 1 week to assess healing. Patient tolerated procedure well. Case returned to general dental provider for ongoing management and future restorative planning. | Post-operative summary |
-| **Finding** | Confirmed: K04.7 (periapical abscess); K08.89 (non-restorable — vertical root fracture confirmed intraoperatively) | Confirmed diagnoses |
+| **Summary** | Frank Castle seen 2026-07-21 per referral from general dental practice. Diagnosis of periapical abscess and non-restorable tooth #30 confirmed. Vertical root fracture confirmed intraoperatively. Surgical extraction of tooth #30 completed without complication (D7210). Socket curetted; primary closure achieved. Post-operative instructions provided. Follow-up in 1 week to assess healing. Patient tolerated procedure well. Case returned to general dental provider for ongoing management and future restorative planning. | Post-operative summary |
+| **Finding** | Confirmed: Periapical abscess; non-restorable tooth, vertical root fracture confirmed intraoperatively | Confirmed diagnoses |
 | **Recommendations** | 1. Follow-up at 1 week for healing assessment; 2. Future restorative options (implant, bridge, or space maintenance) to be discussed with general dental provider after healing; 3. Patient advised to maintain oral hygiene at extraction site | Post-operative plan |
 
 ---
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes
+#### Diagnoses
 
-| Code | Description | Application |
-|---|---|---|
-| K04.7 | Periapical abscess without sinus | Presenting diagnosis; confirmed intraoperatively |
-| K08.89 | Other specified disorders of teeth | Non-restorable tooth — vertical root fracture below CEJ |
+Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
 
@@ -446,7 +443,7 @@ Frank's patient-facing application provides real-time updates on referral status
 |---|---|---|
 | **Real-time benefit verification:** Dr. Parker's practice verifies Frank's commercial dental plan benefits — implant coverage, waiting periods, annual maximum remaining, exclusions. | US Core / Da Vinci PDex | `Coverage` queried against commercial payer FHIR API; `InsurancePlan` returned with plan details including implant benefit, waiting period status, and annual maximum. |
 | **Coverage requirements discovered:** EHR confirms no PA is required for D7210 or D6010 under this commercial plan. | Da Vinci Coverage Requirements Discovery (CRD) | CDS Hook (`order-sign`) triggered; returns no PA requirement; confirms coverage active and benefits available. |
-| **Structured referral transmitted:** Dr. Parker transmits referral with clinical package and both treatment options to oral surgeon. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral); `DocumentReference` (radiographs, charting, images); `Condition` (K04.7, K08.89); CDex provider-to-provider push to oral surgery practice interim FHIR server. |
+| **Structured referral transmitted:** Dr. Parker transmits referral with clinical package and both treatment options to oral surgeon. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral); `DocumentReference` (radiographs, charting, images); `Condition` (periapical abscess; non-restorable tooth); CDex provider-to-provider push to oral surgery practice interim FHIR server. |
 | **Referral received; appointment confirmed:** Oral surgery practice receives referral and schedules Frank. | US Core / ODE (Under Development) | `ServiceRequest` received; `Appointment` created; `AppointmentResponse` returned to general practice. |
 | **Patient notified — referral sent and appointment confirmed:** Frank's application receives notifications at referral creation and appointment confirmation. | FHIR Subscriptions Backport IG | Subscription events on `ServiceRequest` creation and `AppointmentResponse`. |
 | **Surgical consultation:** Dr. Maxil reviews records, confirms diagnosis, reviews medical history and medications, discusses treatment options including immediate implant placement. | US Core / ODE (Under Development) | `Encounter` (consultation, POS 11); `MedicationStatement` reviewed; informed consent documented. |
@@ -493,7 +490,7 @@ The key interoperability problem this use case addresses: the oral surgeon place
 | `PractitionerRole` | US Core | Role context; oral surgeon commercial PPO network participation confirmed |
 | `Organization` | US Core | General dental practice; oral surgery practice; commercial dental payer |
 | `Encounter` | US Core | Limited oral evaluation (general dental practice); surgical consultation and surgical encounter (oral surgery practice) |
-| `Condition` | US Core / ODE | K04.7 (periapical abscess without sinus); K08.89 (non-restorable — vertical root fracture) |
+| `Condition` | US Core / ODE | Periapical abscess without sinus; non-restorable tooth, vertical root fracture |
 | `Observation` | US Core / ODE | Periapical radiolucency; vertical root fracture; failing endodontic treatment |
 | `DiagnosticReport` | US Core / ODE | Periapical radiograph (LOINC 62443-7); periodontal charting |
 | `ImagingStudy` | US Core | Periapical radiographic image |
@@ -644,7 +641,7 @@ Frank's dental benefit is a **commercial dental PPO**. All services are billed v
 | **Subject** | Frank Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | General dental provider |
 | **Performer** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
-| **Reason Code** | K04.7 (periapical abscess without sinus); K08.89 (non-restorable tooth) | ICD-10 diagnoses |
+| **Reason** | Periapical abscess without sinus; non-restorable tooth | Diagnoses, in words |
 | **Insurance** | Coverage reference — Commercial Dental PPO; no PA required | Benefit verification confirmed |
 | **Ordered Date** | 2026-07-08 | Referral date |
 | **Occurrence DateTime** | 2026-07-15 | Surgical consultation date |
@@ -697,7 +694,7 @@ Frank's dental benefit is a **commercial dental PPO**. All services are billed v
 | **Status** | Completed | Summary complete |
 | **Date** | 2026-07-15 | Date of summary |
 | **Assessor** | Dr. Alex Maxil, DDS, MD | Oral surgeon |
-| **Summary** | Frank Castle seen 2026-07-15 per referral from general dental practice. Periapical abscess (K04.7) and non-restorable tooth #30 confirmed; vertical root fracture confirmed intraoperatively. Surgical extraction of tooth #30 completed (D7210). Immediate endosteal implant placed (D6010) — see Device record for full specifications. Primary stability achieved at 35 Ncm placement torque. Healing abutment placed. Post-operative instructions provided. Anticipated osseointegration period: 3–4 months. Patient to return to general dental provider for restorative phase (implant crown) after osseointegration confirmed at follow-up. | Post-operative summary |
+| **Summary** | Frank Castle seen 2026-07-15 per referral from general dental practice. Periapical abscess and non-restorable tooth #30 confirmed; vertical root fracture confirmed intraoperatively. Surgical extraction of tooth #30 completed (D7210). Immediate endosteal implant placed (D6010) — see Device record for full specifications. Primary stability achieved at 35 Ncm placement torque. Healing abutment placed. Post-operative instructions provided. Anticipated osseointegration period: 3–4 months. Patient to return to general dental provider for restorative phase (implant crown) after osseointegration confirmed at follow-up. | Post-operative summary |
 | **Device Reference** | Implant Device resource — full specifications included | Transmitted for restorative continuity |
 | **Recommendations** | 1. Follow-up at oral surgery in 1 week for healing check; 2. Restorative phase (D6065 or D6066 crown) at general dental practice approximately 4 months post-placement, pending osseointegration; 3. Implant specifications transmitted — abutment and crown components to be selected by restorative provider using Device record | Restorative plan |
 
@@ -705,12 +702,9 @@ Frank's dental benefit is a **commercial dental PPO**. All services are billed v
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes
+#### Diagnoses
 
-| Code | Description | Application |
-|---|---|---|
-| K04.7 | Periapical abscess without sinus | Presenting diagnosis; confirmed intraoperatively |
-| K08.89 | Other specified disorders of teeth | Non-restorable — vertical root fracture confirmed |
+Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
 
