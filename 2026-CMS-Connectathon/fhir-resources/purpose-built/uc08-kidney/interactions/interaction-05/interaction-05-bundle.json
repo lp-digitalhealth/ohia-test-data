@@ -548,7 +548,7 @@
                 {
                   "system": "http://nucc.org/provider-taxonomy",
                   "code": "207RN0300X",
-                  "display": "Nephrology"
+                  "display": "Nephrology Physician"
                 }
               ]
             }
@@ -1036,7 +1036,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "207RN0300X",
-                "display": "Nephrology"
+                "display": "Nephrology Physician"
               }
             ]
           }
@@ -1047,7 +1047,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "207RN0300X",
-                "display": "Nephrology"
+                "display": "Nephrology Physician"
               }
             ],
             "text": "Nephrology"
@@ -3601,33 +3601,7 @@
               ]
             },
             "valueCodeableConcept": {
-              "text": "Dialysis schedule"
-            }
-          },
-          {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/us/davinci-hrex/CodeSystem/hrex-temp",
-                  "code": "data-code"
-                }
-              ]
-            },
-            "valueCodeableConcept": {
-              "text": "Recent laboratory results"
-            }
-          },
-          {
-            "type": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/us/davinci-hrex/CodeSystem/hrex-temp",
-                  "code": "data-code"
-                }
-              ]
-            },
-            "valueCodeableConcept": {
-              "text": "Guidance on clopidogrel, aspirin and heparin"
+              "text": "Dialysis schedule, recent laboratory results, and guidance on blood thinners"
             }
           }
         ],
