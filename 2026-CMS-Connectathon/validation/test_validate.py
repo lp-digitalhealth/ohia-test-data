@@ -64,6 +64,13 @@ class NoReport(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 v.run("x.jar", "guide", Path(t), [], Path(t) / "report.json", wait=0)
             self.assertEqual(3, run.call_count)
+    def test_a_report_with_a_server_failure_is_not_used(self):
+        texts = [v.SERVER_FAILED + "/r4: Error: FHIRsmith is starting.", "fine"]
+        with tempfile.TemporaryDirectory() as t, mock.patch("builtins.print"):
+            report = Path(t) / "report.json"
+            with mock.patch.object(v.subprocess, "run", side_effect=lambda *a, **k: report.write_text(texts.pop(0))) as run:
+                v.run("x.jar", "guide", Path(t), [], report, wait=0)
+            self.assertEqual((2, "fine"), (run.call_count, report.read_text()))
 
 if __name__ == "__main__":
     unittest.main()

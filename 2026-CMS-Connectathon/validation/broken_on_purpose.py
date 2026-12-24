@@ -41,5 +41,7 @@ if __name__ == "__main__":
         ok = said("broken") and not said("good")
         missed += not ok
         print(("caught  " if ok else "MISSED  ") + title)
+        if not ok:
+            print("  it said:", *(f"{e[1]}: {e[2]}" for e in found.get(f"broken/{file}", [])), sep="\n    ")
     print("\n".join(missing) or f"{len(CASES) - missed} of {len(CASES)} deliberate mistakes caught")
     sys.exit(bool(missed or missing))

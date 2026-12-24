@@ -23,6 +23,7 @@ PACKAGES = ["hl7.fhir.us.core#6.1.0", "hl7.fhir.uv.cow#1.0.0-ballot", "hl7.fhir.
 CANNOT_BE_CHECKED = "http://fhir.onyxhealth.io/us/arex/"      # ARex is a draft without a published package
 FILE = "http://hl7.org/fhir/StructureDefinition/operationoutcome-file"
 MESSAGE_ID = "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id"
+SERVER_FAILED = "Error from https://tx.fhir.org"
 NOT_FHIR = {  # CDS Hooks discovery answers, and tables that match ids
     "durable/cds-hooks/cds-hooks-discovery-commercial.json",
     "durable/cds-hooks/cds-hooks-discovery-ctdhp.json",
@@ -52,7 +53,7 @@ def fhir_files(data):
     return files, problems
 
 def run(jar, guide, data, files, report, attempts=3, wait=60):
-    """Tries again only if the validator wrote no report: HL7's package and terminology servers are sometimes away."""
+    """Tries again if there is no report or the terminology server failed on the way: HL7's servers are sometimes away."""
     command = ["java", "-Xmx6g", "-jar", str(jar), *(str(data / f) for f in files), "-version", "4.0.1", "-ig", str(guide)]
     for package in PACKAGES:
         command += ["-ig", package]
@@ -62,9 +63,13 @@ def run(jar, guide, data, files, report, attempts=3, wait=60):
     for attempt in range(1, attempts + 1):
         with open(report.with_suffix(".log"), "w", encoding="utf-8") as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)   # its exit code only says that there are errors
-        if report.exists():
+        if not report.exists():
+            print(f"attempt {attempt} of {attempts}: the validator wrote no report", flush=True)
+        elif SERVER_FAILED in report.read_text(encoding="utf-8"):
+            print(f"attempt {attempt} of {attempts}: the terminology server failed during the run", flush=True)
+            report.unlink()                 # its errors would be the server's, not the data's
+        else:
             return
-        print(f"attempt {attempt} of {attempts}: the validator wrote no report", flush=True)
         if attempt < attempts:
             time.sleep(wait)
     sys.exit("the end of its log:\n" + report.with_suffix(".log").read_text(encoding="utf-8")[-3000:])
