@@ -82,10 +82,17 @@ PAYER_FACTS = [  # what changes, its text in facts.py before and after, and the 
     ("the payer number's OID", 'OID + ".3"', 'OID + ".33"', (".8.3&ISO", ".8.33&ISO"), None, ('.8.3"', '.8.33"')),
     ("the start of coverage", '"20270101"', '"20270401"', ("|20270101|", "|20270401|"), ("2027-01-01", "2027-04-01"), ("2027-01-01", "2027-04-01")),
     ("the end of coverage", '"20271231"', '"20271130"', ("|20271231|", "|20271130|"), ("2027-12-31", "2027-11-30"), ("2027-12-31", "2027-11-30")),
+    ("the medical payer's name", '("Humana",', '("Zed",', ("|Humana|", "|Zed|"), ("Payer: Humana.", "Payer: Zed."), ('"payer": "Humana"', '"payer": "Zed"')),
+    ("the dental payer's name", '"Humana Dental"', '"Zed"', ("|Humana Dental|", "|Zed|"), ("Humana Dental", "Payer: Zed."), ('"Humana Dental"', '"Zed"')),
+    ("the medical plan", '"Humana Medicare Advantage"', '"Zed"', ("^Humana Medicare Advantage|", "^Zed|"), ("Humana Medicare Advantage", ": Zed."), ('"Humana Medicare Advantage"', '"Zed"')),
+    ("the dental plan", '"Supplemental dental benefit"', '"Zed"', ("^Supplemental dental benefit|", "^Zed|"), ("Supplemental dental benefit", ": Zed."), ('"Supplemental dental benefit"', '"Zed"')),
+    ("what the medical plan is for", '"Medical"', '"Zed"', None, ("Medical: ", "Zed: "), ('"Medical"', '"Zed"')),
+    ("what the dental plan is for", '"Dental"', '"Zed"', None, ("Dental: ", "Zed: "), ('"Dental"', '"Zed"')),
+    ("the member ID", '"H12345678"', '"H99999999"', ("H12345678", "H99999999"), ("H12345678", "H99999999"), ("H12345678", "H99999999")),
 ]
 
 def stated_once():
-    """Changes one payer fact in a copy of facts.py: the new value must be in the order, the note and the records, the old one in none."""
+    """Changes one payer fact in a copy of facts.py: the new value must be in both requests' orders and notes and in the records, the old one in none."""
     for title, old, new, in_order, in_note, in_records in PAYER_FACTS:
         with tempfile.TemporaryDirectory() as t:
             tools = Path(t) / "tools"
@@ -95,10 +102,10 @@ def stated_once():
             (tools / "facts.py").write_text(source.replace(old, new), encoding="utf-8")
             for script, folder in (("build.py", "messages"), ("records.py", "records")):
                 subprocess.run([sys.executable, str(tools / script), str(Path(t) / folder)], check=True)
-            order = (Path(t) / "messages/01-request-coded" / M).read_text(encoding="ascii")
-            note = (Path(t) / "messages/01-request-coded" / D).read_text(encoding="utf-8")
+            texts = [(f"{part} of {folder[:2]}", words, (Path(t) / "messages" / folder / name).read_text(encoding="utf-8"))
+                     for folder in ("01-request-coded", "02-request-semi-structured") for part, words, name in (("order", in_order, M), ("note", in_note, D))]
             rows = json.dumps(json.loads((Path(t) / "records/coverage.json").read_text(encoding="utf-8")))
-            yield title, [name for name, words, text in (("order", in_order, order), ("note", in_note, note), ("records", in_records, rows))
+            yield title, [name for name, words, text in (*texts, ("records", in_records, rows))
                           if words and (words[0] in text or words[1] not in text)]
 
 if __name__ == "__main__":
