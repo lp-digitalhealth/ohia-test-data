@@ -29,7 +29,7 @@ Each bundle is cumulative and loads by itself. All entries are `PUT` by id, so l
 - **Information request (I5)** is a Da Vinci CDex data request, `partOf` the referral `Task`.
 - **Dental findings are text.** Dentists do not code diagnoses. `K05.322`, `K04.7` and `K08.3` in the story are for the claim only.
 - **The report (I6)** is a `DiagnosticReport` on `ode-oral-evaluation-report`, with the outcome "Findings, treatment complete".
-- **CDT codes:** `D0150`, `D0330`, `D4341`. The full-mouth series, extractions and re-evaluation are text.
+- **CDT codes:** `D0150`, `D0170`, `D0210`, `D0330`, `D4341`, `D7140`.
 - **Subscriptions** match every `Task` for Angela, including the information request.
 - File names and record ids that contain "clearance" are kept, because other systems load the data by them.
 

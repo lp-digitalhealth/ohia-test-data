@@ -269,7 +269,7 @@ Load [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 |---|---|---|
 | [`encounter-dental-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/encounter-dental-evaluation.json) | Encounter | Dental evaluation |
 | [`procedure-comprehensive-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/procedure-comprehensive-evaluation.json) | Procedure | Oral evaluation, `D0150` |
-| [`procedure-full-mouth-radiographs.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/procedure-full-mouth-radiographs.json) | Procedure | Full-mouth series, text only |
+| [`procedure-full-mouth-radiographs.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/procedure-full-mouth-radiographs.json) | Procedure | Full-mouth series, `D0210` |
 | [`procedure-panoramic-radiograph.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/procedure-panoramic-radiograph.json) | Procedure | Panoramic radiograph, `D0330` |
 | [`condition-periodontitis.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/condition-periodontitis.json) | Condition | Generalized periodontitis, stage II, grade B |
 | [`condition-tooth19-abscess.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-05/condition-tooth19-abscess.json) | Condition | Periapical abscess, tooth #19 |
@@ -317,8 +317,8 @@ Load [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 |---|---|---|
 | [`task-dental-clearance-referral-in-progress.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-dental-clearance-referral-in-progress.json) | Task | Referral `Task`, `in-progress` |
 | [`encounter-extractions.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/encounter-extractions.json) | Encounter | Extraction visit |
-| [`procedure-extraction-tooth19.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-extraction-tooth19.json) | Procedure | Extraction, tooth #19, text only |
-| [`procedure-root-removal-tooth3.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-root-removal-tooth3.json) | Procedure | Retained roots, tooth #3, text only |
+| [`procedure-extraction-tooth19.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-extraction-tooth19.json) | Procedure | Extraction, tooth #19, `D7140` |
+| [`procedure-root-removal-tooth3.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-root-removal-tooth3.json) | Procedure | Retained roots, tooth #3, `D7140` |
 | [`encounter-srp-right.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/encounter-srp-right.json) | Encounter | Scaling and root planing visit, right side |
 | [`procedure-srp-upper-right.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-srp-upper-right.json) | Procedure | Upper right quadrant, `D4341` |
 | [`procedure-srp-lower-right.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-srp-lower-right.json) | Procedure | Lower right quadrant, `D4341` |
@@ -326,7 +326,7 @@ Load [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 | [`procedure-srp-upper-left.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-srp-upper-left.json) | Procedure | Upper left quadrant, `D4341` |
 | [`procedure-srp-lower-left.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-srp-lower-left.json) | Procedure | Lower left quadrant, `D4341` |
 | [`encounter-re-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/encounter-re-evaluation.json) | Encounter | Re-evaluation visit |
-| [`procedure-re-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-re-evaluation.json) | Procedure | Re-evaluation, text only |
+| [`procedure-re-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-re-evaluation.json) | Procedure | Re-evaluation, `D0170` |
 | [`observation-active-oral-infection.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/observation-active-oral-infection.json) | Observation | Active oral infection: `false` |
 | [`observation-extraction-sites.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/observation-extraction-sites.json) | Observation | Extraction sites healed |
 | [`diagnosticreport-oral-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/diagnosticreport-oral-evaluation.json) | DiagnosticReport | Oral evaluation report |
@@ -424,7 +424,6 @@ To test UC08B with the UC08A files, replace the two `Coverage` resources and the
 | Item | Detail |
 |---|---|
 | I1 and I7 | Not built. Humana's requirement and the requester are not confirmed |
-| Full-mouth series, extractions, re-evaluation | Text only. `D0210`, `D7140` and `D0170` are in the use case and not in the FHIR files |
 | Quadrants | Text only. Code system not verified |
 | Humana fill dates | One assumed date, 2027-01-12 |
 | Medication doses | None given |
