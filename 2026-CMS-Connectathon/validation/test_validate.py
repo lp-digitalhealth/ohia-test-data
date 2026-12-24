@@ -38,6 +38,7 @@ class Reading(unittest.TestCase):
         self.assertEqual([("e", "Claim.item", "t"), ("f", "Claim", "t")], found[A[0]])
     def test_same_place_in_a_file_and_in_a_bundle(self):
         self.assertEqual("Claim.item", v.place("Bundle.entry[3].resource/*Claim/c-1*/.item[0]"))
+        self.assertEqual("Claim.item", v.place("Bundle.entry[1].resource/*Bundle/b*/.entry[3].resource/*Claim/c-1*/.item[0]"))
 
 class Files(unittest.TestCase):
     def test_every_file_is_checked_or_named(self):

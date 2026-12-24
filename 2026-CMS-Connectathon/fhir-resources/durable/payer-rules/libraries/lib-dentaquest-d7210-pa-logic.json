@@ -1,6 +1,7 @@
 {
   "resourceType": "Library",
   "id": "lib-dentaquest-d7210-pa-logic",
+  "url": "https://dentaquest.example.org/fhir/Library/lib-dentaquest-d7210-pa-logic",
   "status": "active",
   "type": {
     "coding": [

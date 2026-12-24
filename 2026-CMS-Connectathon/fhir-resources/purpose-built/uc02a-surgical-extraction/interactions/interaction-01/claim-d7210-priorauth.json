@@ -2,7 +2,13 @@
   "resourceType": "Claim",
   "id": "claim-d7210-priorauth",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"]
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>This is a dental-to-dental PA request (Da Vinci PAS in a dental-only benefit context, the first OHIA Connectathon test of this pattern) — bills a dental benefit plan (DentaQuest), not a medical payer. CDT is what's required here; no CPT crosswalk reasoning applies, consistent with the dental-payer direction of the claims-sharing profile designed elsewhere in this project.</p></div>"
   },
   "identifier": [
     {
@@ -129,11 +135,6 @@
       "valueReference": {
         "reference": "QuestionnaireResponse/questionnaireresponse-pa-dtr"
       }
-    }
-  ],
-  "note": [
-    {
-      "text": "This is a dental-to-dental PA request (Da Vinci PAS in a dental-only benefit context, the first OHIA Connectathon test of this pattern) — bills a dental benefit plan (DentaQuest), not a medical payer. CDT is what's required here; no CPT crosswalk reasoning applies, consistent with the dental-payer direction of the claims-sharing profile designed elsewhere in this project."
     }
   ]
 }

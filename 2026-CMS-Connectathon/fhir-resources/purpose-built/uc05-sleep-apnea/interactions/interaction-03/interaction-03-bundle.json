@@ -4960,8 +4960,7 @@
                   "coding": [
                     {
                       "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "submitted",
-                      "display": "Submitted Amount"
+                      "code": "submitted"
                     }
                   ]
                 },
@@ -6030,8 +6029,7 @@
                   "coding": [
                     {
                       "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "submitted",
-                      "display": "Submitted Amount"
+                      "code": "submitted"
                     }
                   ]
                 },
@@ -6045,8 +6043,7 @@
                   "coding": [
                     {
                       "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "eligible",
-                      "display": "Eligible Amount"
+                      "code": "eligible"
                     }
                   ]
                 },
@@ -6060,8 +6057,7 @@
                   "coding": [
                     {
                       "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "benefit",
-                      "display": "Benefit Amount"
+                      "code": "benefit"
                     }
                   ]
                 },
@@ -6075,8 +6071,7 @@
                   "coding": [
                     {
                       "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "copay",
-                      "display": "CoPay"
+                      "code": "copay"
                     }
                   ]
                 },

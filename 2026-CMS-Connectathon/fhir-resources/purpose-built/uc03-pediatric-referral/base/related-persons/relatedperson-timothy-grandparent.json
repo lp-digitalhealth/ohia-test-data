@@ -1,6 +1,10 @@
 {
   "resourceType": "RelatedPerson",
   "id": "relatedperson-timothy-grandparent",
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Accompanying caregiver at the dental appointment; NOT the legal guardian. Has limited knowledge of Timothy's medical history beyond knowing he has Type 1 diabetes and who his pediatrician is. This limited-knowledge caregiver is the clinical driver for the pre-encounter structured medical record exchange in Interaction 2.</p></div>"
+  },
   "active": true,
   "patient": {
     "reference": "Patient/patient-timothy-jones",
@@ -22,11 +26,6 @@
     {
       "family": "Jones",
       "text": "Jones (grandparent — name withheld per minor patient convention)"
-    }
-  ],
-  "note": [
-    {
-      "text": "Accompanying caregiver at the dental appointment; NOT the legal guardian. Has limited knowledge of Timothy's medical history beyond knowing he has Type 1 diabetes and who his pediatrician is. This limited-knowledge caregiver is the clinical driver for the pre-encounter structured medical record exchange in Interaction 2."
     }
   ]
 }

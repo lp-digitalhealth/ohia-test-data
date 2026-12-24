@@ -4960,8 +4960,7 @@
                   "coding": [
                     {
                       "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "submitted",
-                      "display": "Submitted Amount"
+                      "code": "submitted"
                     }
                   ]
                 },

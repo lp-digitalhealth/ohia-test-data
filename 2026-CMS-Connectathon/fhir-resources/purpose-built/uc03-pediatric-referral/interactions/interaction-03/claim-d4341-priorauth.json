@@ -2,7 +2,13 @@
   "resourceType": "Claim",
   "id": "claim-d4341-priorauth",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"]
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Prior-authorization request for scaling and root planing (D4341), two quadrants, under the HUSKY B dental benefit — UC03's PA proof point in a pediatric CHIP dental context. Billed to the dental benefit (CTDHP), adjudicated by Gainwell (DSS fiscal agent); CDT is what is required, no CPT crosswalk applies. Routed through Connie; PA intake handled by the BeneCare ASO. Two D4341 line items, one per quadrant, matching CDT per-quadrant billing granularity.</p></div>"
   },
   "identifier": [
     {
@@ -137,11 +143,6 @@
       "valueReference": {
         "reference": "QuestionnaireResponse/questionnaireresponse-srp-pa-dtr"
       }
-    }
-  ],
-  "note": [
-    {
-      "text": "Prior-authorization request for scaling and root planing (D4341), two quadrants, under the HUSKY B dental benefit — UC03's PA proof point in a pediatric CHIP dental context. Billed to the dental benefit (CTDHP), adjudicated by Gainwell (DSS fiscal agent); CDT is what is required, no CPT crosswalk applies. Routed through Connie; PA intake handled by the BeneCare ASO. Two D4341 line items, one per quadrant, matching CDT per-quadrant billing granularity."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-fccc",
+      "fullUrl": "urn:uuid:d275ba4c-6c01-5422-9d58-063dd4af9698",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-fccc",
@@ -43,7 +43,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-penndental",
+      "fullUrl": "urn:uuid:ba319ef8-cc14-5615-9751-dfb195794083",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-penndental",
@@ -83,7 +83,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-ibx",
+      "fullUrl": "urn:uuid:9dc2fd37-8927-531e-8638-f88ba8fb6b01",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-ibx",
@@ -123,7 +123,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-fccc",
+      "fullUrl": "urn:uuid:88ebb0a3-5462-50dc-8f02-a5cb66c8f21a",
       "resource": {
         "resourceType": "Organization",
         "id": "org-fccc",
@@ -201,7 +201,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-penndental",
+      "fullUrl": "urn:uuid:15d4a8d8-578d-5f74-8326-aacbb5a44c02",
       "resource": {
         "resourceType": "Organization",
         "id": "org-penndental",
@@ -284,7 +284,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-ibx",
+      "fullUrl": "urn:uuid:1a108877-3660-5143-afe5-579f6c6d8683",
       "resource": {
         "resourceType": "Organization",
         "id": "org-ibx",
@@ -295,7 +295,7 @@
         },
         "identifier": [
           {
-            "system": "http://hl7.org/fhir/sid/us-ein",
+            "system": "urn:oid:2.16.840.1.113883.4.4",
             "value": "23-0370270"
           },
           {
@@ -381,7 +381,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-fccc-radonc",
+      "fullUrl": "urn:uuid:da6bf4be-d08e-57dc-b4ef-e7cff09f83af",
       "resource": {
         "resourceType": "Location",
         "id": "loc-fccc-radonc",
@@ -440,7 +440,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-penndental",
+      "fullUrl": "urn:uuid:4e3ff479-e1ff-5559-ace6-d294a0c6e999",
       "resource": {
         "resourceType": "Location",
         "id": "loc-penndental",
@@ -524,7 +524,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-whitfield",
+      "fullUrl": "urn:uuid:3aadfbec-57e7-598c-8eaa-3ec7210d596e",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-whitfield",
@@ -599,7 +599,7 @@
                 {
                   "system": "http://nucc.org/provider-taxonomy",
                   "code": "2085R0001X",
-                  "display": "Radiation Oncology"
+                  "display": "Radiation Oncology Physician"
                 }
               ],
               "text": "Attending physician, Head & Neck Radiation Oncology; board certified by the American Board of Radiology (ABR)"
@@ -613,7 +613,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-osei",
+      "fullUrl": "urn:uuid:7326bb75-6b00-515c-b59a-aa6a904a8d16",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-osei",
@@ -689,7 +689,7 @@
                 {
                   "system": "http://nucc.org/provider-taxonomy",
                   "code": "2086X0206X",
-                  "display": "Surgical Oncology"
+                  "display": "Surgical Oncology Physician"
                 }
               ],
               "text": "Attending surgeon, Surgical Oncology; board certified by the American Board of Surgery (ABS); Fellow, American College of Surgeons (FACS)"
@@ -703,7 +703,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-bellweather",
+      "fullUrl": "urn:uuid:fd5767d2-fbe1-5e73-ac82-37a99e8b3ff1",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-bellweather",
@@ -764,13 +764,6 @@
         "qualification": [
           {
             "code": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
-                  "code": "DDS",
-                  "display": "Doctor of Dental Surgery"
-                }
-              ],
               "text": "DMD (Doctor of Medical Dentistry)"
             }
           },
@@ -780,7 +773,7 @@
                 {
                   "system": "http://nucc.org/provider-taxonomy",
                   "code": "125Q00000X",
-                  "display": "Oral Medicine"
+                  "display": "Oral Medicine Dentistry"
                 }
               ],
               "text": "Chair, Department of Oral Medicine; Oral Oncology Specialist; Diplomate, American Board of Oral Medicine; Diplomate, American Board of Special Care Dentistry"
@@ -794,7 +787,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-nandakumar",
+      "fullUrl": "urn:uuid:4496de73-f572-5b46-b5d3-cc0dbdf3a79f",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-nandakumar",
@@ -861,7 +854,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:InsurancePlan-insplan-ibx-pc65ppo",
+      "fullUrl": "urn:uuid:308cbc5e-f872-557e-8b1e-db488cc9a09d",
       "resource": {
         "resourceType": "InsurancePlan",
         "id": "insplan-ibx-pc65ppo",
@@ -905,13 +898,7 @@
         "coverage": [
           {
             "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
-                  "code": "medical",
-                  "display": "Medical"
-                }
-              ]
+              "text": "Medical"
             },
             "benefit": [
               {
@@ -1048,7 +1035,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Library-lib-ibx-imrt-pa-logic",
+      "fullUrl": "urn:uuid:e9fbcdee-14db-5b1f-96ea-53139b64c865",
       "resource": {
         "resourceType": "Library",
         "id": "lib-ibx-imrt-pa-logic",
@@ -1112,7 +1099,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Questionnaire-questionnaire-ibx-imrt-pa-dtr",
+      "fullUrl": "urn:uuid:7795d9d7-6028-52ab-94ae-ffa2b8b05a07",
       "resource": {
         "resourceType": "Questionnaire",
         "id": "questionnaire-ibx-imrt-pa-dtr",
@@ -1191,7 +1178,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PlanDefinition-plandef-ibx-imrt-pa-rule",
+      "fullUrl": "urn:uuid:07afa37f-0e08-57e3-a8dd-f8cfddad7219",
       "resource": {
         "resourceType": "PlanDefinition",
         "id": "plandef-ibx-imrt-pa-rule",
@@ -1239,11 +1226,11 @@
                 }
               }
             ],
-            "definitionCanonical": "Questionnaire/questionnaire-ibx-imrt-pa-dtr"
+            "definitionCanonical": "http://ibx.com/fhir/Questionnaire/imrt-pa-dtr"
           }
         ],
         "library": [
-          "Library/lib-ibx-imrt-pa-logic"
+          "http://ibx.com/fhir/Library/imrt-pa-logic"
         ]
       },
       "request": {
@@ -1252,7 +1239,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-whitfield",
+      "fullUrl": "urn:uuid:4ad20605-8a44-520d-9001-6907b5aa35f4",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-whitfield",
@@ -1276,7 +1263,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "2085R0001X",
-                "display": "Radiation Oncology"
+                "display": "Radiation Oncology Physician"
               }
             ]
           }
@@ -1313,7 +1300,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-osei",
+      "fullUrl": "urn:uuid:ae7c18d1-82be-5b9a-846e-c577819919f6",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-osei",
@@ -1337,7 +1324,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "2086X0206X",
-                "display": "Surgical Oncology"
+                "display": "Surgical Oncology Physician"
               }
             ]
           }
@@ -1374,7 +1361,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-bellweather",
+      "fullUrl": "urn:uuid:10cd8b9d-5dba-563d-a89d-7f35faa5bc90",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-bellweather",
@@ -1398,7 +1385,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "125Q00000X",
-                "display": "Oral Medicine"
+                "display": "Oral Medicine Dentistry"
               }
             ]
           }
@@ -1428,7 +1415,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-nandakumar",
+      "fullUrl": "urn:uuid:3800a8e2-2245-53ab-8568-29adb63fd8c3",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-nandakumar",
@@ -1476,7 +1463,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Patient-patient-john-smith",
+      "fullUrl": "urn:uuid:f5a541b3-f611-5605-803f-6cbb9451297a",
       "resource": {
         "resourceType": "Patient",
         "id": "patient-john-smith",
@@ -1600,7 +1587,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Coverage-coverage-john-smith",
+      "fullUrl": "urn:uuid:29830551-cfdf-5e1e-99e0-c474bfe96730",
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-john-smith",
@@ -1693,7 +1680,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Consent-consent-john-smith-hie",
+      "fullUrl": "urn:uuid:90e97ff9-0f78-5470-9430-41e9068670de",
       "resource": {
         "resourceType": "Consent",
         "id": "consent-john-smith-hie",
@@ -1781,15 +1768,15 @@
           ],
           "class": [
             {
-              "system": "http://terminology.hl7.org/CodeSystem/resource-types",
+              "system": "http://hl7.org/fhir/resource-types",
               "code": "DocumentReference"
             },
             {
-              "system": "http://terminology.hl7.org/CodeSystem/resource-types",
+              "system": "http://hl7.org/fhir/resource-types",
               "code": "ClinicalImpression"
             },
             {
-              "system": "http://terminology.hl7.org/CodeSystem/resource-types",
+              "system": "http://hl7.org/fhir/resource-types",
               "code": "Observation"
             }
           ]
@@ -1801,7 +1788,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Subscription-subscription-john-smith-referral-status",
+      "fullUrl": "urn:uuid:31e1fe05-3781-55fd-8e99-44adafa43302",
       "resource": {
         "resourceType": "Subscription",
         "id": "subscription-john-smith-referral-status",
@@ -1852,7 +1839,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-01-imrt-order",
+      "fullUrl": "urn:uuid:d243686a-cf56-59bd-a070-7293f5250fbd",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-01-imrt-order",
@@ -1936,7 +1923,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-john-smith-tongue-cancer",
+      "fullUrl": "urn:uuid:f3c65ad5-5c5b-5c0b-9bff-23d8808640e4",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-john-smith-tongue-cancer",
@@ -2016,7 +2003,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:AllergyIntolerance-allergyintolerance-john-smith-penicillin",
+      "fullUrl": "urn:uuid:ff068944-3eab-569b-ac50-a4cf1cc7c59d",
       "resource": {
         "resourceType": "AllergyIntolerance",
         "id": "allergyintolerance-john-smith-penicillin",
@@ -2089,7 +2076,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationRequest-medrequest-john-smith-lisinopril",
+      "fullUrl": "urn:uuid:5a8fa590-a75e-58c7-b289-146971736320",
       "resource": {
         "resourceType": "MedicationRequest",
         "id": "medrequest-john-smith-lisinopril",
@@ -2143,7 +2130,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationRequest-medrequest-john-smith-atorvastatin",
+      "fullUrl": "urn:uuid:82343b47-434e-57a4-8238-6df35ad41e26",
       "resource": {
         "resourceType": "MedicationRequest",
         "id": "medrequest-john-smith-atorvastatin",
@@ -2197,7 +2184,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationRequest-medrequest-john-smith-oxycodone-apap",
+      "fullUrl": "urn:uuid:2543f8fd-f1fa-5dee-a9dc-ddf161fda305",
       "resource": {
         "resourceType": "MedicationRequest",
         "id": "medrequest-john-smith-oxycodone-apap",
@@ -2256,7 +2243,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:List-list-john-smith-medications",
+      "fullUrl": "urn:uuid:86265838-968f-5bf2-aecf-a702a8d8e773",
       "resource": {
         "resourceType": "List",
         "id": "list-john-smith-medications",
@@ -2306,7 +2293,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-imrt-order",
+      "fullUrl": "urn:uuid:6481811c-5b44-5901-9659-2eba5361520c",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-imrt-order",
@@ -2382,7 +2369,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-dental-referral",
+      "fullUrl": "urn:uuid:4ae289ba-66c8-51ba-bf78-091c350ba5bd",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-dental-referral",
@@ -2431,7 +2418,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -2458,7 +2445,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-02-dental-exam",
+      "fullUrl": "urn:uuid:0aff4fbb-b30d-5444-b3de-5c7f395e9105",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-02-dental-exam",
@@ -2549,7 +2536,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-periapical",
+      "fullUrl": "urn:uuid:569c23c7-dbfc-5286-ba96-32d94c0ffd70",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-periapical",
@@ -2609,7 +2596,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-panoramic",
+      "fullUrl": "urn:uuid:c99c7e95-3aa6-57d3-a627-2f0a3ec257ae",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-panoramic",
@@ -2640,7 +2627,7 @@
             {
               "system": "http://loinc.org",
               "code": "24828-6",
-              "display": "Panoramic XR"
+              "display": "XR tomography Mandible Panoramic"
             }
           ],
           "text": "Panoramic radiograph"
@@ -2669,7 +2656,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-tooth30-radiation-dose",
+      "fullUrl": "urn:uuid:5e36ad59-da89-5d64-99de-058f2ba39afb",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tooth30-radiation-dose",
@@ -2730,7 +2717,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-extraction-tooth4",
+      "fullUrl": "urn:uuid:955db258-2260-5f23-8efb-32e1b54b6032",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-extraction-tooth4",
@@ -2790,7 +2777,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-extraction-tooth17",
+      "fullUrl": "urn:uuid:ee5d35bc-fdda-54ae-bc2b-6529d5659647",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-extraction-tooth17",
@@ -2850,7 +2837,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-extraction-implant-tooth30",
+      "fullUrl": "urn:uuid:97a8e7e6-b2b3-5794-aec4-489e67435f12",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-extraction-implant-tooth30",
@@ -2915,7 +2902,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-dental-clearance-disposition",
+      "fullUrl": "urn:uuid:bd661340-29cd-5473-911d-46ec69774408",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-dental-clearance-disposition",
@@ -2971,7 +2958,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClinicalImpression-clinicalimpression-dental-clearance",
+      "fullUrl": "urn:uuid:d7c36b20-873f-5882-8852-579499f5f664",
       "resource": {
         "resourceType": "ClinicalImpression",
         "id": "clinicalimpression-dental-clearance",
@@ -3049,7 +3036,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-dental-clearance-note",
+      "fullUrl": "urn:uuid:9f27d104-c374-5eaa-b0bd-ba4fc5f53796",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-dental-clearance-note",
@@ -3114,7 +3101,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-dental-referral",
+      "fullUrl": "urn:uuid:1d34b762-56be-5034-b147-7d139c57baa5",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-dental-referral",
@@ -3225,7 +3212,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-360x-dental-referral",
+      "fullUrl": "urn:uuid:b9656517-8c03-5949-a2ab-f1af65bda844",
       "resource": {
         "resourceType": "Task",
         "id": "task-360x-dental-referral",

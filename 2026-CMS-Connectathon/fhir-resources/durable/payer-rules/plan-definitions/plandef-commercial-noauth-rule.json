@@ -14,7 +14,7 @@
     ]
   },
   "library": [
-    "Library/lib-commercial-noauth-logic"
+    "https://commercial-dental-ppo.example.org/fhir/Library/lib-commercial-noauth-logic"
   ],
   "action": [
     {

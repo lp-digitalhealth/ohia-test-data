@@ -1,7 +1,7 @@
 {
   "resourceType": "QuestionnaireResponse",
   "id": "questionnaireresponse-pa-dtr",
-  "questionnaire": "Questionnaire/questionnaire-dentaquest-d7210-pa-dtr",
+  "questionnaire": "https://dentaquest.example.org/fhir/Questionnaire/questionnaire-dentaquest-d7210-pa-dtr",
   "status": "completed",
   "subject": {
     "reference": "Patient/patient-frank-castle",

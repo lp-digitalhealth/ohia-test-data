@@ -1,7 +1,7 @@
 {
   "resourceType": "QuestionnaireResponse",
   "id": "questionnaireresponse-srp-pa-dtr",
-  "questionnaire": "Questionnaire/questionnaire-ctdhp-d4341-pa-dtr",
+  "questionnaire": "https://ctdhp.example.org/fhir/Questionnaire/questionnaire-ctdhp-d4341-pa-dtr",
   "status": "completed",
   "subject": {
     "reference": "Patient/patient-timothy-jones",

@@ -1,6 +1,10 @@
 {
   "resourceType": "ExplanationOfBenefit",
   "id": "eob-timothy-dental-claims-sharing",
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>UC03's claims-sharing proof point: the third payer context for the ODEDentalClaim profile after Medicaid (UC02a) and commercial (UC02b) — now a CHIP program on a fiscal-agent model (Connecticut DSS sponsor -&gt; Gainwell fiscal agent adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Insurer is Gainwell; billing provider is Cornell Scott-Hill. Five line items: D0150, D4341 x2 (one per quadrant, matching the two Procedure resources built at Interaction 3), D4381, D1330. CDT alone is required; no CPT crosswalk applies (dental-payer direction).</p><p>PA number CT-HUSKYB-PA-2026-00318 (from the Interaction 3 ClaimResponse) is carried forward here via supportingInfo and linked to the two D4341 lines (informationSequence). The D4381 line is linked to the coverage-uncertain supportingInfo flag — carried honestly as an open coverage question, not asserted as covered.</p><p>Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication. Also out of scope: Dr. Smith's well-child medical claim (billed under the medical benefit), which is a separate billing event not part of this dental claims-sharing package.</p></div>"
+  },
   "identifier": [
     {
       "system": "urn:ohia:claims-sharing-id",
@@ -141,11 +145,15 @@
         ]
       },
       "servicedDate": "2026-05-28",
-      "quantity": { "value": 1 }
+      "quantity": {
+        "value": 1
+      }
     },
     {
       "sequence": 2,
-      "informationSequence": [1],
+      "informationSequence": [
+        1
+      ],
       "productOrService": {
         "coding": [
           {
@@ -155,13 +163,19 @@
           }
         ]
       },
-      "bodySite": { "text": "Lower right quadrant" },
+      "bodySite": {
+        "text": "Lower right quadrant"
+      },
       "servicedDate": "2026-05-28",
-      "quantity": { "value": 1 }
+      "quantity": {
+        "value": 1
+      }
     },
     {
       "sequence": 3,
-      "informationSequence": [1],
+      "informationSequence": [
+        1
+      ],
       "productOrService": {
         "coding": [
           {
@@ -171,13 +185,19 @@
           }
         ]
       },
-      "bodySite": { "text": "Lower left quadrant" },
+      "bodySite": {
+        "text": "Lower left quadrant"
+      },
       "servicedDate": "2026-05-28",
-      "quantity": { "value": 1 }
+      "quantity": {
+        "value": 1
+      }
     },
     {
       "sequence": 4,
-      "informationSequence": [3],
+      "informationSequence": [
+        3
+      ],
       "productOrService": {
         "coding": [
           {
@@ -188,7 +208,9 @@
         ]
       },
       "servicedDate": "2026-05-28",
-      "quantity": { "value": 1 }
+      "quantity": {
+        "value": 1
+      }
     },
     {
       "sequence": 5,
@@ -202,18 +224,9 @@
         ]
       },
       "servicedDate": "2026-05-28",
-      "quantity": { "value": 1 }
-    }
-  ],
-  "note": [
-    {
-      "text": "UC03's claims-sharing proof point: the third payer context for the ODEDentalClaim profile after Medicaid (UC02a) and commercial (UC02b) — now a CHIP program on a fiscal-agent model (Connecticut DSS sponsor -> Gainwell fiscal agent adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Insurer is Gainwell; billing provider is Cornell Scott-Hill. Five line items: D0150, D4341 x2 (one per quadrant, matching the two Procedure resources built at Interaction 3), D4381, D1330. CDT alone is required; no CPT crosswalk applies (dental-payer direction)."
-    },
-    {
-      "text": "PA number CT-HUSKYB-PA-2026-00318 (from the Interaction 3 ClaimResponse) is carried forward here via supportingInfo and linked to the two D4341 lines (informationSequence). The D4381 line is linked to the coverage-uncertain supportingInfo flag — carried honestly as an open coverage question, not asserted as covered."
-    },
-    {
-      "text": "Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication. Also out of scope: Dr. Smith's well-child medical claim (billed under the medical benefit), which is a separate billing event not part of this dental claims-sharing package."
+      "quantity": {
+        "value": 1
+      }
     }
   ]
 }

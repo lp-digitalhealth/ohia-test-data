@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Organization-org-nemg",
+      "fullUrl": "urn:uuid:f93e6b3c-da46-5875-a9ab-5e25341247fe",
       "resource": {
         "resourceType": "Organization",
         "id": "org-nemg",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-cornell-scott",
+      "fullUrl": "urn:uuid:694dd49d-a762-5e3a-8c8c-7e1850c57793",
       "resource": {
         "resourceType": "Organization",
         "id": "org-cornell-scott",
@@ -107,7 +107,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-connie",
+      "fullUrl": "urn:uuid:78c37950-4656-55c7-a94b-24672cc2afd5",
       "resource": {
         "resourceType": "Organization",
         "id": "org-connie",
@@ -146,7 +146,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-ctdhp",
+      "fullUrl": "urn:uuid:426304ec-6f9c-5111-b7eb-3e84bb3ae036",
       "resource": {
         "resourceType": "Organization",
         "id": "org-ctdhp",
@@ -175,7 +175,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-benecare",
+      "fullUrl": "urn:uuid:999b0f19-63ff-5503-bf06-31a483179784",
       "resource": {
         "resourceType": "Organization",
         "id": "org-benecare",
@@ -208,7 +208,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-gainwell",
+      "fullUrl": "urn:uuid:c9fab8bc-255a-5707-85c2-52c04967c266",
       "resource": {
         "resourceType": "Organization",
         "id": "org-gainwell",
@@ -237,7 +237,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-yale-diabetes",
+      "fullUrl": "urn:uuid:726a6a1f-43ab-5ae2-9fa4-5541890e5aec",
       "resource": {
         "resourceType": "Organization",
         "id": "org-yale-diabetes",
@@ -279,7 +279,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-smith",
+      "fullUrl": "urn:uuid:af7f6d10-6cab-5f5e-a9ae-1f0ee9b79f86",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-smith",
@@ -331,7 +331,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-watson",
+      "fullUrl": "urn:uuid:a728c157-e321-5016-b6f9-1a7b032cb487",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-watson",
@@ -383,7 +383,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-endo",
+      "fullUrl": "urn:uuid:4e85c5a6-2b89-5ff0-a277-ae0cbe58f705",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-endo",
@@ -413,7 +413,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-dietitian",
+      "fullUrl": "urn:uuid:235d76c1-3f27-533b-8171-a667d21cdae8",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-dietitian",
@@ -437,7 +437,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-nemg",
+      "fullUrl": "urn:uuid:188ec6a5-8f38-5f23-a8ab-513190e30ca5",
       "resource": {
         "resourceType": "Location",
         "id": "loc-nemg",
@@ -475,7 +475,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-cornell-scott",
+      "fullUrl": "urn:uuid:eb4c3ae5-64fa-5104-8f91-ec9f6299a0d2",
       "resource": {
         "resourceType": "Location",
         "id": "loc-cornell-scott",
@@ -483,13 +483,6 @@
         "name": "Cornell Scott-Hill Health Center — Dental",
         "type": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "DENTAL",
-                "display": "Dental clinic"
-              }
-            ],
             "text": "Pediatric dental office (FQHC)"
           }
         ],
@@ -513,7 +506,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-nemg",
+      "fullUrl": "urn:uuid:d09900fd-5c65-5e68-9806-2fb851f52db8",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-nemg",
@@ -544,7 +537,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-cornell-scott",
+      "fullUrl": "urn:uuid:7ca66524-851d-52c7-aca6-4aa55f9aed23",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-cornell-scott",
@@ -575,7 +568,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-connie",
+      "fullUrl": "urn:uuid:e8fa903d-e0dc-56dd-82b4-20a2d3d10e86",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-connie",
@@ -606,7 +599,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-benecare",
+      "fullUrl": "urn:uuid:12941d08-ad0c-516f-9a92-f0591db49021",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-benecare",
@@ -637,10 +630,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:HealthcareService-hs-cornell-scott-pediatric-dental",
+      "fullUrl": "urn:uuid:cbb8e47a-b887-5343-82f5-db508701a374",
       "resource": {
         "resourceType": "HealthcareService",
         "id": "hs-cornell-scott-pediatric-dental",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>This is the Plan-Net directory entry that BeneCare's provider directory returns in Interaction 1 when queried for a HUSKY B–participating pediatric dental provider within 20 miles accepting new patients. It is a read-only directory target, queried (not created) by the referring practice. Confirms network participation, pediatric-dentistry specialty, proximity (New Haven), and accepting-new-patients panel status. Paired with PractitionerRole/role-watson.</p></div>"
+        },
         "active": true,
         "providedBy": {
           "reference": "Organization/org-cornell-scott",
@@ -699,11 +696,6 @@
               "text": "HUSKY B (Connecticut CHIP) — CTDHP / BeneCare network; accepting new pediatric patients"
             }
           }
-        ],
-        "note": [
-          {
-            "text": "This is the Plan-Net directory entry that BeneCare's provider directory returns in Interaction 1 when queried for a HUSKY B–participating pediatric dental provider within 20 miles accepting new patients. It is a read-only directory target, queried (not created) by the referring practice. Confirms network participation, pediatric-dentistry specialty, proximity (New Haven), and accepting-new-patients panel status. Paired with PractitionerRole/role-watson."
-          }
         ]
       },
       "request": {
@@ -712,10 +704,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:InsurancePlan-insplan-ctdhp-huskyb",
+      "fullUrl": "urn:uuid:b1faddc0-38e9-5b4d-8ea3-b8add9897ca2",
       "resource": {
         "resourceType": "InsurancePlan",
         "id": "insplan-ctdhp-huskyb",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The HUSKY B (Connecticut CHIP) dental benefit. Administered by the BeneCare ASO (network, Plan-Net directory, referral coordination, PA/post-procedure review intake) on behalf of CTDHP; claims are adjudicated and paid by Gainwell (the DSS fiscal agent via CMAP), not by CTDHP/BeneCare — there is no dental MCO. Covers pediatric diagnostic/preventive services (e.g. D0150, D1330); periodontal scaling and root planing (D4341) is covered with medical-necessity documentation and is unusual for a pediatric patient; localized antimicrobial delivery (D4381) coverage is uncertain under the pediatric benefit (named open test finding). Connecticut Medicaid fee schedule rates apply. Prior authorization, where it applies, is evaluated at the treatment visit, not at referral.</p></div>"
+        },
         "status": "active",
         "type": [
           {
@@ -742,11 +738,6 @@
           {
             "display": "Connecticut"
           }
-        ],
-        "note": [
-          {
-            "text": "The HUSKY B (Connecticut CHIP) dental benefit. Administered by the BeneCare ASO (network, Plan-Net directory, referral coordination, PA/post-procedure review intake) on behalf of CTDHP; claims are adjudicated and paid by Gainwell (the DSS fiscal agent via CMAP), not by CTDHP/BeneCare — there is no dental MCO. Covers pediatric diagnostic/preventive services (e.g. D0150, D1330); periodontal scaling and root planing (D4341) is covered with medical-necessity documentation and is unusual for a pediatric patient; localized antimicrobial delivery (D4381) coverage is uncertain under the pediatric benefit (named open test finding). Connecticut Medicaid fee schedule rates apply. Prior authorization, where it applies, is evaluated at the treatment visit, not at referral."
-          }
         ]
       },
       "request": {
@@ -755,7 +746,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:CareTeam-careteam-timothy",
+      "fullUrl": "urn:uuid:88bb0368-7e9d-5e65-86f3-92f390127977",
       "resource": {
         "resourceType": "CareTeam",
         "id": "careteam-timothy",
@@ -778,7 +769,7 @@
                   {
                     "system": "http://nucc.org/provider-taxonomy",
                     "code": "208000000X",
-                    "display": "Pediatrics"
+                    "display": "Pediatrics Physician"
                   }
                 ],
                 "text": "Pediatrician (referring provider)"
@@ -800,7 +791,7 @@
                   {
                     "system": "http://nucc.org/provider-taxonomy",
                     "code": "2080P0205X",
-                    "display": "Pediatric Endocrinology"
+                    "display": "Pediatric Endocrinology Physician"
                   }
                 ],
                 "text": "Pediatric endocrinologist"
@@ -843,7 +834,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-e10-9-diabetes",
+      "fullUrl": "urn:uuid:9463faeb-692e-5e7f-b2eb-2355b892ceef",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-e10-9-diabetes",
@@ -907,7 +898,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Consent-consent-timothy-connie-hie",
+      "fullUrl": "urn:uuid:349ca4ae-c36c-55fe-a43a-e2e69997c6a1",
       "resource": {
         "resourceType": "Consent",
         "id": "consent-timothy-connie-hie",
@@ -1016,7 +1007,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Coverage-coverage-timothy-jones-huskyb",
+      "fullUrl": "urn:uuid:159ee599-3c96-51a1-969e-a4976e3c860a",
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-timothy-jones-huskyb",
@@ -1086,7 +1077,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Device-device-cgm",
+      "fullUrl": "urn:uuid:01d02524-7214-5e3d-a9a7-39ff0750c2d7",
       "resource": {
         "resourceType": "Device",
         "id": "device-cgm",
@@ -1110,7 +1101,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Device-device-insulin-pump",
+      "fullUrl": "urn:uuid:1a989556-c9cf-5e67-8342-7e5bf812afa2",
       "resource": {
         "resourceType": "Device",
         "id": "device-insulin-pump",
@@ -1134,7 +1125,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationRequest-medicationrequest-insulin-lispro",
+      "fullUrl": "urn:uuid:210ae813-ee6a-53ce-bd5e-25972a769993",
       "resource": {
         "resourceType": "MedicationRequest",
         "id": "medicationrequest-insulin-lispro",
@@ -1171,7 +1162,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Patient-patient-timothy-jones",
+      "fullUrl": "urn:uuid:deb98236-9170-5467-ab1e-9778b70df896",
       "resource": {
         "resourceType": "Patient",
         "id": "patient-timothy-jones",
@@ -1249,7 +1240,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-endo",
+      "fullUrl": "urn:uuid:b03c809e-d5e4-57f3-aef7-06f5aeec0c5f",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-endo",
@@ -1268,7 +1259,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "2080P0205X",
-                "display": "Pediatric Endocrinology"
+                "display": "Pediatric Endocrinology Physician"
               }
             ]
           }
@@ -1279,7 +1270,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "2080P0205X",
-                "display": "Pediatric Endocrinology"
+                "display": "Pediatric Endocrinology Physician"
               }
             ]
           }
@@ -1291,7 +1282,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-smith",
+      "fullUrl": "urn:uuid:9ce167b1-16ac-57fc-a0bf-34fb0ddc83ca",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-smith",
@@ -1310,7 +1301,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "208000000X",
-                "display": "Pediatrics"
+                "display": "Pediatrics Physician"
               }
             ]
           }
@@ -1321,7 +1312,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "208000000X",
-                "display": "Pediatrics"
+                "display": "Pediatrics Physician"
               }
             ]
           }
@@ -1345,7 +1336,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-watson",
+      "fullUrl": "urn:uuid:591e499c-01ed-5113-974a-2d4ef9377d13",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-watson",
@@ -1405,10 +1396,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:RelatedPerson-relatedperson-timothy-grandparent",
+      "fullUrl": "urn:uuid:41e82a0d-0f67-59ce-a7d1-e66d4d615882",
       "resource": {
         "resourceType": "RelatedPerson",
         "id": "relatedperson-timothy-grandparent",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Accompanying caregiver at the dental appointment; NOT the legal guardian. Has limited knowledge of Timothy's medical history beyond knowing he has Type 1 diabetes and who his pediatrician is. This limited-knowledge caregiver is the clinical driver for the pre-encounter structured medical record exchange in Interaction 2.</p></div>"
+        },
         "active": true,
         "patient": {
           "reference": "Patient/patient-timothy-jones",
@@ -1431,11 +1426,6 @@
             "family": "Jones",
             "text": "Jones (grandparent — name withheld per minor patient convention)"
           }
-        ],
-        "note": [
-          {
-            "text": "Accompanying caregiver at the dental appointment; NOT the legal guardian. Has limited knowledge of Timothy's medical history beyond knowing he has Type 1 diabetes and who his pediatrician is. This limited-knowledge caregiver is the clinical driver for the pre-encounter structured medical record exchange in Interaction 2."
-          }
         ]
       },
       "request": {
@@ -1444,10 +1434,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:RelatedPerson-relatedperson-timothy-guardian",
+      "fullUrl": "urn:uuid:ee0ad641-df59-58b2-80f7-a8836a36945b",
       "resource": {
         "resourceType": "RelatedPerson",
         "id": "relatedperson-timothy-guardian",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Legal guardian of record for Timothy (a minor). Authorized via SMART App Launch proxy for the guardian-facing patient application. This is the party who receives referral/appointment milestone notifications.</p></div>"
+        },
         "active": true,
         "patient": {
           "reference": "Patient/patient-timothy-jones",
@@ -1477,11 +1471,6 @@
             "value": "(203) 555-0174",
             "use": "mobile"
           }
-        ],
-        "note": [
-          {
-            "text": "Legal guardian of record for Timothy (a minor). Authorized via SMART App Launch proxy for the guardian-facing patient application. This is the party who receives referral/appointment milestone notifications."
-          }
         ]
       },
       "request": {
@@ -1490,7 +1479,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Subscription-subscription-timothy-referral-status",
+      "fullUrl": "urn:uuid:531f7522-db2f-5b63-b160-4c8e4253e1c5",
       "resource": {
         "resourceType": "Subscription",
         "id": "subscription-timothy-referral-status",
@@ -1541,7 +1530,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Appointment-appointment-dental",
+      "fullUrl": "urn:uuid:83151165-07bb-51c0-9ae1-b20c8b383463",
       "resource": {
         "resourceType": "Appointment",
         "id": "appointment-dental",
@@ -1617,13 +1606,13 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k05-00-gingivitis",
+      "fullUrl": "urn:uuid:4550bb62-6603-5b39-8db9-dc0026f21150",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k05-00-gingivitis",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
           ]
         },
         "clinicalStatus": {
@@ -1688,7 +1677,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-z77-22-tobacco",
+      "fullUrl": "urn:uuid:1ea05bc3-9b63-5719-b583-e64848cb2583",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-z77-22-tobacco",
@@ -1717,7 +1706,7 @@
           {
             "coding": [
               {
-                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category",
                 "code": "health-concern",
                 "display": "Health Concern"
               }
@@ -1759,7 +1748,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-oral-health-assessment",
+      "fullUrl": "urn:uuid:ee8c7d3c-a91f-57f3-b003-dfb0000939c1",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-oral-health-assessment",
@@ -1828,7 +1817,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-01-well-child",
+      "fullUrl": "urn:uuid:22eebcb4-3bfc-5373-8864-e8451321e0ad",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-01-well-child",
@@ -1883,10 +1872,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Flag-flag-diabetes-perio-risk",
+      "fullUrl": "urn:uuid:a0c69e5b-9c49-5279-a31e-748cd055f7e9",
       "resource": {
         "resourceType": "Flag",
         "id": "flag-diabetes-perio-risk",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Active systemic-disease risk signal (not just problem-list history) raised at referral by Dr. Smith, referencing the pre-existing Condition/condition-e10-9-diabetes. It travels with the referral (ServiceRequest.supportingInfo) so the dental provider sees the diabetes-driven risk up front. This is the diabetes -&gt; periodontal-risk direction; a distinct periodontal -&gt; glycemic-risk Flag to the endocrinologist is a separate resource built at Interaction 4 (not here) — the two must not be conflated.</p></div>"
+        },
         "status": "active",
         "category": [
           {
@@ -1916,12 +1909,7 @@
         "author": {
           "reference": "PractitionerRole/role-smith",
           "display": "Dr. Laura Smith, MD"
-        },
-        "note": [
-          {
-            "text": "Active systemic-disease risk signal (not just problem-list history) raised at referral by Dr. Smith, referencing the pre-existing Condition/condition-e10-9-diabetes. It travels with the referral (ServiceRequest.supportingInfo) so the dental provider sees the diabetes-driven risk up front. This is the diabetes -> periodontal-risk direction; a distinct periodontal -> glycemic-risk Flag to the endocrinologist is a separate resource built at Interaction 4 (not here) — the two must not be conflated."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1929,7 +1917,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-oral-health-assessment",
+      "fullUrl": "urn:uuid:92deec7e-0e24-5547-b606-d85f36604958",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-oral-health-assessment",
@@ -2007,7 +1995,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-tobacco-smoke",
+      "fullUrl": "urn:uuid:eefb7dde-dc40-5a8b-8cec-43aa71873948",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tobacco-smoke",
@@ -2068,7 +2056,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-referral",
+      "fullUrl": "urn:uuid:c3dcae46-034b-5ced-83e4-0ec47aafd508",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-referral",
@@ -2116,7 +2104,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -2143,7 +2131,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-referral",
+      "fullUrl": "urn:uuid:0ed38fcc-00c6-5bba-a999-edaa77aca0c5",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-referral",
@@ -2265,7 +2253,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-referral-tracking",
+      "fullUrl": "urn:uuid:a6f2d26c-a3b5-5fcf-bd3b-2e689962be87",
       "resource": {
         "resourceType": "Task",
         "id": "task-referral-tracking",
@@ -2388,14 +2376,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:AuditEvent-auditevent-records-routing",
+      "fullUrl": "urn:uuid:b17fc9f5-6388-5892-9439-b30e22428217",
       "resource": {
         "resourceType": "AuditEvent",
         "id": "auditevent-records-routing",
         "type": {
           "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
-          "code": "transmit",
-          "display": "Transmit"
+          "code": "rest",
+          "display": "RESTful Operation"
         },
         "subtype": [
           {
@@ -2492,7 +2480,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-records-delivery",
+      "fullUrl": "urn:uuid:bff25783-9a52-5525-9ee8-a2ea54ce13e2",
       "resource": {
         "resourceType": "Provenance",
         "target": [
@@ -2540,7 +2528,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -2567,7 +2555,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-records-delivery",
+      "fullUrl": "urn:uuid:e4ac4674-36a0-5695-b429-9aa56544b227",
       "resource": {
         "resourceType": "Task",
         "id": "task-records-delivery",
@@ -2618,7 +2606,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Bundle-bundle-preencounter-records",
+      "fullUrl": "urn:uuid:1767b662-ce9c-5419-b0dd-00ba25b38278",
       "resource": {
         "resourceType": "Bundle",
         "id": "bundle-preencounter-records",
@@ -2626,7 +2614,7 @@
         "timestamp": "2026-05-21T08:00:00-04:00",
         "entry": [
           {
-            "fullUrl": "urn:uuid:Patient-patient-timothy-jones",
+            "fullUrl": "urn:uuid:deb98236-9170-5467-ab1e-9778b70df896",
             "resource": {
               "resourceType": "Patient",
               "id": "patient-timothy-jones",
@@ -2700,7 +2688,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Condition-condition-e10-9-diabetes",
+            "fullUrl": "urn:uuid:9463faeb-692e-5e7f-b2eb-2355b892ceef",
             "resource": {
               "resourceType": "Condition",
               "id": "condition-e10-9-diabetes",
@@ -2760,13 +2748,13 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Condition-condition-k05-00-gingivitis",
+            "fullUrl": "urn:uuid:4550bb62-6603-5b39-8db9-dc0026f21150",
             "resource": {
               "resourceType": "Condition",
               "id": "condition-k05-00-gingivitis",
               "meta": {
                 "profile": [
-                  "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+                  "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
                 ]
               },
               "clinicalStatus": {
@@ -2827,7 +2815,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Condition-condition-z77-22-tobacco",
+            "fullUrl": "urn:uuid:1ea05bc3-9b63-5719-b583-e64848cb2583",
             "resource": {
               "resourceType": "Condition",
               "id": "condition-z77-22-tobacco",
@@ -2856,7 +2844,7 @@
                 {
                   "coding": [
                     {
-                      "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                      "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category",
                       "code": "health-concern",
                       "display": "Health Concern"
                     }
@@ -2894,7 +2882,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:MedicationRequest-medicationrequest-insulin-lispro",
+            "fullUrl": "urn:uuid:210ae813-ee6a-53ce-bd5e-25972a769993",
             "resource": {
               "resourceType": "MedicationRequest",
               "id": "medicationrequest-insulin-lispro",
@@ -2927,7 +2915,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Device-device-cgm",
+            "fullUrl": "urn:uuid:01d02524-7214-5e3d-a9a7-39ff0750c2d7",
             "resource": {
               "resourceType": "Device",
               "id": "device-cgm",
@@ -2947,7 +2935,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Device-device-insulin-pump",
+            "fullUrl": "urn:uuid:1a989556-c9cf-5e67-8342-7e5bf812afa2",
             "resource": {
               "resourceType": "Device",
               "id": "device-insulin-pump",
@@ -2967,7 +2955,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:CareTeam-careteam-timothy",
+            "fullUrl": "urn:uuid:88bb0368-7e9d-5e65-86f3-92f390127977",
             "resource": {
               "resourceType": "CareTeam",
               "id": "careteam-timothy",
@@ -2990,7 +2978,7 @@
                         {
                           "system": "http://nucc.org/provider-taxonomy",
                           "code": "208000000X",
-                          "display": "Pediatrics"
+                          "display": "Pediatrics Physician"
                         }
                       ],
                       "text": "Pediatrician (referring provider)"
@@ -3012,7 +3000,7 @@
                         {
                           "system": "http://nucc.org/provider-taxonomy",
                           "code": "2080P0205X",
-                          "display": "Pediatric Endocrinology"
+                          "display": "Pediatric Endocrinology Physician"
                         }
                       ],
                       "text": "Pediatric endocrinologist"
@@ -3051,7 +3039,7 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Observation-observation-oral-health-assessment",
+            "fullUrl": "urn:uuid:92deec7e-0e24-5547-b606-d85f36604958",
             "resource": {
               "resourceType": "Observation",
               "id": "observation-oral-health-assessment",
@@ -3124,10 +3112,14 @@
             }
           },
           {
-            "fullUrl": "urn:uuid:Flag-flag-diabetes-perio-risk",
+            "fullUrl": "urn:uuid:a0c69e5b-9c49-5279-a31e-748cd055f7e9",
             "resource": {
               "resourceType": "Flag",
               "id": "flag-diabetes-perio-risk",
+              "text": {
+                "status": "additional",
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Active systemic-disease risk signal (not just problem-list history) raised at referral by Dr. Smith, referencing the pre-existing Condition/condition-e10-9-diabetes. It travels with the referral (ServiceRequest.supportingInfo) so the dental provider sees the diabetes-driven risk up front. This is the diabetes -&gt; periodontal-risk direction; a distinct periodontal -&gt; glycemic-risk Flag to the endocrinologist is a separate resource built at Interaction 4 (not here) — the two must not be conflated.</p></div>"
+              },
               "status": "active",
               "category": [
                 {
@@ -3157,16 +3149,11 @@
               "author": {
                 "reference": "PractitionerRole/role-smith",
                 "display": "Dr. Laura Smith, MD"
-              },
-              "note": [
-                {
-                  "text": "Active systemic-disease risk signal (not just problem-list history) raised at referral by Dr. Smith, referencing the pre-existing Condition/condition-e10-9-diabetes. It travels with the referral (ServiceRequest.supportingInfo) so the dental provider sees the diabetes-driven risk up front. This is the diabetes -> periodontal-risk direction; a distinct periodontal -> glycemic-risk Flag to the endocrinologist is a separate resource built at Interaction 4 (not here) — the two must not be conflated."
-                }
-              ]
+              }
             }
           },
           {
-            "fullUrl": "urn:uuid:Encounter-encounter-01-well-child",
+            "fullUrl": "urn:uuid:22eebcb4-3bfc-5373-8864-e8451321e0ad",
             "resource": {
               "resourceType": "Encounter",
               "id": "encounter-01-well-child",
@@ -3224,7 +3211,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Claim-claim-d4341-priorauth",
+      "fullUrl": "urn:uuid:97bb4f3b-cabf-5c19-9601-7d8d593bd798",
       "resource": {
         "resourceType": "Claim",
         "id": "claim-d4341-priorauth",
@@ -3232,6 +3219,10 @@
           "profile": [
             "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"
           ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Prior-authorization request for scaling and root planing (D4341), two quadrants, under the HUSKY B dental benefit — UC03's PA proof point in a pediatric CHIP dental context. Billed to the dental benefit (CTDHP), adjudicated by Gainwell (DSS fiscal agent); CDT is what is required, no CPT crosswalk applies. Routed through Connie; PA intake handled by the BeneCare ASO. Two D4341 line items, one per quadrant, matching CDT per-quadrant billing granularity.</p></div>"
         },
         "identifier": [
           {
@@ -3367,11 +3358,6 @@
               "reference": "QuestionnaireResponse/questionnaireresponse-srp-pa-dtr"
             }
           }
-        ],
-        "note": [
-          {
-            "text": "Prior-authorization request for scaling and root planing (D4341), two quadrants, under the HUSKY B dental benefit — UC03's PA proof point in a pediatric CHIP dental context. Billed to the dental benefit (CTDHP), adjudicated by Gainwell (DSS fiscal agent); CDT is what is required, no CPT crosswalk applies. Routed through Connie; PA intake handled by the BeneCare ASO. Two D4341 line items, one per quadrant, matching CDT per-quadrant billing granularity."
-          }
         ]
       },
       "request": {
@@ -3380,7 +3366,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClaimResponse-claimresponse-d4341-priorauth",
+      "fullUrl": "urn:uuid:91385d29-e511-5566-8fe2-0cf1f1c4f18e",
       "resource": {
         "resourceType": "ClaimResponse",
         "id": "claimresponse-d4341-priorauth",
@@ -3388,6 +3374,10 @@
           "profile": [
             "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse"
           ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA approval confirms medical necessity and coverage eligibility at time of review — not a guarantee of payment. Final reimbursement still depends on Timothy's HUSKY B eligibility on the date of service and a clean claim. Adjudicated by Gainwell (DSS fiscal agent) via CMAP; PA intake coordinated by the BeneCare ASO; routed through Connie. The preAuthRef is carried forward onto the D4341 lines of the Interaction 5 claims-sharing EOB.</p></div>"
         },
         "identifier": [
           {
@@ -3429,12 +3419,7 @@
         "preAuthPeriod": {
           "start": "2026-05-28",
           "end": "2026-08-28"
-        },
-        "note": [
-          {
-            "text": "PA approval confirms medical necessity and coverage eligibility at time of review — not a guarantee of payment. Final reimbursement still depends on Timothy's HUSKY B eligibility on the date of service and a clean claim. Adjudicated by Gainwell (DSS fiscal agent) via CMAP; PA intake coordinated by the BeneCare ASO; routed through Connie. The preAuthRef is carried forward onto the D4341 lines of the Interaction 5 claims-sharing EOB."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -3442,7 +3427,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Communication-communication-oral-hygiene-education",
+      "fullUrl": "urn:uuid:e5e28986-366f-5647-8120-142e76ff23ed",
       "resource": {
         "resourceType": "Communication",
         "id": "communication-oral-hygiene-education",
@@ -3498,13 +3483,13 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k05-211-periodontitis",
+      "fullUrl": "urn:uuid:5032cc3b-2fc8-5a9f-ad95-370b779a440a",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k05-211-periodontitis",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
           ]
         },
         "clinicalStatus": {
@@ -3569,7 +3554,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-perio-risk-assessment",
+      "fullUrl": "urn:uuid:57e4ea3a-0994-5bb2-be3a-d4e1766345cd",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-perio-risk-assessment",
@@ -3578,13 +3563,17 @@
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
           ]
         },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>This is where the project's third named terminology gap lives: there is no established LOINC code for a structured periodontal risk assessment score, which the source doc flags as its own ODE IG action item. The PRA code is therefore text-only; the underlying findings are carried as referenced Observations.</p></div>"
+        },
         "status": "final",
         "category": [
           {
             "coding": [
               {
                 "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
-                "code": "OT",
+                "code": "OTH",
                 "display": "Other"
               }
             ],
@@ -3619,12 +3608,7 @@
             "display": "Tooth development / dentition status"
           }
         ],
-        "conclusion": "Elevated periodontal risk. Localized slight aggressive periodontitis confirmed in the context of Type 1 diabetes. Scaling and root planing (two quadrants) with localized antimicrobial delivery indicated; reinforce oral hygiene and coordinate with diabetes care team.",
-        "note": [
-          {
-            "text": "This is where the project's third named terminology gap lives: there is no established LOINC code for a structured periodontal risk assessment score, which the source doc flags as its own ODE IG action item. The PRA code is therefore text-only; the underlying findings are carried as referenced Observations."
-          }
-        ]
+        "conclusion": "Elevated periodontal risk. Localized slight aggressive periodontitis confirmed in the context of Type 1 diabetes. Scaling and root planing (two quadrants) with localized antimicrobial delivery indicated; reinforce oral hygiene and coordinate with diabetes care team."
       },
       "request": {
         "method": "PUT",
@@ -3632,7 +3616,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-03-dental-eval",
+      "fullUrl": "urn:uuid:a8455631-fa5e-5ccc-ae9f-722a4e9675e6",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-03-dental-eval",
@@ -3698,7 +3682,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationAdministration-medicationadministration-chlorhexidine",
+      "fullUrl": "urn:uuid:335e240e-ae57-5bf7-884e-0faab1e37326",
       "resource": {
         "resourceType": "MedicationAdministration",
         "id": "medicationadministration-chlorhexidine",
@@ -3752,7 +3736,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-periodontal-findings",
+      "fullUrl": "urn:uuid:4bcfd455-e0b8-55a6-a1e7-e6531ad7cc49",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-periodontal-findings",
@@ -3830,7 +3814,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-tooth-development",
+      "fullUrl": "urn:uuid:00ea7628-2e9a-53ca-86f1-6057bf27fdf4",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tooth-development",
@@ -3883,7 +3867,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-d0150-comprehensive-eval",
+      "fullUrl": "urn:uuid:fd7dbf84-8653-5a65-b4e9-9ef9924acc26",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-d0150-comprehensive-eval",
@@ -3935,7 +3919,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-d1330-oral-hygiene",
+      "fullUrl": "urn:uuid:cb8a60f1-aeb3-5ae4-8a26-5a7b501c3b5d",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-d1330-oral-hygiene",
@@ -3982,7 +3966,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-d4341-srp-ll",
+      "fullUrl": "urn:uuid:c1c03955-5a47-5731-ae50-9ea4ceda4fc9",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-d4341-srp-ll",
@@ -4045,7 +4029,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-d4341-srp-lr",
+      "fullUrl": "urn:uuid:148accc9-c817-5459-b021-19e0b5d3d16f",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-d4341-srp-lr",
@@ -4108,7 +4092,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-d4381-chlorhexidine",
+      "fullUrl": "urn:uuid:e755e4b4-b2f9-5808-9517-f1c18c362c25",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-d4381-chlorhexidine",
@@ -4161,11 +4145,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:QuestionnaireResponse-questionnaireresponse-srp-pa-dtr",
+      "fullUrl": "urn:uuid:ce458ee0-7646-5e61-8cab-a9c562dd38cc",
       "resource": {
         "resourceType": "QuestionnaireResponse",
         "id": "questionnaireresponse-srp-pa-dtr",
-        "questionnaire": "Questionnaire/questionnaire-ctdhp-d4341-pa-dtr",
+        "questionnaire": "https://ctdhp.example.org/fhir/Questionnaire/questionnaire-ctdhp-d4341-pa-dtr",
         "status": "completed",
         "subject": {
           "reference": "Patient/patient-timothy-jones",
@@ -4245,7 +4229,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-srp-order",
+      "fullUrl": "urn:uuid:25cf19d7-6899-565e-a7ee-a0cb2503f42e",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-srp-order",
@@ -4327,7 +4311,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-srp-pa-tracking",
+      "fullUrl": "urn:uuid:bbda741d-795a-5270-a8d0-b3c92c1092eb",
       "resource": {
         "resourceType": "Task",
         "id": "task-srp-pa-tracking",
@@ -4430,10 +4414,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Questionnaire-questionnaire-ctdhp-d4341-pa-dtr",
+      "fullUrl": "urn:uuid:2a37042e-cc72-5609-830b-097efba75e0c",
       "resource": {
         "resourceType": "Questionnaire",
         "id": "questionnaire-ctdhp-d4341-pa-dtr",
+        "url": "https://ctdhp.example.org/fhir/Questionnaire/questionnaire-ctdhp-d4341-pa-dtr",
         "status": "active",
         "title": "HUSKY B / CTDHP Prior Authorization — Scaling & Root Planing (D4341)",
         "description": "DTR questionnaire for the HUSKY B (CTDHP) prior-authorization pathway for periodontal scaling and root planing (D4341). PA intake is handled by the BeneCare ASO; the DTR/PAS determination and claims adjudication are performed by Gainwell (DSS fiscal agent, CMAP), with traffic routed through Connie. Medical-necessity justification is particularly relevant for a pediatric patient, where periodontitis is unusual.",
@@ -4480,10 +4465,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Library-lib-ctdhp-d4341-pa-logic",
+      "fullUrl": "urn:uuid:a299ffdd-e125-5ae6-bd22-250259baab2a",
       "resource": {
         "resourceType": "Library",
         "id": "lib-ctdhp-d4341-pa-logic",
+        "url": "https://ctdhp.example.org/fhir/Library/lib-ctdhp-d4341-pa-logic",
         "status": "active",
         "type": {
           "coding": [
@@ -4509,7 +4495,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PlanDefinition-plandef-ctdhp-d4341-pa-rule",
+      "fullUrl": "urn:uuid:e8b5f577-ca12-503c-b03f-fbf4de1f2344",
       "resource": {
         "resourceType": "PlanDefinition",
         "id": "plandef-ctdhp-d4341-pa-rule",
@@ -4527,7 +4513,7 @@
           ]
         },
         "library": [
-          "Library/lib-ctdhp-d4341-pa-logic"
+          "https://ctdhp.example.org/fhir/Library/lib-ctdhp-d4341-pa-logic"
         ],
         "action": [
           {
@@ -4547,7 +4533,7 @@
                 }
               }
             ],
-            "definitionCanonical": "Questionnaire/questionnaire-ctdhp-d4341-pa-dtr"
+            "definitionCanonical": "https://ctdhp.example.org/fhir/Questionnaire/questionnaire-ctdhp-d4341-pa-dtr"
           }
         ]
       },
@@ -4557,14 +4543,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:AuditEvent-auditevent-summary-endocrinologist",
+      "fullUrl": "urn:uuid:0fd56f89-68f5-53eb-a31c-1487c6217be4",
       "resource": {
         "resourceType": "AuditEvent",
         "id": "auditevent-summary-endocrinologist",
         "type": {
           "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
-          "code": "transmit",
-          "display": "Transmit"
+          "code": "rest",
+          "display": "RESTful Operation"
         },
         "subtype": [
           {
@@ -4667,14 +4653,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:AuditEvent-auditevent-summary-pediatrician",
+      "fullUrl": "urn:uuid:161363f2-cf76-5a12-b64e-e2bb1604dda8",
       "resource": {
         "resourceType": "AuditEvent",
         "id": "auditevent-summary-pediatrician",
         "type": {
           "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
-          "code": "transmit",
-          "display": "Transmit"
+          "code": "rest",
+          "display": "RESTful Operation"
         },
         "subtype": [
           {
@@ -4771,7 +4757,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:CarePlan-careplan-perio",
+      "fullUrl": "urn:uuid:8e1d4f5b-cfa0-5f9b-8b44-1676a0944c87",
       "resource": {
         "resourceType": "CarePlan",
         "id": "careplan-perio",
@@ -4832,7 +4818,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClinicalImpression-clinicalimpression-summary-endocrinologist",
+      "fullUrl": "urn:uuid:11bde247-4e76-5c43-9185-9b97f426cf51",
       "resource": {
         "resourceType": "ClinicalImpression",
         "id": "clinicalimpression-summary-endocrinologist",
@@ -4881,7 +4867,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClinicalImpression-clinicalimpression-summary-pediatrician",
+      "fullUrl": "urn:uuid:98538be5-f74e-511f-80a0-17abb2ded865",
       "resource": {
         "resourceType": "ClinicalImpression",
         "id": "clinicalimpression-summary-pediatrician",
@@ -4949,10 +4935,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Flag-flag-perio-glycemic-risk",
+      "fullUrl": "urn:uuid:d8db3ee8-4367-5837-b70a-5ec9c3dc5b9d",
       "resource": {
         "resourceType": "Flag",
         "id": "flag-perio-glycemic-risk",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>NEW Flag raised at Interaction 4, directed to the pediatric endocrinologist. This is the periodontal-&gt;glycemic-risk direction (periodontitis worsening glycemic control), the OPPOSITE of the Interaction 1 Flag (flag-diabetes-perio-risk), which was the diabetes-&gt;periodontal-risk direction directed to the dental provider. Two distinct Flags pointed in opposite directions — deliberately not the same Flag reused. Travels with the endocrinologist summary (clinicalimpression-summary-endocrinologist).</p></div>"
+        },
         "status": "active",
         "category": [
           {
@@ -4982,12 +4972,7 @@
         "author": {
           "reference": "PractitionerRole/role-watson",
           "display": "Dr. David Watson, DDS"
-        },
-        "note": [
-          {
-            "text": "NEW Flag raised at Interaction 4, directed to the pediatric endocrinologist. This is the periodontal->glycemic-risk direction (periodontitis worsening glycemic control), the OPPOSITE of the Interaction 1 Flag (flag-diabetes-perio-risk), which was the diabetes->periodontal-risk direction directed to the dental provider. Two distinct Flags pointed in opposite directions — deliberately not the same Flag reused. Travels with the endocrinologist summary (clinicalimpression-summary-endocrinologist)."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -4995,7 +4980,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-summary-endocrinologist",
+      "fullUrl": "urn:uuid:0add1dd4-ba75-510a-b54e-143015f0ac6f",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-summary-endocrinologist",
@@ -5047,7 +5032,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -5074,7 +5059,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-summary-pediatrician",
+      "fullUrl": "urn:uuid:4e458658-1c40-5644-9ca6-110c0ab18cfd",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-summary-pediatrician",
@@ -5122,7 +5107,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -5149,7 +5134,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-summary-delivery-endocrinologist",
+      "fullUrl": "urn:uuid:0922961a-772d-5371-80dd-57838a660056",
       "resource": {
         "resourceType": "Task",
         "id": "task-summary-delivery-endocrinologist",
@@ -5225,7 +5210,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-summary-delivery-pediatrician",
+      "fullUrl": "urn:uuid:4e8083e5-ff17-5e68-a962-f92c2f9817de",
       "resource": {
         "resourceType": "Task",
         "id": "task-summary-delivery-pediatrician",

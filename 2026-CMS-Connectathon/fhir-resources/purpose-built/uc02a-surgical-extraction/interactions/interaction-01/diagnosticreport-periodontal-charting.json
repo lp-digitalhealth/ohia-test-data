@@ -2,9 +2,16 @@
   "resourceType": "DiagnosticReport",
   "id": "diagnosticreport-periodontal-charting",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+    ]
   },
   "status": "final",
+  "category": [
+    {
+      "text": "Dental"
+    }
+  ],
   "code": {
     "text": "Periodontal charting — NO VERIFIED LOINC CODE. Searched twice during this project's build (both a general LOINC/periodontal search and a targeted 'LOINC periodontal chart panel' search) and found no precomposed LOINC code for periodontal charting specifically. CDT confirms separately that periodontal charting itself is not a billable procedure (it lives inside exam codes like D0180), which is consistent with it also lacking its own LOINC code. This may be this project's fourth named terminology gap, alongside the DDC dose (UC01), the pediatric periodontal risk assessment (UC03), and now this. Left as text-only pending a proper LOINC terminology browser lookup."
   },

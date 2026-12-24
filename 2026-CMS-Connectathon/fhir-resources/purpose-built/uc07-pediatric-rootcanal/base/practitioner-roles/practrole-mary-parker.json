@@ -19,7 +19,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "1223P0221X",
-          "display": "Dentist — Pediatric Dentistry"
+          "display": "Pediatric Dentistry"
         }
       ]
     }
@@ -30,7 +30,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "1223P0221X",
-          "display": "Dentist — Pediatric Dentistry"
+          "display": "Pediatric Dentistry"
         }
       ]
     }

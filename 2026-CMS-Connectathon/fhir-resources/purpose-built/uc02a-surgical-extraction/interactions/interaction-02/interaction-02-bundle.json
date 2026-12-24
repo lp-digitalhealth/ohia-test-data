@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Organization-org-south-congress-dental",
+      "fullUrl": "urn:uuid:6e43812e-d3e4-5f20-aba8-6d72d2bb2afe",
       "resource": {
         "resourceType": "Organization",
         "id": "org-south-congress-dental",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-austin-oral-surgery",
+      "fullUrl": "urn:uuid:7da9b34c-711f-5d9f-ad45-d2c042705677",
       "resource": {
         "resourceType": "Organization",
         "id": "org-austin-oral-surgery",
@@ -107,7 +107,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-dentaquest",
+      "fullUrl": "urn:uuid:a6a774f8-b484-5af2-8003-7df05ed8dd30",
       "resource": {
         "resourceType": "Organization",
         "id": "org-dentaquest",
@@ -142,7 +142,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-parker",
+      "fullUrl": "urn:uuid:d883b888-1ef7-5128-aa97-b44f24184feb",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-parker",
@@ -194,7 +194,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-maxil",
+      "fullUrl": "urn:uuid:74d5b342-1839-5290-a13c-b7704044eaf4",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-maxil",
@@ -254,7 +254,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-south-congress-dental",
+      "fullUrl": "urn:uuid:72079530-914d-562b-baa9-66dbc1cdf214",
       "resource": {
         "resourceType": "Location",
         "id": "loc-south-congress-dental",
@@ -262,13 +262,6 @@
         "name": "South Congress Dental Care",
         "type": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "OUTPHARM",
-                "display": "outpatient dental office"
-              }
-            ],
             "text": "General dental office"
           }
         ],
@@ -292,7 +285,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-austin-oral-surgery",
+      "fullUrl": "urn:uuid:7659a885-c6fb-591d-9778-44d4d8dd0b0c",
       "resource": {
         "resourceType": "Location",
         "id": "loc-austin-oral-surgery",
@@ -303,8 +296,8 @@
             "coding": [
               {
                 "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "OUTPHARM",
-                "display": "outpatient surgical office"
+                "code": "OMS",
+                "display": "Oral and maxillofacial surgery clinic"
               }
             ],
             "text": "Oral and maxillofacial surgery office"
@@ -330,7 +323,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-south-congress-dental",
+      "fullUrl": "urn:uuid:141a0e8b-70a5-5c2b-b274-71d0997a4651",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-south-congress-dental",
@@ -361,7 +354,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-austin-oral-surgery",
+      "fullUrl": "urn:uuid:014a88d6-7942-59ac-a8a0-cf2e4ccde65b",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-austin-oral-surgery",
@@ -392,7 +385,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-dentaquest",
+      "fullUrl": "urn:uuid:06f6cfb0-11aa-57b1-84f4-5b4f41fba356",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-dentaquest",
@@ -423,10 +416,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:InsurancePlan-insplan-tx-medicaid-adult-dental",
+      "fullUrl": "urn:uuid:3b3ed927-380d-5d24-83a2-5345606cdb53",
       "resource": {
         "resourceType": "InsurancePlan",
         "id": "insplan-tx-medicaid-adult-dental",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Texas Medicaid's adult dental benefit is limited to services medically necessary to control bleeding, relieve pain, and eliminate acute infection — not routine dental care. Surgical extraction (D7210) requires prior authorization under this plan.</p></div>"
+        },
         "status": "active",
         "type": [
           {
@@ -452,11 +449,6 @@
           {
             "display": "Texas"
           }
-        ],
-        "note": [
-          {
-            "text": "Texas Medicaid's adult dental benefit is limited to services medically necessary to control bleeding, relieve pain, and eliminate acute infection — not routine dental care. Surgical extraction (D7210) requires prior authorization under this plan."
-          }
         ]
       },
       "request": {
@@ -465,10 +457,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Questionnaire-questionnaire-dentaquest-d7210-pa-dtr",
+      "fullUrl": "urn:uuid:30e764a4-9fed-5ff0-84a0-2edcb5eac67f",
       "resource": {
         "resourceType": "Questionnaire",
         "id": "questionnaire-dentaquest-d7210-pa-dtr",
+        "url": "https://dentaquest.example.org/fhir/Questionnaire/questionnaire-dentaquest-d7210-pa-dtr",
         "status": "active",
         "title": "Texas Medicaid Prior Authorization — Surgical Extraction (D7210)",
         "subjectType": [
@@ -508,10 +501,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Library-lib-dentaquest-d7210-pa-logic",
+      "fullUrl": "urn:uuid:b77c467b-ff94-57f6-be92-5f898c2c2dc9",
       "resource": {
         "resourceType": "Library",
         "id": "lib-dentaquest-d7210-pa-logic",
+        "url": "https://dentaquest.example.org/fhir/Library/lib-dentaquest-d7210-pa-logic",
         "status": "active",
         "type": {
           "coding": [
@@ -537,7 +531,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PlanDefinition-plandef-dentaquest-d7210-pa-rule",
+      "fullUrl": "urn:uuid:21b93c87-e616-54a8-88a2-0be6fac89d26",
       "resource": {
         "resourceType": "PlanDefinition",
         "id": "plandef-dentaquest-d7210-pa-rule",
@@ -554,7 +548,7 @@
           ]
         },
         "library": [
-          "Library/lib-dentaquest-d7210-pa-logic"
+          "https://dentaquest.example.org/fhir/Library/lib-dentaquest-d7210-pa-logic"
         ],
         "action": [
           {
@@ -574,7 +568,7 @@
                 }
               }
             ],
-            "definitionCanonical": "Questionnaire/questionnaire-dentaquest-d7210-pa-dtr"
+            "definitionCanonical": "https://dentaquest.example.org/fhir/Questionnaire/questionnaire-dentaquest-d7210-pa-dtr"
           }
         ]
       },
@@ -584,7 +578,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Patient-patient-frank-castle",
+      "fullUrl": "urn:uuid:5412b289-8659-5770-bc49-4030ab51b11c",
       "resource": {
         "resourceType": "Patient",
         "id": "patient-frank-castle",
@@ -662,7 +656,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Coverage-coverage-frank-castle",
+      "fullUrl": "urn:uuid:f77d8f4b-912b-5c89-9d2f-df2d39b0886a",
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-frank-castle",
@@ -736,7 +730,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-parker",
+      "fullUrl": "urn:uuid:3fd0a623-f841-5858-89c3-3f4962cacfc0",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-parker",
@@ -790,7 +784,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-maxil",
+      "fullUrl": "urn:uuid:1f5a84a5-886e-56ac-ac33-a3c0d96aa527",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-maxil",
@@ -809,7 +803,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223S0112X",
-                "display": "Oral and Maxillofacial Surgery"
+                "display": "Oral and Maxillofacial Surgery (Dentist)"
               }
             ]
           }
@@ -820,7 +814,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223S0112X",
-                "display": "Oral and Maxillofacial Surgery"
+                "display": "Oral and Maxillofacial Surgery (Dentist)"
               }
             ]
           }
@@ -848,7 +842,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Subscription-subscription-frank-castle-referral-status",
+      "fullUrl": "urn:uuid:e7e7815c-662d-5a43-847c-c7e80a60b349",
       "resource": {
         "resourceType": "Subscription",
         "id": "subscription-frank-castle-referral-status",
@@ -899,7 +893,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-01-limited-oral-eval",
+      "fullUrl": "urn:uuid:383c643c-7f8e-5e00-80d1-ee2a283ac071",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-01-limited-oral-eval",
@@ -944,7 +938,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k04-7-periapical-abscess",
+      "fullUrl": "urn:uuid:8fb5232c-b2f0-5da7-8e14-307d08084441",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k04-7-periapical-abscess",
@@ -1000,7 +994,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k08-89-nonrestorable",
+      "fullUrl": "urn:uuid:286a8833-e9cd-5634-8bfe-3c34b7d22e7d",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k08-89-nonrestorable",
@@ -1062,7 +1056,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-periapical-radiolucency",
+      "fullUrl": "urn:uuid:de0e0656-cb2a-589e-8e49-feb9e77196e8",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-periapical-radiolucency",
@@ -1120,7 +1114,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-vertical-root-fracture",
+      "fullUrl": "urn:uuid:60541286-8209-57c2-b087-2928219336ce",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-vertical-root-fracture",
@@ -1178,7 +1172,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ImagingStudy-imagingstudy-periapical",
+      "fullUrl": "urn:uuid:66278d07-cc94-5a7d-a490-649ab2993508",
       "resource": {
         "resourceType": "ImagingStudy",
         "id": "imagingstudy-periapical",
@@ -1206,14 +1200,9 @@
               "display": "Intra-oral Radiography"
             },
             "bodySite": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
-                  "code": "30",
-                  "display": "Permanent mandibular right first molar tooth"
-                }
-              ],
-              "text": "Tooth #30"
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "30",
+              "display": "Permanent mandibular right first molar tooth"
             }
           }
         ],
@@ -1229,7 +1218,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-periapical-radiograph",
+      "fullUrl": "urn:uuid:0cd09551-1a69-54c7-af68-2f8fc9f86250",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-periapical-radiograph",
@@ -1239,6 +1228,17 @@
           ]
         },
         "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
         "code": {
           "coding": [
             {
@@ -1281,7 +1281,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-periodontal-charting",
+      "fullUrl": "urn:uuid:6845d344-da27-5832-91bf-e69c08d7c2fb",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-periodontal-charting",
@@ -1291,6 +1291,11 @@
           ]
         },
         "status": "final",
+        "category": [
+          {
+            "text": "Dental"
+          }
+        ],
         "code": {
           "text": "Periodontal charting — NO VERIFIED LOINC CODE. Searched twice during this project's build (both a general LOINC/periodontal search and a targeted 'LOINC periodontal chart panel' search) and found no precomposed LOINC code for periodontal charting specifically. CDT confirms separately that periodontal charting itself is not a billable procedure (it lives inside exam codes like D0180), which is consistent with it also lacking its own LOINC code. This may be this project's fourth named terminology gap, alongside the DDC dose (UC01), the pediatric periodontal risk assessment (UC03), and now this. Left as text-only pending a proper LOINC terminology browser lookup."
         },
@@ -1317,7 +1322,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-intraoral-images",
+      "fullUrl": "urn:uuid:e23d7775-85e8-53ad-9f9c-e9051ae27fc7",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-intraoral-images",
@@ -1382,11 +1387,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:QuestionnaireResponse-questionnaireresponse-pa-dtr",
+      "fullUrl": "urn:uuid:bb6757f9-2247-5819-b07b-14ee6cd670ad",
       "resource": {
         "resourceType": "QuestionnaireResponse",
         "id": "questionnaireresponse-pa-dtr",
-        "questionnaire": "Questionnaire/questionnaire-dentaquest-d7210-pa-dtr",
+        "questionnaire": "https://dentaquest.example.org/fhir/Questionnaire/questionnaire-dentaquest-d7210-pa-dtr",
         "status": "completed",
         "subject": {
           "reference": "Patient/patient-frank-castle",
@@ -1454,7 +1459,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Claim-claim-d7210-priorauth",
+      "fullUrl": "urn:uuid:bdefd991-0d5d-57c4-8fac-dd9bb200a92b",
       "resource": {
         "resourceType": "Claim",
         "id": "claim-d7210-priorauth",
@@ -1462,6 +1467,10 @@
           "profile": [
             "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"
           ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>This is a dental-to-dental PA request (Da Vinci PAS in a dental-only benefit context, the first OHIA Connectathon test of this pattern) — bills a dental benefit plan (DentaQuest), not a medical payer. CDT is what's required here; no CPT crosswalk reasoning applies, consistent with the dental-payer direction of the claims-sharing profile designed elsewhere in this project.</p></div>"
         },
         "identifier": [
           {
@@ -1589,11 +1598,6 @@
               "reference": "QuestionnaireResponse/questionnaireresponse-pa-dtr"
             }
           }
-        ],
-        "note": [
-          {
-            "text": "This is a dental-to-dental PA request (Da Vinci PAS in a dental-only benefit context, the first OHIA Connectathon test of this pattern) — bills a dental benefit plan (DentaQuest), not a medical payer. CDT is what's required here; no CPT crosswalk reasoning applies, consistent with the dental-payer direction of the claims-sharing profile designed elsewhere in this project."
-          }
         ]
       },
       "request": {
@@ -1602,7 +1606,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClaimResponse-claimresponse-d7210-priorauth",
+      "fullUrl": "urn:uuid:ff19b1a6-f418-5b4b-a4d2-8539936afd02",
       "resource": {
         "resourceType": "ClaimResponse",
         "id": "claimresponse-d7210-priorauth",
@@ -1610,6 +1614,10 @@
           "profile": [
             "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claimresponse"
           ]
+        },
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA approval confirms medical necessity and coverage eligibility at time of review — it is NOT a guarantee of payment. Final reimbursement still depends on Frank's Medicaid eligibility on the actual date of service and a clean, complete claim submission at billing. This is standard Texas Medicaid PA language, named as a test consideration in this use case, not a defect.</p></div>"
         },
         "identifier": [
           {
@@ -1651,12 +1659,7 @@
         "preAuthPeriod": {
           "start": "2026-07-14",
           "end": "2026-10-14"
-        },
-        "note": [
-          {
-            "text": "PA approval confirms medical necessity and coverage eligibility at time of review — it is NOT a guarantee of payment. Final reimbursement still depends on Frank's Medicaid eligibility on the actual date of service and a clean, complete claim submission at billing. This is standard Texas Medicaid PA language, named as a test consideration in this use case, not a defect."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1664,7 +1667,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-referral",
+      "fullUrl": "urn:uuid:76e72fff-b23b-528a-a195-dc9faf50ff15",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-referral",
@@ -1797,7 +1800,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Appointment-appointment-consultation",
+      "fullUrl": "urn:uuid:0c7f199a-20b3-5278-b1e0-ba4cefac5382",
       "resource": {
         "resourceType": "Appointment",
         "id": "appointment-consultation",
@@ -1866,7 +1869,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:AppointmentResponse-appointmentresponse-confirmed",
+      "fullUrl": "urn:uuid:3b4975c8-edba-5b47-803f-4dfe1ea732c5",
       "resource": {
         "resourceType": "AppointmentResponse",
         "id": "appointmentresponse-confirmed",
@@ -1889,7 +1892,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-referral-pa-tracking",
+      "fullUrl": "urn:uuid:30477599-d453-5834-85f0-7f545393d16f",
       "resource": {
         "resourceType": "Task",
         "id": "task-referral-pa-tracking",

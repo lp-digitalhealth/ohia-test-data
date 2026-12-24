@@ -1,6 +1,10 @@
 {
   "resourceType": "Flag",
   "id": "flag-perio-glycemic-risk",
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>NEW Flag raised at Interaction 4, directed to the pediatric endocrinologist. This is the periodontal-&gt;glycemic-risk direction (periodontitis worsening glycemic control), the OPPOSITE of the Interaction 1 Flag (flag-diabetes-perio-risk), which was the diabetes-&gt;periodontal-risk direction directed to the dental provider. Two distinct Flags pointed in opposite directions — deliberately not the same Flag reused. Travels with the endocrinologist summary (clinicalimpression-summary-endocrinologist).</p></div>"
+  },
   "status": "active",
   "category": [
     {
@@ -30,10 +34,5 @@
   "author": {
     "reference": "PractitionerRole/role-watson",
     "display": "Dr. David Watson, DDS"
-  },
-  "note": [
-    {
-      "text": "NEW Flag raised at Interaction 4, directed to the pediatric endocrinologist. This is the periodontal->glycemic-risk direction (periodontitis worsening glycemic control), the OPPOSITE of the Interaction 1 Flag (flag-diabetes-perio-risk), which was the diabetes->periodontal-risk direction directed to the dental provider. Two distinct Flags pointed in opposite directions — deliberately not the same Flag reused. Travels with the endocrinologist summary (clinicalimpression-summary-endocrinologist)."
-    }
-  ]
+  }
 }

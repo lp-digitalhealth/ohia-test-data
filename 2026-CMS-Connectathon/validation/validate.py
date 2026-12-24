@@ -72,7 +72,7 @@ def value(resource, url):
 
 def place(expression):
     """Bundle.entry[3].resource/*Claim/x*/.item[0] -> Claim.item: the same mistake reads the same in a file and in a Bundle."""
-    inside = re.search(r"/\*(\w+)/[^*]*\*/(.*)$", expression)
+    inside = re.search(r".*/\*(\w+)/[^*]*\*/(.*)$", expression)     # the innermost one, for a Bundle in a Bundle
     return re.sub(r"\[\d+\]", "", inside.group(1) + inside.group(2) if inside else expression)
 
 def errors(report, data, files):
@@ -112,7 +112,7 @@ def compare(found, accepted):
     for key in sorted(set(counts) | set(accepted)):
         new = counts[key] - accepted[key]
         if new > 0:
-            yield f"NEW ERROR: {key[0]}: {key[2]}: {new} more than accepted: " + " / ".join(sorted(set(texts[key])))
+            yield f"NEW ERROR: {key[0]}: {key[2]}: {key[1]}: {new} more than accepted: " + " / ".join(sorted(set(texts[key])))
         elif new < 0:
             yield f"GONE, take it off accepted.json: {key[0]}: {key[2]}: {key[1]}: {-new}"
 

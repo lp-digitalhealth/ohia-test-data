@@ -16,7 +16,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "2080P0205X",
-          "display": "Pediatric Endocrinology"
+          "display": "Pediatric Endocrinology Physician"
         }
       ]
     }
@@ -27,7 +27,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "2080P0205X",
-          "display": "Pediatric Endocrinology"
+          "display": "Pediatric Endocrinology Physician"
         }
       ]
     }

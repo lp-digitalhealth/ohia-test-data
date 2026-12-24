@@ -1,6 +1,7 @@
 {
   "resourceType": "Library",
   "id": "lib-ctdhp-d4341-pa-logic",
+  "url": "https://ctdhp.example.org/fhir/Library/lib-ctdhp-d4341-pa-logic",
   "status": "active",
   "type": {
     "coding": [

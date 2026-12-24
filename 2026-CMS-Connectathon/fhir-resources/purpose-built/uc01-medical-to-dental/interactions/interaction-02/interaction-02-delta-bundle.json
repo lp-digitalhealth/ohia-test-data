@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-02-dental-exam",
+      "fullUrl": "urn:uuid:0aff4fbb-b30d-5444-b3de-5c7f395e9105",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-02-dental-exam",
@@ -94,7 +94,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-periapical",
+      "fullUrl": "urn:uuid:569c23c7-dbfc-5286-ba96-32d94c0ffd70",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-periapical",
@@ -154,7 +154,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-panoramic",
+      "fullUrl": "urn:uuid:c99c7e95-3aa6-57d3-a627-2f0a3ec257ae",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-panoramic",
@@ -185,7 +185,7 @@
             {
               "system": "http://loinc.org",
               "code": "24828-6",
-              "display": "Panoramic XR"
+              "display": "XR tomography Mandible Panoramic"
             }
           ],
           "text": "Panoramic radiograph"
@@ -214,7 +214,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-tooth30-radiation-dose",
+      "fullUrl": "urn:uuid:5e36ad59-da89-5d64-99de-058f2ba39afb",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tooth30-radiation-dose",
@@ -275,7 +275,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-360x-dental-referral",
+      "fullUrl": "urn:uuid:b9656517-8c03-5949-a2ab-f1af65bda844",
       "resource": {
         "resourceType": "Task",
         "id": "task-360x-dental-referral",

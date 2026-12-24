@@ -2,7 +2,13 @@
   "resourceType": "Claim",
   "id": "claim-imrt-priorauth",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"]
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/profile-claim"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>This PA request is for the IMRT/radiation service itself (the same service flagged as requiring prior authorization back in Interaction 1's order-sign CRD evaluation) — NOT a claim for Dr. Bellweather's dental procedures. The dental clearance is included here only as supporting evidence that the prerequisite condition (dental clearance) has been satisfied. Uses Da Vinci PAS, which replaces the legacy X12 278 transaction entirely with FHIR Claim/ClaimResponse — the 278 is out of scope for this use case.</p></div>"
   },
   "identifier": [
     {
@@ -85,8 +91,16 @@
       "sequence": 1,
       "productOrService": {
         "coding": [
-          { "system": "http://www.ama-assn.org/go/cpt", "code": "77301", "display": "IMRT plan" },
-          { "system": "http://www.ama-assn.org/go/cpt", "code": "77338", "display": "IMRT device(s), design and construction" }
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "77301",
+            "display": "IMRT plan"
+          },
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "77338",
+            "display": "IMRT device(s), design and construction"
+          }
         ],
         "text": "Intensity-Modulated Radiation Therapy (IMRT), head & neck — same planning codes as the original order (Interaction 1), not the eventual delivery/billing codes (77385/77386/77387)"
       },
@@ -115,11 +129,6 @@
         "reference": "Questionnaire/questionnaire-ibx-imrt-pa-dtr",
         "display": "IBX IMRT Prior Authorization — Documentation Requirements"
       }
-    }
-  ],
-  "note": [
-    {
-      "text": "This PA request is for the IMRT/radiation service itself (the same service flagged as requiring prior authorization back in Interaction 1's order-sign CRD evaluation) — NOT a claim for Dr. Bellweather's dental procedures. The dental clearance is included here only as supporting evidence that the prerequisite condition (dental clearance) has been satisfied. Uses Da Vinci PAS, which replaces the legacy X12 278 transaction entirely with FHIR Claim/ClaimResponse — the 278 is out of scope for this use case."
     }
   ]
 }
