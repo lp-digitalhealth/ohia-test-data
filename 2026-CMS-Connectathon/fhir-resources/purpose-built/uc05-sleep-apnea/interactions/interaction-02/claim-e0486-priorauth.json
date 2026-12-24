@@ -171,9 +171,10 @@
           {
             "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
             "code": "E0486",
-            "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+            "display": "Oral device/appliance cusfab"
           }
-        ]
+        ],
+        "text": "Custom-fabricated oral appliance for obstructive sleep apnea"
       },
       "servicedPeriod": {
         "start": "2026-03-20",

@@ -1107,7 +1107,7 @@
                   {
                     "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                     "code": "E0486",
-                    "display": "Oral device/appliance, custom fabricated, used to reduce upper airway collapsibility"
+                    "display": "Oral device/appliance cusfab"
                   }
                 ]
               }
@@ -1267,7 +1267,7 @@
                 "valueCoding": {
                   "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for OSA"
+                  "display": "Oral device/appliance cusfab"
                 }
               }
             ]
@@ -3005,7 +3005,7 @@
             {
               "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
               "code": "E0601",
-              "display": "Continuous positive airway pressure device"
+              "display": "Cont airway pressure device"
             }
           ],
           "text": "APAP trial"
@@ -3382,7 +3382,7 @@
             {
               "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
               "code": "E0486",
-              "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+              "display": "Oral device/appliance cusfab"
             }
           ],
           "text": "Custom titratable mandibular advancement device"
@@ -4687,7 +4687,7 @@
                 "valueCoding": {
                   "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for OSA"
+                  "display": "Oral device/appliance cusfab"
                 }
               }
             ]
@@ -4885,9 +4885,10 @@
                 {
                   "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+                  "display": "Oral device/appliance cusfab"
                 }
-              ]
+              ],
+              "text": "Custom-fabricated oral appliance for obstructive sleep apnea"
             },
             "servicedPeriod": {
               "start": "2026-03-20",
@@ -5229,9 +5230,10 @@
             {
               "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
               "code": "E0486",
-              "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+              "display": "Oral device/appliance cusfab"
             }
-          ]
+          ],
+          "text": "Custom-fabricated oral appliance for obstructive sleep apnea"
         },
         "patient": {
           "reference": "Patient/patient-maya-torres"
@@ -5805,7 +5807,7 @@
                 {
                   "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+                  "display": "Oral device/appliance cusfab"
                 }
               ],
               "text": "Custom oral appliance documented dentally and billed to the medical DME benefit"
@@ -5955,9 +5957,10 @@
                 {
                   "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+                  "display": "Oral device/appliance cusfab"
                 }
-              ]
+              ],
+              "text": "Custom-fabricated oral appliance for obstructive sleep apnea"
             },
             "servicedDate": "2026-04-06",
             "locationReference": {
@@ -6231,9 +6234,10 @@
                 {
                   "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+                  "display": "Oral device/appliance cusfab"
                 }
-              ]
+              ],
+              "text": "Custom-fabricated oral appliance for obstructive sleep apnea"
             },
             "servicedDate": "2026-04-06",
             "locationReference": {
