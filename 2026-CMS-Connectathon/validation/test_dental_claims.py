@@ -71,6 +71,12 @@ class DentalClaims(unittest.TestCase):
                        if "resourceType" in r and r["resourceType"] != "Bundle" and not (r.get("id") in MEDICAL_RECORDS and (r["id"] != "servicerequest-referral" or folder.startswith("uc03")))]
             self.assertTrue(records, folder)
             self.assertEqual([], [f"{name}: {r.get('id')}: {icd(r)}" for name, r in records if icd(r)])
+    def test_the_dentists_exam_and_radiograph_have_cdt_codes(self):
+        expected = {"uc02a-surgical-extraction": {"D0140", "D0220"}, "uc02b-commercial-implant": {"D0140", "D0220"}, "uc04a-teledentistry-commercial": {"D0220"}}
+        for folder, wanted in expected.items():
+            for path in (v.DATA / "purpose-built" / folder).rglob("interaction-05-bundle.json"):
+                clinical = [r for r in objects(json.loads(path.read_text(encoding="utf-8"))) if r.get("resourceType") in ("Procedure", "DiagnosticReport")]
+                self.assertLessEqual(wanted, {c.get("code") for r in clinical for c in r["code"].get("coding", []) if c.get("system") == CDT}, folder)
     def test_a_relapse_is_caught(self):
         claim = lambda **more: {"resourceType": "Claim", "id": "c", "insurer": {"reference": "Organization/org-dentaquest"}, **more}
         form = lambda answer: {"resourceType": "QuestionnaireResponse", "questionnaire": "https://x/questionnaire-ctdhp-d4341-pa-dtr", "item": [{"answer": [answer]}]}
