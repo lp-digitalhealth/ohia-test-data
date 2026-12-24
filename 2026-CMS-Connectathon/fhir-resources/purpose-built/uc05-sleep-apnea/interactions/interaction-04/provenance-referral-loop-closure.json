@@ -8,9 +8,6 @@
   },
   "target": [
     {
-      "reference": "Task/task-uc05-dental-referral-completed"
-    },
-    {
       "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral"
     },
     {
@@ -19,7 +16,7 @@
   ],
   "recorded": "2026-05-25T09:11:00-04:00",
   "activity": {
-    "text": "Closed-loop referral outcome recorded"
+    "text": "Treatment outcome recorded and referral closed by the referring physician"
   },
   "agent": [
     {

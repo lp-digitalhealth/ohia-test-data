@@ -1,6 +1,12 @@
 {
   "resourceType": "Task",
   "id": "task-lab-fabrication",
+  "identifier": [
+    {
+      "system": "https://uc05.ohia.example.org/lab-order-id",
+      "value": "LAB-2026-UC05-001"
+    }
+  ],
   "status": "completed",
   "intent": "order",
   "code": {

@@ -37,7 +37,7 @@
   ],
   "reasonCode": [
     {
-      "text": "STOP-Bang score 5; hypertension, obesity, morning headaches, and daytime sleepiness"
+      "text": "STOP-Bang score 5; loud snoring, witnessed apneas, daytime sleepiness, morning headaches, hypertension, and obesity (BMI 36)"
     }
   ],
   "supportingInfo": [
@@ -46,6 +46,18 @@
     },
     {
       "reference": "Condition/condition-maya-obesity"
+    },
+    {
+      "reference": "Observation/observation-maya-stop-bang-score"
+    },
+    {
+      "reference": "Observation/observation-maya-snoring"
+    },
+    {
+      "reference": "Observation/observation-maya-witnessed-apnea"
+    },
+    {
+      "reference": "Observation/observation-maya-bmi"
     }
   ],
   "note": [

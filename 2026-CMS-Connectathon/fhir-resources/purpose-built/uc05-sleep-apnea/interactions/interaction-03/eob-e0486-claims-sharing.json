@@ -100,7 +100,7 @@
           {
             "system": "http://hl7.org/fhir/sid/icd-10-cm",
             "code": "G47.33",
-            "display": "Obstructive sleep apnea"
+            "display": "Obstructive sleep apnea (adult) (pediatric)"
           }
         ]
       }
@@ -124,9 +124,9 @@
             "display": "Custom sleep apnea appliance fabrication and placement"
           },
           {
-            "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+            "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
             "code": "E0486",
-            "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+            "display": "Oral device/appliance cusfab"
           }
         ],
         "text": "Custom oral appliance documented dentally and billed to the medical DME benefit"
@@ -140,7 +140,7 @@
       }
     }
   ],
-  "note": [
+  "processNote": [
     {
       "number": 1,
       "text": "This is the non-financial ODEDentalClaim claims-sharing package. It is the tested FHIR artifact from which a receiving system may generate an 837P or payer-specific submission. It is not itself the claim submission or adjudication."

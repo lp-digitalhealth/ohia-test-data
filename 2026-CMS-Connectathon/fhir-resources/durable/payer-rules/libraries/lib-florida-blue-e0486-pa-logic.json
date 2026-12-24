@@ -39,9 +39,9 @@
           "path": "code",
           "code": [
             {
-              "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+              "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
               "code": "E0486",
-              "display": "Oral device/appliance, custom fabricated, used to reduce upper airway collapsibility"
+              "display": "Oral device/appliance cusfab"
             }
           ]
         }

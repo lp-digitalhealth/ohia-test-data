@@ -17,7 +17,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "207RS0012X",
-          "display": "Internal Medicine, Sleep Medicine"
+          "display": "Sleep Medicine (Internal Medicine) Physician"
         }
       ],
       "text": "Sleep medicine evaluation and management"
@@ -29,7 +29,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "207RS0012X",
-          "display": "Internal Medicine, Sleep Medicine"
+          "display": "Sleep Medicine (Internal Medicine) Physician"
         }
       ]
     }
@@ -53,9 +53,5 @@
       }
     }
   ],
-  "note": [
-    {
-      "text": "Synthetic provider-directory entry. Network participation is a Connectathon assumption and is not a statement about an actual Florida Blue network."
-    }
-  ]
+  "comment": "Synthetic provider-directory entry. Network participation is a Connectathon assumption and is not a statement about an actual Florida Blue network."
 }

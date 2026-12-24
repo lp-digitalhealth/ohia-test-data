@@ -5,7 +5,7 @@
   "timestamp": "2026-03-20T09:14:00-04:00",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Organization-org-river-city-sleep-medicine",
+      "fullUrl": "urn:uuid:b590e9ac-d6aa-582c-85ba-35f7225f7b21",
       "resource": {
         "resourceType": "Organization",
         "id": "org-river-city-sleep-medicine",
@@ -77,7 +77,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-first-coast-dental-sleep",
+      "fullUrl": "urn:uuid:af081c23-4c79-579a-9022-3cc25ece507e",
       "resource": {
         "resourceType": "Organization",
         "id": "org-first-coast-dental-sleep",
@@ -154,7 +154,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-florida-blue-hmo",
+      "fullUrl": "urn:uuid:18db694d-fc9d-569b-b1ac-b2e7f4c9a827",
       "resource": {
         "resourceType": "Organization",
         "id": "org-florida-blue-hmo",
@@ -223,7 +223,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-suncoast-oral-appliance-lab",
+      "fullUrl": "urn:uuid:42860cdf-5242-55a1-bdde-fb0fcbd6aa4d",
       "resource": {
         "resourceType": "Organization",
         "id": "org-suncoast-oral-appliance-lab",
@@ -286,7 +286,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-priya-nanduri",
+      "fullUrl": "urn:uuid:e545c825-34c6-55ff-af4c-fc87ec46d4a1",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-priya-nanduri",
@@ -340,7 +340,7 @@
                 {
                   "system": "http://nucc.org/provider-taxonomy",
                   "code": "207RS0012X",
-                  "display": "Internal Medicine, Sleep Medicine"
+                  "display": "Sleep Medicine (Internal Medicine) Physician"
                 }
               ],
               "text": "Internal Medicine — Sleep Medicine"
@@ -354,7 +354,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-daniel-mercer",
+      "fullUrl": "urn:uuid:975cfce1-8a23-5ea3-a8d1-8c27adb82333",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-daniel-mercer",
@@ -408,7 +408,7 @@
                 {
                   "system": "http://nucc.org/provider-taxonomy",
                   "code": "1223G0001X",
-                  "display": "Dentist, General Practice"
+                  "display": "General Practice Dentistry"
                 }
               ],
               "text": "General Practice Dentistry with dental sleep medicine services"
@@ -422,7 +422,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-river-city-sleep-medicine",
+      "fullUrl": "urn:uuid:85a42d91-4b74-5b12-b68c-3f9d508f0c9f",
       "resource": {
         "resourceType": "Location",
         "id": "loc-river-city-sleep-medicine",
@@ -487,7 +487,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-first-coast-dental-sleep",
+      "fullUrl": "urn:uuid:0c9a3fe6-e405-51b5-90ac-32ac786a6eda",
       "resource": {
         "resourceType": "Location",
         "id": "loc-first-coast-dental-sleep",
@@ -507,13 +507,7 @@
         "description": "Synthetic dental sleep practice name at a real Jacksonville dental address used for geographic realism.",
         "type": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "DENT",
-                "display": "Dental Clinic"
-              }
-            ]
+            "text": "Dental clinic"
           }
         ],
         "telecom": [
@@ -559,7 +553,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-suncoast-oral-appliance-lab",
+      "fullUrl": "urn:uuid:6c8796bf-ceb9-5e3e-b7c3-5d7a4cea1f50",
       "resource": {
         "resourceType": "Location",
         "id": "loc-suncoast-oral-appliance-lab",
@@ -613,7 +607,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-river-city-sleep-medicine",
+      "fullUrl": "urn:uuid:799453c5-1431-5a0d-85bf-2e76bf31a668",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-river-city-sleep-medicine",
@@ -652,7 +646,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-first-coast-dental-sleep",
+      "fullUrl": "urn:uuid:83faf6a9-409d-5bf8-beaa-d1f470d499ba",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-first-coast-dental-sleep",
@@ -691,7 +685,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-florida-blue-hmo",
+      "fullUrl": "urn:uuid:4cc2b9a4-33ac-5174-99c8-8c7fae6bfe80",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-florida-blue-hmo",
@@ -730,7 +724,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-suncoast-oral-appliance-lab",
+      "fullUrl": "urn:uuid:d9a8a8b8-01f3-5601-8c92-638fa1aa674e",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-suncoast-oral-appliance-lab",
@@ -769,7 +763,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:HealthcareService-hs-river-city-sleep-medicine",
+      "fullUrl": "urn:uuid:de4014a2-b9a4-519d-b2ae-dcc322d0b8f2",
       "resource": {
         "resourceType": "HealthcareService",
         "id": "hs-river-city-sleep-medicine",
@@ -789,7 +783,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "207RS0012X",
-                "display": "Internal Medicine, Sleep Medicine"
+                "display": "Sleep Medicine (Internal Medicine) Physician"
               }
             ],
             "text": "Sleep medicine evaluation and management"
@@ -801,7 +795,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "207RS0012X",
-                "display": "Internal Medicine, Sleep Medicine"
+                "display": "Sleep Medicine (Internal Medicine) Physician"
               }
             ]
           }
@@ -825,11 +819,7 @@
             }
           }
         ],
-        "note": [
-          {
-            "text": "Synthetic provider-directory entry. Network participation is a Connectathon assumption and is not a statement about an actual Florida Blue network."
-          }
-        ]
+        "comment": "Synthetic provider-directory entry. Network participation is a Connectathon assumption and is not a statement about an actual Florida Blue network."
       },
       "request": {
         "method": "PUT",
@@ -837,7 +827,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:HealthcareService-hs-first-coast-dental-sleep",
+      "fullUrl": "urn:uuid:7d5dac9c-b06a-505c-9bbb-59c2eae294e4",
       "resource": {
         "resourceType": "HealthcareService",
         "id": "hs-first-coast-dental-sleep",
@@ -863,7 +853,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223G0001X",
-                "display": "Dentist, General Practice"
+                "display": "General Practice Dentistry"
               }
             ],
             "text": "Dental sleep medicine and custom oral appliance therapy"
@@ -875,7 +865,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223G0001X",
-                "display": "Dentist, General Practice"
+                "display": "General Practice Dentistry"
               }
             ]
           }
@@ -899,11 +889,7 @@
             }
           }
         ],
-        "note": [
-          {
-            "text": "Synthetic provider-directory entry. Network and DME supplier status are Connectathon assumptions and must not be used for real-world credentialing or billing."
-          }
-        ]
+        "comment": "Synthetic provider-directory entry. Network and DME supplier status are Connectathon assumptions and must not be used for real-world credentialing or billing."
       },
       "request": {
         "method": "PUT",
@@ -911,7 +897,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:InsurancePlan-insplan-florida-blue-myblue-hmo-2026",
+      "fullUrl": "urn:uuid:bbb9d579-6dfb-51f1-927c-93fef9ccd4bc",
       "resource": {
         "resourceType": "InsurancePlan",
         "id": "insplan-florida-blue-myblue-hmo-2026",
@@ -964,13 +950,7 @@
         "coverage": [
           {
             "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/coverage-class",
-                  "code": "medical",
-                  "display": "Medical"
-                }
-              ]
+              "text": "Medical"
             },
             "benefit": [
               {
@@ -1022,7 +1002,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PlanDefinition-plandef-florida-blue-e0486-pa-rule",
+      "fullUrl": "urn:uuid:2c0bbb0e-d8d0-5deb-a450-48fca56e7e0e",
       "resource": {
         "resourceType": "PlanDefinition",
         "id": "plandef-florida-blue-e0486-pa-rule",
@@ -1070,11 +1050,11 @@
                 }
               }
             ],
-            "definitionCanonical": "Questionnaire/questionnaire-florida-blue-e0486-pa-dtr"
+            "definitionCanonical": "https://uc05.ohia.example.org/fhir/Questionnaire/florida-blue-e0486-pa-dtr"
           }
         ],
         "library": [
-          "Library/lib-florida-blue-e0486-pa-logic"
+          "https://uc05.ohia.example.org/fhir/Library/florida-blue-e0486-pa-logic"
         ]
       },
       "request": {
@@ -1083,7 +1063,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Library-lib-florida-blue-e0486-pa-logic",
+      "fullUrl": "urn:uuid:72bcdddf-511f-5759-bd19-73b362a7f174",
       "resource": {
         "resourceType": "Library",
         "id": "lib-florida-blue-e0486-pa-logic",
@@ -1125,9 +1105,9 @@
                 "path": "code",
                 "code": [
                   {
-                    "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                    "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                     "code": "E0486",
-                    "display": "Oral device/appliance, custom fabricated, used to reduce upper airway collapsibility"
+                    "display": "Oral device/appliance cusfab"
                   }
                 ]
               }
@@ -1159,7 +1139,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Questionnaire-questionnaire-florida-blue-e0486-pa-dtr",
+      "fullUrl": "urn:uuid:128e1612-bd18-5783-9d29-443a1f24eb92",
       "resource": {
         "resourceType": "Questionnaire",
         "id": "questionnaire-florida-blue-e0486-pa-dtr",
@@ -1285,9 +1265,9 @@
             "answerOption": [
               {
                 "valueCoding": {
-                  "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                  "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for OSA"
+                  "display": "Oral device/appliance cusfab"
                 }
               }
             ]
@@ -1306,7 +1286,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-riverbend-family-health",
+      "fullUrl": "urn:uuid:fe96d1e2-3d7d-5474-98a8-975dbeb5ec17",
       "resource": {
         "resourceType": "Organization",
         "id": "org-riverbend-family-health",
@@ -1371,7 +1351,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-riverbend-family-health",
+      "fullUrl": "urn:uuid:7fab0961-22f9-5f34-9a77-49635ece739e",
       "resource": {
         "resourceType": "Location",
         "id": "loc-riverbend-family-health",
@@ -1417,7 +1397,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-riverbend-family-health",
+      "fullUrl": "urn:uuid:297c93e0-de6f-5ad6-872a-95ea4a0432ba",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-riverbend-family-health",
@@ -1456,7 +1436,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-elena-ruiz",
+      "fullUrl": "urn:uuid:3dd3aa36-79d2-54d5-b804-915d91461159",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-elena-ruiz",
@@ -1525,7 +1505,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Patient-patient-maya-torres",
+      "fullUrl": "urn:uuid:2ef6c116-180b-50a2-bae2-c51d92159a52",
       "resource": {
         "resourceType": "Patient",
         "id": "patient-maya-torres",
@@ -1639,7 +1619,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Coverage-coverage-maya-torres-myblue-hmo",
+      "fullUrl": "urn:uuid:8ece9db0-f7dd-5cda-ac75-38d6ea58ecb0",
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-maya-torres-myblue-hmo",
@@ -1720,7 +1700,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Consent-consent-maya-cross-provider-exchange",
+      "fullUrl": "urn:uuid:eb9ebf7a-948d-5b8a-b191-11c4f1e57444",
       "resource": {
         "resourceType": "Consent",
         "id": "consent-maya-cross-provider-exchange",
@@ -1789,12 +1769,7 @@
               "display": "healthcare payment"
             }
           ]
-        },
-        "note": [
-          {
-            "text": "Synthetic consent supporting treatment, prior authorization, payment, and closed-loop referral exchange for UC05."
-          }
-        ]
+        }
       },
       "request": {
         "method": "PUT",
@@ -1802,7 +1777,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-elena-ruiz-pcp",
+      "fullUrl": "urn:uuid:a59c3948-2be3-5f3e-ba23-8f778dcc9f59",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-elena-ruiz-pcp",
@@ -1858,7 +1833,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-priya-nanduri-sleep",
+      "fullUrl": "urn:uuid:85187430-a9d5-51c4-a6dd-035995cc4f05",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-priya-nanduri-sleep",
@@ -1914,7 +1889,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-daniel-mercer-dental-sleep",
+      "fullUrl": "urn:uuid:a0d26422-9d8f-518d-97d9-110c51a02215",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-daniel-mercer-dental-sleep",
@@ -1964,7 +1939,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-maya-hypertension",
+      "fullUrl": "urn:uuid:6231ba1a-471d-59eb-a69f-f314f405d230",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-maya-hypertension",
@@ -2022,7 +1997,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-maya-obesity",
+      "fullUrl": "urn:uuid:2e641fd1-c5fe-5248-b021-b465d8bb7eec",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-maya-obesity",
@@ -2080,7 +2055,214 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:CareTeam-careteam-maya-osa",
+      "fullUrl": "urn:uuid:9936963f-54db-504c-b8a4-55674e0e484f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-snoring",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "72863001",
+              "display": "Snoring"
+            }
+          ],
+          "text": "Loud snoring, patient reported"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueBoolean": true
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-snoring"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:728426c2-5b7c-5ab2-b4b4-3a64200a102e",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-witnessed-apnea",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Witnessed apnea during sleep"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueBoolean": true
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-witnessed-apnea"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b16f33cd-6622-5383-a3a1-8ded7f6677d4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-bmi",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index (BMI) [Ratio]"
+            }
+          ],
+          "text": "Body mass index"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueQuantity": {
+          "value": 36,
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-bmi"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b49b20bc-9aaf-5848-9d93-f7fc57db8f5a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-stop-bang-score",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "STOP-Bang total score"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueInteger": 5,
+        "interpretation": [
+          {
+            "text": "High risk for obstructive sleep apnea"
+          }
+        ],
+        "note": [
+          {
+            "text": "Points: loud snoring, daytime sleepiness, witnessed apnea, hypertension, BMI over 35. No points: age 44, neck circumference below threshold, female."
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "Observation/observation-maya-snoring"
+          },
+          {
+            "reference": "Observation/observation-maya-witnessed-apnea"
+          },
+          {
+            "reference": "Observation/observation-maya-bmi"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-stop-bang-score"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1a4eaab1-f11d-5074-96d3-8f5a89f6b4eb",
       "resource": {
         "resourceType": "CareTeam",
         "id": "careteam-maya-osa",
@@ -2131,7 +2313,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-pcp-to-sleep-antecedent",
+      "fullUrl": "urn:uuid:f501a74c-ab28-519a-9d06-48565fa74e64",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-pcp-to-sleep-antecedent",
@@ -2171,7 +2353,7 @@
         ],
         "reasonCode": [
           {
-            "text": "STOP-Bang score 5; hypertension, obesity, morning headaches, and daytime sleepiness"
+            "text": "STOP-Bang score 5; loud snoring, witnessed apneas, daytime sleepiness, morning headaches, hypertension, and obesity (BMI 36)"
           }
         ],
         "supportingInfo": [
@@ -2180,6 +2362,18 @@
           },
           {
             "reference": "Condition/condition-maya-obesity"
+          },
+          {
+            "reference": "Observation/observation-maya-stop-bang-score"
+          },
+          {
+            "reference": "Observation/observation-maya-snoring"
+          },
+          {
+            "reference": "Observation/observation-maya-witnessed-apnea"
+          },
+          {
+            "reference": "Observation/observation-maya-bmi"
           }
         ],
         "note": [
@@ -2194,7 +2388,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Subscription-subscription-maya-uc05-milestones",
+      "fullUrl": "urn:uuid:afa07693-b06c-5a09-9cdc-23c7d7c4724c",
       "resource": {
         "resourceType": "Subscription",
         "id": "subscription-maya-uc05-milestones",
@@ -2205,7 +2399,7 @@
         },
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient-visible milestones include referral sent, PA approved, appliance ready/delivered, and referral closed. Backend provider-to-provider notes and payer processing chatter must not trigger patient notifications.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral Task at the dental practice. Milestones shown to Maya: referral sent, prior authorization approved, and dental treatment complete. Acceptance of the referral, provider-to-provider notes and payer processing must not produce a message.</p></div>"
         },
         "status": "active",
         "contact": [
@@ -2245,7 +2439,37 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-sleep-followup-oat-decision",
+      "fullUrl": "urn:uuid:795850ce-7ee3-5913-a14f-c209631fc99d",
+      "resource": {
+        "resourceType": "Subscription",
+        "id": "subscription-maya-uc05-referral-closed",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Follows the referral request at the sleep practice. The app shows a message only when the request becomes completed, which the referring physician does after the second sleep test. This is a plain FHIR R4 Subscription: the ODE referral status topic covers the Task only.</p></div>"
+        },
+        "status": "active",
+        "contact": [
+          {
+            "system": "phone",
+            "value": "904-555-0164",
+            "use": "mobile"
+          }
+        ],
+        "reason": "Notify Maya’s patient-facing application when the referring physician closes the referral.",
+        "criteria": "ServiceRequest?identifier=urn:ohia:referral-id|REF-2026-UC05-001",
+        "channel": {
+          "type": "rest-hook",
+          "endpoint": "https://uc05-patient-app.example.org/hooks/maya-torres",
+          "payload": "application/fhir+json"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Subscription/subscription-maya-uc05-referral-closed"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b5c097da-c2da-5349-b2d1-08a8ad85b0d1",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-sleep-followup-oat-decision",
@@ -2294,7 +2518,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-maya-osa",
+      "fullUrl": "urn:uuid:71461b2a-75cd-543a-8c83-8eacadf3f555",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-maya-osa",
@@ -2337,7 +2561,7 @@
             {
               "system": "http://snomed.info/sct",
               "code": "6736007",
-              "display": "Moderate"
+              "display": "Moderate (severity modifier)"
             }
           ]
         },
@@ -2346,7 +2570,7 @@
             {
               "system": "http://hl7.org/fhir/sid/icd-10-cm",
               "code": "G47.33",
-              "display": "Obstructive sleep apnea"
+              "display": "Obstructive sleep apnea (adult) (pediatric)"
             }
           ]
         },
@@ -2374,7 +2598,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-initial-hsat",
+      "fullUrl": "urn:uuid:9dcea569-b2f8-5c8a-8e41-29581b003b86",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-initial-hsat",
@@ -2407,6 +2631,11 @@
           {
             "text": "Suspected obstructive sleep apnea following elevated STOP-Bang score"
           }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Observation/observation-maya-stop-bang-score"
+          }
         ]
       },
       "request": {
@@ -2415,7 +2644,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-initial-hsat",
+      "fullUrl": "urn:uuid:ee3968b8-bb61-517b-9277-2143a9bf159b",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-initial-hsat",
@@ -2459,7 +2688,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-initial-rei",
+      "fullUrl": "urn:uuid:8cec82b0-9c4e-583e-896d-1b1a24849798",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-initial-rei",
@@ -2517,7 +2746,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-initial-oxygen-nadir",
+      "fullUrl": "urn:uuid:ce24a451-ae8d-5f16-bee1-3d2fc23ec463",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-initial-oxygen-nadir",
@@ -2579,7 +2808,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-epworth-initial",
+      "fullUrl": "urn:uuid:0c38dd3e-2721-5281-ad1f-c51eea54b71e",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-epworth-initial",
@@ -2621,7 +2850,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-initial-hsat",
+      "fullUrl": "urn:uuid:21d70d16-058a-553c-ad14-508514004d88",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-initial-hsat",
@@ -2679,7 +2908,7 @@
               {
                 "system": "http://hl7.org/fhir/sid/icd-10-cm",
                 "code": "G47.33",
-                "display": "Obstructive sleep apnea"
+                "display": "Obstructive sleep apnea (adult) (pediatric)"
               }
             ]
           }
@@ -2698,7 +2927,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-initial-hsat-report",
+      "fullUrl": "urn:uuid:56b360e1-c201-52f1-86c7-bbc63652793c",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-initial-hsat-report",
@@ -2765,7 +2994,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DeviceRequest-devicerequest-apap-trial",
+      "fullUrl": "urn:uuid:57a563fa-6964-591f-8482-fda79b2d759e",
       "resource": {
         "resourceType": "DeviceRequest",
         "id": "devicerequest-apap-trial",
@@ -2774,9 +3003,9 @@
         "codeCodeableConcept": {
           "coding": [
             {
-              "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+              "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
               "code": "E0601",
-              "display": "Continuous positive airway pressure device"
+              "display": "Cont airway pressure device"
             }
           ],
           "text": "APAP trial"
@@ -2804,7 +3033,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-pap-nights-monitored",
+      "fullUrl": "urn:uuid:646b5449-6955-5a98-b46d-027b98898474",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-pap-nights-monitored",
@@ -2859,7 +3088,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-pap-nights-used",
+      "fullUrl": "urn:uuid:3da3accb-822c-5c0f-a686-eac79bdfac42",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-pap-nights-used",
@@ -2914,7 +3143,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-pap-nights-over-four-hours",
+      "fullUrl": "urn:uuid:e55cfe67-e9b7-5105-9245-74cf804e0f70",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-pap-nights-over-four-hours",
@@ -2969,7 +3198,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-pap-intolerance",
+      "fullUrl": "urn:uuid:c2486a37-2eac-5032-8073-8719499e557d",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-pap-intolerance",
@@ -3063,7 +3292,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-pap-adherence",
+      "fullUrl": "urn:uuid:4e21249c-d8d0-5f1f-b3f5-450f0cbd9434",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-pap-adherence",
@@ -3136,7 +3365,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-oral-appliance-order",
+      "fullUrl": "urn:uuid:afe3eb11-01a2-5ee0-9f34-deb5ea7c7cdf",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-oral-appliance-order",
@@ -3151,9 +3380,9 @@
         "code": {
           "coding": [
             {
-              "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+              "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
               "code": "E0486",
-              "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+              "display": "Oral device/appliance cusfab"
             }
           ],
           "text": "Custom titratable mandibular advancement device"
@@ -3201,7 +3430,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-sleep-to-dental-referral",
+      "fullUrl": "urn:uuid:5904c54c-55f4-5fb1-b04f-ea5868abc1ee",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-sleep-to-dental-referral",
@@ -3280,6 +3509,9 @@
             "reference": "Observation/observation-epworth-initial"
           },
           {
+            "reference": "Observation/observation-maya-stop-bang-score"
+          },
+          {
             "reference": "DocumentReference/documentreference-pap-adherence"
           },
           {
@@ -3301,7 +3533,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-uc05-dental-referral",
+      "fullUrl": "urn:uuid:a589f67d-f989-5fd8-85ad-da2a3423776b",
       "resource": {
         "resourceType": "Task",
         "id": "task-uc05-dental-referral",
@@ -3316,13 +3548,13 @@
             "value": "REF-2026-UC05-001"
           }
         ],
-        "status": "requested",
+        "status": "in-progress",
         "businessStatus": {
           "coding": [
             {
               "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-              "code": "referral-sent",
-              "display": "Referral Sent"
+              "code": "pa-approved",
+              "display": "Prior Authorization Approved"
             }
           ]
         },
@@ -3347,8 +3579,12 @@
           "reference": "Encounter/encounter-sleep-followup-oat-decision"
         },
         "authoredOn": "2026-03-13T09:30:00-04:00",
+        "lastModified": "2026-03-20T09:14:00-04:00",
         "requester": {
           "reference": "Organization/org-river-city-sleep-medicine"
+        },
+        "owner": {
+          "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
         },
         "input": [
           {
@@ -3375,6 +3611,24 @@
               "reference": "Observation/observation-pap-intolerance"
             }
           }
+        ],
+        "output": [
+          {
+            "type": {
+              "text": "Dental readiness assessment"
+            },
+            "valueReference": {
+              "reference": "DiagnosticReport/diagnosticreport-oat-readiness"
+            }
+          },
+          {
+            "type": {
+              "text": "Prior authorization approval"
+            },
+            "valueReference": {
+              "reference": "ClaimResponse/claimresponse-e0486-priorauth-approved"
+            }
+          }
         ]
       },
       "request": {
@@ -3383,7 +3637,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-sleep-to-dental-referral",
+      "fullUrl": "urn:uuid:5f1ec3b0-93bf-55c6-b337-de88105b30b3",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-sleep-to-dental-referral",
@@ -3426,7 +3680,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -3458,7 +3712,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-dental-oat-readiness",
+      "fullUrl": "urn:uuid:be14e93d-e1da-5fb2-bae0-4e21eeef3948",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-dental-oat-readiness",
@@ -3508,7 +3762,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-no-active-periodontal-infection",
+      "fullUrl": "urn:uuid:5e04df43-74f0-590b-9737-7cb5b620ee46",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-no-active-periodontal-infection",
@@ -3559,7 +3813,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-no-unstable-dentition",
+      "fullUrl": "urn:uuid:d3e56078-c9dc-5a1f-9400-2f8a002dabbc",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-no-unstable-dentition",
@@ -3610,7 +3864,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-no-tmj-contraindication",
+      "fullUrl": "urn:uuid:ecd8fe99-d0ef-59e3-a92b-176a7d77f31a",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-no-tmj-contraindication",
@@ -3661,7 +3915,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-adequate-protrusive-range",
+      "fullUrl": "urn:uuid:7aecf78e-ee1d-5ffc-98c4-e3deed582bec",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-adequate-protrusive-range",
@@ -3712,7 +3966,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-adequate-appliance-retention",
+      "fullUrl": "urn:uuid:e027a668-2802-543e-94d6-09a27a246ba9",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-adequate-appliance-retention",
@@ -3763,7 +4017,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-periodontal-status",
+      "fullUrl": "urn:uuid:2ff192f5-d9fa-5ddf-a942-6a5b458c4d39",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-periodontal-status",
@@ -3822,7 +4076,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-missing-teeth-assessment",
+      "fullUrl": "urn:uuid:fe51c379-cf59-5314-933a-e7f57a6a1394",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-missing-teeth-assessment",
@@ -3873,7 +4127,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-mandibular-range-of-motion",
+      "fullUrl": "urn:uuid:d180e4fc-abac-5ca4-a560-06068af9029f",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-mandibular-range-of-motion",
@@ -3932,7 +4186,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ImagingStudy-imagingstudy-panoramic",
+      "fullUrl": "urn:uuid:a3abf487-225c-59f1-95f9-70c6a3990c54",
       "resource": {
         "resourceType": "ImagingStudy",
         "id": "imagingstudy-panoramic",
@@ -4018,7 +4272,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-panoramic-report",
+      "fullUrl": "urn:uuid:45cbf5cc-594a-5eb1-b63f-28d995a5c8bd",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-panoramic-report",
@@ -4082,7 +4336,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-digital-intraoral-scans",
+      "fullUrl": "urn:uuid:cd384b0e-afe3-5ad9-927e-8b3938614272",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-digital-intraoral-scans",
@@ -4154,7 +4408,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-oat-readiness",
+      "fullUrl": "urn:uuid:035b18ee-e9b9-5f93-96ec-433912d869a4",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-oat-readiness",
@@ -4237,7 +4491,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:QuestionnaireResponse-questionnaireresponse-e0486-pa-dtr",
+      "fullUrl": "urn:uuid:5569a9ed-6bc1-5c1c-bec8-1a0d61b7cfce",
       "resource": {
         "resourceType": "QuestionnaireResponse",
         "id": "questionnaireresponse-e0486-pa-dtr",
@@ -4423,9 +4677,9 @@
             "answer": [
               {
                 "valueCoding": {
-                  "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                  "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for OSA"
+                  "display": "Oral device/appliance cusfab"
                 }
               }
             ]
@@ -4449,7 +4703,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Claim-claim-e0486-priorauth",
+      "fullUrl": "urn:uuid:d4ca0bec-1730-5df7-b0b8-04332ac8514e",
       "resource": {
         "resourceType": "Claim",
         "id": "claim-e0486-priorauth",
@@ -4541,7 +4795,7 @@
                 {
                   "system": "http://hl7.org/fhir/sid/icd-10-cm",
                   "code": "G47.33",
-                  "display": "Obstructive sleep apnea"
+                  "display": "Obstructive sleep apnea (adult) (pediatric)"
                 }
               ]
             },
@@ -4621,11 +4875,12 @@
             "productOrService": {
               "coding": [
                 {
-                  "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                  "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
                   "code": "E0486",
-                  "display": "Custom-fabricated oral appliance for obstructive sleep apnea"
+                  "display": "Oral device/appliance cusfab"
                 }
-              ]
+              ],
+              "text": "Custom-fabricated oral appliance for obstructive sleep apnea"
             },
             "servicedPeriod": {
               "start": "2026-03-20",
@@ -4650,7 +4905,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClaimResponse-claimresponse-e0486-priorauth-approved",
+      "fullUrl": "urn:uuid:605412ce-fa53-56b8-833a-7d40183d3010",
       "resource": {
         "resourceType": "ClaimResponse",
         "id": "claimresponse-e0486-priorauth-approved",
@@ -4723,7 +4978,7 @@
             "reference": "CommunicationRequest/communicationrequest-patient-pa-approved"
           }
         ],
-        "note": [
+        "processNote": [
           {
             "number": 1,
             "text": "Connectathon test approval only. This resource does not represent actual Florida Blue policy or network participation."
@@ -4736,7 +4991,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:CommunicationRequest-communicationrequest-patient-pa-approved",
+      "fullUrl": "urn:uuid:6e22dfcf-5165-5375-978d-1a480bed3266",
       "resource": {
         "resourceType": "CommunicationRequest",
         "id": "communicationrequest-patient-pa-approved",
@@ -4766,81 +5021,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-uc05-dental-referral-pa-approved",
-      "resource": {
-        "resourceType": "Task",
-        "id": "task-uc05-dental-referral-pa-approved",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC05-001"
-          }
-        ],
-        "status": "in-progress",
-        "businessStatus": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-              "code": "pa-approved",
-              "display": "Prior Authorization Approved"
-            }
-          ]
-        },
-        "intent": "order",
-        "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill",
-              "display": "Fulfill the focal request"
-            }
-          ]
-        },
-        "focus": {
-          "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral"
-        },
-        "for": {
-          "reference": "Patient/patient-maya-torres"
-        },
-        "owner": {
-          "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
-        },
-        "authoredOn": "2026-03-13T09:30:00-04:00",
-        "lastModified": "2026-03-20T09:14:00-04:00",
-        "requester": {
-          "reference": "Organization/org-river-city-sleep-medicine"
-        },
-        "output": [
-          {
-            "type": {
-              "text": "Dental readiness assessment"
-            },
-            "valueReference": {
-              "reference": "DiagnosticReport/diagnosticreport-oat-readiness"
-            }
-          },
-          {
-            "type": {
-              "text": "Prior authorization approval"
-            },
-            "valueReference": {
-              "reference": "ClaimResponse/claimresponse-e0486-priorauth-approved"
-            }
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Task/task-uc05-dental-referral-pa-approved"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:Provenance-provenance-dental-pa-submission",
+      "fullUrl": "urn:uuid:ecb93f5f-4001-5cda-81d1-af594b9fa93a",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-dental-pa-submission",
@@ -4883,7 +5064,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }

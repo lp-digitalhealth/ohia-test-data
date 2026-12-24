@@ -17,13 +17,7 @@
   "description": "Synthetic dental sleep practice name at a real Jacksonville dental address used for geographic realism.",
   "type": [
     {
-      "coding": [
-        {
-          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-          "code": "DENT",
-          "display": "Dental Clinic"
-        }
-      ]
+      "text": "Dental clinic"
     }
   ],
   "telecom": [

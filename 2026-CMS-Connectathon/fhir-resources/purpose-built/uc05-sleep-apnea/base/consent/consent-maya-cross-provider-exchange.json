@@ -66,10 +66,5 @@
         "display": "healthcare payment"
       }
     ]
-  },
-  "note": [
-    {
-      "text": "Synthetic consent supporting treatment, prior authorization, payment, and closed-loop referral exchange for UC05."
-    }
-  ]
+  }
 }
