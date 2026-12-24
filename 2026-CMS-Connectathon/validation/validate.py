@@ -25,9 +25,12 @@ FILE = "http://hl7.org/fhir/StructureDefinition/operationoutcome-file"
 MESSAGE_ID = "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id"
 US_CORE = "6.1.0"     # PAS, PDex and CARIN also load 7.0.0, and the validator takes the newest unless a version is named
 SERVER_FAILED = "Error from https://tx.fhir.org"
-NOT_CONFIRMED = re.compile("terminology_tx_(error|nosvc|confirm|binding_noserver)", re.I)    # below an error, these mean: could not ask
-NO_CODE_LIST = ("http://www.ada.org/cdt", "https://codesystem.x12.org/", CANNOT_BE_CHECKED,     # licensed, a draft, or our own
-                "urn:ohia:", "https://uc05.ohia.example.org/fhir/CodeSystem/uc05")
+# Below an error, these mean: could not ask. Confirm_5 and _6 are left out: they also report a code outside a value set.
+NOT_CONFIRMED = re.compile("terminology_tx_(error|nosvc|binding_noserver|confirm_([123]_cc|4a)$|novalid_(7|9|15)$)"
+                           "|error_validating_code_running_without|unable_to_check_if_the_provided_codes_are_in_the_value_set_$", re.I)
+NO_CODE_LIST = {"http://www.ada.org/cdt", "urn:ohia:claim-supporting-info-category", "https://uc05.ohia.example.org/fhir/CodeSystem/uc05",
+                *(f"https://codesystem.x12.org/005010/{n}" for n in (98, 306, 755, 1322, 1365, 1525))}    # licensed, or our own
+US_CORE_ASKS_FOR = ("http://www.nlm.nih.gov/research/umls/rxnorm", "06052023")     # its medication value set names a version nobody holds
 NOT_FHIR = {  # CDS Hooks discovery answers, and tables that match ids
     "durable/cds-hooks/cds-hooks-discovery-commercial.json",
     "durable/cds-hooks/cds-hooks-discovery-ctdhp.json",
@@ -105,13 +108,13 @@ def value(resource, url):
     return next((e.get("valueString") or e.get("valueCode") for e in resource.get("extension", []) if e["url"] == url), None)
 
 def place(expression):
-    """Bundle.entry[3].resource/*Claim/x*/.item[0] -> Claim/x.item: which resource in the Bundle, but not which entry."""
+    """Bundle.entry[3].resource/*Claim/x*/.item[0] -> Claim/x.item[0]: which resource in the Bundle, but not which entry."""
     inside = re.search(r".*/\*(\w+/[^*]*)\*/(.*)$", expression)     # the innermost one, for a Bundle in a Bundle
-    return re.sub(r"\[\d+\]", "", inside.group(1) + inside.group(2) if inside else expression)
+    return inside[1] + inside[2] if inside else expression
 
 def about(text):
-    """The part of a message that says what is wrong, without versions and lists: one missing element is not another."""
-    return re.split(r": | \(from | \(http|\. Valid display|, and a ", re.sub(r"\|[\w.-]+", "", text))[0]
+    """The message without versions and without the server's list of names, which change. The rest tells one error from another."""
+    return re.sub(r"\|[\w.-]+", "", text).split(". Valid display")[0]
 
 def errors(report, data, files):
     """{file: [(message id, place, text)]}, and a complaint for each file without a result, and each profile or code system that is not known."""
@@ -128,9 +131,9 @@ def errors(report, data, files):
             skipped = re.search(r"Profile reference '([^']+)' has not been checked", text)
             if skipped and not skipped[1].startswith(CANNOT_BE_CHECKED):
                 complaints.append(f"{name}: not checked against {skipped[1]}, which the validator cannot find")
-            unknown = re.search(r"definition for (?:CodeSystem|the code system) '([^']+)' could not be found", text)
-            if unknown and not unknown[1].startswith(NO_CODE_LIST):
-                complaints.append(f"{name}: no code list for {unknown[1]}. If the address is right, add it to NO_CODE_LIST")
+            unknown = re.search(r"definition for (?:CodeSystem|the code system) '([^']+)'(?: version '([^']+)')? could not be found", text)
+            if unknown and unknown[1] not in NO_CODE_LIST and unknown.groups() != US_CORE_ASKS_FOR and not unknown[1].startswith(CANNOT_BE_CHECKED):
+                complaints.append(f"{name}: no code list for {unknown[1]} {unknown[2] or ''}. If the address is right, add it to NO_CODE_LIST")
     return found, sorted(set(complaints)) + [f"{f}: the validator gave no result" for f in files if f not in found]
 
 def folder_of(name):
@@ -181,6 +184,8 @@ if __name__ == "__main__":
     report = a.read or a.report or Path(tempfile.mkdtemp()) / "report.json"
     if not a.read:
         run(a.jar, a.guide, a.data, files, report)
+    elif failure := server_failed(report):
+        sys.exit(f"the terminology server failed during that run: {failure[:300]}")
     found, missing = errors(report, a.data, files)
     problems += missing + list(compare(found, accepted))
     print("\n".join(problems))

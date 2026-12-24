@@ -8,7 +8,7 @@ HL7's validator checks every FHIR file in [`../fhir-resources/`](../fhir-resourc
 - an accepted error that is gone: take it off the list
 - a file without a result, or a JSON file that is neither FHIR nor named in `NOT_FHIR` in `validate.py`
 - a profile that a file names and the validator cannot find, or a code system without a code list that is not named in `NO_CODE_LIST`
-- a run in which the terminology server did not answer every question
+- a run in which the terminology server failed
 
 Warnings do not fail it.
 
@@ -19,7 +19,7 @@ Warnings do not fail it.
 | HL7 FHIR validator | 7.0.10, checked by its SHA-256 | workflow |
 | FHIR | R4 (4.0.1) | `validate.py` |
 | ODE guide (`ode-ig`) | one commit, built with SUSHI 3.21.1 | workflow |
-| US Core | 6.1.0. PAS, PDex and CARIN bring in 7.0.0 as well, so the check runs on copies that name 6.1.0. The files themselves name no version | `validate.py` |
+| US Core | 6.1.0. PAS, PDex and CARIN bring in 7.0.0 as well, so the check runs on copies that name 6.1.0. The files themselves name no version. The payer guides' own references still go to 7.0.0 | `validate.py` |
 | Clinical Order Workflows | 1.0.0-ballot | `validate.py` |
 | Da Vinci CDex, PAS, PDex | 2.0.0, 2.2.1, 2.2.0 | `validate.py` |
 | CARIN Blue Button | 2.2.0 | `validate.py` |
@@ -30,7 +30,7 @@ Codes are checked by HL7's public terminology server, `tx.fhir.org`. It is not o
 
 ## The accepted list
 
-Each group in `accepted.json` has a `kind`, a `reason` and its errors by file, place, what is wrong and count.
+Each group in `accepted.json` has a `kind`, a `reason` and its errors by file, place, message and count.
 
 | Kind | Meaning |
 |---|---|

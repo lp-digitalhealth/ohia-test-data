@@ -74,7 +74,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: tools, path: tools }
       - run: python3 2026-CMS-Connectathon/validation/broken_on_purpose.py --jar tools/validator_cli.jar --guide tools/guide
-  all-passed:      # the one to make required: the other jobs change with the folders, and a skipped job counts as passed
+  all-passed:      # to make this one required, first remove `paths` above: a pull request that skips the workflow would wait for ever
     if: always()
     needs: [prepare, validate, broken-on-purpose]
     runs-on: ubuntu-latest
