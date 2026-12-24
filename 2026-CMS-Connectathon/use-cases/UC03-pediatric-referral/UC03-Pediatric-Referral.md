@@ -459,7 +459,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 |---|---|---|
 | Patient demographics | `Patient` | Timothy Jones — DOB, identifiers, guardian relationship |
 | Diagnoses | `Condition` | E10.9 (Type 1 diabetes); K05.00 (acute gingivitis); Z77.22 (tobacco smoke exposure) |
-| Medications | `MedicationRequest` | Insulin lispro, from the family's personal health record app; the prescriber is not named |
+| Medications | `MedicationRequest` | Insulin lispro, from Timothy's personal health record, in the app his family chose; the prescriber is not named |
 | Devices | `Device` | CGM (model, active status); insulin pump (model, start date) |
 | Care team | `CareTeam` | Dr. Smith (pediatrician); endocrinologist (name + NPI + organization); registered dietitian |
 | Oral health findings | `Observation` | Gingivitis finding from well-child assessment; tooth loss (two lower central incisors); pain complaint; eruption status |

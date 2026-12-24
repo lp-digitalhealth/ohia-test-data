@@ -2125,7 +2125,7 @@
         ],
         "note": [
           {
-            "text": "From John's personal health record, in the app he chose. The prescriber is not named there."
+            "text": "From John's personal health record, in the app he chose. This record does not name the prescriber."
           }
         ]
       },
@@ -2184,7 +2184,7 @@
         ],
         "note": [
           {
-            "text": "From John's personal health record, in the app he chose. The prescriber is not named there."
+            "text": "From John's personal health record, in the app he chose. This record does not name the prescriber."
           }
         ]
       },
@@ -2243,7 +2243,7 @@
         ],
         "note": [
           {
-            "text": "From John's personal health record, in the app he chose. Prescribed by the referring oncology team as part of pain management for tongue cancer; the prescriber is not named."
+            "text": "From John's personal health record, in the app he chose. Prescribed by the referring oncology team as part of pain management for tongue cancer. This record does not name the prescriber."
           }
         ]
       },
