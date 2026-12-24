@@ -48,7 +48,7 @@ This use case advances the **Integrate** and **Connect** strategic priorities of
 
 **Timothy Jones** is a six-year-old male (DOB: 05/05/2019) receiving a well-child exam at **Northeast Medical Group** (a Yale New Haven Health pediatric practice) in New Haven, Connecticut. Timothy is covered through **Husky B**, Connecticut's CHIP program, which covers both medical and dental services. He is generally up to date on his well-child visits.
 
-On February 28, 2025, Timothy was diagnosed with **Type 1 diabetes** (`ICD-10: E10.9`) during an emergency department visit. He has a **pediatric endocrinologist** and a **registered dietitian** on his care team. His glucose levels are monitored using a **continuous glucose monitor (CGM)**, and he received an insulin pump two months before this encounter. He has been prescribed **insulin lispro**. Managing his diabetes has been challenging since the initial diagnosis, though his glycemic levels have improved since the insulin pump was started.
+On February 28, 2025, Timothy was diagnosed with **Type 1 diabetes** (`ICD-10: E10.9`) during an emergency department visit. He has a **pediatric endocrinologist** and a **registered dietitian** on his care team. His glucose levels are monitored using a **continuous glucose monitor (CGM)**, and he received an insulin pump two months before this encounter. He has been prescribed **insulin lispro**, which is listed in his personal health record in the app his family chose. Managing his diabetes has been challenging since the initial diagnosis, though his glycemic levels have improved since the insulin pump was started.
 
 **Dr. Laura Smith, MD**, Timothy's pediatrician at Northeast Medical Group, uses the **Yale New Haven Health instance of Epic** with access to **Care Everywhere** — Epic's national patient record sharing network. During the well-child visit, Dr. Smith conducts a **pediatric oral health assessment** as part of the well-child protocol.
 
@@ -459,7 +459,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 |---|---|---|
 | Patient demographics | `Patient` | Timothy Jones — DOB, identifiers, guardian relationship |
 | Diagnoses | `Condition` | E10.9 (Type 1 diabetes); K05.00 (acute gingivitis); Z77.22 (tobacco smoke exposure) |
-| Medications | `MedicationRequest` | Insulin lispro — dose, frequency, prescribing provider |
+| Medications | `MedicationRequest` | Insulin lispro, from the family's personal health record app; the prescriber is not named |
 | Devices | `Device` | CGM (model, active status); insulin pump (model, start date) |
 | Care team | `CareTeam` | Dr. Smith (pediatrician); endocrinologist (name + NPI + organization); registered dietitian |
 | Oral health findings | `Observation` | Gingivitis finding from well-child assessment; tooth loss (two lower central incisors); pain complaint; eruption status |

@@ -15,7 +15,7 @@ Corresponds to the clinical Encounter #1 (2026-07-06). Conforms to `spec/api/ode
 - `encounter-01-imrt-order.json` — Encounter *(filename/resource `id` intentionally kept as "encounter-01" — this is a legitimate FHIR `Encounter` resource representing the clinical visit; renaming it would mean touching every cross-reference throughout the bundle for no correctness benefit)*
 - `condition-john-smith-tongue-cancer.json` — Condition (cancer diagnosis, C02.1)
 - `allergyintolerance-john-smith-penicillin.json` — AllergyIntolerance (penicillin, RxNorm 7980)
-- `medrequest-john-smith-lisinopril.json`, `medrequest-john-smith-atorvastatin.json`, `medrequest-john-smith-oxycodone-apap.json` — MedicationRequest x3
+- `medrequest-john-smith-lisinopril.json`, `medrequest-john-smith-atorvastatin.json`, `medrequest-john-smith-oxycodone-apap.json` — MedicationRequest x3, from John's personal health record app
 - `list-john-smith-medications.json` — ODEMedicationList (List profile)
 - `servicerequest-imrt-order.json` — ServiceRequest (IMRT order, triggers CRD at `order-sign`)
 - `servicerequest-dental-referral.json` — ServiceRequest, `ODEMedicalToDentalReferral` profile: `urn:ohia:referral-id`, ICD-10-CM `reasonCode` + `reasonReference` to Condition, CPT `code`, `supportingInfo` pointing to the medication List + AllergyIntolerance

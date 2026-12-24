@@ -5,8 +5,8 @@
     "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"]
   },
   "status": "active",
-  "intent": "order",
-  "reportedBoolean": false,
+  "intent": "plan",
+  "reportedBoolean": true,
   "medicationCodeableConcept": {
     "coding": [
       {
@@ -32,6 +32,11 @@
           { "system": "http://snomed.info/sct", "code": "26643006", "display": "Oral route" }
         ]
       }
+    }
+  ],
+  "note": [
+    {
+      "text": "From John's personal health record, in the app he chose. The prescriber is not named there."
     }
   ]
 }

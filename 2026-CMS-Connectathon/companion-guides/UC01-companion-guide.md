@@ -181,9 +181,9 @@ Every file needed for Interaction 1 is listed here. Load order: Registry → Bas
 | [`provenance-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/provenance-dental-referral.json) | Provenance | Authorship/transmitter record for the referral bundle |
 | [`allergyintolerance-john-smith-penicillin.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/allergyintolerance-john-smith-penicillin.json) | AllergyIntolerance | Penicillin allergy (RxNorm 7980) — in referral `supportingInfo` |
 | [`list-john-smith-medications.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/list-john-smith-medications.json) | List (ODEMedicationList) | Active medication list — in referral `supportingInfo` |
-| [`medrequest-john-smith-lisinopril.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/medrequest-john-smith-lisinopril.json) | MedicationRequest | Lisinopril |
-| [`medrequest-john-smith-atorvastatin.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/medrequest-john-smith-atorvastatin.json) | MedicationRequest | Atorvastatin |
-| [`medrequest-john-smith-oxycodone-apap.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/medrequest-john-smith-oxycodone-apap.json) | MedicationRequest | Oxycodone/acetaminophen |
+| [`medrequest-john-smith-lisinopril.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/medrequest-john-smith-lisinopril.json) | MedicationRequest | Lisinopril, from John's personal health record app |
+| [`medrequest-john-smith-atorvastatin.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/medrequest-john-smith-atorvastatin.json) | MedicationRequest | Atorvastatin, from John's personal health record app |
+| [`medrequest-john-smith-oxycodone-apap.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/medrequest-john-smith-oxycodone-apap.json) | MedicationRequest | Oxycodone/acetaminophen, from John's personal health record app |
 
 ### HL7v2 — [`../hl7v2/uc01-medical-to-dental/interaction-01/`](../hl7v2/uc01-medical-to-dental/interaction-01/)
 

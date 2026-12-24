@@ -2086,8 +2086,8 @@
           ]
         },
         "status": "active",
-        "intent": "order",
-        "reportedBoolean": false,
+        "intent": "plan",
+        "reportedBoolean": true,
         "medicationCodeableConcept": {
           "coding": [
             {
@@ -2122,6 +2122,11 @@
               ]
             }
           }
+        ],
+        "note": [
+          {
+            "text": "From John's personal health record, in the app he chose. The prescriber is not named there."
+          }
         ]
       },
       "request": {
@@ -2140,8 +2145,8 @@
           ]
         },
         "status": "active",
-        "intent": "order",
-        "reportedBoolean": false,
+        "intent": "plan",
+        "reportedBoolean": true,
         "medicationCodeableConcept": {
           "coding": [
             {
@@ -2176,6 +2181,11 @@
               ]
             }
           }
+        ],
+        "note": [
+          {
+            "text": "From John's personal health record, in the app he chose. The prescriber is not named there."
+          }
         ]
       },
       "request": {
@@ -2194,7 +2204,7 @@
           ]
         },
         "status": "active",
-        "intent": "order",
+        "intent": "plan",
         "reportedBoolean": true,
         "medicationCodeableConcept": {
           "coding": [
@@ -2233,7 +2243,7 @@
         ],
         "note": [
           {
-            "text": "Patient-reported (reportedBoolean: true) — prescribed by referring oncology team as part of pain management for tongue cancer, entered into FCCC EHR based on patient report at intake."
+            "text": "From John's personal health record, in the app he chose. Prescribed by the referring oncology team as part of pain management for tongue cancer; the prescriber is not named."
           }
         ]
       },
