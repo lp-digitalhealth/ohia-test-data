@@ -3170,6 +3170,12 @@
         ],
         "status": "completed",
         "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0210"
+            }
+          ],
           "text": "Full-mouth radiographic series"
         },
         "subject": {

@@ -13,6 +13,12 @@
   ],
   "status": "completed",
   "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D7140"
+      }
+    ],
     "text": "Extraction of retained roots, tooth #3"
   },
   "subject": {

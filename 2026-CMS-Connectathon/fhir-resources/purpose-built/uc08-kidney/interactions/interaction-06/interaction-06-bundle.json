@@ -3223,6 +3223,12 @@
         ],
         "status": "completed",
         "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0210"
+            }
+          ],
           "text": "Full-mouth radiographic series"
         },
         "subject": {
@@ -4089,6 +4095,12 @@
         ],
         "status": "completed",
         "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D7140"
+            }
+          ],
           "text": "Extraction, tooth #19"
         },
         "subject": {
@@ -4146,6 +4158,12 @@
         ],
         "status": "completed",
         "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D7140"
+            }
+          ],
           "text": "Extraction of retained roots, tooth #3"
         },
         "subject": {
@@ -4431,6 +4449,12 @@
         ],
         "status": "completed",
         "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0170"
+            }
+          ],
           "text": "Re-evaluation, limited, problem-focused"
         },
         "subject": {

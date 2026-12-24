@@ -9,6 +9,26 @@ CMS Connectathon dental interoperability test dataset.
 
 ---
 
+## Table of Contents
+
+- [Section I: Business Overview](#section-i-business-overview)
+- [Section II: Narrative-to-Standards Mapping](#section-ii-narrative-to-standards-mapping)
+- [Section III: Technical Overview](#section-iii-technical-overview)
+- [Section IV: EDI Transactions](#section-iv-edi-transactions)
+- [Appendix: Data](#appendix-data)
+  - [Encounters](#0-encounters)
+  - [Patient](#1-patient)
+  - [Coverage](#2-coverage)
+  - [Organizations](#3-organizations)
+  - [Practitioners](#4-practitioners-fictional)
+  - [Workflow Data](#5-workflow-data)
+  - [Timeline](#6-timeline)
+  - [Open Items](#7-open-items)
+
+See also: [interactions](interactions/README.md), [companion guide](../../companion-guides/UC08-companion-guide.md), [readiness checklist](../../companion-guides/UC08-readiness-checklist.md), [UC08A](UC08A-Kidney-Transplant-Dental-Clearance.md) (Humana Medicare Advantage).
+
+---
+
 ## Section I: Business Overview
 
 Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal disease (`ICD-10: N18.6`) from type 2 diabetes. She has been on hemodialysis every Monday, Wednesday, and Friday for 14 months. She has Original Medicare and Ohio Medicaid through CareSource.
@@ -48,10 +68,11 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | I2 | Dr. Voss's office and Angela's app are notified | Subscriptions Backport | Subscription on `Task` status |
 | I3 | Angela's app retrieves her records; she shares her medications | US Core / SMART App Launch | Certified EHR API, §170.315(g)(10), with Angela's authorization |
 | I4 | Northside retrieves Angela's medication history from Medicare | CMS provider data API ⚠️ | Provider data API ⚠️ |
-| | Dr. Okafor examines and diagnoses | ODE / US Core | `Encounter`, `Condition`, `ODEPeriodontalObservation`, `DocumentReference` |
+| | Dr. Okafor examines and diagnoses | ODE / US Core | `Encounter`, `Condition`, `Observation`, `Procedure` |
 | I5 | Dr. Okafor asks Dr. Voss's office for labs and guidance; the office answers | Da Vinci CDex | Task-based data request; lab `Observation` resources |
-| I6 | Dr. Okafor treats | ODE | `ODEDentalProcedure`; `Task` → `in-progress` |
-| I6 | Dr. Okafor sends the oral evaluation report | ODE / CDex | `ClinicalImpression` on `Task.output`; `Task` → `completed` |
+| I6 | Dr. Okafor treats | ODE / US Core | `Procedure`; `Task` → `in-progress` |
+| I6 | Dr. Okafor sends the oral evaluation report | ODE | `DiagnosticReport` on `Task.output`; `Task` → `completed` |
+| I6 | Dr. Voss's office closes the referral | ODE | `ServiceRequest` → `completed` |
 | 8 | Northside bills the medical plan | X12 | 837D. Out of scope |
 | 9 | Northside bills the dental plan | X12 | 837D. Out of scope |
 | 10 | Dr. Voss refers Angela to the transplant center | Outside ODE | Out of scope |
@@ -66,7 +87,7 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 |---|---|
 | US Core | Patient, conditions, medications, allergies, labs, coverage |
 | ODE (under development; HL7 PIE Work Group, PSS-2714) | Referral, Task, dental procedures, oral evaluation report |
-| Da Vinci CDex | Information request; report return; attachments |
+| Da Vinci CDex | Information request; attachments |
 | Da Vinci PDex | Provider Access API |
 | SMART App Launch | Authorization |
 | Subscriptions Backport | Status notifications |
@@ -80,10 +101,11 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | `Condition`, `AllergyIntolerance` | US Core | Sent with the referral |
 | `MedicationRequest`, `MedicationDispense` | US Core / PDex | Medications from Angela's app and from the payer |
 | `Observation` (lab) | US Core | Returned labs |
-| `Observation` (periodontal) | `ODEPeriodontalObservation` | Probing depths, bleeding |
-| `DocumentReference` | `ODEReferralDocumentReference` | Referral note, radiographs |
-| `Procedure` | `ODEDentalProcedure` | Dental treatment |
-| `ClinicalImpression` | ODE | The oral evaluation report |
+| `Observation` (dental) | `ODEObservation` | Periodontal findings, dentition, re-evaluation findings |
+| `DocumentReference` | `ODEReferralDocumentReference` | Referral note, medication guidance |
+| `List` | `ODEMedicationList` | Medication list from Angela's app |
+| `Procedure` | US Core | Dental treatment, radiographs |
+| `DiagnosticReport` | `ODEOralEvaluationReport` | The oral evaluation report |
 | `Coverage` | US Core | Medicare and CareSource Medicaid |
 
 ### Test Objectives
@@ -96,7 +118,7 @@ Steps I1 through I7 are interactions in scope for testing. Steps 8 through 10 ar
 | I5 | Northside requests labs and guidance from Dr. Voss's office and receives them as data. |
 | I6 | Dr. Voss's office receives the oral evaluation report as structured data and closes the referral. |
 
-Each interaction has its own write-up in `interactions/`.
+Each interaction has its own write-up in [`interactions/`](interactions/README.md).
 
 ### Profile Gap Found
 
@@ -305,14 +327,15 @@ Universal tooth numbering.
 | 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30) |
 | 2027-06-15 | `D4910` | Periodontal maintenance | Full mouth |
 
-**Oral evaluation report (I6, `ClinicalImpression`)**
+**Oral evaluation report (I6, `DiagnosticReport`)**
 
 | Element | Value |
 |---|---|
 | Date | 2027-03-16 |
-| Assessor | Dr. Okafor |
+| Author | Dr. Okafor |
 | Code | Text: "Oral evaluation report before kidney transplant" |
 | Summary | Treatment complete. Tooth #19 extracted, roots at #3 removed, scaling and root planing completed. Extraction sites healed. No active oral infection. |
+| Outcome | Findings, treatment complete |
 | Recommendation | Periodontal maintenance every three months |
 | Delivery | To Dr. Voss, on `Task.output` of `REF-2027-008`; `Task` → `completed` |
 
@@ -333,8 +356,8 @@ Universal tooth numbering.
 | 2027-02-16 | Tue | 10:00 | Scaling and root planing, right side | I6 | |
 | 2027-02-18 | Thu | 10:00 | Scaling and root planing, left side | I6 | |
 | 2027-03-16 | Tue | 10:00 | Re-evaluation | I6 | |
-| 2027-03-16 | Tue | 11:30 | Oral evaluation report sent to Dr. Voss | I6 | `ClinicalImpression` |
-| 2027-03-16 | Tue | 11:35 | Referral closed | I6 | `Task` → `completed` |
+| 2027-03-16 | Tue | 11:30 | Oral evaluation report sent to Dr. Voss | I6 | `DiagnosticReport`; `Task` → `completed` |
+| 2027-03-16 | Tue | 11:35 | Dr. Voss's office closes the referral | I6 | `ServiceRequest` → `completed` |
 | 2027-03-16 | Tue | 15:00 | Claim to the medical plan | 8 | 837D |
 | 2027-03-17 | Wed | | Dr. Voss refers Angela to the transplant center | 10 | |
 | 2027-06-15 | Tue | 10:00 | Periodontal maintenance | | |

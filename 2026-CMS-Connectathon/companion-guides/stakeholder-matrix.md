@@ -41,7 +41,13 @@ This is the master cross-reference: for every encounter, in every use case, whic
 | UC05 | I2 — Dental Assessment and Prior Authorization | NR | R | R | NR | R | NR | NR | Dental practice accepts the referral on its `Task`. Dental assessment as eight `Observation`s and a `DiagnosticReport`; radiograph and scans by link. **DTR** form (SMART-launched) answered from both offices' records → **PAS** `Claim`/`ClaimResponse`, approved. The "approved" milestone fires to the patient app. |
 | UC05 | I3 — Appliance Delivery, Titration and Billing | NR | NR | NR | NR | R | R | NR | Lab order after approval, `Device`, placement (D9947), three titrations (D9948). Claims-sharing EOB (no profile, **derived from CARIN Blue Button**) in the **medical-payer** direction: `E0486` and D9947 on one line. The medical claim, payment and patient EOB are optional files. No referral notification. |
 | UC05 | I4 — Follow-up Sleep Study and Referral Closure | NR | NR | R | NR | R | NR | NR | Dentist's update to the physician (`Communication`), repeat HSAT, physician's `ClinicalImpression`. The dental practice completes the `Task` with its update; the physician closes the `ServiceRequest` a week later, on the measured outcome. Each fires one patient message, through two subscriptions. |
-| UC08 | *(not yet reviewed)* | — | — | — | — | — | — | — | UC08 (kidney transplant dental clearance): UC08A interaction 2 has draft fixtures; no interaction has been reviewed for this matrix. |
+| UC08 | I1 — Coverage Requirements | R | R | R | NR | NR | NR | NR | UC08A only. Nephrologist signs the transplant referral → **CRD** `order-sign`: prior authorization required, oral evaluation report among the documents → **DTR** (SMART-launched). Humana's requirement is assumed. Not built. |
+| UC08 | I2 — Oral Evaluation Referral | NR | NR | R | NR | R | NR | NR | Medical-to-dental referral with its `Task`; accepted the same day. SMART is for the patient app; notifications through **FHIR Subscriptions**. **360X is optional:** the same referral exists as 360X messages, for a practice that does not send FHIR. |
+| UC08 | I3 — Patient-Supplied Medications | NR | NR | R | NR | R | NR | NR | Patient app retrieves the medication list from the nephrology EHR (certified API, g(10)) and shares it with the dental practice. ODE medication list. |
+| UC08 | I4 — Provider Access | NR | NR | NR | NR | NR | NR | R | Dental practice retrieves the medication history from Humana. No claims or amounts, so CARIN Blue Button is not used. In UC08B the Medicare path is not confirmed. |
+| UC08 | I5 — Clinical Information Request | NR | NR | NR | NR | R | NR | NR | **CDex** data request, dental practice → nephrology practice; five labs and medication guidance returned. Dental findings as text. |
+| UC08 | I6 — Oral Evaluation Report | NR | NR | R | NR | R | NR | NR | Treatment, re-evaluation, and the ODE oral evaluation report on `Task.output`. The dental practice completes the `Task`; the nephrology practice completes the `ServiceRequest`. 360X is optional, as in I2. |
+| UC08 | I7 — Prior Authorization | NR | NR | NR | NR | NR | NR | NR | UC08A only. **PAS** request for the transplant with the oral evaluation report attached (CDex or ARex, not decided). Not built. |
 
 **Legend:** R = required for this encounter · NR = confirmed not required for this encounter · U = unknown/not yet determined (encounter not yet designed) · — = use case not yet reviewed at all
 
@@ -65,6 +71,7 @@ Which stakeholder type is primarily responsible for each IG's conformance, indep
 
 ## Open items this matrix surfaces
 
+- UC08 I1 and I7: Humana's requirement, and who requests the prior authorization, are not confirmed.
 - UC05 I1: 360X or FHIR for the referral from the sleep practice is not decided.
 - UC07 I1–I5 rows were derived from the UC07 companion guide (§1) and interaction narratives; the UC07 fixture folder currently holds interactions 01, 02, 04 and 06 only, so the I3 and I5 rows describe the narrative, not loadable data.
 - UC07 I2: SMART App Launch is marked R because DTR is SMART-launched under this matrix's responsibility model; the UC07 companion guide does not list it explicitly for I2 — confirm.
