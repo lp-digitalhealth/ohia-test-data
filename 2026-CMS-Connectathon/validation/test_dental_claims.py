@@ -12,7 +12,8 @@ MEDICAL_RULES = {"plandef-ibx-imrt-pa-rule", "lib-ibx-imrt-pa-logic", "plandef-f
 GINGIVITIS = {"condition-k05-00-gingivitis", "servicerequest-referral"}     # UC03: a pediatrician's own finding and referral, which keep K05.00
 CDT = "http://www.ada.org/cdt"
 ICD = re.compile(r"(?i:icd-?10|\bICD\b)|2\.16\.840\.1\.113883\.6\.90|\b[A-TV-Z]\d[0-9AB]\.\d")
-TOOTH_ICD = re.compile(r"\bK(0\d|1[0-4])(\.\d|\d)|\bS02\.?5|\bS03\.?2|\bM2[67]\.?\d")      # the ICD-10 codes for teeth, gums and jaws, with or without the dot
+TOOTH_ICD = re.compile(r"\b(K(0\d|1[0-4])(\.\d+|\d+)|S02\.?5|S03\.?2|M2[67]\.?\d|Z01\.?2|R68\.?84)", re.I)      # the ICD-10 codes for teeth, gums and jaws, with or without the dot
+DENTAL_DIAGNOSIS = re.compile("caries|pulpitis|abscess|non-restorable|periodontitis|gingivitis|retained roots", re.I)
 
 def objects(x):
     """Every object in it, at any depth."""
@@ -78,15 +79,25 @@ class DentalClaims(unittest.TestCase):
                 if r.get("resourceType", "Bundle") == "Bundle":
                     continue
                 medical += r["resourceType"] == "Condition" and bool(icd(r))
-                if (code := TOOTH_ICD.search(json.dumps(r))) and not ("uc03-pediatric-referral" in path.parts and r["id"] in GINGIVITIS and code[0].startswith("K05.0")):
-                    found.append(f"{path.name}: {r.get('id')}: {code[0]}")
+                if r["resourceType"] in ("Claim", "ClaimResponse", "ExplanationOfBenefit") and not is_dental(r):
+                    continue     # a medical plan gets ICD-10
+                codes = {m[0] for m in TOOTH_ICD.finditer(json.dumps(r))}
+                if "uc03-pediatric-referral" in path.parts and r["id"] in GINGIVITIS:
+                    codes.discard("K05.00")
+                found += [f"{path.name}: {r.get('id')}: {code}" for code in codes]
         self.assertEqual([], found)
         self.assertGreater(medical, 0)
     def test_a_medical_diagnosis_keeps_its_code(self):
+        """Every Condition has an ICD-10 code, unless its text is a dental diagnosis."""
         for path in v.DATA.rglob("*.json"):
             for r in objects(json.loads(path.read_text(encoding="utf-8"))):
-                if r.get("resourceType") == "Condition" and re.search("asthma|diabetes|hypertens|cancer|carcinoma|sleep apnea", r["code"].get("text", ""), re.I):
-                    self.assertTrue(any("icd-10" in c["system"] for c in r["code"].get("coding", [])), f"{path.name}: {r['id']}")
+                if r.get("resourceType") == "Condition" and not DENTAL_DIAGNOSIS.search(r["code"].get("text", "")):
+                    self.assertTrue(any("icd-10" in c.get("system", "") and c.get("code") for c in r["code"].get("coding", [])), f"{path.name}: {r['id']}")
+    def test_the_diabetes_code_travels_in_uc03(self):
+        held = [(name, r["id"], "E10.9" in json.dumps(r)) for name, r in records("uc03-pediatric-referral")
+                if r.get("id") in ("condition-periodontitis", "clinicalimpression-summary-endocrinologist", "servicerequest-referral")]
+        self.assertEqual(3, len({id for _, id, _ in held}))
+        self.assertEqual([], [h for h in held if not h[2]])
     def test_the_dentists_exam_and_radiograph_have_cdt_codes(self):
         """In the record's own file and in every Bundle from that interaction on. The number is how many files hold it."""
         uc02 = {"procedure-limited-oral-evaluation": ("D0140", 6), "procedure-periapical-radiograph": ("D0220", 6), "diagnosticreport-periapical-radiograph": ("D0220", 6)}
@@ -109,7 +120,8 @@ class DentalClaims(unittest.TestCase):
                     {"resourceType": "PlanDefinition", "id": "plandef-ctdhp-d4341-pa-rule", "description": "Requires ICD-10-CM K05.211"}):
             self.assertTrue(is_dental(bad) and list(problems(bad)), bad)
     def test_medical_claims_keep_their_codes(self):
-        self.assertFalse(is_dental({"resourceType": "Claim", "insurer": {"reference": "Organization/org-ibx"}}))
+        for plan in ("org-ibx", "org-humana"):
+            self.assertFalse(is_dental({"resourceType": "Claim", "insurer": {"reference": f"Organization/{plan}"}}))
 
 if __name__ == "__main__":
     unittest.main()

@@ -51,5 +51,5 @@ python3 validate.py --jar validator_cli.jar --guide ode-ig/fsh-generated/resourc
 | File | What it does |
 |---|---|
 | `test_validate.py` | Tests the check itself, without the validator |
-| `test_dental_claims.py` | Fails if an ICD code is on a dental claim, form or payer rule, if a dental diagnosis has an ICD code, or if a medical diagnosis has lost its code, or if a CDT code added to UC02 or UC04a is lost |
+| `test_dental_claims.py` | Fails if a dental claim, form or payer rule has an ICD code; if a dental diagnosis has one; if a medical diagnosis, whoever recorded it, has lost its code; or if a CDT code added to UC02 or UC04a is lost |
 | `broken_on_purpose.py` | Breaks six good files and expects the validator to notice each |
