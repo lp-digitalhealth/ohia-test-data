@@ -27,89 +27,80 @@
   - [Timeline](#7-timeline--dates)
   - [Open Items](#8-open-items)
 
-**Where to go next:** the four [interactions](interactions/README.md) break this story into parts that can be tested. The [companion guide](../../companion-guides/UC05-companion-guide.md) tells a developer which files to load, including how to test one part only. The [readiness checklist](../../companion-guides/UC05-readiness-checklist.md) is for checking yourself before the event.
+See also: [interactions](interactions/README.md), [companion guide](../../companion-guides/UC05-companion-guide.md), [readiness checklist](../../companion-guides/UC05-readiness-checklist.md).
 
 ---
 
 ## Section I: Business Overview
 
-Maya Torres is a 44-year-old woman in Jacksonville, Florida. She is covered by a 2026 **Florida Blue myBlue HMO** plan that she bought for herself on the Marketplace. She has high blood pressure and obesity, wakes with headaches, and is sleepy during the day.
+Maya Torres is a 44-year-old woman (DOB: 09/18/1981) in Jacksonville, Florida, with hypertension (`ICD-10: I10`), obesity (`E66.9`), morning headaches and daytime sleepiness. She has a 2026 Florida Blue myBlue HMO individual Marketplace plan.
 
-Her primary care physician, **Dr. Elena Ruiz** at Riverbend Family Health, scores her 5 on the STOP-Bang sleep apnea screen and refers her to **Dr. Priya Nanduri**, a sleep physician at River City Sleep Medicine.
-
-Dr. Nanduri orders a **home sleep apnea test**. It shows **moderate obstructive sleep apnea** (`ICD-10-CM: G47.33`):
+Her PCP, Dr. Elena Ruiz, documents a STOP-Bang score of 5 and refers her to Dr. Priya Nanduri at River City Sleep Medicine. Dr. Nanduri orders a home sleep apnea test (HSAT):
 
 | Finding | Value |
 |---|---|
-| Respiratory event index (REI) | 22.6 events per hour |
-| Lowest oxygen saturation | 83% |
+| Diagnosis | Obstructive sleep apnea, moderate (`G47.33`) |
+| Respiratory event index (REI) | 22.6 events/hour |
+| Oxygen nadir | 83% |
 | Epworth Sleepiness Scale | 15 |
 
-The usual first treatment is a machine that keeps the airway open with air pressure (PAP). Maya tries one for three weeks and cannot tolerate it: the mask makes her feel shut in, leaks air and irritates her face. The machine's own record agrees. She used it on **9 of 21 nights**, and for more than four hours on only **3**.
+Dr. Nanduri starts Maya on APAP. After three weeks she cannot tolerate it because of mask claustrophobia, air leak and facial irritation. The adherence download shows use on 9 of 21 nights, with 3 nights over four hours. Dr. Nanduri documents PAP intolerance and reviews alternatives. Maya prefers oral appliance therapy.
 
-Maya would prefer an **oral appliance**, a custom device worn at night that holds the lower jaw forward. Dr. Nanduri orders one. **This is where the story reaches the dentist, and where the testing starts.**
+Dr. Nanduri orders a custom titratable mandibular advancement device (`E0486`). At order signing, Florida Blue returns that prior authorization is required under the medical DME benefit. The required documentation includes the sleep study, PAP intolerance, the physician order and a dental candidacy assessment.
 
-As Dr. Nanduri signs the order, her system asks the plan what it requires. The answer: prior authorization, under the **medical** benefit for equipment, not a dental benefit. One of the required documents can only come from a dentist: an assessment that Maya's mouth and jaw can support the device.
+Dr. Nanduri refers Maya to Dr. Daniel Mercer at First Coast Dental Sleep Center. The sleep study, PAP adherence report, appliance order and coverage are sent with the referral. The practice accepts it on March 16.
 
-Dr. Nanduri refers Maya to **Dr. Daniel Mercer** at First Coast Dental Sleep Center. The order, the sleep study, the PAP record and the coverage travel with the referral, so nobody has to ask Maya for them.
-
-**The dentist does not diagnose sleep apnea.** That is the physician's work and it is done. Dr. Mercer answers a different question: is Maya a safe candidate for this device? He examines her teeth, gums and jaw, takes a panoramic radiograph and scans her mouth. His conclusion:
+On March 18 Dr. Mercer evaluates dentition, periodontal status, TMJ, mandibular range of motion and appliance retention, and takes a panoramic radiograph (`D0330`) and digital intraoral scans. The assessment:
 
 > Patient is dentally appropriate for a custom titratable mandibular advancement device. No active periodontal infection. No unstable dentition. No TMJ contraindication. Adequate protrusive range for titration. Proceed with custom appliance pending medical/DME authorization.
 
-That was the missing piece. Dr. Mercer's practice sends the prior authorization request with the physician's evidence and its own. The plan approves it the next morning, and Maya's app tells her: *"Oral appliance approved — ready for fabrication."*
+Dr. Mercer's practice submits the prior authorization with documentation from both practices. Florida Blue approves it on March 20. The practice then sends the scans to SunCoast Oral Appliance Lab for fabrication.
 
-**Only then** does the practice send the scans to SunCoast Oral Appliance Lab. Maya receives the appliance on April 6. Over the next six weeks Dr. Mercer moves the jaw position forward in three small steps, from 4.0 to 6.5 mm.
+Dr. Mercer delivers the appliance on April 6 (`D9947`) and titrates it at three visits (`D9948`), from 4.0 mm to 6.5 mm of protrusion. The practice bills the appliance to Maya's medical plan as `E0486`.
 
-The practice did dental work, but the bill goes to a **medical** plan. In the dentist's record the appliance has a dental code (`D9947`). On the claim it has a medical equipment code (`E0486`). It is one device and must be paid once.
+On May 18 Maya reports improved sleep and less daytime sleepiness, and titration is stable. Dr. Mercer sends a treatment update to Dr. Nanduri, who orders a repeat HSAT with the appliance in place:
 
-By May 18 Maya sleeps better and is less sleepy. Dr. Mercer reports this to Dr. Nanduri. The dental work is finished, and Maya's app says so. The referral itself stays open, because nobody has measured the result yet. Dr. Nanduri orders a second sleep test, this time with the appliance in place:
-
-| | Before | With the appliance |
+| | February 14 | May 23 |
 |---|---|---|
-| Respiratory event index | 22.6 per hour | **7.8 per hour** |
-| Lowest oxygen saturation | 83% | **90%** |
+| REI | 22.6 events/hour | 7.8 events/hour |
+| Oxygen nadir | 83% | 90% |
 
-The treatment works. Mild sleep apnea remains, so Dr. Nanduri keeps Maya on the appliance with a yearly check. Dr. Nanduri records the outcome and closes the referral.
+Mild residual OSA remains. On May 25 Dr. Nanduri documents that treatment is effective, continues oral appliance therapy with annual follow-up, and closes the referral.
 
-### What is real and what is not
+### Test Data Notes
 
-- All people and both practices are fictional. The practices use real Jacksonville addresses only so that the geography makes sense.
-- Florida Blue is a real company. **Its coverage rules, prices, network status and decisions here are invented for testing** and are not its policy.
-- The clinical content has not been reviewed by a sleep physician or a dentist.
+- Patient, practitioners, practices and lab are fictional. The practices use real Jacksonville addresses.
+- Florida Blue is a real company. Its coverage rules, prices, network status and decisions here are synthetic.
+- Clinical content needs clinician review before use.
 
 ---
 
 ## Section II: Narrative-to-Standards Mapping
 
-| What Happens (Business Language) | Implementation Guide / Standard | Key Transaction | Interaction |
+| Interaction | What Happens | Standard | Key Transaction |
 |---|---|---|---|
-| **Check requirements:** the sleep physician signs the appliance order and the plan says what it needs. | Da Vinci CRD | CDS Hook (`order-sign`) from the sleep EHR for `E0486` | 1 |
-| **Refer to the dentist:** the order, sleep study and PAP record go with the referral. | ODE (under development) / US Core | `ServiceRequest` (medical-to-dental referral) and its `Task` | 1 |
-| **Tell Maya:** the referral was sent. | FHIR Subscriptions Backport | Notification on the referral `Task` | 1 |
-| **Accept the referral.** | ODE / HL7 Clinical Order Workflows (COW) | The same `Task`, now `accepted`, with Dr. Mercer as owner | 2 |
-| **Assess the candidate:** the dentist examines, takes a radiograph and scans. | US Core / ODE | `Encounter`, eight `Observation`s, `DiagnosticReport`, `ImagingStudy`, `DocumentReference` | 2 |
-| **Complete the plan's form** with answers from both offices. | Da Vinci DTR | `Questionnaire` → `QuestionnaireResponse` | 2 |
-| **Ask for authorization and get an answer.** | Da Vinci PAS | `Claim` (`use: preauthorization`) → `ClaimResponse` | 2 |
-| **Tell Maya:** the appliance is approved. | FHIR Subscriptions Backport | Notification on the referral `Task` (`pa-approved`) | 2 |
-| **Make the appliance:** the lab receives the scans, after approval only. | FHIR R4 (no profile) | `ServiceRequest` and `Task` to the lab; `Device` | 3 |
-| **Deliver and adjust it.** | US Core | `Procedure` (`D9947`, then `D9948` three times), `SupplyDelivery` | 3 |
-| **Prepare the bill:** a dental service on a medical claim. | OHIA claims-sharing package, derived from CARIN Blue Button | `ExplanationOfBenefit` without amounts, `E0486` beside `D9947` | 3 |
-| **The plan pays**, and Maya can see it. | CARIN Blue Button (patient access) | `Claim`, `ClaimResponse`, `ExplanationOfBenefit` with amounts | 3 (optional) |
-| **Report to the physician and finish the dental work.** | US Core (records inside); ODE / COW | `Communication` carrying a `DiagnosticReport`; the `Task` is `completed` by the dental practice | 4 |
-| **Tell Maya:** the dental treatment is complete. | FHIR Subscriptions Backport | Notification on the referral `Task` (`outcome-final`) | 4 |
-| **Test again and close the referral.** | US Core / ODE / COW | Second sleep test, `ClinicalImpression`; the physician completes the `ServiceRequest` | 4 |
-| **Tell Maya:** the referral is complete. | FHIR R4 Subscription | Notification on the `ServiceRequest` | 4 |
+| I1 | Dr. Nanduri signs the appliance order; the payer returns its requirements | Da Vinci CRD | CDS Hook (`order-sign`) for `E0486` |
+| I1 | Dr. Nanduri refers Maya for candidacy evaluation and treatment | ODE (under development) / US Core | `ServiceRequest`, `Task` |
+| I1 | Maya is notified that the referral was sent | Subscriptions Backport | `Task` (`referral-sent`) |
+| I2 | First Coast accepts the referral | ODE / HL7 Clinical Order Workflows (COW) | `Task` → `accepted` |
+| I2 | Dr. Mercer examines Maya and documents candidacy | ODE / US Core | `Encounter`, `Observation`, `DiagnosticReport`, `ImagingStudy`, `DocumentReference` |
+| I2 | The practice completes the payer's form | Da Vinci DTR | `Questionnaire`, `QuestionnaireResponse` |
+| I2 | The practice submits the prior authorization; Florida Blue approves | Da Vinci PAS | `Claim` (PA), `ClaimResponse` |
+| I2 | Maya is notified of the approval | Subscriptions Backport | `Task` (`pa-approved`) |
+| I3 | The lab fabricates the appliance | FHIR R4 | `ServiceRequest`, `Task`, `Device` |
+| I3 | Dr. Mercer delivers and titrates the appliance | US Core | `Procedure` (`D9947`, `D9948` × 3), `SupplyDelivery` |
+| I3 | The practice prepares the claims-sharing package | OHIA claims sharing, derived from CARIN Blue Button | `ExplanationOfBenefit` without amounts |
+| I3 (optional) | Florida Blue adjudicates the medical claim | CARIN Blue Button (patient access) | `Claim`, `ClaimResponse`, `ExplanationOfBenefit` |
+| I4 | Dr. Mercer sends the treatment update and completes the dental work | ODE / COW | `Communication`, `DiagnosticReport`; `Task` → `completed` |
+| I4 | Maya is notified that dental treatment is complete | Subscriptions Backport | `Task` (`outcome-final`) |
+| I4 | Dr. Nanduri repeats the HSAT, documents the outcome and closes the referral | US Core / COW | `DiagnosticReport`, `ClinicalImpression`; `ServiceRequest` → `completed` |
+| I4 | Maya is notified that the referral is complete | FHIR R4 Subscription | `ServiceRequest` (`completed`) |
 
 ---
 
 ## Section III: Technical Overview
 
-UC05 moves a patient from medicine to dentistry and back. What makes it different from the other use cases:
-
-- **The evidence for one authorization comes from two professions.** Neither office can complete the request alone.
-- **A dental service is paid by a medical plan**, as equipment.
-- **The work and the referral end on different days.** The dentist finishes on May 18. The physician closes the referral on May 25, on a measured result.
+This use case tests a medical-to-dental referral, a prior authorization that needs documentation from both practices, and a dental device billed as medical DME.
 
 ### Implementation Guides
 
@@ -117,48 +108,47 @@ UC05 moves a patient from medicine to dentistry and back. What makes it differen
 |---|---|
 | **US Core** | Patient, coverage, conditions, results, documents, procedures |
 | **Oral Health Data Exchange (ODE)**, under development | The medical-to-dental referral, its `Task` and status codes, and the dental findings |
-| **Da Vinci CRD** | Tells the sleep physician about the authorization and its documents while signing the order |
-| **Da Vinci DTR** | The plan's form for `E0486`: 18 questions, answered from both offices' records |
-| **Da Vinci PAS** | The authorization request and the decision |
-| **FHIR Subscriptions Backport** | Maya's notifications |
-| **SMART App Launch** | Opens the DTR form; signs Maya in to her app |
-| **CARIN Blue Button** | What Maya sees of the paid claim. The fixtures declare no CARIN profile |
+| **Da Vinci CRD** | Prior authorization and documentation requirements at order signing |
+| **Da Vinci DTR** | Payer form for `E0486` (18 questions) |
+| **Da Vinci PAS** | Prior authorization request and decision |
+| **FHIR Subscriptions Backport** | Patient notifications |
+| **SMART App Launch** | DTR launch; patient app authorization |
+| **CARIN Blue Button** | Patient access to the paid claim. The files declare no CARIN profile |
 
-**Not in this use case:** a FHIR directory search, a health information exchange, HL7 v2 messages. Whether the sleep practice would send the referral as IHE 360X is an [open item](#8-open-items).
+**Out of scope:** provider directory search, health information exchange, HL7 v2, IHE 360X (see [open items](#8-open-items)).
 
 ### Key FHIR Resources Exercised
 
 | FHIR Resource | Profile declared | Purpose in This Use Case |
 |---|---|---|
-| `Patient`, `Coverage`, `PractitionerRole`, `Organization` | US Core | Who is involved and who pays |
-| `Condition` | US Core | Sleep apnea (by the physician), high blood pressure, obesity |
-| `ServiceRequest` (referral) | ODE medical-to-dental referral | Asks the dentist to assess and treat |
-| `ServiceRequest` (order) | none | The physician's order for the appliance, `E0486` |
-| `Task` | ODE referral task, built on the COW coordination task | Where the referral stands |
-| `Observation` | US Core, most also ODE | Sleep results, PAP use, dental findings, progress |
-| `DiagnosticReport` | US Core note (sleep tests); none (dental) | Sleep tests, readiness assessment, treatment update |
-| `DocumentReference` | US Core and ODE referral document | PDF reports and scan files, by link |
-| `ImagingStudy` | none | The panoramic radiograph: description and link, no image inside |
-| `Questionnaire`, `QuestionnaireResponse` | none | The plan's form and the answers |
-| `Claim`, `ClaimResponse` (authorization) | Da Vinci PAS | The request and the approval |
-| `Claim`, `ClaimResponse`, `ExplanationOfBenefit` (payment) | none | The medical claim and its payment |
-| `ExplanationOfBenefit` (claims sharing) | none | The billing package without amounts |
-| `Device`, `SupplyDelivery` | none | The appliance: lot, serial number, delivery |
-| `Procedure` | US Core | Sleep tests, placement, three adjustments |
-| `Communication` | none | The dentist's report to the physician |
-| `ClinicalImpression` | none | The physician's conclusion that the treatment works |
-| `Consent`, `CareTeam`, `Subscription`, `Provenance` | see the companion guide | Permission, team, notifications, who sent what |
+| `Patient`, `Coverage`, `PractitionerRole`, `Organization` | US Core | Patient, plan, practitioners, practices |
+| `Condition` | US Core | OSA, hypertension, obesity |
+| `ServiceRequest` (referral) | ODE medical-to-dental referral | Candidacy evaluation and treatment |
+| `ServiceRequest` (order) | none | Appliance order, `E0486` |
+| `Task` | ODE referral task, built on the COW coordination task | Referral status |
+| `Observation` | US Core, most also ODE | Sleep study results, PAP use, dental findings, treatment response |
+| `DiagnosticReport` | US Core note (HSAT); none (dental) | HSAT, readiness assessment, treatment update |
+| `DocumentReference` | US Core and ODE referral document | Reports and scans, by link |
+| `ImagingStudy` | none | Panoramic radiograph (metadata and link) |
+| `Questionnaire`, `QuestionnaireResponse` | none | Payer form |
+| `Claim`, `ClaimResponse` (authorization) | Da Vinci PAS | Request and approval |
+| `Claim`, `ClaimResponse`, `ExplanationOfBenefit` (payment) | none | Medical claim and adjudication |
+| `ExplanationOfBenefit` (claims sharing) | none | Claims-sharing package |
+| `Device`, `SupplyDelivery` | none | Appliance, lot and serial number, delivery |
+| `Procedure` | US Core | HSAT, placement, titration |
+| `Communication` | none | Treatment update |
+| `ClinicalImpression` | none | Treatment effectiveness |
+| `Consent`, `CareTeam`, `Subscription`, `Provenance` | see the companion guide | Consent, care team, notifications, authorship |
 
 ### Cross-Cutting Test Objectives
 
-1. **Requirements reach the physician in time.** The plan's answer names the dental assessment before the referral leaves, so the referral can ask for it.
-2. **Nothing is typed twice.** The dentist's request reuses the physician's evidence by reference.
-3. **Two professions, one request.** The plan can tell who ordered, who assessed and who bills.
-4. **Roles stay clear.** The diagnosis is the physician's. No dental record in this use case makes one.
-5. **Approval comes before fabrication.** The lab order points to the approval.
-6. **One device, two code systems, one payment.** `D9947` and `E0486` describe the same appliance. `D9948` never becomes a paid line.
-7. **Each side closes its own part.** The dental practice completes the one `Task` with its update. The physician completes the `ServiceRequest` after the second sleep test. See [how the referral follows COW](../../companion-guides/UC05-companion-guide.md#3-how-the-referral-follows-clinical-order-workflows-cow).
-8. **Maya hears about milestones, not about office traffic.**
+1. Payer requirements are returned at order signing, before the referral is sent.
+2. The prior authorization references the sleep practice's documentation without re-entry.
+3. The payer can identify the ordering physician, the rendering dentist and the billing practice.
+4. Fabrication starts after approval.
+5. `D9947` and `E0486` describe one appliance and produce one claim line.
+6. The dental practice completes the `Task`; the referring physician completes the `ServiceRequest`. See [referral workflow](../../companion-guides/UC05-companion-guide.md#3-referral-workflow-cow).
+7. Maya is notified at four points: referral sent, authorization approved, dental treatment complete, referral complete.
 
 ---
 
@@ -166,22 +156,22 @@ UC05 moves a patient from medicine to dentistry and back. What makes it differen
 
 ### EDI Transactions in Scope
 
-No X12 file is included in the test data. This table says what the FHIR content stands for.
+No X12 files are included.
 
 | X12 Transaction | Used for | Scope Note |
 |---|---|---|
-| **278** | Prior authorization | Not used. Da Vinci PAS carries the request and the answer |
-| **837P** | The professional medical claim for `E0486` | Made from the claims-sharing package by a billing system. Not included |
-| **835** | Payment | Not included. `claimresponse-e0486-medical-adjudicated.json` shows the result in FHIR |
-| **837D** | Dental claim | Not used. The plan pays under the medical benefit |
+| **278** | Prior authorization | Out of scope. Replaced by Da Vinci PAS |
+| **837P** | Medical claim for `E0486` | Out of scope. Generated from the claims-sharing package |
+| **835** | Payment | Out of scope. See `claimresponse-e0486-medical-adjudicated.json` |
+| **837D** | Dental claim | Out of scope. The appliance is covered under the medical benefit |
 
 ### Dental and Medical Codes for One Appliance
 
 | Where | Code | Meaning in this use case |
 |---|---|---|
-| Dental record | `D9947` | Custom appliance placed (April 6) |
-| Dental record | `D9948` | Adjustment (April 20, May 4, May 18). Recorded, not billed separately |
-| Order, authorization, claim | `E0486` | The same custom appliance, as medical equipment |
+| Dental record | `D9947` | Appliance delivery and placement (April 6) |
+| Dental record | `D9948` | Titration (April 20, May 4, May 18). Not billed separately |
+| Order, authorization, claim | `E0486` | Custom appliance as DME |
 
 ### LOINC Codes in Scope
 
@@ -189,28 +179,28 @@ No X12 file is included in the test data. This table says what the FHIR content 
 |---|---|
 | `18748-4` | Type of the panoramic radiograph report |
 | `59284-0` | Category of the consent |
-| *(none found)* | **REI.** The code is text only: LOINC 2.83 has no code for the respiratory event index |
+| *(none found)* | REI. Text only; LOINC 2.83 has no code |
 
-The lowest oxygen saturation of the night, the PAP nights and the dental candidacy findings use codes of this use case (`https://uc05.ohia.example.org/…`), because no fitting standard code was verified. The Epworth score is text only. **These gaps are findings to report, not mistakes to correct silently.**
+Oxygen nadir, PAP nights and the dental candidacy findings use local codes (`https://uc05.ohia.example.org/…`); no standard code was verified. The Epworth score is text only.
 
 ---
 
 ## Appendix: Data
 
-Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep-apnea/`](../../fhir-resources/purpose-built/uc05-sleep-apnea/) or [`fhir-resources/durable/`](../../fhir-resources/durable/).
+Source: [`fhir-resources/purpose-built/uc05-sleep-apnea/`](../../fhir-resources/purpose-built/uc05-sleep-apnea/) or [`fhir-resources/durable/`](../../fhir-resources/durable/).
 
 ### 0. Encounters
 
 | # | Date | Encounter | Where | Interaction |
 |---|---|---|---|---|
-| 1 | 2026-03-13 | Sleep follow-up: PAP not tolerated, appliance ordered | River City Sleep Medicine | 1 |
-| 2 | 2026-03-18 | Dental assessment for an oral appliance | First Coast Dental Sleep Center | 2 |
-| 3 | 2026-04-06 | Appliance delivered and placed | First Coast Dental Sleep Center | 3 |
-| 4 | 2026-04-20 | Adjustment 1 | First Coast Dental Sleep Center | 3 |
-| 5 | 2026-05-04 | Adjustment 2 | First Coast Dental Sleep Center | 3 |
-| 6 | 2026-05-18 | Adjustment 3 | First Coast Dental Sleep Center | 3 |
+| 1 | 2026-03-13 | Sleep follow-up: PAP intolerance, appliance order | River City Sleep Medicine | 1 |
+| 2 | 2026-03-18 | Oral appliance candidacy evaluation | First Coast Dental Sleep Center | 2 |
+| 3 | 2026-04-06 | Appliance delivery | First Coast Dental Sleep Center | 3 |
+| 4 | 2026-04-20 | Titration 1 | First Coast Dental Sleep Center | 3 |
+| 5 | 2026-05-04 | Titration 2 | First Coast Dental Sleep Center | 3 |
+| 6 | 2026-05-18 | Titration 3 | First Coast Dental Sleep Center | 3 |
 
-**Total: 6 encounters with a file.** The primary care visit, the first sleep visit and the review on May 25 are part of the story but have no `Encounter`. The two sleep tests are `Procedure`s: they happen at home.
+The PCP visit, initial sleep visit and May 25 review have no `Encounter`. Both HSATs are `Procedure`s.
 
 ### 1. Patient Resource Data
 
@@ -220,7 +210,7 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 | **Date of Birth** | 1981-09-18 | Age 44 |
 | **Sex** | Female | |
 | **Record number, sleep practice** | `MAYA-SLP-260031` | |
-| **Record number, dental practice** | `MAYA-DEN-260144` | Two practices, two numbers, one patient |
+| **Record number, dental practice** | `MAYA-DEN-260144` |  |
 | **Phone** | 904-555-0164 | |
 | **Email** | maya.torres@example.org | |
 | **Address** | 7824 Cypress Hammock Drive, Jacksonville, FL 32256 | |
@@ -242,9 +232,9 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 
 | Rule | Value |
 |---|---|
-| Benefit | Medical equipment, not dental |
+| Benefit | Medical DME |
 | Prior authorization | Required |
-| Documents | Sleep study; REI, AHI or RDI; diagnosis `G47.33`; physician's order; PAP intolerance or preference; dental assessment; identity of the providers; treatment plan |
+| Documentation | Sleep study; REI, AHI or RDI; diagnosis `G47.33`; physician's order; PAP intolerance or preference; dental assessment; identity of the providers; treatment plan |
 | Referral and network | Referral chain from primary care, and a dental sleep provider in the network |
 
 ### 3. Organization Resource Data
@@ -254,7 +244,7 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 | Riverbend Family Health — Mandarin | Primary care | 2900000144 | 10601 San Jose Blvd, Suite 1401, Jacksonville, FL 32257 |
 | River City Sleep Medicine | Refers and orders | 2900000136 | 4500 San Pablo Rd S, Jacksonville, FL 32224-1865 |
 | First Coast Dental Sleep Center | Assesses, treats and bills | 2900000128 | 12276 San Jose Blvd, Suite 720, Jacksonville, FL 32223-8674 |
-| SunCoast Oral Appliance Lab | Makes the appliance | none | Jacksonville, FL. No street address, on purpose |
+| SunCoast Oral Appliance Lab | Makes the appliance | none | Jacksonville, FL. No street address |
 | Florida Blue HMO | Payer | none: payers have no NPI | Jacksonville, FL |
 
 ### 4. Practitioner Resource Data
@@ -262,8 +252,8 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 | Practitioner | Role in the story | NPI (test number) | Specialty code (NUCC) |
 |---|---|---|---|
 | Dr. Elena Ruiz, MD | Primary care physician | 2100000167 | `207Q00000X` |
-| Dr. Priya Nanduri, MD | Sleep physician: diagnoses, orders, judges the result | 2100000159 | `207RS0012X` |
-| Dr. Daniel Mercer, DMD | Dentist: assesses, delivers, adjusts | 2100000142 | `1223G0001X` |
+| Dr. Priya Nanduri, MD | Sleep medicine physician | 2100000159 | `207RS0012X` |
+| Dr. Daniel Mercer, DMD | Dental sleep provider | 2100000142 | `1223G0001X` |
 
 ### 5. Workflow & Service Data
 
@@ -272,11 +262,11 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 | FHIR Element | Value |
 |---|---|
 | **Shared number** (`urn:ohia:referral-id`) | `REF-2026-UC05-001` |
-| **Asked for** | Dental candidacy evaluation and treatment for custom oral appliance therapy |
+| **Service requested** | Dental candidacy evaluation and treatment for custom oral appliance therapy |
 | **From / to** | Dr. Nanduri / Dr. Mercer |
 | **Date** | 2026-03-13 |
-| **Reason** | Sleep apnea (`G47.33`) |
-| **Goes with it** | Sleep test and its report, REI, lowest oxygen, Epworth score, PAP record, PAP intolerance, the appliance order |
+| **Reason** | OSA (`G47.33`) |
+| **Supporting information** | HSAT report, REI, oxygen nadir, Epworth, PAP adherence report, PAP intolerance, appliance order |
 
 #### Dental assessment, March 18
 
@@ -307,7 +297,7 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 | **Made by** | SunCoast Oral Appliance Lab; ordered 2026-03-23, made 2026-04-01 |
 | **Lot / serial** | `SCOAL-260401-17` / `UC05-MAD-000184` |
 | **Delivered** | 2026-04-06 |
-| **Jaw position after each visit** | 4.0 mm, 5.5 mm, 6.5 mm |
+| **Protrusive setting by visit** | 4.0 mm, 5.5 mm, 6.5 mm |
 
 #### The medical claim (optional files)
 
@@ -323,55 +313,55 @@ Every value here is in the files under [`fhir-resources/purpose-built/uc05-sleep
 | Code | System | Meaning here | Whose record |
 |---|---|---|---|
 | `G47.33` | ICD-10-CM | Obstructive sleep apnea | Physician; on the claims |
-| `I10` | ICD-10-CM | High blood pressure | Medical history |
+| `I10` | ICD-10-CM | Hypertension | Medical history |
 | `E66.9` | ICD-10-CM | Obesity | Medical history |
-| `95806` | CPT | Home sleep apnea test | Physician |
-| `E0601` | HCPCS | PAP machine (the three-week trial) | Physician |
+| `95806` | CPT | HSAT | Physician |
+| `E0601` | HCPCS | APAP device (three-week trial) | Physician |
 | `E0486` | HCPCS | Custom oral appliance | Order, authorization, claim |
 | `D0330` | CDT | Panoramic radiograph | Dentist |
-| `D9947` | CDT | Appliance placed | Dentist |
-| `D9948` | CDT | Appliance adjusted | Dentist |
+| `D9947` | CDT | Appliance placement | Dentist |
+| `D9948` | CDT | Appliance titration | Dentist |
 
-Dentists do not assign diagnosis codes. On the dental practice's claims, `G47.33` comes from the physician's referral.
+On the dental practice's claims, `G47.33` comes from the referral.
 
 ### 7. Timeline & Dates
 
-Local time in Jacksonville.
+Times are Eastern.
 
 | Date | Time | Event | Interaction |
 |---|---|---|---|
-| 2026-02-03 | — | Primary care refers Maya to sleep medicine | background |
-| 2026-02-12 | — | Epworth score 15; home sleep test ordered | background |
-| 2026-02-14 | 22:15 | Home sleep test, until 06:10 | background |
-| 2026-02-18 | 08:30 | Result: moderate sleep apnea. PAP ordered | background |
-| 2026-02-20 to 03-12 | — | PAP trial, 21 nights | background |
-| 2026-03-13 | 09:00 | Follow-up visit; appliance ordered | 1 |
-| 2026-03-13 | 09:30 | **Referral sent** | 1 |
-| 2026-03-16 | 10:00 | Dental practice accepts the referral (date chosen for testing) | 2 |
+| 2026-02-03 | — | PCP referral to sleep medicine | background |
+| 2026-02-12 | — | Epworth 15; HSAT ordered | background |
+| 2026-02-14 | 22:15 | HSAT, through 06:10 | background |
+| 2026-02-18 | 08:30 | HSAT result: moderate OSA. APAP ordered | background |
+| 2026-02-20 to 03-12 | — | APAP trial, 21 nights | background |
+| 2026-03-13 | 09:00 | Sleep follow-up; appliance ordered | 1 |
+| 2026-03-13 | 09:30 | Referral sent | 1 |
+| 2026-03-16 | 10:00 | Referral accepted (assumed date) | 2 |
 | 2026-03-18 | 14:00 | Dental assessment | 2 |
 | 2026-03-18 | 15:05 | Readiness report issued | 2 |
 | 2026-03-19 | 10:20 | Prior authorization request | 2 |
-| 2026-03-20 | 09:12 | **Approved** | 2 |
-| 2026-03-23 | 08:30 | Order to the lab | 3 |
-| 2026-04-01 | 15:45 | Appliance finished | 3 |
-| 2026-04-06 | 13:30 | **Appliance delivered** | 3 |
-| 2026-04-07 | 08:55 | Billing package; claim at 09:00 | 3 |
-| 2026-04-20, 05-04, 05-18 | 10:00 | Adjustments | 3 |
+| 2026-03-20 | 09:12 | Prior authorization approved | 2 |
+| 2026-03-23 | 08:30 | Lab order | 3 |
+| 2026-04-01 | 15:45 | Appliance completed | 3 |
+| 2026-04-06 | 13:30 | Appliance delivered | 3 |
+| 2026-04-07 | 08:55 | Claims-sharing package; medical claim at 09:00 | 3 |
+| 2026-04-20, 05-04, 05-18 | 10:00 | Titration visits | 3 |
 | 2026-04-21 | 07:30 | Claim paid (payment dated 04-22) | 3 |
-| 2026-05-18 | 11:02 | **Dentist reports to the physician; dental work complete** | 4 |
-| 2026-05-19 | — | Second sleep test ordered | 4 |
-| 2026-05-23 | 22:10 | Second sleep test, until 06:05 | 4 |
-| 2026-05-25 | 08:20 | Result: 7.8 events per hour | 4 |
-| 2026-05-25 | 09:11 | **Physician closes the referral** | 4 |
+| 2026-05-18 | 11:02 | Treatment update sent; `Task` completed | 4 |
+| 2026-05-19 | — | Repeat HSAT ordered | 4 |
+| 2026-05-23 | 22:10 | Repeat HSAT, through 06:05 | 4 |
+| 2026-05-25 | 08:20 | HSAT result: REI 7.8 events/hour | 4 |
+| 2026-05-25 | 09:11 | Referral closed | 4 |
 
 ### 8. Open Items
 
 | # | Item | What it means for a tester |
 |---|---|---|
-| 1 | **How the referral travels is not decided.** The files are FHIR. In UC01 and UC08 a medical practice may send IHE 360X instead, through the bridge. UC05 has no 360X message | Test with FHIR |
-| 2 | **No step for "scheduled".** | There is no file for the appointment |
-| 3 | **The plan's answer at `order-sign` has no sample file.** The rule and the service description are there | Write your own card from the rule |
-| 4 | **Amounts of zero** in the authorization request and approval are placeholders, not prices | Do not test on them |
+| 1 | Whether the sleep practice would send the referral as IHE 360X is not decided | Test with FHIR |
+| 2 | Appointment not built | No scheduling step |
+| 3 | No sample CRD card | Build one from the payer rule |
+| 4 | Zero amounts in the prior authorization are placeholders | Do not test on them |
 
 ---
 

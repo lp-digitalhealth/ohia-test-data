@@ -1,245 +1,229 @@
-# UC05 Companion Guide — Oral Appliance Therapy for Sleep Apnea (Medical-to-Dental, Medical Benefit)
+# UC05 Companion Guide — Oral Appliance Therapy for Obstructive Sleep Apnea
 
-**Status:** interactions 1–4 are built as FHIR resources. There is no HL7 v2 or IHE 360X message for this use case.
+**Status:** Interactions 1–4 built in FHIR R4. No HL7 v2 or IHE 360X messages.
 
-**Patient:** Maya Torres, 44, Jacksonville, FL. **Payer:** Florida Blue HMO (a real company; its rules, prices and decisions here are invented). **Referring:** Dr. Priya Nanduri, River City Sleep Medicine (fictional). **Receiving:** Dr. Daniel Mercer, First Coast Dental Sleep Center (fictional).
+| Role | Organization |
+|---|---|
+| Patient | Maya Torres, 44, Jacksonville, FL |
+| Referring | Dr. Priya Nanduri, River City Sleep Medicine |
+| Receiving | Dr. Daniel Mercer, First Coast Dental Sleep Center |
+| Payer | Florida Blue HMO (synthetic coverage rules and decisions) |
+| Lab | SunCoast Oral Appliance Lab |
 
-**How this guide relates to the other documents:** the [use case](../use-cases/UC05-Sleep-apnea/UC05-Medical-to-Dental-Sleep-Apnea.md) tells the story. The [interactions](../use-cases/UC05-Sleep-apnea/interactions/README.md) break it into four parts. This guide says what to load and what to do. The [readiness checklist](UC05-readiness-checklist.md) is for checking yourself. The [stakeholder matrix](stakeholder-matrix.md) shows which standards apply where.
-
-This guide says what your system needs to be able to do. It does not say how to build it.
-
----
-
-## 0. Business Overview (no technical background needed)
-
-Maya has sleep apnea and cannot tolerate the breathing machine. Her sleep physician orders a custom oral appliance, which only a dentist can assess for and provide, and which her **medical** plan pays for after prior authorization.
-
-- **I1:** the physician orders the appliance, learns what the plan requires, and refers Maya to the dentist.
-- **I2:** the dentist finds her a suitable candidate and requests authorization with evidence from both offices. The plan approves.
-- **I3:** a lab makes the appliance, the dentist delivers and adjusts it, and the practice prepares the bill.
-- **I4:** the dentist reports back and completes the dental work. A second sleep test shows that it works, and the physician closes the referral.
+See also: [use case](../use-cases/UC05-Sleep-apnea/UC05-Medical-to-Dental-Sleep-Apnea.md), [interactions](../use-cases/UC05-Sleep-apnea/interactions/README.md), [readiness checklist](UC05-readiness-checklist.md), [stakeholder matrix](stakeholder-matrix.md).
 
 ---
 
-## 1. Test Only the Part You Need
+## 0. Business Overview
 
-You do not have to run the whole story. Find your row, load the starting state, and go to that section.
+- **I1:** Maya has moderate OSA and PAP intolerance. Her sleep physician orders an oral appliance and refers her to a dental sleep provider.
+- **I2:** The dentist confirms candidacy and obtains prior authorization under the medical DME benefit.
+- **I3:** The lab fabricates the appliance. The dentist delivers and titrates it, and prepares the claims-sharing package.
+- **I4:** The dentist sends a treatment update. A repeat HSAT shows improvement, and the sleep physician closes the referral.
 
-| You want to test | Go to | Starting state to load first |
+---
+
+## 1. Testing One Part
+
+| To test | Go to | Load first |
 |---|---|---|
-| Checking requirements while an order is signed (CRD) | [Interaction 1](#7-interaction-1-the-mask-didnt-work) | `durable/` and `base/` |
-| Sending or receiving a medical-to-dental referral | [Interaction 1](#7-interaction-1-the-mask-didnt-work) | `durable/` and `base/` |
-| The plan's form and prior authorization (DTR, PAS) | [Interaction 2](#8-interaction-2-two-offices-one-request) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) |
-| Dental findings as data | [Interaction 2](#8-interaction-2-two-offices-one-request) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) |
-| Lab order, device record | [Interaction 3](#9-interaction-3-one-device-two-codes) | [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) |
-| Dental work on a medical claim | [Interaction 3](#9-interaction-3-one-device-two-codes) | [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) |
-| Reporting back and closing a referral | [Interaction 4](#10-interaction-4-did-it-work) | [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) |
-| Patient notifications | [Patient-facing app](#6-patient-facing-app-all-interactions) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json), then the later `Task` files one by one, then the completed referral |
+| CRD at order signing | [Interaction 1](#7-interaction-1-oral-appliance-order-and-dental-referral) | `durable/`, `base/` |
+| Medical-to-dental referral | [Interaction 1](#7-interaction-1-oral-appliance-order-and-dental-referral) | `durable/`, `base/` |
+| Dental findings | [Interaction 2](#8-interaction-2-dental-assessment-and-prior-authorization) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) |
+| DTR and PAS | [Interaction 2](#8-interaction-2-dental-assessment-and-prior-authorization) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) |
+| Lab order and device | [Interaction 3](#9-interaction-3-appliance-delivery-titration-and-billing) | [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) |
+| Claims sharing | [Interaction 3](#9-interaction-3-appliance-delivery-titration-and-billing) | [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) |
+| Referral closure | [Interaction 4](#10-interaction-4-follow-up-sleep-study-and-referral-closure) | [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) |
+| Patient notifications | [Patient-facing app](#6-patient-facing-app) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) |
 
-**Each bundle holds everything up to its own interaction.** To test interaction 3, load the interaction 2 bundle and create the interaction 3 content yourself. To see the expected result, compare with the interaction 3 bundle.
+Each bundle includes all earlier interactions. To test an interaction, load the bundle before it, create the new resources, and compare with the bundle for that interaction.
 
 ---
 
-## 2. Which Standards Apply
+## 2. Implementation Guides by Interaction
 
 | Interaction | Standards |
 |---|---|
-| **I1** | Da Vinci CRD; ODE referral and `Task`, built on HL7 Clinical Order Workflows (COW); US Core; Subscriptions Backport; SMART App Launch (patient app) |
-| **I2** | Da Vinci DTR and PAS; SMART App Launch (opens the form); ODE and US Core; Subscriptions Backport |
-| **I3** | US Core; the OHIA claims-sharing package (derived from CARIN Blue Button; declares no profile) |
-| **I4** | ODE `Task` and COW; US Core; Subscriptions Backport |
+| **I1** | Da Vinci CRD; ODE; HL7 Clinical Order Workflows (COW); US Core; Subscriptions Backport; SMART App Launch |
+| **I2** | Da Vinci DTR, PAS; SMART App Launch; ODE; COW; US Core; Subscriptions Backport |
+| **I3** | US Core; OHIA claims-sharing package (derived from CARIN Blue Button, no profile declared) |
+| **I4** | ODE; COW; US Core; Subscriptions Backport |
 
-**Not in scope:** X12 278 (replaced by PAS), the 837P and 835 files, a provider directory search, HL7 v2.
-
-**Not decided:** whether the sleep practice would send I1 as IHE 360X through the bridge, as in UC01. Test with FHIR.
+Out of scope: X12 278, 837P, 835; provider directory search; HL7 v2; IHE 360X (not decided).
 
 ---
 
-## 3. How the Referral Follows Clinical Order Workflows (COW)
+## 3. Referral Workflow (COW)
 
-COW is HL7's guide for orders and referrals. ODE builds its referral `Task` on it. The idea is simple: **the request says what is authorized, and the `Task` says how far the work is.** Each belongs to one side.
+The `ServiceRequest` is the referral and is updated only by the sleep practice. The `Task` tracks the dental work and is updated by the dental practice.
 
-| Date | `Task`: the dental practice's work | `ServiceRequest`: the physician's referral | File |
+| Date | `Task` | `ServiceRequest` | File |
 |---|---|---|---|
-| 03-13 | `requested`, `referral-sent`. No owner | `active` | [`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json) |
-| 03-16 | `accepted`. Dr. Mercer is the owner | `active` | [`task-uc05-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-accepted.json) |
+| 03-13 | `requested`, `referral-sent` | `active` | [`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json) |
+| 03-16 | `accepted`, owner Dr. Mercer | `active` | [`task-uc05-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-accepted.json) |
 | 03-20 | `in-progress`, `pa-approved` | `active` | [`task-uc05-dental-referral-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-pa-approved.json) |
-| 05-18 | **`completed`**, `outcome-final`, with the update as a result | `active` | [`task-uc05-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/task-uc05-dental-referral-completed.json) |
-| 05-25 | no change | **`completed`** by the physician | [`servicerequest-sleep-to-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-sleep-to-dental-referral-completed.json) |
+| 05-18 | `completed`, `outcome-final` | `active` | [`task-uc05-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/task-uc05-dental-referral-completed.json) |
+| 05-25 | `completed` | `completed` | [`servicerequest-sleep-to-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-sleep-to-dental-referral-completed.json) |
 
-**Rules to test**
-
-- **One `Task`.** The four `Task` files are four versions of one resource, `Task/task-uc05-dental-referral`. Load them in order with `PUT`; do not create four.
-- **The dental practice never changes the referral.** It reports on the `Task`.
-- **`Task.output` holds what the dental practice returned.** The second sleep test and the conclusion are the physician's own work, so they are not in it.
-- **A completed `Task` does not close the referral.** It tells the physician to decide. COW lets the referrer keep the request active, and here that lasts one week.
-- **The lab order is a second order with its own `Task`** ([`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json)). It has its own number, `LAB-2026-UC05-001`, and not the referral's.
-
-**Which version is in a bundle?** Always the last one of that interaction. The interaction 2 bundle holds `pa-approved`, so to test acceptance load the `accepted` file by itself. No bundle holds the completed referral: load the interaction 4 bundle, then that file.
-
-COW is still a ballot version (1.0.0-ballot), so its rules may change.
+- The four `Task` files are versions of one resource, `Task/task-uc05-dental-referral`. Load in order with `PUT`.
+- `Task.output` contains only what the dental practice returns. The repeat HSAT is not included.
+- Bundles contain the latest `Task` version for that interaction. The `accepted` version and the completed `ServiceRequest` are not in a bundle; load them separately.
+- The lab order has its own `Task` ([`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json)) and identifier, `LAB-2026-UC05-001`.
+- COW version: 1.0.0-ballot.
 
 ---
 
-## 4. Preparation, by Role
+## 4. Setup by Role
 
 ### 4a. Sleep practice / EHR (I1, I4)
 
-1. Load Maya and her coverage: [`patient-maya-torres.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/patients/patient-maya-torres.json), [`coverage-maya-torres-myblue-hmo.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/coverage/coverage-maya-torres-myblue-hmo.json).
-2. When the order in [`servicerequest-oral-appliance-order.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-oral-appliance-order.json) is signed, call the plan's `order-sign` service and show the answer.
-3. Send the referral ([`servicerequest-sleep-to-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-sleep-to-dental-referral.json)) and its `Task` ([`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json)) together, with everything the referral points to.
-4. **At I4:** accept the dentist's update, file the second sleep test, record the conclusion, and close the referral ([`servicerequest-sleep-to-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-sleep-to-dental-referral-completed.json)).
+1. Load [`patient-maya-torres.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/patients/patient-maya-torres.json) and [`coverage-maya-torres-myblue-hmo.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/coverage/coverage-maya-torres-myblue-hmo.json).
+2. **I1:** Sign [`servicerequest-oral-appliance-order.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-oral-appliance-order.json). Call the payer's `order-sign` service and display the response.
+3. **I1:** Send [`servicerequest-sleep-to-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-sleep-to-dental-referral.json) and [`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json) with the referenced resources.
+4. **I4:** Receive the treatment update. Record the repeat HSAT and the clinical impression. Set the referral to `completed`.
 
-### 4b. Dental practice / PMS (I1 to I4)
+### 4b. Dental practice / PMS (I1–I4)
 
-1. **At I1:** receive the referral and its `Task`. Keep the number `REF-2026-UC05-001`. **Never change the referral itself.**
-2. **At I2:** accept: set the `Task` to `accepted`, with an owner. Then record each finding as its own `Observation`, then the readiness assessment. Fill in the plan's form with your answers and the physician's evidence. Submit the request. Keep the authorization number.
-3. **At I3:** order from the lab only after approval. Record the device, the delivery and the adjustments. Build the claims-sharing package: one line, both codes, no amounts.
-4. **At I4:** send the update when the last adjustment is done, and complete the `Task`. Do not state that the apnea is controlled.
+1. **I1:** Receive the referral and `Task`. Store the referral identifier, `REF-2026-UC05-001`.
+2. **I2:** Set the `Task` to `accepted` with an owner. Record the findings and readiness assessment. Complete the payer form. Submit the prior authorization and store the authorization number.
+3. **I3:** Send the lab order after approval. Record the device, delivery and titrations. Create the claims-sharing package.
+4. **I4:** Send the treatment update. Set the `Task` to `completed`.
 
-**Two rules for dental records here:** no diagnosis codes in the dentist's own findings, and no diagnosis of sleep apnea at all. The `G47.33` on your requests comes from the physician's referral.
+Dental findings carry no diagnosis code. `G47.33` on the prior authorization and claim comes from the referral.
 
-### 4c. Payer (I1, I2, I3)
+### 4c. Payer (I1–I3)
 
-1. Load the plan and its rule: [`insplan-florida-blue-myblue-hmo-2026.json`](../fhir-resources/durable/insurance-plans/insplan-florida-blue-myblue-hmo-2026.json), [`plandef-florida-blue-e0486-pa-rule.json`](../fhir-resources/durable/payer-rules/plan-definitions/plandef-florida-blue-e0486-pa-rule.json), [`lib-florida-blue-e0486-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-florida-blue-e0486-pa-logic.json), [`questionnaire-florida-blue-e0486-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-florida-blue-e0486-pa-dtr.json).
-2. Offer the service in [`cds-hooks-discovery-florida-blue-e0486.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-florida-blue-e0486.json). The hook is `order-sign`. For `E0486`, answer that prior authorization is required and offer the form. **There is no sample answer card**; write one from the rule.
-3. Accept the request ([`claim-e0486-priorauth.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claim-e0486-priorauth.json)) and answer like [`claimresponse-e0486-priorauth-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claimresponse-e0486-priorauth-approved.json): approved, with a number and a validity period.
-4. **At I3 (optional):** [`claimresponse-e0486-medical-adjudicated.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/claimresponse-e0486-medical-adjudicated.json) and [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json) show one way to pay the claim.
+1. Load [`insplan-florida-blue-myblue-hmo-2026.json`](../fhir-resources/durable/insurance-plans/insplan-florida-blue-myblue-hmo-2026.json), [`plandef-florida-blue-e0486-pa-rule.json`](../fhir-resources/durable/payer-rules/plan-definitions/plandef-florida-blue-e0486-pa-rule.json), [`lib-florida-blue-e0486-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-florida-blue-e0486-pa-logic.json) and [`questionnaire-florida-blue-e0486-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-florida-blue-e0486-pa-dtr.json).
+2. **I1:** Expose the `order-sign` service in [`cds-hooks-discovery-florida-blue-e0486.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-florida-blue-e0486.json). For `E0486`, return prior authorization required, with the documentation list. No sample card is provided.
+3. **I2:** Accept [`claim-e0486-priorauth.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claim-e0486-priorauth.json). Return [`claimresponse-e0486-priorauth-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claimresponse-e0486-priorauth-approved.json).
+4. **I3 (optional):** Adjudicate the medical claim. See [`claimresponse-e0486-medical-adjudicated.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/claimresponse-e0486-medical-adjudicated.json) and [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json).
 
-The rule library holds no executable logic, only a description and an invented link. A fixed answer is enough.
+The rule library is not executable. A fixed response is sufficient.
 
 ### 4d. Lab (I3)
 
-Accept [`servicerequest-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/servicerequest-lab-fabrication.json) and its `Task` ([`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json)). Refuse the work if there is no approval behind it. Return the device.
+Receive [`servicerequest-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/servicerequest-lab-fabrication.json) and [`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json). Return the device.
 
 ### 4e. Patient app
 
-See [section 6](#6-patient-facing-app-all-interactions).
+See [section 6](#6-patient-facing-app).
 
 ---
 
-## 5. Stubs: the Minimum for a Missing Partner
+## 5. Stubs
 
 | Missing partner | Minimum |
 |---|---|
-| **Sleep practice** | Sends the I1 referral, its `Task` and the resources they point to. Accepts the I4 update |
-| **Dental practice** | Moves the one `Task` through its four versions. Returns the readiness assessment and the update |
-| **Payer** | A fixed "authorization required" card; the form; a fixed approval with a number |
-| **Lab** | Accepts the order; returns a device with a lot and serial number |
-| **Patient app** | Shows one line of text for each of the four milestones, and nothing for the rest |
+| Sleep practice | Sends the I1 referral and `Task`; receives the I4 update |
+| Dental practice | Updates the `Task` through its four versions; returns the readiness assessment and treatment update |
+| Payer | Fixed CRD response, payer form, fixed approval with authorization number |
+| Lab | Receives the order; returns a device with lot and serial number |
+| Patient app | Displays the four notifications |
 
 ---
 
-## 6. Patient-Facing App (all interactions)
+## 6. Patient-Facing App
 
-The app does the same thing throughout: subscribe once, then turn status changes into plain words.
+1. Create both subscriptions: [`subscription-maya-uc05-milestones.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-milestones.json) (referral `Task`, dental practice) and [`subscription-maya-uc05-referral-closed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-referral-closed.json) (referral `ServiceRequest`, sleep practice).
+2. Display a notification at each status below.
+3. Retrieve records through SMART App Launch.
 
-1. **Subscribe twice.** [`subscription-maya-uc05-milestones.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-milestones.json) follows the `Task` at the dental practice, on the ODE status topic. [`subscription-maya-uc05-referral-closed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-referral-closed.json) follows the referral itself at the sleep practice. It is a plain FHIR R4 `Subscription`, because the ODE topic covers the `Task` only.
-2. **Translate** the changes into messages. Maya never sees codes.
-3. **Read** her records through the practices' and the plan's patient access services. This needs SMART App Launch.
-
-| When | What Maya sees | What drives it |
+| Date | Notification | Trigger |
 |---|---|---|
-| I1 (03-13) | "Referral sent to First Coast Dental Sleep Center." | [`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json): `requested`, `referral-sent` |
-| I2 (03-16) | **Nothing** for the acceptance | [`task-uc05-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-accepted.json) |
-| I2 (03-18, 03-19) | **Nothing** for the assessment or the request | — |
-| I2 (03-20) | "Oral appliance approved — ready for fabrication." | [`task-uc05-dental-referral-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-pa-approved.json): `in-progress`, `pa-approved`. The exact text is in [`communicationrequest-patient-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/communicationrequest-patient-pa-approved.json) |
-| I3 | **No referral notification.** The paid claim may appear in the plan's records after 04-21 | [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json) |
-| I4 (05-18) | "Your dental treatment is complete. Your sleep doctor will check the results." | [`task-uc05-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/task-uc05-dental-referral-completed.json): `completed`, `outcome-final`. The letter itself, [`communication-dental-to-sleep-update.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/communication-dental-to-sleep-update.json), is between clinicians |
-| I4 (05-25) | "Your oral appliance referral is complete." | [`servicerequest-sleep-to-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-sleep-to-dental-referral-completed.json): the `ServiceRequest` is `completed` |
+| 03-13 | "Referral sent to First Coast Dental Sleep Center." | `Task` `referral-sent` |
+| 03-20 | "Oral appliance approved — ready for fabrication." | `Task` `pa-approved`. Text in [`communicationrequest-patient-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/communicationrequest-patient-pa-approved.json) |
+| 05-18 | "Your dental treatment is complete. Your sleep doctor will check the results." | `Task` `outcome-final` |
+| 05-25 | "Your oral appliance referral is complete." | `ServiceRequest` `completed` |
 
-**Test two things on purpose:**
-
-- **Silence.** The app must not turn office traffic into messages. The second subscription also fires when the referral is created or changed: show a message only when its status becomes `completed`. The lab's `Task` ([`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json)) is Maya's too, but it has no referral number, so the ODE topic does not fire for it. An app that searches all her `Task`s must leave it out.
-- **Two endings.** "Dental treatment complete" and "referral complete" are a week apart and come from two servers. The app must not show the second early.
+- No notification for referral acceptance, the dental assessment, prior authorization submission, the lab order or provider-to-provider messages.
+- The second subscription fires on any change to the referral. Display a notification only when the status is `completed`.
+- The paid claim ([`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json)) is available through the payer's Patient Access API after 04-21.
 
 ---
 
-## 7. Interaction 1: The Mask Didn't Work
+## 7. Interaction 1: Oral Appliance Order and Dental Referral
 
-[Story](../use-cases/UC05-Sleep-apnea/interactions/uc05-i1-the-mask-didnt-work.md) · 2026-03-13 · Sleep practice, payer, dental practice, patient app
+[Interaction summary](../use-cases/UC05-Sleep-apnea/interactions/uc05-i1-oral-appliance-order-and-referral.md) · 2026-03-13
 
-### Part A — Running it
+### Part A — Full sequence
 
-1. Load the durable and base files ([section 11](#11-resource-index)).
-2. Load the background: sleep test, PAP record, diagnosis.
-3. Sign the order. The plan answers.
-4. Send the referral, the `Task` and the `Provenance`.
+1. Load durable and base files ([section 11](#11-resource-index)).
+2. Load the HSAT, PAP and OSA resources.
+3. Sign the appliance order and receive the CRD response.
+4. Send the referral, `Task` and `Provenance`.
 
-### Part B — Only this interaction
+### Part B — Starting here
 
-This is the first one, so nothing comes before it. **Receiving side only?** Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) and check that your system shows the referral, the reason, the sleep results and the coverage.
+Receiving system only: load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json).
 
-### You are done when
+### Expected results
 
-- [ ] The plan's answer appears while the order is being signed, and names the dental assessment.
-- [ ] The dental practice has the referral, with REI 22.6 and the PAP record, without asking for them.
-- [ ] The order and the referral are two records on the receiving side.
-- [ ] Nothing in the dental system says that the dentist diagnosed the apnea.
+- [ ] The CRD response is displayed at order signing and lists the dental candidacy assessment.
+- [ ] The dental practice receives the referral with REI 22.6, PAP history and coverage.
+- [ ] The appliance order and referral are stored as separate `ServiceRequest`s.
 
 ### Resource Index — [`interaction-01/`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/)
 
 | File | Type | Purpose |
 |---|---|---|
-| [`servicerequest-sleep-to-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-sleep-to-dental-referral.json) | ServiceRequest | **The referral** |
-| [`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json) | Task | **Its status:** `requested`, `referral-sent` |
-| [`servicerequest-oral-appliance-order.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-oral-appliance-order.json) | ServiceRequest | The physician's order for `E0486` |
-| [`provenance-sleep-to-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/provenance-sleep-to-dental-referral.json) | Provenance | Who wrote and sent the referral |
-| [`encounter-sleep-followup-oat-decision.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/encounter-sleep-followup-oat-decision.json) | Encounter | The follow-up visit, March 13 |
-| [`condition-maya-osa.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/condition-maya-osa.json) | Condition | Sleep apnea, `G47.33`, moderate |
-| [`servicerequest-initial-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-initial-hsat.json) | ServiceRequest | Order for the first sleep test |
-| [`procedure-initial-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/procedure-initial-hsat.json) | Procedure | The first sleep test, done |
-| [`diagnosticreport-initial-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/diagnosticreport-initial-hsat.json) | DiagnosticReport | Its report |
-| [`observation-initial-rei.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-initial-rei.json) | Observation | REI 22.6 per hour |
-| [`observation-initial-oxygen-nadir.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-initial-oxygen-nadir.json) | Observation | Lowest oxygen 83% |
+| [`servicerequest-sleep-to-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-sleep-to-dental-referral.json) | ServiceRequest | Referral |
+| [`task-uc05-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/task-uc05-dental-referral.json) | Task | Referral `Task`: `requested`, `referral-sent` |
+| [`servicerequest-oral-appliance-order.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-oral-appliance-order.json) | ServiceRequest | Appliance order, `E0486` |
+| [`provenance-sleep-to-dental-referral.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/provenance-sleep-to-dental-referral.json) | Provenance | Referral authorship |
+| [`encounter-sleep-followup-oat-decision.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/encounter-sleep-followup-oat-decision.json) | Encounter | Sleep follow-up visit, March 13 |
+| [`condition-maya-osa.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/condition-maya-osa.json) | Condition | OSA, `G47.33`, moderate |
+| [`servicerequest-initial-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/servicerequest-initial-hsat.json) | ServiceRequest | Initial HSAT order |
+| [`procedure-initial-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/procedure-initial-hsat.json) | Procedure | Initial HSAT |
+| [`diagnosticreport-initial-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/diagnosticreport-initial-hsat.json) | DiagnosticReport | Initial HSAT report |
+| [`observation-initial-rei.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-initial-rei.json) | Observation | REI 22.6 events/hour |
+| [`observation-initial-oxygen-nadir.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-initial-oxygen-nadir.json) | Observation | Oxygen nadir 83% |
 | [`observation-epworth-initial.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-epworth-initial.json) | Observation | Epworth score 15 |
-| [`documentreference-initial-hsat-report.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/documentreference-initial-hsat-report.json) | DocumentReference | Link to the PDF report |
-| [`devicerequest-apap-trial.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/devicerequest-apap-trial.json) | DeviceRequest | The PAP trial, 21 nights |
-| [`observation-pap-nights-monitored.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-nights-monitored.json) | Observation | 21 nights recorded |
+| [`documentreference-initial-hsat-report.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/documentreference-initial-hsat-report.json) | DocumentReference | HSAT report (link) |
+| [`devicerequest-apap-trial.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/devicerequest-apap-trial.json) | DeviceRequest | APAP trial, 21 nights |
+| [`observation-pap-nights-monitored.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-nights-monitored.json) | Observation | 21 nights monitored |
 | [`observation-pap-nights-used.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-nights-used.json) | Observation | Used on 9 nights |
-| [`observation-pap-nights-over-four-hours.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-nights-over-four-hours.json) | Observation | More than four hours on 3 nights |
-| [`observation-pap-intolerance.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-intolerance.json) | Observation | Not tolerated, with three reasons |
-| [`documentreference-pap-adherence.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/documentreference-pap-adherence.json) | DocumentReference | Link to the machine's report |
+| [`observation-pap-nights-over-four-hours.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-nights-over-four-hours.json) | Observation | Over four hours on 3 nights |
+| [`observation-pap-intolerance.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/observation-pap-intolerance.json) | Observation | PAP intolerance: claustrophobia, air leak, facial irritation |
+| [`documentreference-pap-adherence.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/documentreference-pap-adherence.json) | DocumentReference | PAP adherence report (link) |
 
 ---
 
-## 8. Interaction 2: Two Offices, One Request
+## 8. Interaction 2: Dental Assessment and Prior Authorization
 
-[Story](../use-cases/UC05-Sleep-apnea/interactions/uc05-i2-two-offices-one-request.md) · 2026-03-16 to 03-20 · Dental practice, sleep practice, payer, patient app
+[Interaction summary](../use-cases/UC05-Sleep-apnea/interactions/uc05-i2-dental-assessment-and-prior-authorization.md) · 2026-03-16 to 03-20
 
-### Part A — Continuing from interaction 1
+### Part A — Continuing from Interaction 1
 
-1. Accept the referral: update the `Task` and make Dr. Mercer the owner.
-2. Record the visit, the eight findings, the radiograph and the scans.
+1. Accept the referral.
+2. Record the encounter, findings, radiograph and scans.
 3. Issue the readiness assessment.
-4. Open the plan's form and answer it: 18 questions.
-5. Submit the request. Receive the approval.
-6. Update the same `Task`: the assessment and the approval are its results.
+4. Complete the payer form (18 questions).
+5. Submit the prior authorization and receive the approval.
+6. Update the `Task` with the assessment and approval as outputs.
 
-### Part B — Only this interaction
+### Part B — Starting here
 
-Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) as the starting state. You are not testing it. **Payer only?** You also need the request to arrive: take [`claim-e0486-priorauth.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claim-e0486-priorauth.json) and what it points to from [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json).
+Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json). Payer only: also load [`claim-e0486-priorauth.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claim-e0486-priorauth.json) and its referenced resources from [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json).
 
-### You are done when
+### Expected results
 
-- [ ] The request points to evidence from both offices, and every reference finds its resource.
-- [ ] The payer can tell the ordering physician from the rendering dentist.
-- [ ] The three findings with the value `false` are shown as good news: no infection, no unstable teeth, no jaw joint contraindication.
-- [ ] The approval number `AUTH-UC05-E0486-260320` is stored where interaction 3 can use it.
-- [ ] The sleep practice sees that the referral was accepted, and by whom.
-- [ ] Maya gets one message.
+- [ ] The sleep practice sees the acceptance and the owner.
+- [ ] The request references evidence from both practices, and all references resolve.
+- [ ] The payer distinguishes the ordering physician from the rendering dentist.
+- [ ] The authorization number, `AUTH-UC05-E0486-260320`, is stored.
 
-**Note on the form.** Questions 9 to 11 ask the opposite way round: "No active periodontal infection" is answered `true`. The matching `Observation` says `false` to "active periodontal infection". Both mean the same. Do not copy the value across.
+### Notes
 
-**Note on amounts.** The zero amounts in the request and approval are placeholders.
+- Form questions 9–11 are worded as negatives ("No active periodontal infection" = `true`). The matching `Observation`s are worded as positives (`false`). Do not copy the values directly.
+- Zero amounts in the request and approval are placeholders.
 
 ### Resource Index — [`interaction-02/`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/)
 
 | File | Type | Purpose |
 |---|---|---|
-| [`task-uc05-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-accepted.json) | Task | **The dental practice accepts,** March 16. Second version of the same `Task`. In no bundle |
-| [`encounter-dental-oat-readiness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/encounter-dental-oat-readiness.json) | Encounter | The assessment visit, March 18 |
-| [`diagnosticreport-oat-readiness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/diagnosticreport-oat-readiness.json) | DiagnosticReport | **The readiness assessment** |
+| [`task-uc05-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-accepted.json) | Task | Referral `Task`, version 2: `accepted`, March 16. Not in a bundle |
+| [`encounter-dental-oat-readiness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/encounter-dental-oat-readiness.json) | Encounter | Candidacy evaluation, March 18 |
+| [`diagnosticreport-oat-readiness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/diagnosticreport-oat-readiness.json) | DiagnosticReport | Readiness assessment |
 | [`observation-no-active-periodontal-infection.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-no-active-periodontal-infection.json) | Observation | Active periodontal infection: `false` |
 | [`observation-no-unstable-dentition.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-no-unstable-dentition.json) | Observation | Unstable dentition: `false` |
 | [`observation-no-tmj-contraindication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-no-tmj-contraindication.json) | Observation | TMJ contraindication: `false` |
@@ -248,198 +232,195 @@ Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-a
 | [`observation-periodontal-status.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-periodontal-status.json) | Observation | Periodontal status: stable |
 | [`observation-missing-teeth-assessment.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-missing-teeth-assessment.json) | Observation | Missing teeth: retention not compromised |
 | [`observation-mandibular-range-of-motion.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-mandibular-range-of-motion.json) | Observation | Range of motion: adequate for titration |
-| [`imagingstudy-panoramic.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/imagingstudy-panoramic.json) | ImagingStudy | Panoramic radiograph (`D0330`): description and link |
-| [`documentreference-panoramic-report.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/documentreference-panoramic-report.json) | DocumentReference | Link to the radiograph report |
-| [`documentreference-digital-intraoral-scans.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/documentreference-digital-intraoral-scans.json) | DocumentReference | Links to three scan files |
-| [`questionnaireresponse-e0486-pa-dtr.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/questionnaireresponse-e0486-pa-dtr.json) | QuestionnaireResponse | The 18 answers |
-| [`claim-e0486-priorauth.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claim-e0486-priorauth.json) | Claim | **The authorization request** |
-| [`claimresponse-e0486-priorauth-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claimresponse-e0486-priorauth-approved.json) | ClaimResponse | **The approval** and its number |
-| [`provenance-dental-pa-submission.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/provenance-dental-pa-submission.json) | Provenance | Who put the request together |
-| [`task-uc05-dental-referral-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-pa-approved.json) | Task | Third version of the `Task`: `in-progress`, `pa-approved` |
-| [`communicationrequest-patient-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/communicationrequest-patient-pa-approved.json) | CommunicationRequest | The message for Maya |
+| [`imagingstudy-panoramic.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/imagingstudy-panoramic.json) | ImagingStudy | Panoramic radiograph (`D0330`), metadata and link |
+| [`documentreference-panoramic-report.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/documentreference-panoramic-report.json) | DocumentReference | Panoramic report (link) |
+| [`documentreference-digital-intraoral-scans.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/documentreference-digital-intraoral-scans.json) | DocumentReference | Intraoral scans (three links) |
+| [`questionnaireresponse-e0486-pa-dtr.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/questionnaireresponse-e0486-pa-dtr.json) | QuestionnaireResponse | Completed payer form |
+| [`claim-e0486-priorauth.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claim-e0486-priorauth.json) | Claim | Prior authorization request |
+| [`claimresponse-e0486-priorauth-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/claimresponse-e0486-priorauth-approved.json) | ClaimResponse | Prior authorization approval |
+| [`provenance-dental-pa-submission.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/provenance-dental-pa-submission.json) | Provenance | Prior authorization authorship |
+| [`task-uc05-dental-referral-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-pa-approved.json) | Task | Referral `Task`, version 3: `in-progress`, `pa-approved` |
+| [`communicationrequest-patient-pa-approved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/communicationrequest-patient-pa-approved.json) | CommunicationRequest | Patient notification text |
 
 ---
 
-## 9. Interaction 3: One Device, Two Codes
+## 9. Interaction 3: Appliance Delivery, Titration and Billing
 
-[Story](../use-cases/UC05-Sleep-apnea/interactions/uc05-i3-one-device-two-codes.md) · 2026-03-23 to 05-18 · Dental practice, lab, payer (optional)
+[Interaction summary](../use-cases/UC05-Sleep-apnea/interactions/uc05-i3-appliance-delivery-titration-and-billing.md) · 2026-03-23 to 05-18
 
-### Part A — Continuing from interaction 2
+### Part A — Continuing from Interaction 2
 
-1. Send the lab order. It points to the approval and the scans.
-2. Record the device, the delivery and the placement (`D9947`).
-3. Build the claims-sharing package. **This is the tested artifact.**
-4. Record the three adjustments (`D9948`).
-5. Optional: create the medical claim and process the payment.
+1. Send the lab order with the approval and scans.
+2. Record the device, delivery and placement (`D9947`).
+3. Create the claims-sharing package.
+4. Record three titrations (`D9948`).
+5. Optional: submit and adjudicate the medical claim.
 
-### Part B — Only this interaction
+### Part B — Starting here
 
-Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json). **Billing only?** You need just the approval, the device, the placement and the coverage. The package to compare with is [`eob-e0486-claims-sharing.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-claims-sharing.json).
+Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json). Compare the claims-sharing package with [`eob-e0486-claims-sharing.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-claims-sharing.json).
 
-### You are done when
+### Expected results
 
-- [ ] The package has one line, with `E0486` and `D9947` together, no amounts, and the authorization number.
-- [ ] The medical claim has one line, `E0486`. No line for `D9947` or `D9948`.
-- [ ] The device can be found by its serial number, `UC05-MAD-000184`.
-- [ ] The lab order is dated after the approval.
-- [ ] The referral is still open.
+- [ ] The lab order is dated after the approval and references it.
+- [ ] The device is retrievable by serial number, `UC05-MAD-000184`.
+- [ ] The claims-sharing package has one line with `E0486` and `D9947`, no amounts, and the authorization number.
+- [ ] The medical claim has one line, `E0486`.
 
-**Do not mix up the two `ExplanationOfBenefit` files.** [`eob-e0486-claims-sharing.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-claims-sharing.json) is a package to bill from: `queued`, no amounts. [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json) is the plan's result: `complete`, with amounts.
+### Notes
+
+- [`eob-e0486-claims-sharing.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-claims-sharing.json) is the claims-sharing package (`queued`). [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json) is the payer's adjudicated EOB (`complete`).
 
 ### Resource Index — [`interaction-03/`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/)
 
 | File | Type | Purpose |
 |---|---|---|
-| [`servicerequest-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/servicerequest-lab-fabrication.json) | ServiceRequest | Order to the lab |
-| [`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json) | Task | The lab's work, completed April 1. Its own order number, not the referral's |
-| [`device-maya-mandibular-advancement.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/device-maya-mandibular-advancement.json) | Device | The appliance, with lot and serial number |
+| [`servicerequest-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/servicerequest-lab-fabrication.json) | ServiceRequest | Lab order |
+| [`task-lab-fabrication.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/task-lab-fabrication.json) | Task | Lab `Task`, completed April 1 |
+| [`device-maya-mandibular-advancement.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/device-maya-mandibular-advancement.json) | Device | Appliance, lot and serial number |
 | [`encounter-appliance-delivery.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-appliance-delivery.json) | Encounter | Delivery visit, April 6 |
-| [`procedure-appliance-placement.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/procedure-appliance-placement.json) | Procedure | Placement, `D9947` |
-| [`supplydelivery-appliance.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/supplydelivery-appliance.json) | SupplyDelivery | The device was handed over |
-| [`encounter-titration-1.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-titration-1.json) | Encounter | Adjustment visit, April 20 |
+| [`procedure-appliance-placement.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/procedure-appliance-placement.json) | Procedure | Appliance placement, `D9947` |
+| [`supplydelivery-appliance.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/supplydelivery-appliance.json) | SupplyDelivery | Appliance delivery |
+| [`encounter-titration-1.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-titration-1.json) | Encounter | Titration visit, April 20 |
 | [`procedure-titration-1.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/procedure-titration-1.json) | Procedure | `D9948`, 4.0 mm |
-| [`encounter-titration-2.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-titration-2.json) | Encounter | Adjustment visit, May 4 |
+| [`encounter-titration-2.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-titration-2.json) | Encounter | Titration visit, May 4 |
 | [`procedure-titration-2.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/procedure-titration-2.json) | Procedure | `D9948`, 5.5 mm |
-| [`encounter-titration-3.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-titration-3.json) | Encounter | Adjustment visit, May 18 |
+| [`encounter-titration-3.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/encounter-titration-3.json) | Encounter | Titration visit, May 18 |
 | [`procedure-titration-3.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/procedure-titration-3.json) | Procedure | `D9948`, 6.5 mm |
-| [`eob-e0486-claims-sharing.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-claims-sharing.json) | ExplanationOfBenefit | **The claims-sharing package.** No amounts |
-| [`provenance-e0486-medical-claim.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/provenance-e0486-medical-claim.json) | Provenance | What the package and claim were made from |
-| [`claim-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/claim-e0486-medical.json) | Claim | Optional: the medical claim |
-| [`claimresponse-e0486-medical-adjudicated.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/claimresponse-e0486-medical-adjudicated.json) | ClaimResponse | Optional: the plan's decision and payment |
-| [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json) | ExplanationOfBenefit | Optional: what Maya can see of it |
+| [`eob-e0486-claims-sharing.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-claims-sharing.json) | ExplanationOfBenefit | Claims-sharing package |
+| [`provenance-e0486-medical-claim.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/provenance-e0486-medical-claim.json) | Provenance | Claim authorship and sources |
+| [`claim-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/claim-e0486-medical.json) | Claim | Medical claim (optional) |
+| [`claimresponse-e0486-medical-adjudicated.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/claimresponse-e0486-medical-adjudicated.json) | ClaimResponse | Adjudication and payment (optional) |
+| [`eob-e0486-medical.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/eob-e0486-medical.json) | ExplanationOfBenefit | Adjudicated EOB (optional) |
 
 ---
 
-## 10. Interaction 4: Did It Work?
+## 10. Interaction 4: Follow-up Sleep Study and Referral Closure
 
-[Story](../use-cases/UC05-Sleep-apnea/interactions/uc05-i4-did-it-work.md) · 2026-05-18 to 05-25 · Dental practice, sleep practice, patient app
+[Interaction summary](../use-cases/UC05-Sleep-apnea/interactions/uc05-i4-follow-up-sleep-study-and-referral-closure.md) · 2026-05-18 to 05-25
 
-### Part A — Continuing from interaction 3
+### Part A — Continuing from Interaction 3
 
-1. The dental practice sends the update and completes the `Task`.
-2. The physician orders and files the second sleep test.
-3. The physician records the conclusion.
-4. The physician closes the referral. That file is separate and in no bundle.
+1. Send the treatment update and complete the `Task`.
+2. Order and record the repeat HSAT.
+3. Record the clinical impression.
+4. Complete the referral.
 
-### Part B — Only this interaction
+### Part B — Starting here
 
-Load [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json). **Closing a referral only?** The minimum is the referral, a `Task` that is `in-progress`, the first sleep test (22.6) and the device.
+Load [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json). Referral closure only: the referral, an `in-progress` `Task`, the initial HSAT and the device are sufficient.
 
-### You are done when
+### Expected results
 
-- [ ] The physician's system shows the two sleep tests side by side: 22.6 and 7.8 events per hour.
-- [ ] The dentist's update and the physician's conclusion are two records by two authors.
-- [ ] On May 18 the `Task` is completed and the referral is still active.
-- [ ] On May 25 the physician, and nobody else, closes the referral.
-- [ ] Maya gets two messages, one on each day.
+- [ ] On May 18 the `Task` is `completed` and the referral is `active`.
+- [ ] The sleep practice can compare REI 22.6 and 7.8, and oxygen nadir 83% and 90%.
+- [ ] On May 25 the sleep practice sets the referral to `completed`.
 
 ### Resource Index — [`interaction-04/`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/)
 
 | File | Type | Purpose |
 |---|---|---|
-| [`communication-dental-to-sleep-update.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/communication-dental-to-sleep-update.json) | Communication | **The dentist's update** |
-| [`diagnosticreport-dental-treatment-update.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/diagnosticreport-dental-treatment-update.json) | DiagnosticReport | Its content |
-| [`observation-patient-reported-sleep-improved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-patient-reported-sleep-improved.json) | Observation | Sleep: improved |
-| [`observation-daytime-sleepiness-improved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-daytime-sleepiness-improved.json) | Observation | Daytime sleepiness: improved |
-| [`observation-final-protrusive-setting.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-final-protrusive-setting.json) | Observation | Final position: 6.5 mm |
-| [`servicerequest-followup-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-followup-hsat.json) | ServiceRequest | Order for the second sleep test |
-| [`procedure-followup-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/procedure-followup-hsat.json) | Procedure | The second test, with the appliance in place |
-| [`diagnosticreport-followup-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/diagnosticreport-followup-hsat.json) | DiagnosticReport | Its report |
-| [`observation-followup-rei.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-followup-rei.json) | Observation | REI 7.8 per hour |
-| [`observation-followup-oxygen-nadir.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-followup-oxygen-nadir.json) | Observation | Lowest oxygen 90% |
-| [`clinicalimpression-oat-effectiveness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/clinicalimpression-oat-effectiveness.json) | ClinicalImpression | **The physician's conclusion:** effective |
-| [`task-uc05-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/task-uc05-dental-referral-completed.json) | Task | **Last version of the `Task`,** May 18: `completed`, `outcome-final` |
-| [`servicerequest-sleep-to-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-sleep-to-dental-referral-completed.json) | ServiceRequest | **The physician closes the referral,** May 25: `completed`. In no bundle |
-| [`provenance-referral-loop-closure.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/provenance-referral-loop-closure.json) | Provenance | Who recorded the outcome and closed the referral |
+| [`communication-dental-to-sleep-update.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/communication-dental-to-sleep-update.json) | Communication | Treatment update message |
+| [`diagnosticreport-dental-treatment-update.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/diagnosticreport-dental-treatment-update.json) | DiagnosticReport | Treatment update |
+| [`observation-patient-reported-sleep-improved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-patient-reported-sleep-improved.json) | Observation | Patient-reported sleep, improved |
+| [`observation-daytime-sleepiness-improved.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-daytime-sleepiness-improved.json) | Observation | Daytime sleepiness, improved |
+| [`observation-final-protrusive-setting.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-final-protrusive-setting.json) | Observation | Final protrusive setting, 6.5 mm |
+| [`servicerequest-followup-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-followup-hsat.json) | ServiceRequest | Repeat HSAT order |
+| [`procedure-followup-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/procedure-followup-hsat.json) | Procedure | Repeat HSAT, appliance in place |
+| [`diagnosticreport-followup-hsat.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/diagnosticreport-followup-hsat.json) | DiagnosticReport | Repeat HSAT report |
+| [`observation-followup-rei.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-followup-rei.json) | Observation | REI 7.8 events/hour |
+| [`observation-followup-oxygen-nadir.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/observation-followup-oxygen-nadir.json) | Observation | Oxygen nadir 90% |
+| [`clinicalimpression-oat-effectiveness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/clinicalimpression-oat-effectiveness.json) | ClinicalImpression | Treatment effectiveness |
+| [`task-uc05-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/task-uc05-dental-referral-completed.json) | Task | Referral `Task`, version 4: `completed`, `outcome-final`, May 18 |
+| [`servicerequest-sleep-to-dental-referral-completed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/servicerequest-sleep-to-dental-referral-completed.json) | ServiceRequest | Referral `completed`, May 25. Not in a bundle |
+| [`provenance-referral-loop-closure.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/provenance-referral-loop-closure.json) | Provenance | Outcome and closure authorship |
 
 ---
 
 ## 11. Resource Index
 
-**Load order:** durable, then base, then the interactions in order. **Shortcut:** one bundle holds everything up to its interaction.
+Load order: durable, base, then interactions in sequence. Or load one bundle, which includes everything up to that interaction.
 
-| Bundle | Resources | Of which new |
+| Bundle | Resources | New |
 |---|---:|---:|
 | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) | 54 | — |
 | [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) | 72 | 18 |
 | [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) | 89 | 17 |
 | [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/interaction-04-bundle.json) | 101 | 12 |
 
-Every entry uses `PUT`, so loading a bundle twice gives the same result. Load one use case per server or partition: some use cases share an `id`.
+All entries use `PUT`. Load one use case per server or partition; some use cases share resource ids.
 
-### Durable — [`../fhir-resources/durable/`](../fhir-resources/durable/) — load first
+### Durable — [`../fhir-resources/durable/`](../fhir-resources/durable/)
 
 | File | Type | Purpose |
 |---|---|---|
-| [`org-river-city-sleep-medicine.json`](../fhir-resources/durable/organizations/org-river-city-sleep-medicine.json) | Organization | Sleep practice: refers and orders |
-| [`org-first-coast-dental-sleep.json`](../fhir-resources/durable/organizations/org-first-coast-dental-sleep.json) | Organization | Dental practice: assesses, treats, bills |
+| [`org-river-city-sleep-medicine.json`](../fhir-resources/durable/organizations/org-river-city-sleep-medicine.json) | Organization | Sleep practice |
+| [`org-first-coast-dental-sleep.json`](../fhir-resources/durable/organizations/org-first-coast-dental-sleep.json) | Organization | Dental practice |
 | [`org-florida-blue-hmo.json`](../fhir-resources/durable/organizations/org-florida-blue-hmo.json) | Organization | Test payer |
-| [`org-suncoast-oral-appliance-lab.json`](../fhir-resources/durable/organizations/org-suncoast-oral-appliance-lab.json) | Organization | Lab that makes the appliance |
+| [`org-suncoast-oral-appliance-lab.json`](../fhir-resources/durable/organizations/org-suncoast-oral-appliance-lab.json) | Organization | Dental lab |
 | [`pract-priya-nanduri.json`](../fhir-resources/durable/practitioners/pract-priya-nanduri.json) | Practitioner | Dr. Nanduri, sleep physician |
 | [`pract-daniel-mercer.json`](../fhir-resources/durable/practitioners/pract-daniel-mercer.json) | Practitioner | Dr. Mercer, dentist |
-| [`loc-river-city-sleep-medicine.json`](../fhir-resources/durable/locations/loc-river-city-sleep-medicine.json) | Location | Where the sleep practice is |
-| [`loc-first-coast-dental-sleep.json`](../fhir-resources/durable/locations/loc-first-coast-dental-sleep.json) | Location | Where the dental practice is |
-| [`loc-suncoast-oral-appliance-lab.json`](../fhir-resources/durable/locations/loc-suncoast-oral-appliance-lab.json) | Location | Where the lab is (no street address, on purpose) |
-| [`endpoint-river-city-sleep-medicine.json`](../fhir-resources/durable/endpoints/endpoint-river-city-sleep-medicine.json) | Endpoint | Invented address of the sleep practice's FHIR server |
-| [`endpoint-first-coast-dental-sleep.json`](../fhir-resources/durable/endpoints/endpoint-first-coast-dental-sleep.json) | Endpoint | Invented address of the dental practice's FHIR server |
-| [`endpoint-florida-blue-hmo.json`](../fhir-resources/durable/endpoints/endpoint-florida-blue-hmo.json) | Endpoint | Invented address of the test payer |
-| [`endpoint-suncoast-oral-appliance-lab.json`](../fhir-resources/durable/endpoints/endpoint-suncoast-oral-appliance-lab.json) | Endpoint | Invented address of the lab |
-| [`hs-river-city-sleep-medicine.json`](../fhir-resources/durable/healthcare-services/hs-river-city-sleep-medicine.json) | HealthcareService | Directory entry: sleep medicine, in network (test assumption) |
-| [`hs-first-coast-dental-sleep.json`](../fhir-resources/durable/healthcare-services/hs-first-coast-dental-sleep.json) | HealthcareService | Directory entry: dental sleep medicine, in network (test assumption) |
-| [`insplan-florida-blue-myblue-hmo-2026.json`](../fhir-resources/durable/insurance-plans/insplan-florida-blue-myblue-hmo-2026.json) | InsurancePlan | The plan and its `E0486` benefit |
-| [`plandef-florida-blue-e0486-pa-rule.json`](../fhir-resources/durable/payer-rules/plan-definitions/plandef-florida-blue-e0486-pa-rule.json) | PlanDefinition | The rule: `E0486` needs prior authorization |
-| [`lib-florida-blue-e0486-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-florida-blue-e0486-pa-logic.json) | Library | Description of the rule's logic; not executable |
-| [`questionnaire-florida-blue-e0486-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-florida-blue-e0486-pa-dtr.json) | Questionnaire | The plan's form, 18 questions |
+| [`loc-river-city-sleep-medicine.json`](../fhir-resources/durable/locations/loc-river-city-sleep-medicine.json) | Location | Sleep practice location |
+| [`loc-first-coast-dental-sleep.json`](../fhir-resources/durable/locations/loc-first-coast-dental-sleep.json) | Location | Dental practice location |
+| [`loc-suncoast-oral-appliance-lab.json`](../fhir-resources/durable/locations/loc-suncoast-oral-appliance-lab.json) | Location | Lab location (no street address) |
+| [`endpoint-river-city-sleep-medicine.json`](../fhir-resources/durable/endpoints/endpoint-river-city-sleep-medicine.json) | Endpoint | Sleep practice FHIR endpoint (synthetic) |
+| [`endpoint-first-coast-dental-sleep.json`](../fhir-resources/durable/endpoints/endpoint-first-coast-dental-sleep.json) | Endpoint | Dental practice FHIR endpoint (synthetic) |
+| [`endpoint-florida-blue-hmo.json`](../fhir-resources/durable/endpoints/endpoint-florida-blue-hmo.json) | Endpoint | Payer FHIR endpoint (synthetic) |
+| [`endpoint-suncoast-oral-appliance-lab.json`](../fhir-resources/durable/endpoints/endpoint-suncoast-oral-appliance-lab.json) | Endpoint | Lab endpoint (synthetic) |
+| [`hs-river-city-sleep-medicine.json`](../fhir-resources/durable/healthcare-services/hs-river-city-sleep-medicine.json) | HealthcareService | Sleep medicine service, in network (assumed) |
+| [`hs-first-coast-dental-sleep.json`](../fhir-resources/durable/healthcare-services/hs-first-coast-dental-sleep.json) | HealthcareService | Dental sleep service, in network (assumed) |
+| [`insplan-florida-blue-myblue-hmo-2026.json`](../fhir-resources/durable/insurance-plans/insplan-florida-blue-myblue-hmo-2026.json) | InsurancePlan | Plan and `E0486` benefit |
+| [`plandef-florida-blue-e0486-pa-rule.json`](../fhir-resources/durable/payer-rules/plan-definitions/plandef-florida-blue-e0486-pa-rule.json) | PlanDefinition | Prior authorization rule for `E0486` |
+| [`lib-florida-blue-e0486-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-florida-blue-e0486-pa-logic.json) | Library | Rule logic (description only) |
+| [`questionnaire-florida-blue-e0486-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-florida-blue-e0486-pa-dtr.json) | Questionnaire | Payer form, 18 questions |
 | [`org-riverbend-family-health.json`](../fhir-resources/durable/endpoints/org-riverbend-family-health.json) | Organization | Primary care practice |
-| [`loc-riverbend-family-health.json`](../fhir-resources/durable/endpoints/loc-riverbend-family-health.json) | Location | Where the primary care practice is |
-| [`endpoint-riverbend-family-health.json`](../fhir-resources/durable/endpoints/endpoint-riverbend-family-health.json) | Endpoint | Invented address of the primary care practice |
+| [`loc-riverbend-family-health.json`](../fhir-resources/durable/endpoints/loc-riverbend-family-health.json) | Location | Primary care location |
+| [`endpoint-riverbend-family-health.json`](../fhir-resources/durable/endpoints/endpoint-riverbend-family-health.json) | Endpoint | Primary care endpoint (synthetic) |
 | [`pract-elena-ruiz.json`](../fhir-resources/durable/endpoints/pract-elena-ruiz.json) | Practitioner | Dr. Ruiz, primary care physician |
-| [`cds-hooks-discovery-florida-blue-e0486.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-florida-blue-e0486.json) | CDS Hooks service description | The plan's `order-sign` service |
+| [`cds-hooks-discovery-florida-blue-e0486.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-florida-blue-e0486.json) | CDS Hooks service description | `order-sign` service description |
 
-The CDS Hooks file is not a FHIR resource and is in no bundle. The four Riverbend and Dr. Ruiz files are all in the `endpoints/` folder, although only one of them is an `Endpoint`.
+The CDS Hooks file is not a FHIR resource and is not in a bundle.
 
-### Base — [`../fhir-resources/purpose-built/uc05-sleep-apnea/base/`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/) — load second
+### Base — [`../fhir-resources/purpose-built/uc05-sleep-apnea/base/`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/)
 
 | File | Type | Purpose |
 |---|---|---|
-| [`servicerequest-pcp-to-sleep-antecedent.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/antecedent-referral/servicerequest-pcp-to-sleep-antecedent.json) | ServiceRequest | The earlier primary care referral. Background only |
+| [`servicerequest-pcp-to-sleep-antecedent.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/antecedent-referral/servicerequest-pcp-to-sleep-antecedent.json) | ServiceRequest | PCP referral to sleep medicine (background) |
 | [`careteam-maya-osa.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/care-team/careteam-maya-osa.json) | CareTeam | Primary care, sleep physician, dentist |
-| [`condition-maya-hypertension.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/conditions/condition-maya-hypertension.json) | Condition | High blood pressure |
+| [`condition-maya-hypertension.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/conditions/condition-maya-hypertension.json) | Condition | Hypertension |
 | [`condition-maya-obesity.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/conditions/condition-maya-obesity.json) | Condition | Obesity |
-| [`consent-maya-cross-provider-exchange.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/consent/consent-maya-cross-provider-exchange.json) | Consent | Her permission to share between the two practices |
-| [`coverage-maya-torres-myblue-hmo.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/coverage/coverage-maya-torres-myblue-hmo.json) | Coverage | Her medical plan |
-| [`patient-maya-torres.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/patients/patient-maya-torres.json) | Patient | Maya, with a record number from each practice |
+| [`consent-maya-cross-provider-exchange.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/consent/consent-maya-cross-provider-exchange.json) | Consent | Consent for cross-provider exchange |
+| [`coverage-maya-torres-myblue-hmo.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/coverage/coverage-maya-torres-myblue-hmo.json) | Coverage | Medical coverage |
+| [`patient-maya-torres.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/patients/patient-maya-torres.json) | Patient | Patient |
 | [`role-daniel-mercer-dental-sleep.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/practitioner-roles/role-daniel-mercer-dental-sleep.json) | PractitionerRole | Dr. Mercer at First Coast |
 | [`role-elena-ruiz-pcp.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/practitioner-roles/role-elena-ruiz-pcp.json) | PractitionerRole | Dr. Ruiz at Riverbend |
 | [`role-priya-nanduri-sleep.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/practitioner-roles/role-priya-nanduri-sleep.json) | PractitionerRole | Dr. Nanduri at River City |
-| [`subscription-maya-uc05-milestones.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-milestones.json) | Subscription | Maya's app follows the `Task` |
-| [`subscription-maya-uc05-referral-closed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-referral-closed.json) | Subscription | Maya's app follows the referral, to know when the physician closes it |
+| [`subscription-maya-uc05-milestones.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-milestones.json) | Subscription | Patient app subscription to the `Task` |
+| [`subscription-maya-uc05-referral-closed.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/subscriptions/subscription-maya-uc05-referral-closed.json) | Subscription | Patient app subscription to the referral |
 
 ---
 
-## 12. What You Need to Run This
+## 12. Tooling
 
-- **A FHIR R4 server**, for example HAPI FHIR. Load one file with `PUT [base]/{type}/{id}`, or a bundle with `POST [base]`.
-- **CRD:** an HTTP client can send the `order-sign` call. A real EHR is not needed.
-- **Validation:** the HL7 FHIR Validator, against the profile in each file's `meta.profile`. Files without one are checked against base FHIR only.
-- **Images and scans:** the files hold links and descriptions. The links use `example.org` and lead nowhere. To test image viewing, put your own sample image behind your own link. [`imagingstudy-panoramic.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/imagingstudy-panoramic.json) shows the identifiers.
-- **Patient app sign-in:** register with each server before the event. Never put a real secret in this repository.
+- **FHIR R4 server.** Load files with `PUT [base]/{type}/{id}` and bundles with `POST [base]`.
+- **CRD.** Any HTTP client can send the `order-sign` call.
+- **Validation.** HL7 FHIR Validator, using each file's `meta.profile`.
+- **Images and scans.** Links use `example.org` and do not resolve. Substitute your own image to test retrieval.
+- **SMART registration.** Register with each server before the event. Do not commit client secrets.
 
 ---
 
-## 13. If Something Doesn't Match
+## 13. Known Limitations
 
-These are known. Do not work around them silently, and do not report them as new.
-
-| What you may notice | Why |
+| Item | Detail |
 |---|---|
-| In the interaction 4 bundle the referral is still `active` | On purpose. The physician closes it afterwards, with a separate file |
-| The lab `Task` declares no COW profile | It has what COW asks for, but was not validated against it |
-| Codes from `https://uc05.ohia.example.org/…` | No verified standard code was found |
-| REI has text and no code | LOINC 2.83 has none |
-| STOP-Bang score is only in a sentence | It is background and not tested |
-| No appointment | Not built |
-| Several files declare no profile | None was verified as fitting |
-| Adjustment visits do not point to the referral | Only the assessment and the delivery visit say why they took place |
+| Referral is `active` in the I4 bundle | Load the completed referral separately |
+| Lab `Task` | Declares no COW profile |
+| Local codes (`https://uc05.ohia.example.org/…`) | No standard code verified |
+| REI | Text only; LOINC 2.83 has no code |
+| STOP-Bang score | Text only |
+| Appointment | Not built |
+| Titration encounters | Not linked to the referral |
+| Some resources declare no profile | No matching profile verified |
 
-Anything else is useful feedback. Please report it.
+Report anything else as an issue in this repository.

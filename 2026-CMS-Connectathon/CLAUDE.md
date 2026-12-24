@@ -282,6 +282,15 @@ Use relative links and verify that every documented file path resolves.
 
 Do not preserve stale status text in the main guidance. Historical details belong in Git history, release notes, or a dedicated changelog.
 
+### Writing style (owner, 2026-12-24)
+
+Write narratives the way a clinician writes a note. UC08A, UC07 and UC05 are the examples.
+
+- State findings, decisions, treatment, dates and codes. Then stop.
+- Use clinical terms (hypertension, oxygen nadir, titration), not lay paraphrases.
+- Do not explain the obvious, comment on the story, or say what someone does not do unless it changes what a tester does.
+- Titles name the clinical or data event.
+
 ## 13. Working rules for AI-assisted changes
 
 - Read the relevant use case, companion guide, and existing interaction before creating resources.
