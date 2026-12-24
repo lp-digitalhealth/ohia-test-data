@@ -2529,14 +2529,14 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "b0cd2940785121b69cbb074f154d08c033c78e13fac06e8c6cebf4dee16a95b4"
+                      "valueString": "60c75646d9cb352f595648360c030f8ae1b276e576f7e217aa4c04f21a9609f8"
                     }
                   ]
                 }
               ],
               "contentType": "text/plain",
               "url": "https://restorativedental.example.org/arex/Binary/arex-entry-pa-narrative",
-              "size": 500,
+              "size": 483,
               "title": "Clinical note: medical necessity for D3320, D2950, D2740 (synthetic)"
             }
           }

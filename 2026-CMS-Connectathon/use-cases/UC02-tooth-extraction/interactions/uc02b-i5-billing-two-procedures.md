@@ -4,7 +4,7 @@
 
 ## What happens
 
-Austin Oral Surgery needs to get paid for both the extraction and the implant placement. In the real world, that's an 837D to the commercial dental payer. What this interaction actually builds is the same interoperable claims-ready package (`ODEOralProfessionalEOB`): both procedures (D7210 and D6010, CDT-coded), the diagnosis, and the referring/rendering provider chain, assembled into one standardized bundle any downstream system can convert into its own 837D.
+Austin Oral Surgery needs to get paid for both the extraction and the implant placement. In the real world, that's an 837D to the commercial dental payer. What this interaction actually builds is the same interoperable claims-ready package (`ODEOralProfessionalEOB`): both procedures (D7210 and D6010, CDT-coded), and the referring/rendering provider chain, assembled into one standardized bundle any downstream system can convert into its own 837D.
 
 **Same correction as UC02a applies here: this is a dental-to-dental payer relationship — a commercial dental PPO, billed via 837D — not a medical benefit.** CDT is what's actually required; there's no CPT crosswalk doing real work here, unlike UC01's medical-payer direction.
 
