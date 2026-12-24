@@ -1,0 +1,84 @@
+name: FHIR validator
+on:
+  pull_request:
+    paths: &paths
+      - "2026-CMS-Connectathon/fhir-resources/**"
+      - "2026-CMS-Connectathon/validation/**"
+      - ".github/workflows/fhir-validator.yml"
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+env:
+  GUIDE: 808d4d75c87ebd21859cd49381b26ab959093008   # ode-ig
+  SUSHI: "3.21.1"
+  VALIDATOR: "7.0.10"
+  VALIDATOR_SHA256: ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      folders: ${{ steps.folders.outputs.folders }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: lp-digitalhealth/ode-ig, ref: "${{ env.GUIDE }}", path: ode-ig }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Unit tests of the check itself
+        run: python3 -m unittest discover -s 2026-CMS-Connectathon/validation -v
+      - id: folders
+        name: List the folders, one job each
+        run: echo "folders=$(python3 2026-CMS-Connectathon/validation/validate.py --folders)" | tee -a "$GITHUB_OUTPUT"
+      - name: Build the ODE guide
+        run: npx --yes "fsh-sushi@$SUSHI" ode-ig
+      - name: Fetch HL7's validator
+        run: |
+          curl -fsSL --retry 4 -o validator_cli.jar "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/$VALIDATOR/validator_cli.jar"
+          echo "$VALIDATOR_SHA256  validator_cli.jar" | sha256sum -c
+          mkdir tools && mv validator_cli.jar tools/ && mv ode-ig/fsh-generated/resources tools/guide
+      - uses: actions/upload-artifact@v4
+        with: { name: tools, path: tools, retention-days: 1 }
+  validate:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: ${{ fromJSON(needs.prepare.outputs.folders) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/download-artifact@v4
+        with: { name: tools, path: tools }
+      - name: Check ${{ matrix.folder }}
+        env: { FOLDER: "${{ matrix.folder }}" }
+        run: >
+          python3 2026-CMS-Connectathon/validation/validate.py
+          --jar tools/validator_cli.jar --guide tools/guide --folder "$FOLDER" --report result/report.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "report-${{ strategy.job-index }}", path: result, retention-days: 14 }
+  broken-on-purpose:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/download-artifact@v4
+        with: { name: tools, path: tools }
+      - run: python3 2026-CMS-Connectathon/validation/broken_on_purpose.py --jar tools/validator_cli.jar --guide tools/guide
+  all-passed:      # to make this one required, first remove `paths` above: a pull request that skips the workflow would wait for ever
+    if: always()
+    needs: [prepare, validate, broken-on-purpose]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: { FAILED: "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" }
+        run: test "$FAILED" = false

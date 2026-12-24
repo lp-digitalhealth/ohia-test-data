@@ -45,10 +45,10 @@
           }
         }
       ],
-      "definitionCanonical": "Questionnaire/questionnaire-ibx-imrt-pa-dtr"
+      "definitionCanonical": "http://ibx.com/fhir/Questionnaire/imrt-pa-dtr"
     }
   ],
   "library": [
-    "Library/lib-ibx-imrt-pa-logic"
+    "http://ibx.com/fhir/Library/imrt-pa-logic"
   ]
 }

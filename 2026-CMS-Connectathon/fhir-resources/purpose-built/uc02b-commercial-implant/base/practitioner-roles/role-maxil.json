@@ -16,7 +16,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "1223S0112X",
-          "display": "Oral and Maxillofacial Surgery"
+          "display": "Oral and Maxillofacial Surgery (Dentist)"
         }
       ]
     }
@@ -27,7 +27,7 @@
         {
           "system": "http://nucc.org/provider-taxonomy",
           "code": "1223S0112X",
-          "display": "Oral and Maxillofacial Surgery"
+          "display": "Oral and Maxillofacial Surgery (Dentist)"
         }
       ]
     }

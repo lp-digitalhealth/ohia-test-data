@@ -5,18 +5,13 @@
   "name": "Barton Springs Dental Group (Place of Service 11)",
   "type": [
     {
-      "coding": [
-        {
-          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-          "code": "OUTPHARM",
-          "display": "outpatient dental office"
-        }
-      ],
       "text": "General dental office (CMS Place of Service 11, Office)"
     }
   ],
   "address": {
-    "line": ["2001 Barton Springs Road"],
+    "line": [
+      "2001 Barton Springs Road"
+    ],
     "city": "Austin",
     "state": "TX",
     "postalCode": "78704",

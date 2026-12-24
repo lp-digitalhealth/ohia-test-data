@@ -1,6 +1,10 @@
 {
   "resourceType": "InsurancePlan",
   "id": "insplan-tx-medicaid-adult-dental",
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Texas Medicaid's adult dental benefit is limited to services medically necessary to control bleeding, relieve pain, and eliminate acute infection — not routine dental care. Surgical extraction (D7210) requires prior authorization under this plan.</p></div>"
+  },
   "status": "active",
   "type": [
     {
@@ -25,11 +29,6 @@
   "coverageArea": [
     {
       "display": "Texas"
-    }
-  ],
-  "note": [
-    {
-      "text": "Texas Medicaid's adult dental benefit is limited to services medically necessary to control bleeding, relieve pain, and eliminate acute infection — not routine dental care. Surgical extraction (D7210) requires prior authorization under this plan."
     }
   ]
 }

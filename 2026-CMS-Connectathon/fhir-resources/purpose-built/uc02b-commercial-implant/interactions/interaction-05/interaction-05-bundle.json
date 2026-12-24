@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Organization-org-south-congress-dental",
+      "fullUrl": "urn:uuid:4b9029e6-8495-556e-89ef-b4f7d9553935",
       "resource": {
         "resourceType": "Organization",
         "id": "org-south-congress-dental",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-austin-oral-surgery",
+      "fullUrl": "urn:uuid:7d6f0b01-a935-54d5-973a-b0b99c937742",
       "resource": {
         "resourceType": "Organization",
         "id": "org-austin-oral-surgery",
@@ -107,7 +107,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-commercial-dental-ppo",
+      "fullUrl": "urn:uuid:7f090cd6-534d-507b-a9c9-23e5abce4250",
       "resource": {
         "resourceType": "Organization",
         "id": "org-commercial-dental-ppo",
@@ -142,7 +142,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-parker",
+      "fullUrl": "urn:uuid:5b435b77-7e99-5158-aa2b-ff96bf199b0a",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-parker",
@@ -194,7 +194,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-maxil",
+      "fullUrl": "urn:uuid:b0b715a8-fef2-5c6d-8f99-b006091b5cdc",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-maxil",
@@ -254,7 +254,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-south-congress-dental",
+      "fullUrl": "urn:uuid:d52edcba-aea5-5dcf-9961-535f5ef7dc3d",
       "resource": {
         "resourceType": "Location",
         "id": "loc-south-congress-dental",
@@ -262,13 +262,6 @@
         "name": "South Congress Dental Care",
         "type": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "OUTPHARM",
-                "display": "outpatient dental office"
-              }
-            ],
             "text": "General dental office"
           }
         ],
@@ -292,7 +285,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-austin-oral-surgery",
+      "fullUrl": "urn:uuid:9cfea438-f830-5168-a446-1e490406b51a",
       "resource": {
         "resourceType": "Location",
         "id": "loc-austin-oral-surgery",
@@ -303,8 +296,8 @@
             "coding": [
               {
                 "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "OUTPHARM",
-                "display": "outpatient surgical office"
+                "code": "OMS",
+                "display": "Oral and maxillofacial surgery clinic"
               }
             ],
             "text": "Oral and maxillofacial surgery office"
@@ -330,7 +323,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-south-congress-dental",
+      "fullUrl": "urn:uuid:9bbcd94d-1c2a-5529-a997-464c53dfe8e6",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-south-congress-dental",
@@ -361,7 +354,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-austin-oral-surgery",
+      "fullUrl": "urn:uuid:f6b55033-0e57-54a4-bf96-69f815d34616",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-austin-oral-surgery",
@@ -392,7 +385,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-commercial-dental-ppo",
+      "fullUrl": "urn:uuid:6c0e294d-4a25-5c5d-b728-0a66974d66df",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-commercial-dental-ppo",
@@ -423,10 +416,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:InsurancePlan-insplan-commercial-dental-ppo",
+      "fullUrl": "urn:uuid:cece6217-200b-5db8-90ef-caaf43b0ffce",
       "resource": {
         "resourceType": "InsurancePlan",
         "id": "insplan-commercial-dental-ppo",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Commercial dental PPO benefit structure. Annual maximum $2,000/member/year. No PA required for D7210 or D6010. Synthetic placeholder plan.</p></div>"
+        },
         "status": "active",
         "type": [
           {
@@ -521,11 +518,6 @@
               }
             ]
           }
-        ],
-        "note": [
-          {
-            "text": "Commercial dental PPO benefit structure. Annual maximum $2,000/member/year. No PA required for D7210 or D6010. Synthetic placeholder plan."
-          }
         ]
       },
       "request": {
@@ -534,10 +526,11 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Library-lib-commercial-noauth-logic",
+      "fullUrl": "urn:uuid:c8e0b068-82ce-5fcc-a4a2-49506325c9ff",
       "resource": {
         "resourceType": "Library",
         "id": "lib-commercial-noauth-logic",
+        "url": "https://commercial-dental-ppo.example.org/fhir/Library/lib-commercial-noauth-logic",
         "status": "active",
         "type": {
           "coding": [
@@ -563,7 +556,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PlanDefinition-plandef-commercial-noauth-rule",
+      "fullUrl": "urn:uuid:340d9286-78a5-50fb-b74e-4d51f94ed502",
       "resource": {
         "resourceType": "PlanDefinition",
         "id": "plandef-commercial-noauth-rule",
@@ -580,7 +573,7 @@
           ]
         },
         "library": [
-          "Library/lib-commercial-noauth-logic"
+          "https://commercial-dental-ppo.example.org/fhir/Library/lib-commercial-noauth-logic"
         ],
         "action": [
           {
@@ -610,7 +603,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Patient-patient-frank-castle",
+      "fullUrl": "urn:uuid:700f3f80-ac76-5ea7-b814-11144caff82b",
       "resource": {
         "resourceType": "Patient",
         "id": "patient-frank-castle",
@@ -688,7 +681,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Coverage-coverage-frank-castle-commercial",
+      "fullUrl": "urn:uuid:457ede6c-684f-547a-8405-6b691fa555c6",
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-frank-castle-commercial",
@@ -774,7 +767,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-parker",
+      "fullUrl": "urn:uuid:e8ef6ffb-ed42-5bbc-bb0d-da85c0991f66",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-parker",
@@ -828,7 +821,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-maxil",
+      "fullUrl": "urn:uuid:d730214f-2c1e-5a37-b7c6-7eedbd230e7f",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-maxil",
@@ -847,7 +840,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223S0112X",
-                "display": "Oral and Maxillofacial Surgery"
+                "display": "Oral and Maxillofacial Surgery (Dentist)"
               }
             ]
           }
@@ -858,7 +851,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223S0112X",
-                "display": "Oral and Maxillofacial Surgery"
+                "display": "Oral and Maxillofacial Surgery (Dentist)"
               }
             ]
           }
@@ -886,7 +879,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Subscription-subscription-frank-castle-referral-status",
+      "fullUrl": "urn:uuid:be368ebe-935f-59f0-b4a7-581b1feaa06e",
       "resource": {
         "resourceType": "Subscription",
         "id": "subscription-frank-castle-referral-status",
@@ -937,7 +930,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-01-limited-oral-eval",
+      "fullUrl": "urn:uuid:f6d00478-bc76-5690-a81b-734f8aaac6d4",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-01-limited-oral-eval",
@@ -982,7 +975,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k04-7-periapical-abscess",
+      "fullUrl": "urn:uuid:3a6e52fe-9dd4-521b-a2ac-c8cd7278540a",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k04-7-periapical-abscess",
@@ -1038,7 +1031,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k08-89-nonrestorable",
+      "fullUrl": "urn:uuid:5b54083b-76f8-5aac-acf1-232c7bfee861",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k08-89-nonrestorable",
@@ -1100,7 +1093,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-periapical-radiolucency",
+      "fullUrl": "urn:uuid:8e4fefbd-93c8-5908-914a-49cfa7c98046",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-periapical-radiolucency",
@@ -1158,7 +1151,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-vertical-root-fracture",
+      "fullUrl": "urn:uuid:125a4941-b60e-582c-bc84-325a0d85fdd6",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-vertical-root-fracture",
@@ -1216,7 +1209,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ImagingStudy-imagingstudy-periapical",
+      "fullUrl": "urn:uuid:34ed3078-1780-58b2-a229-4d64b15a53a4",
       "resource": {
         "resourceType": "ImagingStudy",
         "id": "imagingstudy-periapical",
@@ -1244,14 +1237,9 @@
               "display": "Intra-oral Radiography"
             },
             "bodySite": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
-                  "code": "30",
-                  "display": "Permanent mandibular right first molar tooth"
-                }
-              ],
-              "text": "Tooth #30"
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "30",
+              "display": "Permanent mandibular right first molar tooth"
             }
           }
         ],
@@ -1267,7 +1255,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-periapical-radiograph",
+      "fullUrl": "urn:uuid:c9f788bc-4b7b-573b-823c-fcc1f82d1983",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-periapical-radiograph",
@@ -1277,6 +1265,17 @@
           ]
         },
         "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
         "code": {
           "coding": [
             {
@@ -1319,7 +1318,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DiagnosticReport-diagnosticreport-periodontal-charting",
+      "fullUrl": "urn:uuid:faa86c47-1ed9-5af3-a807-36378a35f369",
       "resource": {
         "resourceType": "DiagnosticReport",
         "id": "diagnosticreport-periodontal-charting",
@@ -1329,6 +1328,11 @@
           ]
         },
         "status": "final",
+        "category": [
+          {
+            "text": "Dental"
+          }
+        ],
         "code": {
           "text": "Periodontal charting — NO VERIFIED LOINC CODE. Same named terminology gap carried in UC02a's periodontal-charting DiagnosticReport; left text-only pending a proper LOINC terminology browser lookup, not an oversight."
         },
@@ -1355,7 +1359,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-intraoral-images",
+      "fullUrl": "urn:uuid:bafdcf1c-adac-5a38-aac1-6694a02bc39c",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-intraoral-images",
@@ -1420,7 +1424,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Appointment-appointment-consultation",
+      "fullUrl": "urn:uuid:5816871d-c667-53e7-a64c-0b4e7920cc5a",
       "resource": {
         "resourceType": "Appointment",
         "id": "appointment-consultation",
@@ -1494,7 +1498,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:AppointmentResponse-appointmentresponse-confirmed",
+      "fullUrl": "urn:uuid:f1a6bde1-cf0d-5c42-af1a-4d308a49b832",
       "resource": {
         "resourceType": "AppointmentResponse",
         "id": "appointmentresponse-confirmed",
@@ -1517,7 +1521,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-03-surgical",
+      "fullUrl": "urn:uuid:38c4e9a3-6e78-57de-8965-4df6c0195b30",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-03-surgical",
@@ -1586,7 +1590,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationStatement-medicationstatement-frank-castle",
+      "fullUrl": "urn:uuid:6f9c4a3c-cf44-569c-bacd-dab57312075e",
       "resource": {
         "resourceType": "MedicationStatement",
         "id": "medicationstatement-frank-castle",
@@ -1618,7 +1622,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-extraction-tooth30",
+      "fullUrl": "urn:uuid:6f00807a-aaa8-5fde-a8f5-a1763329ae1f",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-extraction-tooth30",
@@ -1690,7 +1694,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Procedure-procedure-implant-tooth30",
+      "fullUrl": "urn:uuid:8686aebc-e029-5af0-b2cb-49cf6d5fbe65",
       "resource": {
         "resourceType": "Procedure",
         "id": "procedure-implant-tooth30",
@@ -1742,7 +1746,7 @@
             "action": {
               "coding": [
                 {
-                  "system": "http://hl7.org/fhir/CodeSystem/device-action",
+                  "system": "http://hl7.org/fhir/device-action",
                   "code": "implanted",
                   "display": "Implanted"
                 }
@@ -1766,7 +1770,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Device-device-implant-tooth30",
+      "fullUrl": "urn:uuid:464f4a8d-24ee-57d8-94c2-4f61ec9df423",
       "resource": {
         "resourceType": "Device",
         "id": "device-implant-tooth30",
@@ -1815,7 +1819,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ClinicalImpression-clinicalimpression-postop-summary",
+      "fullUrl": "urn:uuid:6d4c286c-e83a-5e03-943c-73fd7b27f925",
       "resource": {
         "resourceType": "ClinicalImpression",
         "id": "clinicalimpression-postop-summary",
@@ -1880,7 +1884,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:CarePlan-careplan-postop",
+      "fullUrl": "urn:uuid:52d65e1c-bd93-54cd-a40a-e25916278039",
       "resource": {
         "resourceType": "CarePlan",
         "id": "careplan-postop",
@@ -1947,7 +1951,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-referral-completed",
+      "fullUrl": "urn:uuid:1e8a92ba-8a10-5371-927a-b4671849da3e",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-referral",
@@ -2079,7 +2083,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-referral-tracking-i4",
+      "fullUrl": "urn:uuid:b533ccf2-884e-517f-bdad-88c706c317b3",
       "resource": {
         "resourceType": "Task",
         "id": "task-referral-tracking",
@@ -2231,10 +2235,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ExplanationOfBenefit-eob-extraction-implant-claims-sharing",
+      "fullUrl": "urn:uuid:80441ae8-d05b-5f0e-8bae-8b654ab48f40",
       "resource": {
         "resourceType": "ExplanationOfBenefit",
         "id": "eob-extraction-implant-claims-sharing",
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Two line items on a single claims-sharing package: D7210 (surgical extraction) and D6010 (immediate endosteal implant), both tooth #30, both performed 2026-07-15. This is the commercial-payer direction of the ODEDentalClaim profile, billing the Commercial Dental PPO's dental benefit directly — the counterpart to UC02a's Medicaid-dental direction and UC01's medical-payer direction, demonstrating one profile shape generalizes across all three.</p><p>NO prior authorization reference anywhere on this claim — none exists for this episode. UC02b's commercial coverage returned a negative CRD result (no PA required), so unlike UC02a (whose claims-sharing package carries PA number TX-MCD-PA-2026-047291 forward via supportingInfo), the only supportingInfo entry here is the referring provider's referral. CDT alone (D7210, D6010) is what's required; no CPT crosswalk reasoning applies (dental payer, not medical), and no KX or other medical-necessity modifier.</p><p>Deliberately excluded, per this profile's own non-financial design: unitPrice, net, total, adjudication. Also deliberately out of scope per this interaction's own narrative: the future implant crown claim (D6065/D6066) at the general dental practice — it happens ~4 months later after osseointegration and is a separate billing event not modeled here, even though the Device record was transmitted at I4 to enable it. The narrative flags 'restorative continuity' as a value proposition but explicitly does not resolve the future crown claim here; that open question is noted rather than built.</p></div>"
+        },
         "identifier": [
           {
             "system": "urn:ohia:claims-sharing-id",
@@ -2400,17 +2408,6 @@
             "valueReference": {
               "reference": "ServiceRequest/servicerequest-referral"
             }
-          }
-        ],
-        "note": [
-          {
-            "text": "Two line items on a single claims-sharing package: D7210 (surgical extraction) and D6010 (immediate endosteal implant), both tooth #30, both performed 2026-07-15. This is the commercial-payer direction of the ODEDentalClaim profile, billing the Commercial Dental PPO's dental benefit directly — the counterpart to UC02a's Medicaid-dental direction and UC01's medical-payer direction, demonstrating one profile shape generalizes across all three."
-          },
-          {
-            "text": "NO prior authorization reference anywhere on this claim — none exists for this episode. UC02b's commercial coverage returned a negative CRD result (no PA required), so unlike UC02a (whose claims-sharing package carries PA number TX-MCD-PA-2026-047291 forward via supportingInfo), the only supportingInfo entry here is the referring provider's referral. CDT alone (D7210, D6010) is what's required; no CPT crosswalk reasoning applies (dental payer, not medical), and no KX or other medical-necessity modifier."
-          },
-          {
-            "text": "Deliberately excluded, per this profile's own non-financial design: unitPrice, net, total, adjudication. Also deliberately out of scope per this interaction's own narrative: the future implant crown claim (D6065/D6066) at the general dental practice — it happens ~4 months later after osseointegration and is a separate billing event not modeled here, even though the Device record was transmitted at I4 to enable it. The narrative flags 'restorative continuity' as a value proposition but explicitly does not resolve the future crown claim here; that open question is noted rather than built."
           }
         ]
       },

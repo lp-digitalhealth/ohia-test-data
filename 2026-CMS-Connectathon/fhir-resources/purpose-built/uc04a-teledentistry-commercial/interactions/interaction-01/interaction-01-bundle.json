@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:Organization-org-meridian-teledental",
+      "fullUrl": "urn:uuid:a73cfc2f-c3ea-5da9-8448-ec4a1ec57279",
       "resource": {
         "resourceType": "Organization",
         "id": "org-meridian-teledental",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-barton-springs-dental",
+      "fullUrl": "urn:uuid:7532211e-6ce9-53ef-ab82-6b2ee98e3600",
       "resource": {
         "resourceType": "Organization",
         "id": "org-barton-springs-dental",
@@ -100,7 +100,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Organization-org-uc04-commercial-payer",
+      "fullUrl": "urn:uuid:65945ca4-2742-589a-9849-66e1b7d74f1f",
       "resource": {
         "resourceType": "Organization",
         "id": "org-uc04-commercial-payer",
@@ -135,7 +135,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-webb",
+      "fullUrl": "urn:uuid:65bab932-04c4-5113-aeab-07594b1df2ea",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-webb",
@@ -187,7 +187,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Practitioner-pract-nair",
+      "fullUrl": "urn:uuid:56f08efd-7bb0-5350-a168-4b6c8134e110",
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-nair",
@@ -238,7 +238,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-meridian-virtual",
+      "fullUrl": "urn:uuid:82e8f163-b6a7-59ed-b77a-eacfd5f7e280",
       "resource": {
         "resourceType": "Location",
         "id": "loc-meridian-virtual",
@@ -272,7 +272,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Location-loc-barton-springs",
+      "fullUrl": "urn:uuid:dcefd512-ef01-516b-b0ae-0a98240e428b",
       "resource": {
         "resourceType": "Location",
         "id": "loc-barton-springs",
@@ -280,13 +280,6 @@
         "name": "Barton Springs Dental Group (Place of Service 11)",
         "type": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
-                "code": "OUTPHARM",
-                "display": "outpatient dental office"
-              }
-            ],
             "text": "General dental office (CMS Place of Service 11, Office)"
           }
         ],
@@ -310,7 +303,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-meridian-teledental",
+      "fullUrl": "urn:uuid:9c5deaef-7728-5eb7-b0b3-4c6eb8fbd881",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-meridian-teledental",
@@ -341,7 +334,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-barton-springs",
+      "fullUrl": "urn:uuid:415a023a-f076-5f87-831f-9cf7ae0a7a42",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-barton-springs",
@@ -372,7 +365,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Endpoint-endpoint-uc04-commercial-payer",
+      "fullUrl": "urn:uuid:2cc61601-30a2-585e-9936-40dfbdc58e6b",
       "resource": {
         "resourceType": "Endpoint",
         "id": "endpoint-uc04-commercial-payer",
@@ -403,7 +396,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:InsurancePlan-insplan-uc04-commercial-ppo",
+      "fullUrl": "urn:uuid:6de61997-3234-58ba-b198-779c5c77e087",
       "resource": {
         "resourceType": "InsurancePlan",
         "id": "insplan-uc04-commercial-ppo",
@@ -540,7 +533,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Coverage-coverage-sarah-okonkwo-ppo",
+      "fullUrl": "urn:uuid:02856d01-ddc4-5279-9c59-08fddeffd661",
       "resource": {
         "resourceType": "Coverage",
         "id": "coverage-sarah-okonkwo-ppo",
@@ -626,7 +619,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Patient-patient-sarah-okonkwo",
+      "fullUrl": "urn:uuid:d19be146-e816-53bf-8890-d1c1259eefa4",
       "resource": {
         "resourceType": "Patient",
         "id": "patient-sarah-okonkwo",
@@ -700,7 +693,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-nair",
+      "fullUrl": "urn:uuid:7753e9f2-90ce-5010-9eb4-a4a58070184c",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-nair",
@@ -719,7 +712,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223G0001X",
-                "display": "Dentist \u2014 General Practice"
+                "display": "General Practice Dentistry"
               }
             ]
           }
@@ -730,7 +723,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223G0001X",
-                "display": "Dentist \u2014 General Practice"
+                "display": "General Practice Dentistry"
               }
             ]
           }
@@ -754,7 +747,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:PractitionerRole-role-webb",
+      "fullUrl": "urn:uuid:d7a24c38-ece8-5436-8ffd-ed11d026adc8",
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-webb",
@@ -773,7 +766,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223G0001X",
-                "display": "Dentist \u2014 General Practice"
+                "display": "General Practice Dentistry"
               }
             ]
           }
@@ -784,7 +777,7 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "1223G0001X",
-                "display": "Dentist \u2014 General Practice"
+                "display": "General Practice Dentistry"
               }
             ]
           }
@@ -808,7 +801,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Subscription-subscription-sarah-referral-status",
+      "fullUrl": "urn:uuid:05c67c0d-04ea-5d19-a0ff-4b81a3fa734b",
       "resource": {
         "resourceType": "Subscription",
         "id": "subscription-sarah-referral-status",
@@ -859,7 +852,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Condition-condition-k04-01-pulpitis",
+      "fullUrl": "urn:uuid:d1a540e7-f5aa-517e-abcb-9d82f76a24ef",
       "resource": {
         "resourceType": "Condition",
         "id": "condition-k04-01-pulpitis",
@@ -936,7 +929,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-documentreference-virtual-findings",
+      "fullUrl": "urn:uuid:9bc10288-b7e0-5036-9532-f9ba72d0eeae",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "documentreference-virtual-findings",
@@ -1010,7 +1003,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Encounter-encounter-01-virtual",
+      "fullUrl": "urn:uuid:ac48295e-a083-5f77-96b8-cf78d1549766",
       "resource": {
         "resourceType": "Encounter",
         "id": "encounter-01-virtual",
@@ -1077,7 +1070,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:MedicationStatement-medicationstatement-ibuprofen",
+      "fullUrl": "urn:uuid:93147a5c-512b-5a58-a809-7f7752a2fcb1",
       "resource": {
         "resourceType": "MedicationStatement",
         "id": "medicationstatement-ibuprofen",
@@ -1133,7 +1126,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-symptoms",
+      "fullUrl": "urn:uuid:dce0cd33-7ea3-581e-bc26-58077efb9790",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-symptoms",
@@ -1231,7 +1224,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-tobacco-status",
+      "fullUrl": "urn:uuid:9e1bafbf-09a9-5cda-8a39-daa6b5e99eeb",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tobacco-status",
@@ -1292,7 +1285,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-provenance-referral",
+      "fullUrl": "urn:uuid:e570b042-021f-5401-a1d0-494f28655395",
       "resource": {
         "resourceType": "Provenance",
         "id": "provenance-referral",
@@ -1340,7 +1333,7 @@
             "type": {
               "coding": [
                 {
-                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
                   "code": "transmitter",
                   "display": "Transmitter"
                 }
@@ -1367,7 +1360,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ServiceRequest-servicerequest-referral",
+      "fullUrl": "urn:uuid:5fd15ca8-8d74-5f4a-96a5-7fc2436acdcb",
       "resource": {
         "resourceType": "ServiceRequest",
         "id": "servicerequest-referral",
@@ -1488,7 +1481,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Task-task-referral-tracking",
+      "fullUrl": "urn:uuid:1d4e1f28-35dc-522c-8b20-c18cec1c5034",
       "resource": {
         "resourceType": "Task",
         "id": "task-referral-tracking",
@@ -1572,7 +1565,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-arex-entry-photo-1",
+      "fullUrl": "urn:uuid:62859fd1-8601-59f3-9c8e-a5abb678abb5",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "arex-entry-photo-1",
@@ -1643,7 +1636,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:DocumentReference-arex-entry-photo-2",
+      "fullUrl": "urn:uuid:81318b68-5e3e-530c-9067-188a93e3ca81",
       "resource": {
         "resourceType": "DocumentReference",
         "id": "arex-entry-photo-2",
@@ -1714,7 +1707,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:List-arex-manifest-intraoral-photos",
+      "fullUrl": "urn:uuid:fcb6dcae-b660-5dbd-aad1-9b2e9668340e",
       "resource": {
         "resourceType": "List",
         "id": "arex-manifest-intraoral-photos",
@@ -1798,7 +1791,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Observation-observation-dental-home",
+      "fullUrl": "urn:uuid:563a5b92-bae9-56cf-8938-27995f1572d6",
       "resource": {
         "resourceType": "Observation",
         "id": "observation-dental-home",
@@ -1845,7 +1838,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:Provenance-arex-provenance-intraoral-photos",
+      "fullUrl": "urn:uuid:3161c780-1d56-5006-a8b9-6862e6d8697d",
       "resource": {
         "resourceType": "Provenance",
         "id": "arex-provenance-intraoral-photos",

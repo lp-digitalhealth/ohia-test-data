@@ -47,7 +47,7 @@
       "action": {
         "coding": [
           {
-            "system": "http://hl7.org/fhir/CodeSystem/device-action",
+            "system": "http://hl7.org/fhir/device-action",
             "code": "implanted",
             "display": "Implanted"
           }

@@ -129,15 +129,6 @@
           ]
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "23",
-                "display": "Diagnostic Dental"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {
@@ -207,15 +198,6 @@
           ]
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "35",
-                "display": "Dental Care"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {
@@ -285,15 +267,6 @@
           ]
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "35",
-                "display": "Dental Care"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {
@@ -363,15 +336,6 @@
           ]
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "23",
-                "display": "Diagnostic Dental"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {
@@ -441,15 +405,6 @@
           ]
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "26",
-                "display": "Endodontics"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {
@@ -536,15 +491,6 @@
           "authorizationRequired": true
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "25",
-                "display": "Restorative"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {
@@ -631,15 +577,6 @@
           "authorizationRequired": true
         },
         {
-          "category": {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
-                "code": "36",
-                "display": "Dental Crowns"
-              }
-            ]
-          },
           "productOrService": {
             "coding": [
               {

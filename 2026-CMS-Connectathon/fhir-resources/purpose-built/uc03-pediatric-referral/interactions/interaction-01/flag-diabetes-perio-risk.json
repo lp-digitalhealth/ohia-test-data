@@ -1,6 +1,10 @@
 {
   "resourceType": "Flag",
   "id": "flag-diabetes-perio-risk",
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Active systemic-disease risk signal (not just problem-list history) raised at referral by Dr. Smith, referencing the pre-existing Condition/condition-e10-9-diabetes. It travels with the referral (ServiceRequest.supportingInfo) so the dental provider sees the diabetes-driven risk up front. This is the diabetes -&gt; periodontal-risk direction; a distinct periodontal -&gt; glycemic-risk Flag to the endocrinologist is a separate resource built at Interaction 4 (not here) — the two must not be conflated.</p></div>"
+  },
   "status": "active",
   "category": [
     {
@@ -30,10 +34,5 @@
   "author": {
     "reference": "PractitionerRole/role-smith",
     "display": "Dr. Laura Smith, MD"
-  },
-  "note": [
-    {
-      "text": "Active systemic-disease risk signal (not just problem-list history) raised at referral by Dr. Smith, referencing the pre-existing Condition/condition-e10-9-diabetes. It travels with the referral (ServiceRequest.supportingInfo) so the dental provider sees the diabetes-driven risk up front. This is the diabetes -> periodontal-risk direction; a distinct periodontal -> glycemic-risk Flag to the endocrinologist is a separate resource built at Interaction 4 (not here) — the two must not be conflated."
-    }
-  ]
+  }
 }

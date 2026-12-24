@@ -2,7 +2,13 @@
   "resourceType": "ExplanationOfBenefit",
   "id": "eob-imrt-priorauth-ppa",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-priorauthorization"]
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-pdex/StructureDefinition/pdex-priorauthorization"
+    ]
+  },
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Delivered to John's patient-facing app via the Da Vinci PDex PPA (Prior Authorization) profile, within one business day of the PA decision, per this use case's PDex requirement. CARIN Blue Button is the patient access API framework the app implements to query this data from IBX's endpoint. No financial/adjudication amounts included -- this reflects PA status only, not a reimbursement remittance.</p></div>"
   },
   "identifier": [
     {
@@ -50,19 +56,22 @@
       "sequence": 1,
       "productOrService": {
         "coding": [
-          { "system": "http://www.ama-assn.org/go/cpt", "code": "77301", "display": "IMRT plan" },
-          { "system": "http://www.ama-assn.org/go/cpt", "code": "77338", "display": "IMRT device(s), design and construction" }
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "77301",
+            "display": "IMRT plan"
+          },
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "77338",
+            "display": "IMRT device(s), design and construction"
+          }
         ],
         "text": "Intensity-Modulated Radiation Therapy (IMRT), head & neck"
       },
       "servicedPeriod": {
         "start": "2026-08-24"
       }
-    }
-  ],
-  "note": [
-    {
-      "text": "Delivered to John's patient-facing app via the Da Vinci PDex PPA (Prior Authorization) profile, within one business day of the PA decision, per this use case's PDex requirement. CARIN Blue Button is the patient access API framework the app implements to query this data from IBX's endpoint. No financial/adjudication amounts included -- this reflects PA status only, not a reimbursement remittance."
     }
   ]
 }

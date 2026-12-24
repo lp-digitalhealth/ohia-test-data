@@ -1,6 +1,10 @@
 {
   "resourceType": "RelatedPerson",
   "id": "relatedperson-timothy-guardian",
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Legal guardian of record for Timothy (a minor). Authorized via SMART App Launch proxy for the guardian-facing patient application. This is the party who receives referral/appointment milestone notifications.</p></div>"
+  },
   "active": true,
   "patient": {
     "reference": "Patient/patient-timothy-jones",
@@ -29,11 +33,6 @@
       "system": "phone",
       "value": "(203) 555-0174",
       "use": "mobile"
-    }
-  ],
-  "note": [
-    {
-      "text": "Legal guardian of record for Timothy (a minor). Authorized via SMART App Launch proxy for the guardian-facing patient application. This is the party who receives referral/appointment milestone notifications."
     }
   ]
 }

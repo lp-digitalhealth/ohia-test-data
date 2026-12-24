@@ -13,7 +13,7 @@
       }
     ]
   },
-  "library": ["Library/lib-dentaquest-d7210-pa-logic"],
+  "library": ["https://dentaquest.example.org/fhir/Library/lib-dentaquest-d7210-pa-logic"],
   "action": [
     {
       "title": "Flag PA required for D7210",
@@ -32,7 +32,7 @@
           }
         }
       ],
-      "definitionCanonical": "Questionnaire/questionnaire-dentaquest-d7210-pa-dtr"
+      "definitionCanonical": "https://dentaquest.example.org/fhir/Questionnaire/questionnaire-dentaquest-d7210-pa-dtr"
     }
   ]
 }

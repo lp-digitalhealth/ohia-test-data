@@ -25,14 +25,9 @@
         "display": "Intra-oral Radiography"
       },
       "bodySite": {
-        "coding": [
-          {
-            "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
-            "code": "30",
-            "display": "Permanent mandibular right first molar tooth"
-          }
-        ],
-        "text": "Tooth #30"
+        "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+        "code": "30",
+        "display": "Permanent mandibular right first molar tooth"
       }
     }
   ],

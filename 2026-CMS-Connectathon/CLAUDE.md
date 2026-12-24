@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.6  
-**Updated:** 2026-12-24 (UC05 documents; one UC05 data folder; UC05 referral follows COW)  
+**Document version:** 7.7  
+**Updated:** 2026-12-24 (HL7's validator runs in the build)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -70,6 +70,7 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 ├── 360x/                   (UC08A: messages, documents, packages, the practice's own records, and the checks that run on them)
 ├── hl7v2/                  (UC01 only, one order)
 ├── npi/                    (the one list of test NPIs, with its generator and validator)
+├── validation/             (HL7's FHIR validator in the build, and the list of open errors)
 └── use-cases/              (UC01 to UC08; UC07-companion-guide.md is in the UC07 folder)
 ```
 
@@ -251,7 +252,7 @@ Every change to FHIR content must be checked at multiple levels.
 - Check Bundle entry request methods and URLs.
 - Detect duplicate logical IDs in the intended load scope.
 - Recompute Bundle entry counts after rebuilding.
-- Validate against FHIR R4 and the exact implementation-guide packages used by the test track.
+- Validate against FHIR R4 and the exact implementation-guide packages used by the test track. The build does this for every file: see [`validation/README.md`](validation/README.md). An error that is not in `validation/accepted.json` fails it. Only the owner accepts an error.
 
 ### Review requirements
 
@@ -325,7 +326,7 @@ The next repository-wide improvements should focus on:
 5. making load isolation and logical-ID collision behavior explicit; and
 6. separating current project state from historical change logs.
 
-Status on 2026-12-21: none of the six is done in this repository. It has no manifest files, no workflow under `.github/`, and no record of package versions or accepted warnings. For item 5, the test server's documents record that scenarios sharing logical ids overwrote each other in one HAPI store; this file's section 6 already says to assume isolated servers.
+Status on 2026-12-24: 2 and 3 are done for profiles, with the versions in `validation/README.md`; the build does not check references or Bundles beyond what the validator does. Of 4, open errors are recorded, warnings are not. 1 and 6 are not done: there are no manifest files. For item 5, the test server's documents record that scenarios sharing logical ids overwrote each other in one HAPI store; this file's section 6 already says to assume isolated servers.
 
 ## Dentists do not code diagnoses (settled 2026-12-17)
 

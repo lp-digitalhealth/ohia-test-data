@@ -85,15 +85,15 @@
     ],
     "class": [
       {
-        "system": "http://terminology.hl7.org/CodeSystem/resource-types",
+        "system": "http://hl7.org/fhir/resource-types",
         "code": "DocumentReference"
       },
       {
-        "system": "http://terminology.hl7.org/CodeSystem/resource-types",
+        "system": "http://hl7.org/fhir/resource-types",
         "code": "ClinicalImpression"
       },
       {
-        "system": "http://terminology.hl7.org/CodeSystem/resource-types",
+        "system": "http://hl7.org/fhir/resource-types",
         "code": "Observation"
       }
     ]

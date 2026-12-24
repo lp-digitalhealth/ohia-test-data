@@ -1,6 +1,7 @@
 {
   "resourceType": "Library",
   "id": "lib-commercial-noauth-logic",
+  "url": "https://commercial-dental-ppo.example.org/fhir/Library/lib-commercial-noauth-logic",
   "status": "active",
   "type": {
     "coding": [

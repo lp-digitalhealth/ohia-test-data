@@ -14,7 +14,7 @@
       }
     ]
   },
-  "library": ["Library/lib-ctdhp-d4341-pa-logic"],
+  "library": ["https://ctdhp.example.org/fhir/Library/lib-ctdhp-d4341-pa-logic"],
   "action": [
     {
       "title": "Flag PA required for D4341 (scaling and root planing)",
@@ -33,7 +33,7 @@
           }
         }
       ],
-      "definitionCanonical": "Questionnaire/questionnaire-ctdhp-d4341-pa-dtr"
+      "definitionCanonical": "https://ctdhp.example.org/fhir/Questionnaire/questionnaire-ctdhp-d4341-pa-dtr"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "sarah-vital-resp-rate",
   "meta": {
     "profile": [
-      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-resprate"
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-respiratory-rate"
     ]
   },
   "status": "final",

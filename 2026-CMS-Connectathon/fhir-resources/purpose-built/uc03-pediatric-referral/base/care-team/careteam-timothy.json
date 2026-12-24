@@ -18,7 +18,7 @@
             {
               "system": "http://nucc.org/provider-taxonomy",
               "code": "208000000X",
-              "display": "Pediatrics"
+              "display": "Pediatrics Physician"
             }
           ],
           "text": "Pediatrician (referring provider)"
@@ -40,7 +40,7 @@
             {
               "system": "http://nucc.org/provider-taxonomy",
               "code": "2080P0205X",
-              "display": "Pediatric Endocrinology"
+              "display": "Pediatric Endocrinology Physician"
             }
           ],
           "text": "Pediatric endocrinologist"
