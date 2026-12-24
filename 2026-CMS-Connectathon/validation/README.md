@@ -7,7 +7,8 @@ HL7's validator checks every FHIR file in [`../fhir-resources/`](../fhir-resourc
 - an error that is not in [`accepted.json`](accepted.json)
 - an accepted error that is gone: take it off the list
 - a file without a result, or a JSON file that is neither FHIR nor named in `NOT_FHIR` in `validate.py`
-- a profile that a file names and the validator cannot find
+- a profile that a file names and the validator cannot find, or a code system without a code list that is not named in `NO_CODE_LIST`
+- a run in which the terminology server did not answer every question
 
 Warnings do not fail it.
 
@@ -18,26 +19,26 @@ Warnings do not fail it.
 | HL7 FHIR validator | 7.0.10, checked by its SHA-256 | workflow |
 | FHIR | R4 (4.0.1) | `validate.py` |
 | ODE guide (`ode-ig`) | one commit, built with SUSHI 3.21.1 | workflow |
-| US Core | 6.1.0 | `validate.py` |
+| US Core | 6.1.0. PAS, PDex and CARIN bring in 7.0.0 as well, so the check runs on copies that name 6.1.0. The files themselves name no version | `validate.py` |
 | Clinical Order Workflows | 1.0.0-ballot | `validate.py` |
 | Da Vinci CDex, PAS, PDex | 2.0.0, 2.2.1, 2.2.0 | `validate.py` |
 | CARIN Blue Button | 2.2.0 | `validate.py` |
 
-Codes are checked by HL7's public terminology server, `tx.fhir.org`. It is not ours and its code lists change, so an error can appear without a change here. If it is away, the check tries three times and then fails.
+Codes are checked by HL7's public terminology server, `tx.fhir.org`. It is not ours and its code lists change, so an error can appear without a change here. If it is away or fails during a run, the check tries three times and then fails.
 
-**Not checked:** the ARex profiles, because ARex is a draft without a published package; CDT codes, which the terminology server does not have; and whether the content is clinically right.
+**Not checked:** the ARex profiles, because ARex is a draft without a published package; CDT and X12 codes, which the terminology server does not have; the codes in our own two code systems; and whether the content is clinically right.
 
 ## The accepted list
 
-Each group in `accepted.json` has a `kind`, a `reason` and its errors by file, place and count.
+Each group in `accepted.json` has a `kind`, a `reason` and its errors by file, place, what is wrong and count.
 
 | Kind | Meaning |
 |---|---|
-| `open` | Not decided yet. The reason names the issue |
+| `open` | Not decided yet. It does not fail the build |
 | `accepted` | The owner has accepted it |
 | `planned ODE extension` | It comes only from an oral extension. Not a defect |
 
-Only the owner accepts an error.
+Only the owner turns `open` into `accepted`. A new `open` entry needs the owner's review.
 
 ## Run it
 
@@ -50,4 +51,4 @@ python3 validate.py --jar validator_cli.jar --guide ode-ig/fsh-generated/resourc
 | File | What it does |
 |---|---|
 | `test_validate.py` | Tests the check itself, without the validator |
-| `broken_on_purpose.py` | Breaks four good files and expects the validator to notice each |
+| `broken_on_purpose.py` | Breaks six good files and expects the validator to notice each |

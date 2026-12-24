@@ -23,7 +23,11 @@ PACKAGES = ["hl7.fhir.us.core#6.1.0", "hl7.fhir.uv.cow#1.0.0-ballot", "hl7.fhir.
 CANNOT_BE_CHECKED = "http://fhir.onyxhealth.io/us/arex/"      # ARex is a draft without a published package
 FILE = "http://hl7.org/fhir/StructureDefinition/operationoutcome-file"
 MESSAGE_ID = "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id"
+US_CORE = "6.1.0"     # PAS, PDex and CARIN also load 7.0.0, and the validator takes the newest unless a version is named
 SERVER_FAILED = "Error from https://tx.fhir.org"
+NOT_CONFIRMED = re.compile("terminology_tx_(error|nosvc|confirm|binding_noserver)", re.I)    # below an error, these mean: could not ask
+NO_CODE_LIST = ("http://www.ada.org/cdt", "https://codesystem.x12.org/", CANNOT_BE_CHECKED,     # licensed, a draft, or our own
+                "urn:ohia:", "https://uc05.ohia.example.org/fhir/CodeSystem/uc05")
 NOT_FHIR = {  # CDS Hooks discovery answers, and tables that match ids
     "durable/cds-hooks/cds-hooks-discovery-commercial.json",
     "durable/cds-hooks/cds-hooks-discovery-ctdhp.json",
@@ -52,8 +56,31 @@ def fhir_files(data):
             problems.append(f"{name}: no resourceType. If it is not FHIR, add it to NOT_FHIR")
     return files, problems
 
+def pin(text):
+    """Names the version of each US Core profile. As text, so that nothing else in the file changes."""
+    return re.sub(r'"(?:profile|targetProfile|baseDefinition)"\s*:\s*(?:\[[^\]]*\]|"[^"]*")',
+                  lambda m: re.sub(r'(/us/core/StructureDefinition/[\w-]+)"', rf'\1|{US_CORE}"', m[0]), text)
+
+def pinned_copy(source, target, files):
+    for f in files:
+        (target / f).parent.mkdir(parents=True, exist_ok=True)
+        (target / f).write_text(pin((source / f).read_text(encoding="utf-8")), encoding="utf-8")
+    return target
+
+def server_failed(report):
+    """What the terminology server did not answer. Most of it is only a warning, so it would pass unnoticed."""
+    content = json.loads(report.read_text(encoding="utf-8"))
+    for outcome in [e["resource"] for e in content.get("entry", [])] or [content]:
+        for i in outcome.get("issue", []):
+            text = (i.get("details") or {}).get("text") or i.get("diagnostics") or ""
+            if SERVER_FAILED in json.dumps(i) or (i["severity"] not in ("error", "fatal") and NOT_CONFIRMED.match(value(i, MESSAGE_ID) or "")):
+                return text or "no text"
+
 def run(jar, guide, data, files, report, attempts=3, wait=60):
-    """Tries again if there is no report or the terminology server failed on the way: HL7's servers are sometimes away."""
+    """Runs on copies that name the US Core version. Tries again if there is no report or the terminology server failed on the way: HL7's servers are sometimes away."""
+    copies = Path(tempfile.mkdtemp())
+    data = pinned_copy(data, copies / data.name, files)
+    guide = pinned_copy(guide, copies / "guide", [f.name for f in guide.glob("*.json")])
     command = ["java", "-Xmx6g", "-jar", str(jar), *(str(data / f) for f in files), "-version", "4.0.1", "-ig", str(guide)]
     for package in PACKAGES:
         command += ["-ig", package]
@@ -65,8 +92,8 @@ def run(jar, guide, data, files, report, attempts=3, wait=60):
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)   # its exit code only says that there are errors
         if not report.exists():
             print(f"attempt {attempt} of {attempts}: the validator wrote no report", flush=True)
-        elif SERVER_FAILED in report.read_text(encoding="utf-8"):
-            print(f"attempt {attempt} of {attempts}: the terminology server failed during the run", flush=True)
+        elif failure := server_failed(report):
+            print(f"attempt {attempt} of {attempts}: the terminology server failed during the run: {failure[:300]}", flush=True)
             report.unlink()                 # its errors would be the server's, not the data's
         else:
             return
@@ -78,25 +105,33 @@ def value(resource, url):
     return next((e.get("valueString") or e.get("valueCode") for e in resource.get("extension", []) if e["url"] == url), None)
 
 def place(expression):
-    """Bundle.entry[3].resource/*Claim/x*/.item[0] -> Claim.item: the same mistake reads the same in a file and in a Bundle."""
-    inside = re.search(r".*/\*(\w+)/[^*]*\*/(.*)$", expression)     # the innermost one, for a Bundle in a Bundle
+    """Bundle.entry[3].resource/*Claim/x*/.item[0] -> Claim/x.item: which resource in the Bundle, but not which entry."""
+    inside = re.search(r".*/\*(\w+/[^*]*)\*/(.*)$", expression)     # the innermost one, for a Bundle in a Bundle
     return re.sub(r"\[\d+\]", "", inside.group(1) + inside.group(2) if inside else expression)
 
+def about(text):
+    """The part of a message that says what is wrong, without versions and lists: one missing element is not another."""
+    return re.split(r": | \(from | \(http|\. Valid display|, and a ", re.sub(r"\|[\w.-]+", "", text))[0]
+
 def errors(report, data, files):
-    """{file: [(message id, place, text)]}, and a complaint for each file that has no result or was not checked against a profile it names."""
+    """{file: [(message id, place, text)]}, and a complaint for each file without a result, and each profile or code system that is not known."""
     content = json.loads(report.read_text(encoding="utf-8"))
     outcomes = [e["resource"] for e in content["entry"]] if content["resourceType"] == "Bundle" else [content]
     found, complaints = {}, []
     for outcome in outcomes:
         name = value(outcome, FILE).replace("\\", "/").split(data.name + "/", 1)[-1]
-        found[name] = [(value(i, MESSAGE_ID) or "?", place((i.get("expression") or ["?"])[0]),
+        found.setdefault(name, []).extend((value(i, MESSAGE_ID) or "?", place((i.get("expression") or ["?"])[0]),
                         (i.get("details") or {}).get("text") or i.get("diagnostics") or "")
-                       for i in outcome.get("issue", []) if i["severity"] in ("error", "fatal")]
+                       for i in outcome.get("issue", []) if i["severity"] in ("error", "fatal"))
         for i in outcome.get("issue", []):      # only a warning for the validator, but the file was not checked against it
-            skipped = re.search(r"Profile reference '([^']+)' has not been checked", (i.get("details") or {}).get("text") or "")
+            text = (i.get("details") or {}).get("text") or ""
+            skipped = re.search(r"Profile reference '([^']+)' has not been checked", text)
             if skipped and not skipped[1].startswith(CANNOT_BE_CHECKED):
                 complaints.append(f"{name}: not checked against {skipped[1]}, which the validator cannot find")
-    return found, complaints + [f"{f}: the validator gave no result" for f in files if f not in found]
+            unknown = re.search(r"definition for (?:CodeSystem|the code system) '([^']+)' could not be found", text)
+            if unknown and not unknown[1].startswith(NO_CODE_LIST):
+                complaints.append(f"{name}: no code list for {unknown[1]}. If the address is right, add it to NO_CODE_LIST")
+    return found, sorted(set(complaints)) + [f"{f}: the validator gave no result" for f in files if f not in found]
 
 def folder_of(name):
     """durable, or the use case: purpose-built/uc05-sleep-apnea."""
@@ -104,13 +139,13 @@ def folder_of(name):
     return "/".join(parts[:2]) if parts[0] == "purpose-built" else parts[0]
 
 def accepted_errors(path):
-    """{(file, message id, place): how many}, from groups that each give a reason."""
+    """{(file, message id, place, what is wrong): how many}, from groups that each give a reason."""
     counts = collections.Counter()
     for group in json.loads(path.read_text(encoding="utf-8"))["groups"]:
         if group["kind"] not in ("open", "accepted", "planned ODE extension") or not group["reason"]:
             raise ValueError(f"a group in {path.name} needs a kind and a reason")
         for e in group["errors"]:
-            counts[e["file"], e["id"], e["place"]] += e["count"]
+            counts[e["file"], e["id"], e["place"], e["about"]] += e["count"]
     return counts
 
 def compare(found, accepted):
@@ -118,14 +153,14 @@ def compare(found, accepted):
     texts, counts = collections.defaultdict(list), collections.Counter()
     for file, rows in found.items():
         for kind, where, text in rows:
-            counts[file, kind, where] += 1
-            texts[file, kind, where].append(text)
+            counts[file, kind, where, about(text)] += 1
+            texts[file, kind, where, about(text)].append(text)
     for key in sorted(set(counts) | set(accepted)):
         new = counts[key] - accepted[key]
         if new > 0:
             yield f"NEW ERROR: {key[0]}: {key[2]}: {key[1]}: {new} more than accepted: " + " / ".join(sorted(set(texts[key])))
         elif new < 0:
-            yield f"GONE, take it off accepted.json: {key[0]}: {key[2]}: {key[1]}: {-new}"
+            yield f"GONE, take it off accepted.json: {key[0]}: {key[2]}: {key[1]}: {-new}: {key[3]}"
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()

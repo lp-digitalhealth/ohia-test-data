@@ -56,9 +56,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: tools, path: tools }
       - name: Check ${{ matrix.folder }}
+        env: { FOLDER: "${{ matrix.folder }}" }
         run: >
           python3 2026-CMS-Connectathon/validation/validate.py
-          --jar tools/validator_cli.jar --guide tools/guide --folder "${{ matrix.folder }}" --report result/report.json
+          --jar tools/validator_cli.jar --guide tools/guide --folder "$FOLDER" --report result/report.json
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "report-${{ strategy.job-index }}", path: result, retention-days: 14 }
@@ -73,3 +74,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: tools, path: tools }
       - run: python3 2026-CMS-Connectathon/validation/broken_on_purpose.py --jar tools/validator_cli.jar --guide tools/guide
+  all-passed:      # the one to make required: the other jobs change with the folders, and a skipped job counts as passed
+    if: always()
+    needs: [prepare, validate, broken-on-purpose]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: { FAILED: "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" }
+        run: test "$FAILED" = false

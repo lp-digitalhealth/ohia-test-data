@@ -18,6 +18,10 @@ CASES = [  # what is wrong, file, how, a word in the complaint
      lambda r: [e["resource"].pop("identifier", None) for e in r["entry"] if e["resource"]["resourceType"] == "ServiceRequest"], "ServiceRequest.identifier"),
     ("a practitioner without a name (US Core)", "durable/practitioners/pract-whitfield.json", lambda r: r.pop("name"), "us-core-practitioner|6.1.0"),
     ("a code that does not exist", "durable/practitioners/pract-watson.json", lambda r: r.update(gender="X"), "gender"),
+    ("a LOINC code that does not exist (terminology server)", UC08 + "interaction-05/observation-lab-potassium.json",
+     lambda r: r["code"]["coding"][0].update(code="2823-9"), "2823-9"),
+    ("a LOINC code with the wrong name (terminology server)", UC08 + "interaction-05/observation-lab-inr.json",
+     lambda r: r["code"]["coding"][0].update(display="Sodium"), "Wrong Display Name 'Sodium'"),
 ]
 
 if __name__ == "__main__":
