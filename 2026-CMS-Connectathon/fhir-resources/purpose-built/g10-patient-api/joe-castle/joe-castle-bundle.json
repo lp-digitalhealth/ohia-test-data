@@ -2853,7 +2853,7 @@
         "id": "joe-vital-bmi-for-age",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pediatric-bmi-for-age"
+            "http://hl7.org/fhir/us/core/StructureDefinition/pediatric-bmi-for-age"
           ]
         },
         "status": "final",
@@ -3183,7 +3183,7 @@
         "id": "joe-vital-resp-rate",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-resprate"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-respiratory-rate"
           ]
         },
         "status": "final",

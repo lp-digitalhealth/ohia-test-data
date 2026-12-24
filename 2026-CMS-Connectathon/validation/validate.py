@@ -18,7 +18,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "fhir-resources"
-PACKAGES = ["hl7.fhir.us.core#6.1.0", "hl7.fhir.uv.cow#1.0.0-ballot", "hl7.fhir.us.davinci-cdex#2.0.0"]
+PACKAGES = ["hl7.fhir.us.core#6.1.0", "hl7.fhir.uv.cow#1.0.0-ballot", "hl7.fhir.us.davinci-cdex#2.0.0",
+            "hl7.fhir.us.davinci-pas#2.2.1", "hl7.fhir.us.davinci-pdex#2.2.0", "hl7.fhir.us.carin-bb#2.2.0"]
+CANNOT_BE_CHECKED = "http://fhir.onyxhealth.io/us/arex/"      # ARex is a draft without a published package
 FILE = "http://hl7.org/fhir/StructureDefinition/operationoutcome-file"
 MESSAGE_ID = "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id"
 NOT_FHIR = {  # CDS Hooks discovery answers, and tables that match ids
@@ -76,16 +78,20 @@ def place(expression):
     return re.sub(r"\[\d+\]", "", inside.group(1) + inside.group(2) if inside else expression)
 
 def errors(report, data, files):
-    """{file: [(message id, place, text)]}, and a complaint for each file that has no result."""
+    """{file: [(message id, place, text)]}, and a complaint for each file that has no result or was not checked against a profile it names."""
     content = json.loads(report.read_text(encoding="utf-8"))
     outcomes = [e["resource"] for e in content["entry"]] if content["resourceType"] == "Bundle" else [content]
-    found = {}
+    found, complaints = {}, []
     for outcome in outcomes:
         name = value(outcome, FILE).replace("\\", "/").split(data.name + "/", 1)[-1]
         found[name] = [(value(i, MESSAGE_ID) or "?", place((i.get("expression") or ["?"])[0]),
                         (i.get("details") or {}).get("text") or i.get("diagnostics") or "")
                        for i in outcome.get("issue", []) if i["severity"] in ("error", "fatal")]
-    return found, [f"{f}: the validator gave no result" for f in files if f not in found]
+        for i in outcome.get("issue", []):      # only a warning for the validator, but the file was not checked against it
+            skipped = re.search(r"Profile reference '([^']+)' has not been checked", (i.get("details") or {}).get("text") or "")
+            if skipped and not skipped[1].startswith(CANNOT_BE_CHECKED):
+                complaints.append(f"{name}: not checked against {skipped[1]}, which the validator cannot find")
+    return found, complaints + [f"{f}: the validator gave no result" for f in files if f not in found]
 
 def folder_of(name):
     """durable, or the use case: purpose-built/uc05-sleep-apnea."""
