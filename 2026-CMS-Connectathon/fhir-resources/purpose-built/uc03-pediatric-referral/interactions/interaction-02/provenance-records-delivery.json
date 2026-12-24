@@ -61,7 +61,7 @@
     {
       "role": "source",
       "what": {
-        "display": "Discrete FHIR records extracted from the NEMG/Yale New Haven Health Epic instance via Care Everywhere and routed by Connie to Cornell Scott-Hill Health Center's interim FHIR server."
+        "display": "Discrete FHIR records extracted from the NEMG/Yale New Haven Health Epic instance via Care Everywhere and routed by Connie to Cornell Scott-Hill Health Center's interim FHIR server. The insulin is patient-reported: the family shared it with the practice from Timothy's personal health record app."
       }
     }
   ]

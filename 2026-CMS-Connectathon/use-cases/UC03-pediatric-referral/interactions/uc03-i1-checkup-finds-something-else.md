@@ -23,7 +23,7 @@ Timothy is six; this and every subsequent notification in this use case goes to 
 - `Encounter` (well-child visit) and `Observation` (the oral health assessment findings — tooth loss, gingivitis, pain) — newly created
 - `Condition` — K05.00 (gingivitis) and Z77.22 (tobacco smoke exposure) newly asserted at this visit. **`Condition` E10.9 (Type 1 diabetes) is NOT newly created here** — it already exists from the 2025 diagnosis and is simply referenced/flagged, not re-asserted
 - `Flag` — Type 1 diabetes as an elevated periodontal risk factor, newly created by Dr. Smith, referencing the pre-existing E10.9 `Condition`
-- `ServiceRequest` (the referral) — `reasonCode` K05.00 + E10.9, `supportingInfo` referencing the `Flag`, `MedicationRequest` (insulin lispro), and `Device` (CGM, insulin pump). Created with `occurrenceDateTime` already set to the target appointment date (2026-05-28), even though that date isn't confirmed until scheduling
+- `ServiceRequest` (the referral) — `reasonCode` K05.00 + E10.9, `supportingInfo` referencing the `Flag`, `MedicationRequest` (insulin lispro, shared by the family from Timothy's personal health record app), and `Device` (CGM, insulin pump). Created with `occurrenceDateTime` already set to the target appointment date (2026-05-28), even though that date isn't confirmed until scheduling
 - `DocumentReference` wrapping the oral health assessment findings
 - The referral itself routed through Connie (the HIE hub) to BeneCare (the dental ASO) — Connie is the routing mechanism, not a passive pass-through
 - Read-only query against BeneCare's Plan-Net directory (`PractitionerRole`, `HealthcareService`) — not something this practice creates, just queries
@@ -36,4 +36,4 @@ This is a compound interaction — assessment, risk flagging, provider search, a
 
 ## What's deliberately NOT part of this interaction
 
-Any of Timothy's actual medical records — diagnoses, medications, devices, care team — being transmitted to Dr. Watson's practice. That doesn't happen now, even though the referral exists; it happens much later, right before the appointment, in Interaction 2.
+Timothy's full medical record. The referral carries only the reasons for it, the diabetes risk flag, his insulin, his devices and the oral health assessment. The full record goes to Dr. Watson's practice a week before the appointment, in Interaction 2.

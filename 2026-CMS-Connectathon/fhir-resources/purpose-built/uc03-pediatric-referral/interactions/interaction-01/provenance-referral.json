@@ -61,7 +61,7 @@
     {
       "role": "source",
       "what": {
-        "display": "Referral created in the NEMG/Yale New Haven Health Epic instance and routed through Connie to BeneCare (CTDHP ASO); Plan-Net directory identified Dr. Watson at Cornell Scott-Hill Health Center."
+        "display": "Referral created in the NEMG/Yale New Haven Health Epic instance and routed through Connie to BeneCare (CTDHP ASO); Plan-Net directory identified Dr. Watson at Cornell Scott-Hill Health Center. The insulin is patient-reported: the family shared it with the practice from Timothy's personal health record app."
       }
     }
   ]

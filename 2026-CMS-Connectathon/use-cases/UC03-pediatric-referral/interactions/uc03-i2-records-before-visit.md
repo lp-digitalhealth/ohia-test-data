@@ -4,7 +4,7 @@
 
 ## What happens
 
-Timothy's appointment is a week away. He'll be accompanied by his grandparents, who know he has diabetes and who his pediatrician is — and not much else. Without something changing that, Dr. Watson would start the visit blind: no idea what medications Timothy is on, no idea about the insulin pump or the CGM, no record of the gingivitis Dr. Smith found three months earlier.
+Timothy's appointment is a week away. He'll be accompanied by his grandparents, who know he has diabetes and who his pediatrician is — and not much else. Without something changing that, Dr. Watson would have only what came with the referral in February: the gingivitis, the diabetes risk, the insulin, the pump and the CGM. The care team, the tobacco exposure and the visit record would be missing.
 
 Northeast Medical Group's Epic system — the Yale New Haven Health instance, with Care Everywhere enabled — makes Timothy's record available. Connie, Connecticut's statewide health information exchange and the central hub that already routed the referral in Interaction 1, routes the records too: not a document, not a PDF summary, but discrete FHIR data pulled from Epic and pushed through to Dr. Watson's practice at Cornell Scott-Hill Health Center, a full week before Timothy ever walks in. Diagnoses, active medications, the devices he's wearing, his full care team, and the oral health findings from February — all of it arrives in time to actually inform how Dr. Watson prepares.
 
@@ -18,7 +18,7 @@ A single `Bundle`, routed Northeast Medical Group → Connie → Dr. Watson's in
 
 - `Patient` (Timothy's demographics)
 - `Condition` ×3 — E10.9, K05.00, Z77.22, all now transmitted as existing findings (not newly asserted — these were created back in Interaction 1, or earlier for E10.9)
-- `MedicationRequest` — insulin lispro
+- `MedicationRequest` — insulin lispro, patient-reported, from Timothy's personal health record app; also sent with the referral in Interaction 1
 - `Device` ×2 — the CGM and the insulin pump
 - `CareTeam` — Dr. Smith, the pediatric endocrinologist, and the registered dietitian
 - `Observation` — the oral health assessment findings from the well-child visit
