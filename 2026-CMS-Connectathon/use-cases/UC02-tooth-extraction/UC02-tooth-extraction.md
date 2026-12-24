@@ -237,7 +237,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Care Setting** | Place of Service 11 — Office | In-office |
 | **Practice Management System** | Dental PMS with interim FHIR server | Architecture pattern |
 | **FHIR Endpoint** | `https://austinoralsurgery.example.org/fhir/r4` | Synthetic interim FHIR server — not a real endpoint |
-| **NPI Taxonomy Code** | 1223X0400X | Oral and maxillofacial surgeon |
+| **NPI Taxonomy Code** | 1223S0112X | Oral and maxillofacial surgeon |
 | **Medicaid Participation** | Active — Texas Medicaid dental | Confirmed via Plan-Net query before referral created |
 
 #### Texas Medicaid Dental Plan
@@ -274,7 +274,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Full Name** | Alex James Maxil, DDS, MD | Given: Alex; Family: Maxil |
 | **Qualification** | DDS, MD — Dual degree oral and maxillofacial surgeon | Dental and medical degrees |
 | **License Number** | TX-DDS-052841; TX-MD-091023 | Texas dental and medical licenses (synthetic) |
-| **Specialty Code (Taxonomy)** | 1223X0400X | Oral and maxillofacial surgery |
+| **Specialty Code (Taxonomy)** | 1223S0112X | Oral and maxillofacial surgery |
 | **Organization** | Austin Oral Surgery — Central Austin office | Employment. Real organization (USOSM partner practice); Dr. Maxil himself is fictional, not modeled on a specific real surgeon there. |
 | **Medicaid Participation** | Active — Texas Medicaid dental | Confirmed via Plan-Net |
 | **Place of Service** | 11 — Office | In-office |

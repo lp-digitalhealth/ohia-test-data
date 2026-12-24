@@ -10,7 +10,14 @@ const { NPI_SYSTEM, isValid, typeOf, load } = require('./npi');
 const OID = '2.16.840.1.113883.4.6';
 const isNpiSystem = (s) => s === NPI_SYSTEM || s === `urn:oid:${OID}` || (typeof s === 'string' && /us-npi/i.test(s));
 
-/** Problems in the registry itself. */
+/** "Helen Voss, MD" -> { given: "Helen", family: "Voss" }; null for a person whose name is withheld. */
+function personName(p) {
+  if (!p || p.entityType !== 1 || /name withheld/i.test(p.name)) return null;
+  const words = p.name.split(',')[0].trim().split(/\s+/);
+  return { given: words[0], family: words[words.length - 1] };
+}
+
+/** Problems in the registry itself. It cannot tell whether a well-formed taxonomy code exists: NUCC's list is not in this repository. */
 function checkRegistry(registry) {
   const problems = [];
   const keys = new Map(); const npis = new Map(); const resources = new Map();
@@ -24,6 +31,9 @@ function checkRegistry(registry) {
     for (const r of p.resources) once(resources, r, p, 'resource');
     if (!isValid(p.npi)) say(`NPI ${p.npi} has a bad format or check digit`);
     else if (typeOf(p.npi) !== p.entityType) say(`NPI ${p.npi} does not match entity type ${p.entityType}`);
+    const twin = registry.providers.find((o) => o !== p && o.entityType === p.entityType && o.name === p.name);
+    if (twin && p.distinctFrom !== twin.key) say(`has the same name as ${twin.key}; if they are two providers, say so with "distinctFrom"`);
+    if (p.taxonomy && p.taxonomy.code && !/^[0-9A-Z]{9}X$/.test(p.taxonomy.code)) say(`${p.taxonomy.code} is not a taxonomy code`);
     for (const field of ['name', 'role', 'taxonomy', 'address', 'useCases']) if (p[field] === undefined) say(`"${field}" is missing`);
   }
   for (const p of registry.providers) {
@@ -40,6 +50,7 @@ function checkFile(name, text, registry, seen = new Set()) {
   const problems = new Set();
   const byNpi = new Map(registry.providers.map((p) => [p.npi, p]));
   const byResource = new Map(registry.providers.flatMap((p) => p.resources.map((r) => [r, p])));
+  const withoutNpi = new Set((registry.withoutNpi || []).map((w) => w.resource));
   const done = new Set(); // numbers already checked as a FHIR identifier
   const number = (value, where) => {
     done.add(value);
@@ -48,6 +59,21 @@ function checkFile(name, text, registry, seen = new Set()) {
     const p = byNpi.get(value);
     if (!p) problems.add(`${where}: ${value} is not in the registry`);
     return p;
+  };
+
+  /** The provider `p` stands where a person (family, given) or an organization (name) is written. */
+  const sameName = (p, where, { family, given, organization }) => {
+    if (!p) return;
+    const type = organization !== undefined ? 2 : 1;
+    if (p.entityType !== type) { problems.add(`${where}: ${p.npi} is a Type ${p.entityType} NPI, used for ${type === 1 ? 'a person' : 'an organization'}`); return; }
+    const own = personName(p);
+    if (type === 2 && organization !== p.name) problems.add(`${where}: ${p.npi} belongs to ${p.name}, not to ${organization}`);
+    if (type === 1 && own && family && (family !== own.family || (given && given.split(' ')[0] !== own.given))) problems.add(`${where}: ${p.npi} belongs to ${own.given} ${own.family}, not to ${given ? `${given} ` : ''}${family}`);
+  };
+  const taxonomy = (concepts, provider, where) => {
+    for (const c of [].concat(concepts || []).flatMap((x) => x.coding || [])) {
+      if (/provider-taxonomy/.test(c.system || '') && c.code !== provider.taxonomy.code) problems.add(`${where}: taxonomy ${c.code}; the registry has ${provider.taxonomy.code || 'no code'} for ${provider.key}`);
+    }
   };
 
   let json;
@@ -60,6 +86,9 @@ function checkFile(name, text, registry, seen = new Set()) {
         const own = [].concat(node.identifier || []).filter((i) => isNpiSystem(i.system));
         const expected = byResource.get(owner);
         if (own.length > 1) problems.add(`${name}: ${owner} has ${own.length} NPIs`);
+        if (!expected && own.length === 0 && !withoutNpi.has(owner)) problems.add(`${name}: ${owner} has no NPI and is not listed under "withoutNpi" in the registry`);
+        if (own.length === 0 && withoutNpi.has(owner)) seen.add(owner);
+        if (expected && node.resourceType === 'Practitioner') taxonomy([].concat(node.qualification || []).map((q) => q.code || {}), expected, `${name}: ${owner}`);
         if (expected && own.length === 0) problems.add(`${name}: ${owner} has no NPI; the registry gives it ${expected.npi}`);
         for (const { value } of own) {
           const p = number(value, `${name}: ${owner}`);
@@ -67,21 +96,62 @@ function checkFile(name, text, registry, seen = new Set()) {
           const type = node.resourceType === 'Practitioner' ? 1 : 2;
           if (p.entityType !== type) problems.add(`${name}: ${owner} has ${value}, a Type ${p.entityType} NPI`);
           else if (expected !== p) problems.add(`${name}: ${owner} has ${value}, which the registry gives to ${p.key} (${p.resources.join(', ') || 'no resource'})`);
-          else seen.add(owner);
+          else {
+            seen.add(owner);
+            const human = [].concat(node.name || [])[0] || {};
+            if (type === 2 && node.name !== undefined) sameName(p, `${name}: ${owner}`, { organization: node.name });
+            if (type === 1) sameName(p, `${name}: ${owner}`, { family: human.family, given: (human.given || [])[0] });
+          }
+        }
+      }
+      if (node.resourceType === 'PractitionerRole') {
+        const who = byResource.get(((node.practitioner || {}).reference || '').split('/').slice(-2).join('/'));
+        if (who) taxonomy([].concat(node.code || [], node.specialty || []), who, `${name}: ${owner}`);
+      }
+      if (node.resourceType === 'Group') { // an attribution list carries the NPI of the practice it is for
+        const practice = byResource.get(((node.managingEntity || {}).reference || '').split('/').slice(-2).join('/'));
+        for (const i of [].concat(node.identifier || []).filter((x) => isNpiSystem(x.system))) {
+          const p = byNpi.get(i.value);
+          if (p && p.entityType !== 2) problems.add(`${name}: ${owner} has ${i.value}, a Type 1 NPI`);
+          else if (p && practice && p !== practice) problems.add(`${name}: ${owner} has ${i.value}, which belongs to ${p.key}, not to ${practice.key}`);
         }
       }
     }
     if (isNpiSystem(node.system) && 'value' in node) number(node.value, `${name}: ${owner || 'identifier'}`);
+    else if ('value' in node && node.type && [].concat(node.type.coding || []).some((c) => c.code === 'NPI')) problems.add(`${name}: ${owner || 'identifier'}: ${node.value} is typed NPI but its system is ${node.system}`);
+    if ('npi' in node && node.npi !== null && typeof node.npi !== 'object') { // a plain data record, such as clinician.json
+      const p = number(node.npi, `${name}: "npi"`);
+      const family = node.family || node.family_name;
+      if (family !== undefined) sameName(p, `${name}: "npi"`, { family, given: node.given || node.given_name });
+    }
     for (const child of Object.values(node)) walk(child, owner);
   };
   if (json) walk(json, null);
 
   const inFhir = new Set(done);
+  if (/\.xml$/i.test(name)) checkCda(text, (value, tag, names) => sameName(number(value, `${name}: <${tag}>`), `${name}: <${tag}>`, names));
 
   // Everything else: HL7 v2, C-CDA, X12, search addresses, documents, scripts, and text inside JSON.
   const lines = text.split(/\r\n|\r|\n/);
+  const markdown = /\.md$/i.test(name); let heading = ''; let npiColumn = -1; let person = null;
   lines.forEach((line, i) => {
     const where = `${name}:${i + 1}`;
+    if (markdown) {
+      if (/^#+ /.test(line)) { heading = line; person = null; }
+      const cells = line.startsWith('|') ? line.split('|').slice(1, -1).map((c) => c.replace(/[*`]/g, '').trim()) : null;
+      if (!cells) npiColumn = -1;
+      else if (/^(Organization )?NPI$/.test(cells[0]) && /^\d+$/.test(cells[1])) { // one provider's table, under a heading that names it
+        const own = personName(number(cells[1], where));
+        person = own;
+        if (own && !(heading.includes(own.family) && heading.includes(own.given.slice(0, 3)))) problems.add(`${where}: ${cells[1]} belongs to ${own.given} ${own.family}, who is not in the heading "${heading.replace(/^#+ /, '')}"`);
+      } else if (person && cells[0] === 'Full Name' && !(cells[1].startsWith(`${person.given} `) && cells[1].includes(person.family))) problems.add(`${where}: the full name "${cells[1]}" is not ${person.given} ${person.family}, who has the NPI in this table`);
+      else if (npiColumn < 0) npiColumn = cells.findIndex((c) => /\bNPI\b/.test(c)); // a header row with an NPI column
+      else if (/^\d+$/.test(cells[npiColumn] || '')) {
+        const p = number(cells[npiColumn], where); const own = personName(p);
+        if (own && !line.includes(own.family)) problems.add(`${where}: ${p.npi} belongs to ${own.given} ${own.family}, who is not in this row`);
+      }
+    }
+    for (const m of line.matchAll(/(?:^|[|~])(\d{10})\^([^|~^&]+)\^([^|~^&]*)\^[^|~]*?&2\.16\.840\.1\.113883\.4\.6&ISO/g)) sameName(byNpi.get(m[1]), where, { family: m[2], given: m[3] }); // HL7 v2 XCN
     const exact = [ // the value is an NPI by its position, whatever its length
       ...line.matchAll(/[|~^]([^|~^&]*)\^[^|~]*?&2\.16\.840\.1\.113883\.4\.6&ISO/g), // HL7 v2 XCN
       ...line.matchAll(/root="2\.16\.840\.1\.113883\.4\.6" extension="([^"]*)"/g), // C-CDA
@@ -99,6 +169,26 @@ function checkFile(name, text, registry, seen = new Set()) {
     }
   });
   return [...problems];
+}
+
+/** Calls found(npi, tag, names) for every NPI in a C-CDA document, with the name written beside it. */
+function checkCda(text, found) {
+  const stack = [];
+  const attribute = (tag, key) => (tag.match(new RegExp(`\\s${key}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`)) || []).slice(1).find((v) => v !== undefined);
+  const plain = (t) => t.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  for (const m of text.replace(/<!--[\s\S]*?-->/g, (c) => ' '.repeat(c.length)).matchAll(/<(\/?)([\w:.-]+)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g)) {
+    const [whole, closing, tag, rest] = m; const parent = stack[stack.length - 1];
+    if (!closing) {
+      if (tag === 'id' && parent && attribute(rest, 'root') === OID) parent.npis.push(attribute(rest, 'extension'));
+      if (!rest.endsWith('/')) stack.push({ tag, npis: [], start: m.index + whole.length });
+      continue;
+    }
+    const node = stack.pop(); if (!node) return;
+    const content = plain(text.slice(node.start, m.index));
+    if (tag === 'family' || tag === 'given') for (const up of stack.slice(-3)) up[tag] = up[tag] || content; // name, person, the element with the id
+    if (tag === 'name' && stack.length) stack[stack.length - 1].organization = content;
+    for (const npi of node.npis) found(npi, tag, /Organization$/.test(tag) ? { organization: node.organization } : { family: node.family, given: node.given });
+  }
 }
 
 /** The files inside a ZIP (stored or deflated), as [name, Buffer]. */
@@ -139,6 +229,7 @@ function main() {
       catch (e) { problems.push(`${f}: could not be read: ${e.message}`); }
     } else problems.push(...checkFile(f, buffer.toString('utf8'), registry, seen));
   }
+  for (const { resource } of registry.withoutNpi || []) if (!seen.has(resource)) problems.push(`registry: withoutNpi: no file has ${resource} without an NPI`);
   for (const p of registry.providers) for (const r of p.resources) if (!seen.has(r)) problems.push(`registry: ${p.key}: no file has ${r} with its NPI`);
   for (const p of problems) console.log(`PROBLEM ${p}`);
   console.log(`${registry.providers.length} providers, ${checked} files checked, ${problems.length} problems.`);

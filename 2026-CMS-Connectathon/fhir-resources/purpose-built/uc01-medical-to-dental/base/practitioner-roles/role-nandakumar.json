@@ -17,13 +17,7 @@
   },
   "code": [
     {
-      "coding": [
-        {
-          "system": "http://nucc.org/provider-taxonomy",
-          "code": "1649P1900X",
-          "display": "Medical Physicist, Radiation Physics"
-        }
-      ]
+      "text": "Medical Physicist, Radiation Physics"
     }
   ],
   "specialty": [

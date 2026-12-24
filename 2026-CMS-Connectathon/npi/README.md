@@ -16,11 +16,13 @@ Node only, nothing to install. Run them in `2026-CMS-Connectathon/`.
 | Command | What it does |
 |---|---|
 | `node npi/generate.js individual` or `organization` | Prints the next unused NPI |
-| `node npi/validate.js` | Checks every NPI in the repository; fails on a bad number, one that is not in the registry, one on the wrong provider, or the wrong type |
+| `node npi/validate.js` | Checks every NPI in the repository; fails on a bad number, one that is not in the registry, the wrong type, or the wrong provider (it compares names). It also fails on a FHIR provider without an NPI that is not listed under `withoutNpi`, and on a taxonomy code that differs from the registry's |
 | `node --test npi/npi.test.js` | The unit tests |
 | `node npi/check-registry.js` | By hand only: asks the public NPI Registry about each number. "No match" is the wanted answer |
 
-The validator reads JSON, HL7 v2, C-CDA, X12, documents, scripts and the 360X packages. It does not read images or PDF files.
+The validator reads JSON, HL7 v2, C-CDA, X12, documents, scripts and the 360X packages. The build runs it with the unit tests on every pull request (`.github/workflows/npi.yml`).
+
+It cannot see everything: it does not read images or PDF files, it does not know whether a taxonomy code exists, and in running text it checks the number but not whose it is.
 
 ## Good to know
 
@@ -28,6 +30,6 @@ The validator reads JSON, HL7 v2, C-CDA, X12, documents, scripts and the 360X pa
 - **A subpart:** `cornell-scott-dental` is part of `cornell-scott`, with its own NPI.
 - **A shared NPI:** Austin Oral Surgery uses one for all its locations, because it bills as one practice.
 - **An incorporated solo dentist:** `mary-parker-general` and the practice `south-congress-dental` each have one.
-- **No NPI:** payers, CVS Pharmacy, SunCoast Oral Appliance Lab, and the unnamed dietitian and dental hygienist of UC03.
+- **No NPI** (`withoutNpi` in the registry): payers, CVS Pharmacy, SunCoast Oral Appliance Lab, and the unnamed dietitian and dental hygienist of UC03.
 - **Taxonomy codes** were checked against NUCC version 25.0. `verified: false` means that no fitting code was found.
 - **Not covered:** `2026-usrealm-testdata/`, a separate dataset that still holds older numbers, some of them real.

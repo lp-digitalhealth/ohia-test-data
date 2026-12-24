@@ -134,7 +134,8 @@
       "resources": [
         "Practitioner/pract-parker"
       ],
-      "note": "Not the same person as mary-parker-pediatric."
+      "note": "Not the same person as mary-parker-pediatric.",
+      "distinctFrom": "mary-parker-pediatric"
     },
     {
       "key": "alex-maxil",
@@ -497,7 +498,8 @@
         "Practitioner/joe-pract-mary-parker",
         "Practitioner/pract-mary-parker-payer"
       ],
-      "note": "Not the same person as mary-parker-general."
+      "note": "Not the same person as mary-parker-general.",
+      "distinctFrom": "mary-parker-general"
     },
     {
       "key": "max-garcia",
@@ -1205,6 +1207,80 @@
         "Organization/org-uc-health"
       ],
       "realOrganizationName": true
+    }
+  ],
+  "withoutNpi": [
+    {
+      "resource": "Practitioner/pract-dietitian",
+      "reason": "Care team member with no name; bills nothing"
+    },
+    {
+      "resource": "Organization/org-uc04-commercial-payer",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/sarah-org-uc04-commercial-payer",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-dentaquest-tx",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/joe-org-dentaquest-tx",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-dentaquest-tx-payer",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-dentaquest",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-humana",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-humana-dental",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-florida-blue-hmo",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-ctdhp",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-ibx",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-benecare",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-commercial-dental-ppo",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-gainwell",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-connie",
+      "reason": "Health information exchange; gives no care"
+    },
+    {
+      "resource": "Organization/org-suncoast-oral-appliance-lab",
+      "reason": "Dental laboratory; works for the dentist and bills no payer here"
+    },
+    {
+      "resource": "Organization/joe-org-cvs",
+      "reason": "Pharmacy; only named in a claim history. To give it an NPI, add it to \"providers\""
     }
   ]
 }

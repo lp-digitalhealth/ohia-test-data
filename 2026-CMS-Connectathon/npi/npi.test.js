@@ -8,7 +8,7 @@ const { checkRegistry, checkFile, unzip } = require('./validate');
 const { look } = require('./check-registry');
 
 const entry = (key, npi, entityType, resources, more = {}) => ({ key, npi, entityType, name: key, role: 'x', taxonomy: {}, address: null, useCases: [], parentOrganization: null, resources, ...more });
-const registry = () => ({ exceptions: [], providers: [entry('ann', '2100000019', 1, ['Practitioner/ann']), entry('bob', '2100000027', 1, ['Practitioner/bob']), entry('clinic', '2900000011', 2, ['Organization/clinic'])] });
+const registry = () => ({ exceptions: [], withoutNpi: [], providers: [entry('ann', '2100000019', 1, ['Practitioner/ann']), entry('bob', '2100000027', 1, ['Practitioner/bob']), entry('clinic', '2900000011', 2, ['Organization/clinic'])] });
 const resource = (resourceType, id, value) => JSON.stringify({ resourceType, id, identifier: value === undefined ? [] : [{ system: 'http://hl7.org/fhir/sid/us-npi', value }] });
 const one = (problems, text) => { assert.equal(problems.length, 1, problems.join('\n')); assert.match(problems[0], text); };
 
@@ -93,4 +93,74 @@ test('a network error is "not checked", never "no match"', async () => {
   assert.match(await look('2100000019', answers({}, false)), /^not checked/);
   assert.match(await look('2100000019', answers({ Errors: [] })), /^not checked/);
   assert.match(await look('2100000019', async () => { throw new Error('offline'); }), /^not checked: offline/);
+});
+
+// A registry with real-looking names, for the checks that compare who is who.
+const people = () => ({ exceptions: [], withoutNpi: [{ resource: 'Organization/payer', reason: 'payer' }], providers: [
+  entry('ann', '2100000019', 1, ['Practitioner/ann'], { name: 'Ann Lee, DDS', taxonomy: { code: '1223G0001X' } }),
+  entry('bob', '2100000027', 1, ['Practitioner/bob'], { name: 'Bob Ray, MD', taxonomy: { code: null } }),
+  entry('clinic', '2900000011', 2, ['Organization/clinic'], { name: 'Clinic' }), entry('other', '2900000029', 2, ['Organization/other'], { name: 'Other' })] });
+const NPI = 'http://hl7.org/fhir/sid/us-npi';
+
+test('a registered NPI on somebody else is found, in every format', () => {
+  const file = (name, text) => checkFile(name, text, people());
+  const xcn = (npi, family, given) => `ORC|NW|1||||||||||${npi}^${family}^${given}^^^Dr.^^^&2.16.840.1.113883.4.6&ISO^L^^^NPI`;
+  assert.deepEqual(file('a.hl7', xcn('2100000019', 'Lee', 'Ann')), []);
+  one(file('a.hl7', xcn('2100000027', 'Lee', 'Ann')), /belongs to Bob Ray, not to Ann Lee/);
+  one(file('a.hl7', xcn('2900000011', 'Lee', 'Ann')), /Type 2 NPI, used for a person/);
+
+  const person = (id, family = 'Lee') => `<assignedAuthor>${id}<assignedPerson><name><given>Ann</given><family>${family}</family></name></assignedPerson></assignedAuthor>`;
+  const cda = (npi) => `<id root="2.16.840.1.113883.4.6" extension="${npi}"/>`;
+  assert.deepEqual(file('a.xml', person(cda('2100000019'))), []);
+  one(file('a.xml', person(cda('2100000027'))), /belongs to Bob Ray/);
+  one(file('a.xml', person("<id extension='1234567893' root='2.16.840.1.113883.4.6'/>")), /not in the registry/);
+  const org = (npi, name) => `<representedCustodianOrganization>${cda(npi)}<name>${name}</name></representedCustodianOrganization>`;
+  assert.deepEqual(file('a.xml', org('2900000011', 'Clinic')), []);
+  one(file('a.xml', org('2900000029', 'Clinic')), /belongs to Other, not to Clinic/);
+  one(file('a.xml', org('2100000019', 'Clinic')), /Type 1 NPI, used for an organization/);
+
+  const record = (npi) => JSON.stringify([{ family: 'Lee', given: 'Ann', npi }]);
+  assert.deepEqual(file('clinician.json', record('2100000019')), []);
+  one(file('clinician.json', record('2100000027')), /belongs to Bob Ray/);
+  one(file('clinician.json', JSON.stringify([{ family_name: 'Lee', given_name: 'Ann', npi: '2100000027' }])), /belongs to Bob Ray/);
+  one(file('clinician.json', record(2100000019)), /is a string/);
+  one(file('clinician.json', record('210000001')), /bad format/);
+});
+
+test('names, missing numbers and taxonomy in FHIR', () => {
+  const file = (o) => checkFile('a.json', JSON.stringify(o), people());
+  const ann = (more) => ({ resourceType: 'Practitioner', id: 'ann', identifier: [{ system: NPI, value: '2100000019' }], name: [{ family: 'Lee', given: ['Ann'] }], ...more });
+  const nucc = (code) => ({ coding: [{ system: 'http://nucc.org/provider-taxonomy', code }] });
+  assert.deepEqual(file(ann({ qualification: [{ code: nucc('1223G0001X') }] })), []);
+  one(file(ann({ name: [{ family: 'Lee', given: ['Sue'] }] })), /belongs to Ann Lee, not to Sue Lee/);
+  one(file(ann({ qualification: [{ code: nucc('1223P0221X') }] })), /registry has 1223G0001X for ann/);
+  one(file({ resourceType: 'PractitionerRole', id: 'r', practitioner: { reference: 'Practitioner/bob' }, specialty: [nucc('207Q00000X')] }), /no code for bob/);
+  one(file({ resourceType: 'Practitioner', id: 'new', name: [{ family: 'New' }] }), /has no NPI and is not listed/);
+  assert.deepEqual(file({ resourceType: 'Organization', id: 'payer', name: 'Payer' }), []);
+  one(file({ resourceType: 'Location', id: 'l', identifier: [{ type: { coding: [{ code: 'NPI' }] }, system: 'urn:x', value: '5' }] }), /typed NPI/);
+  const group = (value) => ({ resourceType: 'Group', id: 'g', identifier: [{ system: NPI, value }], managingEntity: { reference: 'Organization/clinic' } });
+  assert.deepEqual(file(group('2900000011')), []);
+  one(file(group('2900000029')), /belongs to other, not to clinic/);
+  one(file(group('2100000019')), /a Type 1 NPI/);
+});
+
+test('tables in documents name the provider that has the number', () => {
+  const file = (text) => checkFile('a.md', text, people());
+  const own = (npi, name) => `#### Dr. Ann Lee\n\n| Element | Value |\n|---|---|\n| **NPI** | ${npi} |\n| **Full Name** | ${name} |`;
+  assert.deepEqual(file(own('2100000019', 'Ann Lee, DDS')), []);
+  assert.match(file(own('2100000027', 'Ann Lee, DDS')).join(), /Bob Ray, who is not in the heading/);
+  one(file(own('2100000019', 'Sue Lee, DDS')), /"Sue Lee, DDS" is not Ann Lee/);
+  assert.match(file(own('210000001', 'Ann Lee, DDS')).join(), /210000001 has a bad format/);
+  const list = (npi) => `| Name | Test NPI | Role |\n|---|---|---|\n| Ann Lee, DDS | ${npi} | Dentist |`;
+  assert.deepEqual(file(list('2100000019')), []);
+  one(file(list('2100000027')), /not in this row/);
+  one(file(list('1000000048')), /1000000048 has a bad|1000000048 is not in the registry/);
+});
+
+test('two registry entries with one name must say that they are two providers', () => {
+  const r = people(); r.providers[1].name = r.providers[0].name;
+  assert.equal(checkRegistry(r).length, 2);
+  r.providers[0].distinctFrom = 'bob'; r.providers[1].distinctFrom = 'ann';
+  assert.deepEqual(checkRegistry(r), []);
+  r.providers[0].taxonomy.code = '1223'; one(checkRegistry(r), /not a taxonomy code/);
 });
