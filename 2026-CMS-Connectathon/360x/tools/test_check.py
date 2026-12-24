@@ -5,7 +5,9 @@ Usage: python3 test_check.py --rules DIR
 """
 import argparse
 import io
+import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -72,6 +74,29 @@ RECORDS = [  # the practice's own records: file, how, words the complaint must c
     ("a table that is missing", "allergy.json", lambda p: p.unlink(), "missing or unexpected"),
 ]
 
+PAYER_FACTS = [  # what changes in facts.py, old, new, and how the order, the note and the records write the new value
+    ("a payer number", '"73288"', '"99901"', "99901", None, "99901"),
+    ("the start of coverage", '"20270101"', '"20270401"', "20270401", "2027-04-01", "2027-04-01"),
+    ("the end of coverage", '"20271231"', '"20271130"', "20271130", "2027-11-30", "2027-11-30"),
+]
+
+def stated_once():
+    """Changes one payer fact in a copy of facts.py: the order, the note and the records must all follow."""
+    for title, old, new, in_order, in_note, in_records in PAYER_FACTS:
+        with tempfile.TemporaryDirectory() as t:
+            tools = Path(t) / "tools"
+            shutil.copytree(check.HERE, tools, ignore=shutil.ignore_patterns("__pycache__"))
+            source = (tools / "facts.py").read_text(encoding="utf-8")
+            assert source.count(old) == 1, f"{old} is in facts.py {source.count(old)} times, not once"
+            (tools / "facts.py").write_text(source.replace(old, new), encoding="utf-8")
+            for script, folder in (("build.py", "messages"), ("records.py", "records")):
+                subprocess.run([sys.executable, str(tools / script), str(Path(t) / folder)], check=True)
+            order = (Path(t) / "messages/01-request-coded" / M).read_text(encoding="ascii")
+            note = (Path(t) / "messages/01-request-coded" / D).read_text(encoding="utf-8")
+            rows = json.dumps(json.loads((Path(t) / "records/coverage.json").read_text(encoding="utf-8")))
+            yield title, [name for name, value, text in (("order", in_order, order), ("note", in_note, note), ("records", in_records, rows))
+                          if value and value not in text]
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)
     rules, missed = check.Rules(a.parse_args().rules), []
@@ -96,6 +121,8 @@ if __name__ == "__main__":
             shutil.copytree(good, copy)
             change(copy / name)
             report(title, words, [text for _, text in check.check_records(copy)])
-    total = len(CASES) + len(RECORDS)
+    for title, behind in stated_once():
+        report(f"{title} changed in facts.py", "all follow", [f"not changed: {behind}"] if behind else ["all follow"])
+    total = len(CASES) + len(RECORDS) + len(PAYER_FACTS)
     print(f"{total - len(missed)} of {total} deliberate mistakes caught")
     sys.exit(bool(missed))

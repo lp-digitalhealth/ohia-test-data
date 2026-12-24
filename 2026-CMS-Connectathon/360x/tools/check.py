@@ -166,7 +166,7 @@ def request_facts():
     yield from (p[0] for p in facts.PROBLEMS)
     for name, _, note in facts.MEDICATIONS:
         yield f"{name} ({note})" if note else name
-    for payer, plan, _ in facts.COVERAGE:
+    for payer, plan, *_ in facts.COVERAGE:
         yield payer
         yield plan
 
@@ -333,7 +333,7 @@ def check_records(folder):
                     yield folder.name, f"{name}.{column} names a row that is not there: {value}"
     wanted = [facts.REQUEST, facts.HISTORY, facts.ALLERGY, facts.MEMBER_ID, facts.REFERRAL_ID, facts.VOSS["npi"],
               facts.PATIENT["kidney_mrn"], *facts.PRECAUTIONS, *(p[0] for p in facts.PROBLEMS), *(p[2] for p in facts.PROBLEMS),
-              *(m[0] for m in facts.MEDICATIONS), *(plan for _, plan, _ in facts.COVERAGE)]
+              *(m[0] for m in facts.MEDICATIONS), *(plan for _, plan, *_ in facts.COVERAGE)]
     yield from ((folder.name, f"fact missing: {w}") for w in wanted if w not in text)
 
 if __name__ == "__main__":
