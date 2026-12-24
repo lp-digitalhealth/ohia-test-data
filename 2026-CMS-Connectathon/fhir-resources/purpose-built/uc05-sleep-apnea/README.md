@@ -12,7 +12,7 @@ This package contains the patient-episode and interaction-specific FHIR R4 resou
 ## Tiers
 
 - Four primary care files (`org-`, `loc-`, `endpoint-riverbend-family-health` and `pract-elena-ruiz`) are in `../../durable/endpoints/`. They are required to represent the payer's PCP-referral-chain rule without unresolved references.
-- `base/` contains Maya, her coverage, consent, chronic conditions, care team, practitioner roles, two patient subscriptions, and the antecedent PCP-to-sleep referral.
+- `base/` contains Maya, her coverage, consent, chronic conditions, PCP screening findings (snoring, witnessed apnea, BMI, STOP-Bang score), care team, practitioner roles, two patient subscriptions, and the antecedent PCP-to-sleep referral.
 - `interactions/interaction-0N/` contains only resources created or materially updated for that tested exchange, plus a cumulative self-contained transaction Bundle.
 
 ## Important modeling rules
@@ -28,8 +28,8 @@ This package contains the patient-episode and interaction-specific FHIR R4 resou
 
 ## Counts
 
-- Individual FHIR resource files: 82
+- Individual FHIR resource files: 86
 - Transaction Bundles: 4
-- Total JSON files: 86
+- Total JSON files: 90
 
 What each file is for: [UC05 companion guide](../../../companion-guides/UC05-companion-guide.md).

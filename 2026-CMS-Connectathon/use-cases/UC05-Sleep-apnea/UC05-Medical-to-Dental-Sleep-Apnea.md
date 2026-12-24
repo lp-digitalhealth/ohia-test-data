@@ -33,9 +33,9 @@ See also: [interactions](interactions/README.md), [companion guide](../../compan
 
 ## Section I: Business Overview
 
-Maya Torres is a 44-year-old woman (DOB: 09/18/1981) in Jacksonville, Florida, with hypertension (`ICD-10: I10`), obesity (`E66.9`), morning headaches and daytime sleepiness. She has a 2026 Florida Blue myBlue HMO individual Marketplace plan.
+Maya Torres is a 44-year-old woman (DOB: 09/18/1981) in Jacksonville, Florida, with hypertension (`ICD-10: I10`) and obesity (`E66.9`, BMI 36). She reports loud snoring, morning headaches and daytime sleepiness. Apneas have been witnessed during sleep. She has a 2026 Florida Blue myBlue HMO individual Marketplace plan.
 
-Her PCP, Dr. Elena Ruiz, documents a STOP-Bang score of 5 and refers her to Dr. Priya Nanduri at River City Sleep Medicine. Dr. Nanduri orders a home sleep apnea test (HSAT):
+Her PCP, Dr. Elena Ruiz, documents a STOP-Bang score of 5 (high risk) and refers her to Dr. Priya Nanduri at River City Sleep Medicine. Dr. Nanduri orders a home sleep apnea test (HSAT):
 
 | Finding | Value |
 |---|---|
@@ -179,9 +179,10 @@ No X12 files are included.
 |---|---|
 | `18748-4` | Type of the panoramic radiograph report |
 | `59284-0` | Category of the consent |
+| `39156-5` | BMI |
 | *(none found)* | REI. Text only; LOINC 2.83 has no code |
 
-Oxygen nadir, PAP nights and the dental candidacy findings use local codes (`https://uc05.ohia.example.org/…`); no standard code was verified. The Epworth score is text only.
+Oxygen nadir, PAP nights and the dental candidacy findings use local codes (`https://uc05.ohia.example.org/…`); no standard code was verified. The Epworth score, STOP-Bang score and witnessed apnea are text only.
 
 ---
 
@@ -216,6 +217,17 @@ The PCP visit, initial sleep visit and May 25 review have no `Encounter`. Both H
 | **Address** | 7824 Cypress Hammock Drive, Jacksonville, FL 32256 | |
 | **Language** | English | |
 | **Race, ethnicity** | Asked, declined to answer | |
+
+#### PCP evaluation, February 3
+
+| Finding | Value |
+|---|---|
+| Loud snoring | Yes |
+| Witnessed apnea | Yes |
+| BMI | 36 kg/m2 |
+| STOP-Bang score | 5 (snoring, daytime sleepiness, witnessed apnea, hypertension, BMI over 35) |
+
+Neck circumference is below the STOP-Bang threshold. No measurement is recorded.
 
 ### 2. Coverage Resource Data
 
@@ -266,7 +278,7 @@ The PCP visit, initial sleep visit and May 25 review have no `Encounter`. Both H
 | **From / to** | Dr. Nanduri / Dr. Mercer |
 | **Date** | 2026-03-13 |
 | **Reason** | OSA (`G47.33`) |
-| **Supporting information** | HSAT report, REI, oxygen nadir, Epworth, PAP adherence report, PAP intolerance, appliance order |
+| **Supporting information** | HSAT report, REI, oxygen nadir, Epworth, STOP-Bang score, PAP adherence report, PAP intolerance, appliance order |
 
 #### Dental assessment, March 18
 
@@ -315,6 +327,7 @@ The PCP visit, initial sleep visit and May 25 review have no `Encounter`. Both H
 | `G47.33` | ICD-10-CM | Obstructive sleep apnea | Physician; on the claims |
 | `I10` | ICD-10-CM | Hypertension | Medical history |
 | `E66.9` | ICD-10-CM | Obesity | Medical history |
+| `72863001` | SNOMED CT | Snoring | PCP |
 | `95806` | CPT | HSAT | Physician |
 | `E0601` | HCPCS | APAP device (three-week trial) | Physician |
 | `E0486` | HCPCS | Custom oral appliance | Order, authorization, claim |
@@ -330,7 +343,7 @@ Times are Eastern.
 
 | Date | Time | Event | Interaction |
 |---|---|---|---|
-| 2026-02-03 | — | PCP referral to sleep medicine | background |
+| 2026-02-03 | — | STOP-Bang 5; PCP referral to sleep medicine | background |
 | 2026-02-12 | — | Epworth 15; HSAT ordered | background |
 | 2026-02-14 | 22:15 | HSAT, through 06:10 | background |
 | 2026-02-18 | 08:30 | HSAT result: moderate OSA. APAP ordered | background |

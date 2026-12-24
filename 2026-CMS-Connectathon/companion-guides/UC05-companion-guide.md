@@ -343,10 +343,10 @@ Load order: durable, base, then interactions in sequence. Or load one bundle, wh
 
 | Bundle | Resources | New |
 |---|---:|---:|
-| [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) | 54 | — |
-| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) | 72 | 18 |
-| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) | 89 | 17 |
-| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/interaction-04-bundle.json) | 101 | 12 |
+| [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) | 58 | — |
+| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) | 76 | 18 |
+| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) | 93 | 17 |
+| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/interaction-04-bundle.json) | 105 | 12 |
 
 All entries use `PUT`. Load one use case per server or partition; some use cases share resource ids.
 
@@ -391,6 +391,10 @@ The CDS Hooks file is not a FHIR resource and is not in a bundle.
 | [`condition-maya-obesity.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/conditions/condition-maya-obesity.json) | Condition | Obesity |
 | [`consent-maya-cross-provider-exchange.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/consent/consent-maya-cross-provider-exchange.json) | Consent | Consent for cross-provider exchange |
 | [`coverage-maya-torres-myblue-hmo.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/coverage/coverage-maya-torres-myblue-hmo.json) | Coverage | Medical coverage |
+| [`observation-maya-bmi.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/observations/observation-maya-bmi.json) | Observation | BMI 36 |
+| [`observation-maya-snoring.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/observations/observation-maya-snoring.json) | Observation | Loud snoring |
+| [`observation-maya-stop-bang-score.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/observations/observation-maya-stop-bang-score.json) | Observation | STOP-Bang score 5 |
+| [`observation-maya-witnessed-apnea.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/observations/observation-maya-witnessed-apnea.json) | Observation | Witnessed apnea |
 | [`patient-maya-torres.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/patients/patient-maya-torres.json) | Patient | Patient |
 | [`role-daniel-mercer-dental-sleep.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/practitioner-roles/role-daniel-mercer-dental-sleep.json) | PractitionerRole | Dr. Mercer at First Coast |
 | [`role-elena-ruiz-pcp.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/base/practitioner-roles/role-elena-ruiz-pcp.json) | PractitionerRole | Dr. Ruiz at Riverbend |
@@ -418,7 +422,7 @@ The CDS Hooks file is not a FHIR resource and is not in a bundle.
 | Lab `Task` | Declares no COW profile |
 | Local codes (`https://uc05.ohia.example.org/…`) | No standard code verified |
 | REI | Text only; LOINC 2.83 has no code |
-| STOP-Bang score | Text only |
+| STOP-Bang score, witnessed apnea | Text only; no standard code verified. Score only: the questionnaire is copyrighted and is not included |
 | Appointment | Not built |
 | Titration encounters | Not linked to the referral |
 | Some resources declare no profile | No matching profile verified |

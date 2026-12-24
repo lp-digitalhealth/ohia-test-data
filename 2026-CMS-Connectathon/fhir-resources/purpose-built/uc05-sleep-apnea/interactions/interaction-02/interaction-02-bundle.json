@@ -2080,6 +2080,213 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:Observation-observation-maya-snoring",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-snoring",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "72863001",
+              "display": "Snoring"
+            }
+          ],
+          "text": "Loud snoring, patient reported"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueBoolean": true
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-snoring"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-observation-maya-witnessed-apnea",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-witnessed-apnea",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Witnessed apnea during sleep"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueBoolean": true
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-witnessed-apnea"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-observation-maya-bmi",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-bmi",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index (BMI) [Ratio]"
+            }
+          ],
+          "text": "Body mass index"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueQuantity": {
+          "value": 36,
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-bmi"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:Observation-observation-maya-stop-bang-score",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-maya-stop-bang-score",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "STOP-Bang total score"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "effectiveDateTime": "2026-02-03",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-elena-ruiz-pcp"
+          }
+        ],
+        "valueInteger": 5,
+        "interpretation": [
+          {
+            "text": "High risk for obstructive sleep apnea"
+          }
+        ],
+        "note": [
+          {
+            "text": "Points: loud snoring, daytime sleepiness, witnessed apnea, hypertension, BMI over 35. No points: age 44, neck circumference below threshold, female."
+          }
+        ],
+        "derivedFrom": [
+          {
+            "reference": "Observation/observation-maya-snoring"
+          },
+          {
+            "reference": "Observation/observation-maya-witnessed-apnea"
+          },
+          {
+            "reference": "Observation/observation-maya-bmi"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-maya-stop-bang-score"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:CareTeam-careteam-maya-osa",
       "resource": {
         "resourceType": "CareTeam",
@@ -2171,7 +2378,7 @@
         ],
         "reasonCode": [
           {
-            "text": "STOP-Bang score 5; hypertension, obesity, morning headaches, and daytime sleepiness"
+            "text": "STOP-Bang score 5; loud snoring, witnessed apneas, daytime sleepiness, morning headaches, hypertension, and obesity (BMI 36)"
           }
         ],
         "supportingInfo": [
@@ -2180,6 +2387,18 @@
           },
           {
             "reference": "Condition/condition-maya-obesity"
+          },
+          {
+            "reference": "Observation/observation-maya-stop-bang-score"
+          },
+          {
+            "reference": "Observation/observation-maya-snoring"
+          },
+          {
+            "reference": "Observation/observation-maya-witnessed-apnea"
+          },
+          {
+            "reference": "Observation/observation-maya-bmi"
           }
         ],
         "note": [
@@ -2436,6 +2655,11 @@
         "reasonCode": [
           {
             "text": "Suspected obstructive sleep apnea following elevated STOP-Bang score"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Observation/observation-maya-stop-bang-score"
           }
         ]
       },
@@ -3308,6 +3532,9 @@
           },
           {
             "reference": "Observation/observation-epworth-initial"
+          },
+          {
+            "reference": "Observation/observation-maya-stop-bang-score"
           },
           {
             "reference": "DocumentReference/documentreference-pap-adherence"

@@ -24,7 +24,7 @@ At 09:30 Dr. Nanduri refers Maya to Dr. Mercer for candidacy evaluation and oral
 | `Task` | `requested`, `referral-sent` |
 | `ServiceRequest` (order) | `E0486` |
 | `Condition` | OSA, `G47.33` |
-| `DiagnosticReport`, `Observation` | HSAT report, REI, oxygen nadir, Epworth |
+| `DiagnosticReport`, `Observation` | HSAT report, REI, oxygen nadir, Epworth, STOP-Bang score |
 | `Observation`, `DocumentReference` | PAP intolerance, nights used, adherence report |
 | `Coverage` | Florida Blue myBlue HMO |
 

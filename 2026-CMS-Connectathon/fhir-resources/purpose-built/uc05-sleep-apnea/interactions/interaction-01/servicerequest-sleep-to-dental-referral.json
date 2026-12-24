@@ -76,6 +76,9 @@
       "reference": "Observation/observation-epworth-initial"
     },
     {
+      "reference": "Observation/observation-maya-stop-bang-score"
+    },
+    {
       "reference": "DocumentReference/documentreference-pap-adherence"
     },
     {
