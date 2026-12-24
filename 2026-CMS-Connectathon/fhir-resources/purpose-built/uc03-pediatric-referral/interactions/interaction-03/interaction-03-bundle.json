@@ -44,11 +44,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Real institution — Northeast Medical Group (NEMG) is Yale New Haven Health's physician foundation; the referring pediatric practice in this use case, running the Yale New Haven Health instance of Epic with Care Everywhere enabled. Individual clinicians (Dr. Laura Smith) are fictional. NPI shown is synthetic, not the real organization's actual NPI."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real institution — Northeast Medical Group (NEMG) is Yale New Haven Health's physician foundation; the referring pediatric practice in this use case, running the Yale New Haven Health instance of Epic with Care Everywhere enabled. Individual clinicians (Dr. Laura Smith) are fictional. NPI shown is synthetic, not the real organization's actual NPI.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -97,11 +96,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Real New Haven FQHC that accepts HUSKY and provides pediatric dental services; the receiving dental provider in this use case. Runs a dental PMS with an interim FHIR server. Individual clinicians (Dr. David Watson) are fictional. NPI shown is synthetic, not the real organization's actual NPI."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real New Haven FQHC that accepts HUSKY and provides pediatric dental services; the receiving dental provider in this use case. Runs a dental PMS with an interim FHIR server. Individual clinicians (Dr. David Watson) are fictional. NPI shown is synthetic, not the real organization's actual NPI.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -137,11 +135,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Real institution — Connie is Connecticut's state-designated statewide HIE (CGS Sec. 17b-59d/e), built as part of the state's Medicaid Enterprise System. In this use case Connie is the central routing hub: it routes the referral to BeneCare, routes the pre-encounter medical records from the Epic FHIR endpoint at Yale New Haven Health to the dental practice, and (at later interactions) routes the encounter summaries back to the medical care team. Named OHIA member organization (sector: State HIE)."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real institution — Connie is Connecticut's state-designated statewide HIE (CGS Sec. 17b-59d/e), built as part of the state's Medicaid Enterprise System. In this use case Connie is the central routing hub: it routes the referral to BeneCare, routes the pre-encounter medical records from the Epic FHIR endpoint at Yale New Haven Health to the dental practice, and (at later interactions) routes the encounter summaries back to the medical care team. Named OHIA member organization (sector: State HIE).</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -167,11 +164,10 @@
           }
         ],
         "name": "Connecticut Dental Health Partnership (CTDHP)",
-        "note": [
-          {
-            "text": "Real — the HUSKY / Covered CT dental plan brand, administered by the BeneCare ASO under contract with Connecticut DSS. CTDHP handles the provider network, Plan-Net directory, referral coordination, member services, and prior-authorization / post-procedure review intake — it is NOT the claims payer. Dental claims (837D) are adjudicated and paid by Gainwell (the DSS fiscal agent). There is no dental MCO in the HUSKY model."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real — the HUSKY / Covered CT dental plan brand, administered by the BeneCare ASO under contract with Connecticut DSS. CTDHP handles the provider network, Plan-Net directory, referral coordination, member services, and prior-authorization / post-procedure review intake — it is NOT the claims payer. Dental claims (837D) are adjudicated and paid by Gainwell (the DSS fiscal agent). There is no dental MCO in the HUSKY model.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -201,11 +197,10 @@
           "reference": "Organization/org-ctdhp",
           "display": "Connecticut Dental Health Partnership (CTDHP)"
         },
-        "note": [
-          {
-            "text": "Real — the Administrative Services Organization (ASO) that administers CTDHP for Connecticut DSS (selected 2008). BeneCare facilitates administration: Plan-Net provider directory, referral receipt + coordination, prior-authorization / post-procedure review intake, and member services. It is NOT the claims payer and does not adjudicate 837D claims — those are adjudicated and paid by Gainwell (the DSS fiscal agent). The Plan-Net provider directory query in this use case is directed at the CTDHP/BeneCare network directory."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real — the Administrative Services Organization (ASO) that administers CTDHP for Connecticut DSS (selected 2008). BeneCare facilitates administration: Plan-Net provider directory, referral receipt + coordination, prior-authorization / post-procedure review intake, and member services. It is NOT the claims payer and does not adjudicate 837D claims — those are adjudicated and paid by Gainwell (the DSS fiscal agent). The Plan-Net provider directory query in this use case is directed at the CTDHP/BeneCare network directory.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -231,11 +226,10 @@
           }
         ],
         "name": "Gainwell Technologies",
-        "note": [
-          {
-            "text": "Real — the Connecticut DSS fiscal agent that runs the Medicaid Management Information System / CT Medical Assistance Program (CMAP, ctdssmap.com). Gainwell performs eligibility verification (270/271), DTR and PAS where prior authorization applies, and adjudicates and pays all dental claims (837D in, 835 out). It is the entity that actually administers the HUSKY plan operationally (claims/payment). There is no dental MCO in this model."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real — the Connecticut DSS fiscal agent that runs the Medicaid Management Information System / CT Medical Assistance Program (CMAP, ctdssmap.com). Gainwell performs eligibility verification (270/271), DTR and PAS where prior authorization applies, and adjudicates and pays all dental claims (837D in, 835 out). It is the entity that actually administers the HUSKY plan operationally (claims/payment). There is no dental MCO in this model.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",
@@ -274,11 +268,10 @@
             "country": "US"
           }
         ],
-        "note": [
-          {
-            "text": "Real pediatric Type 1 diabetes program at Yale New Haven Children's Hospital; supplies the pediatric endocrinologist and registered dietitian on Timothy's care team. In I2 this organization is a member of the care team transmitted to the dental practice; at later interactions it is a recipient of the encounter summary. Individual clinicians are fictional. NPI shown is synthetic."
-          }
-        ]
+        "text": {
+          "status": "additional",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real pediatric Type 1 diabetes program at Yale New Haven Children's Hospital; supplies the pediatric endocrinologist and registered dietitian on Timothy's care team. In I2 this organization is a member of the care team transmitted to the dental practice; at later interactions it is a recipient of the encounter summary. Individual clinicians are fictional. NPI shown is synthetic.</p></div>"
+        }
       },
       "request": {
         "method": "PUT",

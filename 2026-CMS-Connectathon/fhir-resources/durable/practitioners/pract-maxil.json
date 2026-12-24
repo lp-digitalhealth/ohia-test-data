@@ -39,9 +39,8 @@
       ]
     }
   ],
-  "note": [
-    {
-      "text": "Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case."
-    }
-  ]
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Fictional individual — not modeled on any specific real surgeon at Austin Oral Surgery, the real organization he's employed by in this use case.</p></div>"
+  }
 }

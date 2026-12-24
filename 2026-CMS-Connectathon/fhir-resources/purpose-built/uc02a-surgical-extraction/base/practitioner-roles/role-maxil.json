@@ -44,9 +44,8 @@
       "value": "alex.maxil@austinoralsurgery.example.org"
     }
   ],
-  "note": [
-    {
-      "text": "Medicaid participation confirmed via Plan-Net query before Frank's referral was created — see UC02a-I1's narrative."
-    }
-  ]
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Medicaid participation confirmed via Plan-Net query before Frank's referral was created — see UC02a-I1's narrative.</p></div>"
+  }
 }

@@ -21,9 +21,8 @@
     }
   ],
   "name": "DentaQuest",
-  "note": [
-    {
-      "text": "Real organization — one of the three statewide Texas Medicaid dental plan administrators (alongside MCNA Dental and UnitedHealthcare Dental), confirmed via research earlier in this project. Same treatment as UC01's real payer (Independence Blue Cross): a large, real payer organization, not a small independent practice. Endpoint and EDI identifiers below are synthetic test-data values, not DentaQuest's actual production identifiers."
-    }
-  ]
+  "text": {
+    "status": "additional",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Real organization — one of the three statewide Texas Medicaid dental plan administrators (alongside MCNA Dental and UnitedHealthcare Dental), confirmed via research earlier in this project. Same treatment as UC01's real payer (Independence Blue Cross): a large, real payer organization, not a small independent practice. Endpoint and EDI identifiers below are synthetic test-data values, not DentaQuest's actual production identifiers.</p></div>"
+  }
 }
