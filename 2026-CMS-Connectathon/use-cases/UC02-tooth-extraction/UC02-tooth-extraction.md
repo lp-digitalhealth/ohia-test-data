@@ -217,7 +217,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1467823094 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000037 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | South Congress Dental Care (Fictional — not a real practice; grounded in Frank's own Austin neighborhood, South Congress Avenue) | Test data label |
 | **Type** | General Dental Practice | Organization type |
 | **Care Setting** | Place of Service 11 — Office | In-office |
@@ -230,7 +230,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1578293148 | `http://hl7.org/fhir/sid/us-npi` — synthetic, not the real practice's actual NPI |
+| **Organization NPI** | 2900000045 | `http://hl7.org/fhir/sid/us-npi` — synthetic, not the real practice's actual NPI |
 | **Organization Name** | Austin Oral Surgery | Real organization — a founding USOSM (U.S. Oral Surgery Management) partner practice, 12+ locations across Central Texas since 2017. Used here as the real organizational entity, per the same pattern as UC01's real institutions; the treating surgeon (Dr. Alex Maxil) is fictional, not modeled on any specific real surgeon at this practice. |
 | **Type** | Oral and Maxillofacial Surgery Practice | Organization type |
 | **Location Used in This Case** | Central Austin office, 711 W. 38th Street, Suite A-1, Austin, TX | Real, publicly-published address |
@@ -257,7 +257,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1538476284 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000050 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Mary Elizabeth Parker, DDS | Given: Mary; Family: Parker |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | TX-DDS-047291 | Texas dental license (synthetic) |
@@ -270,7 +270,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1649203912 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000068 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Alex James Maxil, DDS, MD | Given: Alex; Family: Maxil |
 | **Qualification** | DDS, MD — Dual degree oral and maxillofacial surgeon | Dental and medical degrees |
 | **License Number** | TX-DDS-052841; TX-MD-091023 | Texas dental and medical licenses (synthetic) |

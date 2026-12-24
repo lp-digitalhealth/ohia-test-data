@@ -16,6 +16,10 @@
         },
         "identifier": [
           {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2900000219"
+          },
+          {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
             "value": "uc08-kidney-hypertension-center"
           }
@@ -85,7 +89,7 @@
           },
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1922154327"
+            "value": "2900000227"
           }
         ],
         "active": true,
@@ -502,7 +506,7 @@
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1000000046"
+            "value": "2100000241"
           },
           {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
@@ -569,7 +573,7 @@
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1000000087"
+            "value": "2100000258"
           },
           {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",

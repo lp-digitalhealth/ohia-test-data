@@ -222,7 +222,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1982734561 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000094 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | Teledentistry Provider Organization (Synthetic) | Test data label |
 | **Type** | Virtual Dental Care Provider | Organization type |
 | **Care Setting** | Place of Service 02 — Telehealth | Virtual care setting |
@@ -234,7 +234,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1467823059 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000102 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | Barton Springs Dental Group (Fictional — not a real practice) | Test data label |
 | **Address** | 3801 South Lamar Blvd, Suite 200, Austin, TX 78704 | Fictional practice location |
 | **Phone** | (512) 555-0210 | Synthetic |
@@ -262,7 +262,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1538476201 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000100 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Marcus James Webb, DDS | Given: Marcus; Family: Webb |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | TX-DDS-047821 | Texas dental license (synthetic) |
@@ -274,7 +274,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1649203847 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000118 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Priya Anand Nair, DDS | Given: Priya; Family: Nair |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | TX-DDS-052394 | Texas dental license (synthetic) |
@@ -658,7 +658,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1578234096 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000110 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | Mission Trail Family Dental (Fictional — not a real practice) | Test data label |
 | **Address** | 2210 Fredericksburg Road, San Antonio, TX 78201 | Fictional practice location |
 | **Phone** | (210) 555-0247 | Synthetic |
@@ -696,7 +696,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1729384056 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000126 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Angela Maria Torres, DDS | Given: Angela; Family: Torres |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | TX-DDS-059104 | Texas dental license (synthetic) |
@@ -709,7 +709,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1839204758 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000134 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | James Emeka Okafor, DDS | Given: James; Family: Okafor |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | TX-DDS-048293 | Texas dental license (synthetic) |

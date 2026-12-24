@@ -8,6 +8,10 @@
   },
   "identifier": [
     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "2100000167"
+    },
+    {
       "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
       "value": "UC05-PRACT-PCP-001"
     }

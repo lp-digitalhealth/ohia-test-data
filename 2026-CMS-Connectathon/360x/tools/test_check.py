@@ -40,7 +40,7 @@ M, D, P = "message.hl7", "document.xml", "package.zip"
 CASES = [  # what is broken, folder, file, how, words the complaint must contain
     ("outcome sent as an order", "07-outcome", M, replace(b"OSU^O51^OSU_O51", b"OMG^O19^OMG_O19"), "MSH-9"),
     ("accept with the wrong code", "04-accept", M, replace(b"ORC|OK", b"ORC|SC"), "ORC-1"),
-    ("provider named in an accept", "04-accept", M, replace(b"|IP\r", b"|IP|||||||1000000087^Okafor\r"), "ORC-12"),
+    ("provider named in an accept", "04-accept", M, replace(b"|IP\r", b"|IP|||||||2100000258^Okafor\r"), "ORC-12"),
     ("decline without a reason", "08a-decline", M, replace(b"^Unable to schedule the patient within the time requested", b""), "ORC-16"),
     ("referral id without its authority", "01-request-coded", M, replace(b"REF-2027-008^^2.999.360.8.1.2^ISO", b"REF-2027-008"), "ORC-2"),
     ("appointment without a referral id", "05-appointment-booked", M, replace(b"|REF-2027-008^^2.999.360.8.1.2^ISO", b""), "SCH-26"),

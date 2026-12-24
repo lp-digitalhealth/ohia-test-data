@@ -16,6 +16,10 @@
         },
         "identifier": [
           {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2900000136"
+          },
+          {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
             "value": "uc05-river-city-sleep-medicine"
           }
@@ -83,6 +87,10 @@
           ]
         },
         "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2900000128"
+          },
           {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
             "value": "uc05-first-coast-dental-sleep"
@@ -289,6 +297,10 @@
         },
         "identifier": [
           {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2100000159"
+          },
+          {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
             "value": "uc05-priya-nanduri"
           }
@@ -352,6 +364,10 @@
           ]
         },
         "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2100000142"
+          },
           {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
             "value": "uc05-daniel-mercer"
@@ -1301,6 +1317,10 @@
         },
         "identifier": [
           {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2900000144"
+          },
+          {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
             "value": "UC05-ORG-PCP-001"
           }
@@ -1446,6 +1466,10 @@
           ]
         },
         "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2100000167"
+          },
           {
             "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
             "value": "UC05-PRACT-PCP-001"

@@ -296,7 +296,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1467823205 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000151 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | General Dental Practice — Ohio (Synthetic) | Test data label — to be filled with actual organization |
 | **Type** | General Dental Practice; DME Supplier | Dual role — dental practice and enrolled DME supplier |
 | **DME Supplier Enrollment** | Active — Medicare and commercial medical plans | Required for E0486 billing |
@@ -309,7 +309,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1578293290 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000169 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | Ohio Sleep Medicine Institute | Named Soliish partner organization |
 | **Address** | Columbus, Ohio | Practice location |
 | **Type** | Sleep Medicine Practice | Organization type |
@@ -334,7 +334,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1538476391 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000175 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Christine Ann Lee, DDS | Given: Christine; Family: Lee |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | OH-DDS-047382 | Ohio dental license (synthetic) |
@@ -347,7 +347,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1649204027 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000183 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Marcus James Webb, MD | Given: Marcus; Family: Webb |
 | **Qualification** | MD — Doctor of Medicine | Medical degree |
 | **Specialty Code (Taxonomy)** | 2084A2900X | Sleep Medicine |
@@ -359,7 +359,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1729384213 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000191 | `http://hl7.org/fhir/sid/us-npi` |
 | **Qualification** | MD — Doctor of Medicine | Medical degree |
 | **Specialty Code (Taxonomy)** | 207Q00000X | Family Medicine |
 | **Role in Use Case** | Secondary notification recipient — OSA screening finding; longitudinal medical record update | Not the referral target; informed via Ohio HIN |

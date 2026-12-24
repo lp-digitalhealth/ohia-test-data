@@ -255,7 +255,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1847736208 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 2) |
+| **Organization NPI** | 2900000177 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 2) |
 | **Organization Name** | Pediatric Dental Practice — Texas (Synthetic) | Test data label |
 | **Type** | Pediatric Dental Practice | Organization type |
 | **Care Setting** | Place of Service 11 — Office | In-office |
@@ -268,7 +268,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 2936518473 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 2) |
+| **Organization NPI** | 2900000185 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 2) |
 | **Organization Name** | Restorative Dental Practice — Texas (Synthetic) | Test data label |
 | **Type** | General Dental Practice (Restorative/Endodontic) | Organization type |
 | **Care Setting** | Place of Service 11 — Office | In-office |
@@ -294,7 +294,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1720384753 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 1) |
+| **NPI** | 2100000209 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 1) |
 | **Full Name** | Mary Elizabeth Parker, DDS | Given: Mary; Family: Parker |
 | **Qualification** | DDS — Pediatric Dentistry | Dental degree with pediatric specialty |
 | **License Number** | TX-DDS-061204 | Texas dental license (synthetic) |
@@ -306,7 +306,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1839204769 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 1) |
+| **NPI** | 2100000217 | `http://hl7.org/fhir/sid/us-npi` (synthetic, Luhn-valid, Type 1) |
 | **Full Name** | Maximilian Garcia, DDS | Given: Max; Family: Garcia |
 | **Qualification** | DDS — Doctor of Dental Surgery | General dentist |
 | **License Number** | TX-DDS-073392 | Texas dental license (synthetic) |

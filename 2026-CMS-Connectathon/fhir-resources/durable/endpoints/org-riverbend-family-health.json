@@ -8,6 +8,10 @@
   },
   "identifier": [
     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "2900000144"
+    },
+    {
       "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
       "value": "UC05-ORG-PCP-001"
     }

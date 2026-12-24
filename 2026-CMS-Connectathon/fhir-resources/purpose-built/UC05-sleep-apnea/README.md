@@ -18,7 +18,7 @@ This package contains the patient-episode and interaction-specific FHIR R4 resou
 ## Important modeling rules
 
 - Synthetic people and organization names are used. Real Jacksonville addresses may be geographic anchors.
-- No real NPI is attached to any synthetic practitioner or organization.
+- No real NPI is attached to any synthetic practitioner or organization. The NPIs are test numbers from `npi/registry.json`.
 - The sleep physician diagnoses OSA and orders oral appliance therapy. The dentist assesses dental candidacy and delivers/titrates the appliance; the dentist does not diagnose OSA.
 - E0486 is the medical/DME claim line. D9947 and D9948 are retained as dental clinical documentation and are not duplicate paid medical lines.
 - `ImagingStudy` and `DocumentReference` carry imaging metadata and synthetic retrieval URLs; pixel/scan payloads are not embedded.

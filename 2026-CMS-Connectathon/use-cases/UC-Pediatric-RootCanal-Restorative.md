@@ -259,7 +259,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1720384756 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000177 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | Pediatric Dental Practice — Texas (Synthetic) | Test data label — to be filled with actual organization |
 | **Type** | Pediatric Dental Practice | Organization type |
 | **Care Setting** | Place of Service 11 — Office | In-office |
@@ -272,7 +272,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1839204765 | `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000185 | `http://hl7.org/fhir/sid/us-npi` |
 | **Organization Name** | Restorative Dental Practice — Texas (Synthetic) | Test data label — to be filled with actual organization |
 | **Type** | General Dental Practice (Restorative/Endodontic) | Organization type |
 | **Care Setting** | Place of Service 11 — Office | In-office |
@@ -299,7 +299,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1720384756 | `http://hl7.org/fhir/sid/us-npi` (Practitioner-level NPI, synthetic; distinct from Organization NPI above in production data) |
+| **NPI** | 2100000209 | `http://hl7.org/fhir/sid/us-npi` (Practitioner-level NPI, synthetic; distinct from Organization NPI above in production data) |
 | **Full Name** | Mary Elizabeth Parker, DDS | Given: Mary; Family: Parker |
 | **Qualification** | DDS — Doctor of Dental Surgery, Pediatric Dentistry | Dental degree with pediatric specialty |
 | **License Number** | TX-DDS-061204 | Texas dental license (synthetic) |
@@ -312,7 +312,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1839204765 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000217 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Maximilian Garcia, DDS | Given: Max; Family: Garcia |
 | **Qualification** | DDS — Doctor of Dental Surgery | General dentist performing endodontic and restorative treatment |
 | **License Number** | TX-DDS-073392 | Texas dental license (synthetic) |
