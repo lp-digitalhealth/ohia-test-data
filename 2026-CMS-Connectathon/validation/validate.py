@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,13 +49,23 @@ def fhir_files(data):
             problems.append(f"{name}: no resourceType. If it is not FHIR, add it to NOT_FHIR")
     return files, problems
 
-def run(jar, guide, data, files, report):
+def run(jar, guide, data, files, report, attempts=3, wait=60):
+    """Tries again only if the validator wrote no report: HL7's package and terminology servers are sometimes away."""
     command = ["java", "-Xmx6g", "-jar", str(jar), *(str(data / f) for f in files), "-version", "4.0.1", "-ig", str(guide)]
     for package in PACKAGES:
         command += ["-ig", package]
     command += ["-allow-example-urls", "true", "-output", str(report)]
-    with open(report.with_suffix(".log"), "w", encoding="utf-8") as log:
-        subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)   # its exit code only says that there are errors
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.unlink(missing_ok=True)      # an old report must not pass for a new one
+    for attempt in range(1, attempts + 1):
+        with open(report.with_suffix(".log"), "w", encoding="utf-8") as log:
+            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)   # its exit code only says that there are errors
+        if report.exists():
+            return
+        print(f"attempt {attempt} of {attempts}: the validator wrote no report", flush=True)
+        if attempt < attempts:
+            time.sleep(wait)
+    sys.exit("the end of its log:\n" + report.with_suffix(".log").read_text(encoding="utf-8")[-3000:])
 
 def value(resource, url):
     return next((e.get("valueString") or e.get("valueCode") for e in resource.get("extension", []) if e["url"] == url), None)
@@ -123,11 +134,7 @@ if __name__ == "__main__":
         sys.exit(f"no files in {a.folder}")
     report = a.read or a.report or Path(tempfile.mkdtemp()) / "report.json"
     if not a.read:
-        report.parent.mkdir(parents=True, exist_ok=True)
-        report.unlink(missing_ok=True)      # an old report must not pass for a new one
         run(a.jar, a.guide, a.data, files, report)
-    if not report.exists():
-        sys.exit("the validator wrote no report:\n" + report.with_suffix(".log").read_text(encoding="utf-8")[-3000:])
     found, missing = errors(report, a.data, files)
     problems += missing + list(compare(found, accepted))
     print("\n".join(problems))

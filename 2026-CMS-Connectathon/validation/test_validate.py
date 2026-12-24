@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 import validate as v
 
 A = ("durable/a.json", "id-1", "Claim.item")
@@ -50,6 +51,13 @@ class Files(unittest.TestCase):
     def test_accepted_list_names_real_files(self):
         for file, _, _ in v.accepted_errors(v.HERE / "accepted.json"):
             self.assertTrue((v.DATA / file).exists(), file)
+
+class NoReport(unittest.TestCase):
+    def test_it_tries_again_and_then_fails(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(v.subprocess, "run") as run, mock.patch("builtins.print"):
+            with self.assertRaises(SystemExit):
+                v.run("x.jar", "guide", Path(t), [], Path(t) / "report.json", wait=0)
+            self.assertEqual(3, run.call_count)
 
 if __name__ == "__main__":
     unittest.main()
