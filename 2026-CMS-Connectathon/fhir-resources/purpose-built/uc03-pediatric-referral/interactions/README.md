@@ -35,7 +35,7 @@ A week before the appointment, Dr. Smith's practice pushes Timothy's pre-encount
 
 - `bundle-preencounter-records.json` — Bundle (**type `collection`**): the CDex payload pushed Epic → Connie → dental — Patient, 3 Conditions (E10.9/K05.00/Z77.22), insulin Med, 2 Devices, CareTeam, oral-health Observation, Flag, well-child Encounter (**11 members**). Distinct from the transaction load bundle below
 - `task-records-delivery.json` — Task, CDex records delivery — **separate from the referral Task**; `owner` = receiving dental org; `status: completed` on Connie-confirmed receipt; `focus`/`output` → the collection bundle
-- `provenance-records-delivery.json` — Provenance (author Dr. Smith/NEMG; transmitter Connie; source = Care Everywhere discrete FHIR)
+- `provenance-records-delivery.json` — Provenance (author Dr. Smith/NEMG; transmitter Connie; source = Care Everywhere discrete FHIR; the insulin came to NEMG from the family's app)
 - `auditevent-records-routing.json` — AuditEvent (Connie routing hop, source→destination, outcome success — chain of custody)
 - `interaction-02-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 (**48 entries**; includes the collection bundle as a stored resource so the delivery Task/Provenance/AuditEvent references resolve)
 

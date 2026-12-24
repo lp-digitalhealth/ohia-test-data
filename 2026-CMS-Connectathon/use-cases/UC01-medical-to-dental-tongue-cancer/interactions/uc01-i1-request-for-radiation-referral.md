@@ -12,7 +12,7 @@ The moment the order is entered into Dr. Whitfield's EHR, two things happen auto
 
 1. **The system checks John's insurance in real time.** It confirms that IBX requires prior authorization for IMRT, and — critically — that IBX's coverage policy for this treatment also requires a documented **dental clearance** before authorization will be granted. This isn't a generic rule; it exists because high-dose radiation to the jaw carries a real risk of osteoradionecrosis (bone death from radiation damage), and any dental problems have to be resolved *before* treatment starts, not during.
 
-2. **A referral is generated and sent** to Dr. Andrew Bellweather at Penn Dental Medicine, along with the relevant portions of John's oncology record. The clock starts here: Dr. Bellweather has fewer than 21 days to evaluate John and return a clearance, because the radiation start date is already on the calendar.
+2. **A referral is generated and sent** to Dr. Andrew Bellweather at Penn Dental Medicine, along with the relevant portions of John's oncology record and the medicines he shared from his personal health record app. The clock starts here: Dr. Bellweather has fewer than 21 days to evaluate John and return a clearance, because the radiation start date is already on the calendar.
 
 ## What John Sees (patient-facing)
 

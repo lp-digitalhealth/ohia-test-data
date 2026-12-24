@@ -18,7 +18,7 @@ A single `Bundle`, routed Northeast Medical Group → Connie → Dr. Watson's in
 
 - `Patient` (Timothy's demographics)
 - `Condition` ×3 — E10.9, K05.00, Z77.22, all now transmitted as existing findings (not newly asserted — these were created back in Interaction 1, or earlier for E10.9)
-- `MedicationRequest` — insulin lispro
+- `MedicationRequest` — insulin lispro, patient-reported, from Timothy's personal health record app; also sent with the referral in Interaction 1
 - `Device` ×2 — the CGM and the insulin pump
 - `CareTeam` — Dr. Smith, the pediatric endocrinologist, and the registered dietitian
 - `Observation` — the oral health assessment findings from the well-child visit
