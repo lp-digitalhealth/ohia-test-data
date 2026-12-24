@@ -125,7 +125,7 @@
           "valueCoding": {
             "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
             "code": "E0486",
-            "display": "Custom-fabricated oral appliance for OSA"
+            "display": "Oral device/appliance cusfab"
           }
         }
       ]
