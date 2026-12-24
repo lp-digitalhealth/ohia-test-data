@@ -315,7 +315,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 | **Type** | Sleep Medicine Practice | Organization type |
 | **Specialty** | Sleep Medicine | Primary specialty |
 | **FHIR Endpoint** | `https://ohsleepmed.example.org/fhir/r4` | Synthetic FHIR endpoint |
-| **NPI Taxonomy Code** | 2084A2900X | Sleep Medicine |
+| **NPI Taxonomy Code** | 261QS1200X | Sleep Medicine |
 
 #### Ohio Health Information Network (HIN)
 
@@ -350,7 +350,7 @@ Robert's oral appliance therapy is billed under his **commercial medical plan** 
 | **NPI** | 2100000183 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Marcus James Webb, MD | Given: Marcus; Family: Webb |
 | **Qualification** | MD — Doctor of Medicine | Medical degree |
-| **Specialty Code (Taxonomy)** | 2084A2900X | Sleep Medicine |
+| **Specialty Code (Taxonomy)** | 2084S0012X | Sleep Medicine |
 | **Organization** | Ohio Sleep Medicine Institute | Employment |
 | **Place of Service** | 11 — Office | In-office |
 | **Role in Use Case** | Sleep medicine consultant; HST ordering; oral appliance prescribing; post-fitting summary; ongoing sleep monitoring | Receiving medical specialist |

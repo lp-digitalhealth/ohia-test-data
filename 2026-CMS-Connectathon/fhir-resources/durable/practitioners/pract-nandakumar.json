@@ -53,13 +53,6 @@
   "qualification": [
     {
       "code": {
-        "coding": [
-          {
-            "system": "http://nucc.org/provider-taxonomy",
-            "code": "1649P1900X",
-            "display": "Medical Physicist, Radiation Physics"
-          }
-        ],
         "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP); role in this use case: Dosimetric Dental Contouring (DDC) data provider"
       }
     }

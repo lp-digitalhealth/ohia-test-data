@@ -378,7 +378,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Type** | Pediatric Specialty Practice | Organization type |
 | **Specialty** | Pediatric Endocrinology | Specialty |
 | **FHIR Endpoint** | `https://pedendo.example.org/fhir/r4` | Synthetic FHIR endpoint |
-| **NPI Taxonomy Code** | 2080P0202X | Pediatric Endocrinology |
+| **NPI Taxonomy Code** | 2080P0205X | Pediatric Endocrinology |
 
 ---
 
@@ -418,7 +418,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 |---|---|---|
 | **NPI** | 2100000092 | `http://hl7.org/fhir/sid/us-npi` |
 | **Qualification** | MD — Pediatric Endocrinology | Specialty |
-| **Specialty Code (Taxonomy)** | 2080P0202X | Pediatric Endocrinology |
+| **Specialty Code (Taxonomy)** | 2080P0205X | Pediatric Endocrinology |
 | **Organization** | Yale Children's Diabetes Program — Yale New Haven Children's Hospital | Employment |
 | **Role in Use Case** | Secondary recipient of dental encounter summary | Receives periodontitis diagnosis and diabetes-periodontal relationship summary from Dr. Watson |
 

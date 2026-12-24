@@ -1,0 +1,23 @@
+name: Test NPIs
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  npi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: 2026-CMS-Connectathon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Unit tests
+        run: node --test npi/npi.test.js
+      - name: Check every NPI against the registry
+        run: node npi/validate.js

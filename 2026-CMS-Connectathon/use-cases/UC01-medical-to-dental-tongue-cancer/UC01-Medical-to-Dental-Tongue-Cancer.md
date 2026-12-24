@@ -382,12 +382,12 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 | FHIR Element | Value | System/Note |
 |---|---|---|
 | **NPI** | 2100000019 | System: `http://hl7.org/fhir/sid/us-npi` |
-| **Full Name** | Thomas Mark Whitfield, MD | Given: Thomas; Middle: Mark; Family: Whitfield |
+| **Full Name** | Marcus Whitfield, MD | Given: Marcus; Family: Whitfield |
 | **Title** | Service Chief, Head & Neck Radiation Oncology | Official title |
 | **Gender** | Male | `http://hl7.org/fhir/ValueSet/administrative-gender` |
 | **Qualification License** | MD (Medical Doctor) | License type |
 | **License Number** | PA-MD-000101 | Pennsylvania medical license |
-| **Specialty Code (Taxonomy)** | 2070AM0800X | Radiation Oncology; Primary taxonomy |
+| **Specialty Code (Taxonomy)** | 2085R0001X | Radiation Oncology; Primary taxonomy |
 | **Organization** | Fox Chase Cancer Center | Employment at FCCC |
 | **Telecom (Phone)** | (215) 728-6900 ext 2847 | FCCC main line + extension |
 | **Telecom (Email)** | marcus.whitfield@example-cancercenter.org | Professional email |
@@ -399,12 +399,12 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 | FHIR Element | Value | System/Note |
 |---|---|---|
 | **NPI** | 2100000027 | System: `http://hl7.org/fhir/sid/us-npi` |
-| **Full Name** | Cecelia Marie Osei, MD, FACS | Given: Cecelia; Middle: Marie; Suffix: FACS |
+| **Full Name** | Renata Osei, MD, FACS | Given: Renata; Family: Osei; Suffix: FACS |
 | **Title** | Chair, Department of Surgical Oncology | Official title |
 | **Gender** | Female | `http://hl7.org/fhir/ValueSet/administrative-gender` |
 | **Qualification License** | MD (Medical Doctor) | License type |
 | **License Number** | PA-MD-000114 | Pennsylvania medical license |
-| **Specialty Code (Taxonomy)** | 2092S0080X | Head and Neck Surgery; Primary taxonomy |
+| **Specialty Code (Taxonomy)** | 2086X0206X | Surgical Oncology; Primary taxonomy. NUCC has no code for head and neck surgery |
 | **Sub-specialty** | Surgical Oncology | Secondary focus |
 | **Organization** | Fox Chase Cancer Center | Employment at FCCC |
 | **Telecom (Phone)** | (215) 728-6900 ext 2951 | FCCC main + extension |
@@ -418,7 +418,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 | FHIR Element | Value | System/Note |
 |---|---|---|
 | **NPI** | 2100000035 | System: `http://hl7.org/fhir/sid/us-npi` |
-| **Full Name** | Thomas Paul Bellweather, DMD, MMSc | Given: Thomas; Middle: Paul; Suffix: MMSc |
+| **Full Name** | Andrew Bellweather, DMD, MMSc | Given: Andrew; Family: Bellweather; Suffix: MMSc |
 | **Title** | Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist | Academic & clinical title — confirmed current per Penn Dental Medicine |
 | **Gender** | Male | `http://hl7.org/fhir/ValueSet/administrative-gender` |
 | **Qualification License** | DMD (Doctor of Medical Dentistry) | Dental degree |
@@ -437,11 +437,11 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 | FHIR Element | Value | System/Note |
 |---|---|---|
 | **NPI** | 2100000043 | System: `http://hl7.org/fhir/sid/us-npi` |
-| **Full Name** | Priya Nandakumar, MS, FACMP | Given: Teh; Family: Nandakumar |
+| **Full Name** | Priya Nandakumar, MS, FACMP | Given: Priya; Family: Nandakumar |
 | **Title** | Medical Physicist, Head & Neck Radiation Oncology | Professional title |
 | **Gender** | Not specified | — |
 | **Qualification** | MS (Master of Science) | Physics degree |
-| **Specialty Code (Taxonomy)** | 1649P1900X | Medical Physicist; Radiation Physics |
+| **Specialty Code (Taxonomy)** | None | NUCC 25.0 has no code for a medical physicist who is not a physician; the role is carried as text |
 | **Certification** | FACMP (Fellow, American College of Medical Physics) | Professional credential |
 | **Organization** | Fox Chase Cancer Center | Employment at FCCC |
 | **Telecom (Phone)** | (215) 728-6900 ext 2865 | FCCC physics department |
