@@ -8,9 +8,25 @@ import validate as v
 MEDICAL_PLANS = {"Organization/org-ibx", "Organization/org-florida-blue-hmo", "Organization/org-humana"}     # every other payer is a dental plan
 MEDICAL_FORMS = ("questionnaire-ibx-imrt-pa-dtr", "florida-blue-e0486-pa-dtr")
 MEDICAL_RULES = {"plandef-ibx-imrt-pa-rule", "lib-ibx-imrt-pa-logic", "plandef-florida-blue-e0486-pa-rule", "lib-florida-blue-e0486-pa-logic"}
-DENTAL_FOLDERS = ("uc02a-surgical-extraction", "uc02b-commercial-implant", "uc03-pediatric-referral", "uc04a-teledentistry-commercial", "uc07-pediatric-rootcanal", "g10-patient-api")
-# Records of physicians in those folders. They keep ICD-10; every other record there is a dentist's or a dental plan's.
-MEDICAL_RECORDS = {"condition-e10-9-diabetes", "condition-k05-00-gingivitis", "condition-z77-22-tobacco", "observation-tobacco-smoke", "servicerequest-referral", "condition-asthma", "joe-condition-asthma"}
+# The records that keep ICD-10, by use case: a physician wrote them, or they go to a medical plan. Every other record has none.
+MEDICAL_RECORDS = {
+    "uc01-medical-to-dental": {"condition-john-smith-tongue-cancer", "servicerequest-dental-referral"},
+    "uc02a-surgical-extraction": set(),
+    "uc02b-commercial-implant": set(),
+    "uc03-pediatric-referral": {"condition-e10-9-diabetes", "condition-k05-00-gingivitis", "condition-z77-22-tobacco", "observation-tobacco-smoke", "servicerequest-referral"},
+    "uc04a-teledentistry-commercial": set(),
+    "uc05-sleep-apnea": {"condition-maya-hypertension", "condition-maya-obesity", "condition-maya-osa", "diagnosticreport-initial-hsat", "diagnosticreport-followup-hsat",
+                         "claim-e0486-priorauth", "claim-e0486-medical", "eob-e0486-medical", "eob-e0486-claims-sharing", "insplan-florida-blue-myblue-hmo-2026",
+                         "lib-florida-blue-e0486-pa-logic", "questionnaire-florida-blue-e0486-pa-dtr", "questionnaireresponse-e0486-pa-dtr"},
+    "uc07-pediatric-rootcanal": {"condition-asthma"},
+    "uc08-kidney": {"condition-angela-dialysis-dependence", "condition-angela-esrd", "condition-angela-hypertensive-ckd", "condition-angela-insulin-use", "condition-angela-t2dm-ckd",
+                    "documentreference-referral-note", "servicerequest-dental-clearance-referral"},
+    "g10-patient-api": {"joe-condition-asthma"},
+}
+# Written by a dentist and still coded: a form for a medical plan, and Joe's asthma, on which the owner is to decide
+CODED_BY_A_DENTIST = {"questionnaireresponse-e0486-pa-dtr", "condition-asthma", "joe-condition-asthma"}
+TOOTH_CODE_BY_A_PHYSICIAN = {"condition-k05-00-gingivitis", "servicerequest-referral"}     # UC03, the pediatrician's gingivitis
+DENTIST = re.compile(r"\bD(DS|MD)\b|(role|pract)-(max-garcia|mary-parker|parker|maxil|bellweather|watson|nair|webb|daniel-mercer|samuel-okafor)")
 CDT = "http://www.ada.org/cdt"
 ICD = re.compile(r"(?i:icd-?10|\bICD\b)|2\.16\.840\.1\.113883\.6\.90|\b[A-TV-Z]\d[0-9AB]\.\d")
 TOOTH_ICD = re.compile(r"\bK(0\d|1[0-4])\.\d", re.I)      # the ICD-10 codes for teeth, gums and jaws
@@ -21,6 +37,17 @@ def objects(x):
         yield x
     for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else []:
         yield from objects(y)
+
+def records(folder):
+    """Every record in a use case, with its file name. A Bundle counts as the records in it."""
+    for path in (v.DATA / "purpose-built" / folder).rglob("*.json"):
+        for r in objects(json.loads(path.read_text(encoding="utf-8"))):
+            if r.get("resourceType", "Bundle") != "Bundle":
+                yield path.name, r
+
+def writers(r):
+    """Who wrote it. The performer of a referral only receives it."""
+    return json.dumps([r.get(k) for k in ("recorder", "asserter", "requester", "author", *(["performer"] if r["resourceType"] != "ServiceRequest" else []))])
 
 def is_dental(r):
     kind = r.get("resourceType")
@@ -66,17 +93,26 @@ class DentalClaims(unittest.TestCase):
             found += [path.name for text in attached(json.loads(path.read_text(encoding="utf-8"))) if TOOTH_ICD.search(text)]
         self.assertEqual([], found)
     def test_no_icd_code_in_a_dental_record(self):
-        for folder in DENTAL_FOLDERS:
-            records = [(path.name, r) for path in (v.DATA / "purpose-built" / folder).rglob("*.json") for r in objects(json.loads(path.read_text(encoding="utf-8")))
-                       if "resourceType" in r and r["resourceType"] != "Bundle" and not (r.get("id") in MEDICAL_RECORDS and (r["id"] != "servicerequest-referral" or folder.startswith("uc03")))]
-            self.assertTrue(records, folder)
-            self.assertEqual([], [f"{name}: {r.get('id')}: {icd(r)}" for name, r in records if icd(r)])
+        self.assertEqual(set(MEDICAL_RECORDS), {p.name for p in (v.DATA / "purpose-built").iterdir() if p.is_dir()}, "a new use case needs a line in MEDICAL_RECORDS")
+        found = []
+        for folder, medical in MEDICAL_RECORDS.items():
+            for name, r in records(folder):
+                if r.get("id") not in medical:
+                    found += [f"{name}: {r.get('id')}: {icd(r)}"] * bool(icd(r))
+                    continue
+                if TOOTH_ICD.search(json.dumps(r)) and r["id"] not in TOOTH_CODE_BY_A_PHYSICIAN:
+                    found.append(f"{name}: {r['id']}: a dental ICD code")
+                if DENTIST.search(writers(r)) and r["id"] not in CODED_BY_A_DENTIST:
+                    found.append(f"{name}: {r['id']}: written by a dentist, so it cannot keep ICD-10")
+        self.assertEqual([], found)
     def test_the_dentists_exam_and_radiograph_have_cdt_codes(self):
-        expected = {"uc02a-surgical-extraction": {"D0140", "D0220"}, "uc02b-commercial-implant": {"D0140", "D0220"}, "uc04a-teledentistry-commercial": {"D0220"}}
-        for folder, wanted in expected.items():
-            for path in (v.DATA / "purpose-built" / folder).rglob("interaction-05-bundle.json"):
-                clinical = [r for r in objects(json.loads(path.read_text(encoding="utf-8"))) if r.get("resourceType") in ("Procedure", "DiagnosticReport")]
-                self.assertLessEqual(wanted, {c.get("code") for r in clinical for c in r["code"].get("coding", []) if c.get("system") == CDT}, folder)
+        """In the record's own file and in every Bundle from that interaction on. The number is how many files hold it."""
+        uc02 = {"procedure-limited-oral-evaluation": ("D0140", 6), "procedure-periapical-radiograph": ("D0220", 6), "diagnosticreport-periapical-radiograph": ("D0220", 6)}
+        for folder, wanted in {"uc02a-surgical-extraction": uc02, "uc02b-commercial-implant": uc02, "uc04a-teledentistry-commercial": {"diagnosticreport-periapical": ("D0220", 4)},
+                               "g10-patient-api": {"sarah-diagnosticreport-periapical": ("D0220", 2)}}.items():
+            for id, (code, files) in wanted.items():
+                held = [any(c.get("system") == CDT and c.get("code") == code for c in r["code"].get("coding", [])) for _, r in records(folder) if r.get("id") == id]
+                self.assertEqual([True] * files, held, f"{folder}: {id}: {code}")
     def test_a_relapse_is_caught(self):
         claim = lambda **more: {"resourceType": "Claim", "id": "c", "insurer": {"reference": "Organization/org-dentaquest"}, **more}
         form = lambda answer: {"resourceType": "QuestionnaireResponse", "questionnaire": "https://x/questionnaire-ctdhp-d4341-pa-dtr", "item": [{"answer": [answer]}]}
