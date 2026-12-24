@@ -1,4 +1,4 @@
-name: UC05 validator run (temporary)
+name: Validator run (temporary)
 on:
   push:
     branches: [claude/uc05-validator-run]
@@ -6,42 +6,33 @@ permissions:
   contents: read
 jobs:
   validate:
-    strategy:
-      fail-fast: false
-      matrix: { pas: ["2.0.1", "2.2.1"] }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { path: data }
       - uses: actions/checkout@v4
-        with:
-          repository: lp-digitalhealth/ode-ig
-          ref: 808d4d75c87ebd21859cd49381b26ab959093008
-          path: ode-ig
+        with: { repository: lp-digitalhealth/ode-ig, ref: 808d4d75c87ebd21859cd49381b26ab959093008, path: ode-ig }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - run: npx --yes fsh-sushi@3.21.1 ode-ig
       - run: curl -fsSL --retry 4 -o validator_cli.jar https://github.com/hapifhir/org.hl7.fhir.core/releases/download/7.0.10/validator_cli.jar
-      - name: Validate the four interaction Bundles, the two files that stand in no Bundle, and one broken on purpose
-        run: |
-          D=data/2026-CMS-Connectathon/fhir-resources/purpose-built/uc05-sleep-apnea/interactions
+      - run: |
+          D=data/2026-CMS-Connectathon/fhir-resources/purpose-built/uc08-kidney/interactions
           mkdir files
-          cp $D/interaction-0*/interaction-0*-bundle.json files/
-          find $D -name '*accepted.json' -exec cp {} files/ \;
-          find $D -name '*referral-completed.json' -exec cp {} files/ \;
+          cp $D/interaction-06/interaction-06-bundle.json $D/interaction-02/interaction-02-bundle.json files/
+          cp $D/interaction-0*/task-*.json $D/interaction-06/servicerequest-*.json files/
           python3 - <<'P'
           import json
-          b=json.load(open('files/interaction-01-bundle.json'))
+          b=json.load(open('files/interaction-02-bundle.json'))
           for e in b['entry']:
               if e['resource']['resourceType'] in ('ServiceRequest','Task'): e['resource'].pop('identifier',None)
           json.dump(b,open('files/broken-on-purpose.json','w'))
           P
-          ls files
           java -Xmx6g -jar validator_cli.jar files/*.json -version 4.0.1 -ig ode-ig/fsh-generated/resources \
-            -ig hl7.fhir.us.core#6.1.0 -ig hl7.fhir.uv.cow#1.0.0-ballot -ig hl7.fhir.us.davinci-pas#${{ matrix.pas }} \
+            -ig hl7.fhir.us.core#6.1.0 -ig hl7.fhir.uv.cow#1.0.0-ballot -ig hl7.fhir.us.davinci-cdex#2.0.0 \
             -allow-example-urls true -output report.json > validator.log 2>&1 || true
           tail -5 validator.log; test -f report.json
           python3 data/.github/tmp/valread.py report.json > summary.txt; cat summary.txt
@@ -50,6 +41,3 @@ jobs:
           for i in range(0,min(len(s),n*9),n):
               print('::notice title=part%02d::'%(i//n)+s[i:i+n].replace('%','%25').replace('\r','').replace('\n','%0A'))
           P
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "uc05-validator-${{ matrix.pas }}", path: "report.json\nvalidator.log" }
