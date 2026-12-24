@@ -64,9 +64,9 @@ def join(*segments):
 
 def order(when, control):
     insurance = [segment("IN1", f1=str(i), f2=f"^{plan}",
-                         f3=f"73288^^^&{OID}.3&ISO^NIIP" if payer == "Humana Dental" else f"HUMANA^^^&{OID}.3&ISO^XX",
-                         f4=payer, f12="20270101", f13="20271231", f17="SEL^Self^HL70063", f36=MEMBER_ID)
-                 for i, (payer, plan, _) in enumerate(COVERAGE, 1)]
+                         f3=f"{number}^^^&{PAYER_NUMBER_OID}&ISO^{number_type}",
+                         f4=payer, f12=COVERED_FROM, f13=COVERED_TO, f17="SEL^Self^HL70063", f36=MEMBER_ID)
+                 for i, (payer, plan, _, (number, number_type)) in enumerate(COVERAGE, 1)]
     return join(msh(KIDNEY, DENTAL, when, "OMG^O19^OMG_O19", control), pid(False), *insurance,
                 segment("ORC", f1="NW", f2=REFERRAL_EI, f12=provider(VOSS)),
                 segment("TQ1", f8=SEEN_BY),
@@ -251,8 +251,9 @@ def medication_section(name, writer, day, coded=True):
                    items([medication_line(m) for m in MEDICATIONS], "medication"), entries)
 
 def payers():
-    rows = [f"{use}: {plan}. Payer: {payer}. Member ID: {MEMBER_ID}. Valid 2027-01-01 to 2027-12-31."
-            for payer, plan, use in COVERAGE]
+    dashed = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}"
+    rows = [f"{use}: {plan}. Payer: {payer}. Member ID: {MEMBER_ID}. Valid {dashed(COVERED_FROM)} to {dashed(COVERED_TO)}."
+            for payer, plan, use, _ in COVERAGE]
     return section("2.16.840.1.113883.10.20.22.2.18", "2015-08-01", ("48768-6", "Payers"), "Insurance", items(rows))
 
 VISIT = at("2027-02-02 09:00")
@@ -286,7 +287,7 @@ def letter(when):
              "PROBLEMS", *["- " + p[0] for p in PROBLEMS], "",
              "MEDICATIONS", *["- " + medication_line(m) for m in MEDICATIONS], "",
              "ALLERGIES", ALLERGY + ".", "", "PLEASE NOTE", *["- " + p for p in PRECAUTIONS], "",
-             "INSURANCE", *[f"- {use}: {plan}, payer {payer}, member ID {MEMBER_ID}" for payer, plan, use in COVERAGE], "",
+             "INSURANCE", *[f"- {use}: {plan}, payer {payer}, member ID {MEMBER_ID}" for payer, plan, use, _ in COVERAGE], "",
              "Sincerely,", "Helen Voss, MD", "Nephrology"]
     out = []
     for line in lines:                       # wrap at 90 characters, as a printed letter would

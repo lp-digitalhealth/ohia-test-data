@@ -8,7 +8,7 @@ These are plain records, not FHIR and not 360X: what a practice system keeps in 
 import json
 import sys
 from pathlib import Path
-from build import OID, VISIT, at
+from build import VISIT, at
 from facts import *
 
 day = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else f"{d[:4]}-{d[4:]}"
@@ -35,10 +35,9 @@ def tables():
                      "sex": PATIENT["sex"], "street": PATIENT["street"], "city": PATIENT["city"], "state": PATIENT["state"],
                      "zip": PATIENT["zip"], "phone": PATIENT["phone"], "language": "en"}],
         "coverage": [of_patient("coverage", i, kind=kind, payer=payer, plan=plan, member_id=MEMBER_ID, relationship="self",
-                                payer_number="73288" if kind == "Dental" else "HUMANA",
-                                payer_number_type="NIIP" if kind == "Dental" else "XX", payer_number_oid=OID + ".3",
-                                valid_from="2027-01-01", valid_to="2027-12-31")
-                     for i, (payer, plan, kind) in enumerate(COVERAGE, 1)],
+                                payer_number=number, payer_number_type=number_type,
+                                payer_number_oid=PAYER_NUMBER_OID, valid_from=day(COVERED_FROM), valid_to=day(COVERED_TO))
+                     for i, (payer, plan, kind, (number, number_type)) in enumerate(COVERAGE, 1)],
         "problem": [of_patient("problem", i, name=name, icd10=icd, snomed=code and code[0], snomed_name=code and code[1],
                                onset=onset and day(onset)) for i, (name, code, icd, onset) in enumerate(PROBLEMS, 1)],
         "medication": [of_patient("medication", i, name=name, rxnorm=code[0], rxnorm_name=code[1], note=note or None)

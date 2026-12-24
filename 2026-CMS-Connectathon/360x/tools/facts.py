@@ -61,8 +61,11 @@ PRECAUTIONS = [
     "Dialysis access is a left forearm fistula. No blood pressure cuff or IV on the left arm.",
     "She takes clopidogrel and low-dose aspirin. Please contact our office about bleeding risk before any extraction.",
 ]
-COVERAGE = [("Humana", "Humana Medicare Advantage", "Medical"),
-            ("Humana Dental", "Supplemental dental benefit", "Dental")]
+# payer, plan, kind, payer number and its HL7 v2 type (NIIP: national insurance payer number, XX: organization identifier)
+COVERAGE = [("Humana", "Humana Medicare Advantage", "Medical", ("HUMANA", "XX")),
+            ("Humana Dental", "Supplemental dental benefit", "Dental", ("73288", "NIIP"))]
+PAYER_NUMBER_OID = OID + ".3"
+COVERED_FROM, COVERED_TO = "20270101", "20271231"
 SEEN_BY = "20270216"  # assumption: "urgent" in the narrative, stated as a date because 360X requires one
 
 FINDINGS = [

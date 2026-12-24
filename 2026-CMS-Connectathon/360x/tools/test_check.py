@@ -5,7 +5,9 @@ Usage: python3 test_check.py --rules DIR
 """
 import argparse
 import io
+import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -72,6 +74,40 @@ RECORDS = [  # the practice's own records: file, how, words the complaint must c
     ("a table that is missing", "allergy.json", lambda p: p.unlink(), "missing or unexpected"),
 ]
 
+PAYER_FACTS = [  # what changes, its text in facts.py before and after, and the same in the order, the note and the records
+    ("the dental payer's number", '"73288"', '"99901"', ("73288^", "99901^"), None, ('"73288"', '"99901"')),
+    ("the medical payer's number", '"HUMANA"', '"99902"', ("HUMANA^", "99902^"), None, ('"HUMANA"', '"99902"')),
+    ("the dental payer's number type", '"NIIP"', '"ZZ"', ("^NIIP|", "^ZZ|"), None, ('"NIIP"', '"ZZ"')),
+    ("the medical payer's number type", '"XX"', '"ZZ"', ("^XX|", "^ZZ|"), None, ('"XX"', '"ZZ"')),
+    ("the payer number's OID", 'OID + ".3"', 'OID + ".33"', (".8.3&ISO", ".8.33&ISO"), None, ('.8.3"', '.8.33"')),
+    ("the start of coverage", '"20270101"', '"20270401"', ("|20270101|", "|20270401|"), ("2027-01-01", "2027-04-01"), ("2027-01-01", "2027-04-01")),
+    ("the end of coverage", '"20271231"', '"20271130"', ("|20271231|", "|20271130|"), ("2027-12-31", "2027-11-30"), ("2027-12-31", "2027-11-30")),
+    ("the medical payer's name", '("Humana",', '("Zed",', ("|Humana|", "|Zed|"), ("Payer: Humana.", "Payer: Zed."), ('"payer": "Humana"', '"payer": "Zed"')),
+    ("the dental payer's name", '"Humana Dental"', '"Zed"', ("|Humana Dental|", "|Zed|"), ("Humana Dental", "Payer: Zed."), ('"Humana Dental"', '"Zed"')),
+    ("the medical plan", '"Humana Medicare Advantage"', '"Zed"', ("^Humana Medicare Advantage|", "^Zed|"), ("Humana Medicare Advantage", ": Zed."), ('"Humana Medicare Advantage"', '"Zed"')),
+    ("the dental plan", '"Supplemental dental benefit"', '"Zed"', ("^Supplemental dental benefit|", "^Zed|"), ("Supplemental dental benefit", ": Zed."), ('"Supplemental dental benefit"', '"Zed"')),
+    ("what the medical plan is for", '"Medical"', '"Zed"', None, ("Medical: ", "Zed: "), ('"Medical"', '"Zed"')),
+    ("what the dental plan is for", '"Dental"', '"Zed"', None, ("Dental: ", "Zed: "), ('"Dental"', '"Zed"')),
+    ("the member ID", '"H12345678"', '"H99999999"', ("H12345678", "H99999999"), ("H12345678", "H99999999"), ("H12345678", "H99999999")),
+]
+
+def stated_once():
+    """Changes one payer fact in a copy of facts.py: the new value must be in both requests' orders and notes and in the records, the old one in none."""
+    for title, old, new, in_order, in_note, in_records in PAYER_FACTS:
+        with tempfile.TemporaryDirectory() as t:
+            tools = Path(t) / "tools"
+            shutil.copytree(check.HERE, tools, ignore=shutil.ignore_patterns("__pycache__"))
+            source = (tools / "facts.py").read_text(encoding="utf-8")
+            assert source.count(old) == 1, f"{old} is in facts.py {source.count(old)} times, not once"
+            (tools / "facts.py").write_text(source.replace(old, new), encoding="utf-8")
+            for script, folder in (("build.py", "messages"), ("records.py", "records")):
+                subprocess.run([sys.executable, str(tools / script), str(Path(t) / folder)], check=True)
+            texts = [(f"{part} of {folder[:2]}", words, (Path(t) / "messages" / folder / name).read_text(encoding="utf-8"))
+                     for folder in ("01-request-coded", "02-request-semi-structured") for part, words, name in (("order", in_order, M), ("note", in_note, D))]
+            rows = json.dumps(json.loads((Path(t) / "records/coverage.json").read_text(encoding="utf-8")))
+            yield title, [name for name, words, text in (*texts, ("records", in_records, rows))
+                          if words and (words[0] in text or words[1] not in text)]
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)
     rules, missed = check.Rules(a.parse_args().rules), []
@@ -96,6 +132,8 @@ if __name__ == "__main__":
             shutil.copytree(good, copy)
             change(copy / name)
             report(title, words, [text for _, text in check.check_records(copy)])
-    total = len(CASES) + len(RECORDS)
+    for title, behind in stated_once():
+        report(f"{title} changed in facts.py", "all follow", [f"not changed: {behind}"] if behind else ["all follow"])
+    total = len(CASES) + len(RECORDS) + len(PAYER_FACTS)
     print(f"{total - len(missed)} of {total} deliberate mistakes caught")
     sys.exit(bool(missed))
