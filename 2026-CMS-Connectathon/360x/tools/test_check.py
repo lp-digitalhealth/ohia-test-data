@@ -74,14 +74,18 @@ RECORDS = [  # the practice's own records: file, how, words the complaint must c
     ("a table that is missing", "allergy.json", lambda p: p.unlink(), "missing or unexpected"),
 ]
 
-PAYER_FACTS = [  # what changes in facts.py, old, new, and how the order, the note and the records write the new value
-    ("a payer number", '"73288"', '"99901"', "99901", None, "99901"),
-    ("the start of coverage", '"20270101"', '"20270401"', "20270401", "2027-04-01", "2027-04-01"),
-    ("the end of coverage", '"20271231"', '"20271130"', "20271130", "2027-11-30", "2027-11-30"),
+PAYER_FACTS = [  # what changes, its text in facts.py before and after, and the same in the order, the note and the records
+    ("the dental payer's number", '"73288"', '"99901"', ("73288^", "99901^"), None, ('"73288"', '"99901"')),
+    ("the medical payer's number", '"HUMANA"', '"99902"', ("HUMANA^", "99902^"), None, ('"HUMANA"', '"99902"')),
+    ("the dental payer's number type", '"NIIP"', '"ZZ"', ("^NIIP|", "^ZZ|"), None, ('"NIIP"', '"ZZ"')),
+    ("the medical payer's number type", '"XX"', '"ZZ"', ("^XX|", "^ZZ|"), None, ('"XX"', '"ZZ"')),
+    ("the payer number's OID", 'OID + ".3"', 'OID + ".33"', (".8.3&ISO", ".8.33&ISO"), None, ('.8.3"', '.8.33"')),
+    ("the start of coverage", '"20270101"', '"20270401"', ("|20270101|", "|20270401|"), ("2027-01-01", "2027-04-01"), ("2027-01-01", "2027-04-01")),
+    ("the end of coverage", '"20271231"', '"20271130"', ("|20271231|", "|20271130|"), ("2027-12-31", "2027-11-30"), ("2027-12-31", "2027-11-30")),
 ]
 
 def stated_once():
-    """Changes one payer fact in a copy of facts.py: the order, the note and the records must all follow."""
+    """Changes one payer fact in a copy of facts.py: the new value must be in the order, the note and the records, the old one in none."""
     for title, old, new, in_order, in_note, in_records in PAYER_FACTS:
         with tempfile.TemporaryDirectory() as t:
             tools = Path(t) / "tools"
@@ -94,8 +98,8 @@ def stated_once():
             order = (Path(t) / "messages/01-request-coded" / M).read_text(encoding="ascii")
             note = (Path(t) / "messages/01-request-coded" / D).read_text(encoding="utf-8")
             rows = json.dumps(json.loads((Path(t) / "records/coverage.json").read_text(encoding="utf-8")))
-            yield title, [name for name, value, text in (("order", in_order, order), ("note", in_note, note), ("records", in_records, rows))
-                          if value and value not in text]
+            yield title, [name for name, words, text in (("order", in_order, order), ("note", in_note, note), ("records", in_records, rows))
+                          if words and (words[0] in text or words[1] not in text)]
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)

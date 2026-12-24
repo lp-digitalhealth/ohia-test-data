@@ -61,7 +61,7 @@ PRECAUTIONS = [
     "Dialysis access is a left forearm fistula. No blood pressure cuff or IV on the left arm.",
     "She takes clopidogrel and low-dose aspirin. Please contact our office about bleeding risk before any extraction.",
 ]
-# payer, plan, kind, payer number and its HL7 v2 type (NIIP: national insurance payer number, XX: the payer's own)
+# payer, plan, kind, payer number and its HL7 v2 type (NIIP: national insurance payer number, XX: organization identifier)
 COVERAGE = [("Humana", "Humana Medicare Advantage", "Medical", ("HUMANA", "XX")),
             ("Humana Dental", "Supplemental dental benefit", "Dental", ("73288", "NIIP"))]
 PAYER_NUMBER_OID = OID + ".3"
