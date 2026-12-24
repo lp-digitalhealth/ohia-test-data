@@ -71,33 +71,6 @@
       }
     }
   ],
-  "diagnosis": [
-    {
-      "sequence": 1,
-      "diagnosisCodeableConcept": {
-        "coding": [
-          {
-            "system": "http://hl7.org/fhir/sid/icd-10-cm",
-            "code": "K04.7",
-            "display": "Periapical abscess without sinus"
-          }
-        ]
-      }
-    },
-    {
-      "sequence": 2,
-      "diagnosisCodeableConcept": {
-        "coding": [
-          {
-            "system": "http://hl7.org/fhir/sid/icd-10-cm",
-            "code": "K08.89",
-            "display": "Other specified disorders of teeth and supporting structures"
-          }
-        ],
-        "text": "Non-restorable tooth — vertical root fracture"
-      }
-    }
-  ],
   "insurance": [
     {
       "focal": true,

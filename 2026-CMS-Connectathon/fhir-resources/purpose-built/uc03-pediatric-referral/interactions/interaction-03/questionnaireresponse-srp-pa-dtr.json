@@ -26,8 +26,8 @@
     },
     {
       "linkId": "2",
-      "text": "Periodontal diagnosis (ICD-10-CM)",
-      "answer": [{ "valueString": "K05.211 — Aggressive periodontitis, localized, slight" }]
+      "text": "Periodontal diagnosis",
+      "answer": [{ "valueString": "Aggressive periodontitis, localized, slight" }]
     },
     {
       "linkId": "3",

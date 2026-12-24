@@ -16,7 +16,7 @@
     },
     {
       "linkId": "2",
-      "text": "Diagnoses (ICD-10-CM)",
+      "text": "Diagnoses",
       "type": "string",
       "required": true
     },

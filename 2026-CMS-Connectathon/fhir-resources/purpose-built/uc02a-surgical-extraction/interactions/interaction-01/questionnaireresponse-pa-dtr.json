@@ -23,8 +23,8 @@
     },
     {
       "linkId": "2",
-      "text": "Diagnosis (ICD-10)",
-      "answer": [{ "valueString": "K04.7, K08.89" }]
+      "text": "Diagnosis",
+      "answer": [{ "valueString": "Periapical abscess without sinus; non-restorable tooth, vertical root fracture" }]
     },
     {
       "linkId": "3",

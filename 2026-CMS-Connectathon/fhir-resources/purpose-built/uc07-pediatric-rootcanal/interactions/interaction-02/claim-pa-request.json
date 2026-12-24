@@ -128,42 +128,6 @@
       }
     }
   ],
-  "diagnosis": [
-    {
-      "sequence": 1,
-      "diagnosisCodeableConcept": {
-        "coding": [
-          {
-            "system": "http://hl7.org/fhir/sid/icd-10-cm",
-            "code": "K02.53",
-            "display": "Dental caries on pit and fissure surface penetrating into pulp"
-          }
-        ]
-      },
-      "type": [
-        {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
-              "code": "principal"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 2,
-      "diagnosisCodeableConcept": {
-        "coding": [
-          {
-            "system": "http://hl7.org/fhir/sid/icd-10-cm",
-            "code": "K04.7",
-            "display": "Periapical abscess without sinus"
-          }
-        ]
-      }
-    }
-  ],
   "insurance": [
     {
       "sequence": 1,
@@ -205,10 +169,6 @@
       "sequence": 1,
       "careTeamSequence": [
         1
-      ],
-      "diagnosisSequence": [
-        1,
-        2
       ],
       "category": {
         "coding": [
@@ -282,10 +242,6 @@
       "careTeamSequence": [
         1
       ],
-      "diagnosisSequence": [
-        1,
-        2
-      ],
       "category": {
         "coding": [
           {
@@ -357,10 +313,6 @@
       "sequence": 3,
       "careTeamSequence": [
         1
-      ],
-      "diagnosisSequence": [
-        1,
-        2
       ],
       "category": {
         "coding": [

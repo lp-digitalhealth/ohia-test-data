@@ -80,8 +80,8 @@ The referral-complete milestone ("visit summary available") fires to Sarah's app
 Two **independent** claims-sharing packages, one per submitting organization — the first time this project's profile represents two billing organizations for one coordinated episode.
 
 - `procedure-d9995-teledentistry.json` — Procedure (CDT **D9995** synchronous teledentistry, POS 02, Dr. Webb, `encounter` → the I1 virtual Encounter) — the billable virtual consult underlying EOB #1; filed here (the billing interaction) rather than churning the committed I1 bundles
-- `eob-teledentistry-claims-sharing.json` — ExplanationOfBenefit **#1**: insurer Aetna, provider Meridian, rendering Dr. Webb, one line **D9995** (POS 02), diagnosis K04.01 (added at billing time), `supportingInfo` → referral; **no PA ref**
-- `eob-inoffice-claims-sharing.json` — ExplanationOfBenefit **#2**: insurer Aetna, provider Barton Springs, referring Dr. Webb + rendering Dr. Nair, three lines **D0220 + D3310 + D2330** (POS 11, tooth #9), diagnoses K04.01 + K04.7 (added at billing time), `supportingInfo` → same referral; **no PA ref**
+- `eob-teledentistry-claims-sharing.json` — ExplanationOfBenefit **#1**: insurer Aetna, provider Meridian, rendering Dr. Webb, one line **D9995** (POS 02), `supportingInfo` → referral; **no PA ref**
+- `eob-inoffice-claims-sharing.json` — ExplanationOfBenefit **#2**: insurer Aetna, provider Barton Springs, referring Dr. Webb + rendering Dr. Nair, three lines **D0220 + D3310 + D2330** (POS 11, tooth #9), `supportingInfo` → same referral; **no PA ref**
 - `interaction-05-bundle.json` — self-contained transaction bundle: registry + base + I1–I5 (**48 entries**)
 
 The two EOBs are tied together only by the shared referral-id (`REF-2026-UC04A-001`), not a joint claim — CDT-only, no CPT crosswalk (dental payer), non-financial (no adjudication) by profile design.

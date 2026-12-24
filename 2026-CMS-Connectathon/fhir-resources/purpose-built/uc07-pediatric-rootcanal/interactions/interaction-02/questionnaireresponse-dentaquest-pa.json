@@ -24,10 +24,10 @@
     },
     {
       "linkId": "2",
-      "text": "Diagnoses (ICD-10-CM)",
+      "text": "Diagnoses",
       "answer": [
         {
-          "valueString": "K02.53; K04.7"
+          "valueString": "Dental caries on pit and fissure surface penetrating into the pulp; periapical abscess without sinus"
         }
       ]
     },
