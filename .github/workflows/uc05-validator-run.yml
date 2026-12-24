@@ -41,6 +41,12 @@ jobs:
             -ig hl7.fhir.us.core#6.1.0 -ig hl7.fhir.uv.cow#1.0.0-ballot -ig hl7.fhir.us.davinci-pas#2.0.1 \
             -output report.json > validator.log 2>&1 || true
           tail -5 validator.log; test -f report.json
+          python3 data/.github/tmp/valread.py report.json > summary.txt; cat summary.txt
+          python3 - <<'P'
+          s=open('summary.txt').read(); n=3500
+          for i in range(0,min(len(s),n*9),n):
+              print('::notice title=part%02d::'%(i//n)+s[i:i+n].replace('%','%25').replace('\r','').replace('\n','%0A'))
+          P
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: uc05-validator, path: "report.json\nvalidator.log" }
