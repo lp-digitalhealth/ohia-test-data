@@ -1,6 +1,6 @@
 {
   "resourceType": "Condition",
-  "id": "condition-k04-7-periapical-abscess",
+  "id": "condition-nonrestorable",
   "clinicalStatus": {
     "coding": [
       {
@@ -18,13 +18,7 @@
     ]
   },
   "code": {
-    "coding": [
-      {
-        "system": "http://hl7.org/fhir/sid/icd-10-cm",
-        "code": "K04.7",
-        "display": "Periapical abscess without sinus"
-      }
-    ]
+    "text": "Non-restorable tooth — vertical root fracture"
   },
   "bodySite": [
     {
@@ -45,5 +39,10 @@
   "encounter": {
     "reference": "Encounter/encounter-01-limited-oral-eval"
   },
-  "recordedDate": "2026-07-08"
+  "recordedDate": "2026-07-08",
+  "note": [
+    {
+      "text": "Vertical root fracture following prior root canal treatment on tooth #30. Non-restorable — surgical extraction is the appropriate treatment. Under UC02b's commercial coverage, extraction alone or extraction with immediate implant placement are both viable options; the choice is deferred to the surgical consultation (Interaction 3)."
+    }
+  ]
 }

@@ -50,11 +50,11 @@
   "input": [
     {
       "type": { "text": "PA documentation requirement — diagnosis" },
-      "valueReference": { "reference": "Condition/condition-k04-7-periapical-abscess" }
+      "valueReference": { "reference": "Condition/condition-periapical-abscess" }
     },
     {
       "type": { "text": "PA documentation requirement — diagnosis" },
-      "valueReference": { "reference": "Condition/condition-k08-89-nonrestorable" }
+      "valueReference": { "reference": "Condition/condition-nonrestorable" }
     }
   ],
   "output": [

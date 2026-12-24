@@ -51,6 +51,11 @@ class DentalClaims(unittest.TestCase):
                 if isinstance(a.get("data"), str) and a.get("contentType", "").startswith("text/"):
                     found += [path.name] * bool(TOOTH_ICD.search(base64.b64decode(a["data"]).decode("utf-8")))
         self.assertEqual([], found)
+    def test_dental_only_use_cases_have_no_dental_icd_code(self):
+        for folder in ("uc02a-surgical-extraction", "uc02b-commercial-implant", "uc04a-teledentistry-commercial", "uc07-pediatric-rootcanal"):
+            files = list((v.DATA / "purpose-built" / folder).rglob("*.json"))
+            self.assertTrue(files, folder)
+            self.assertEqual([], [p.name for p in files if TOOTH_ICD.search(p.read_text(encoding="utf-8"))])
     def test_a_relapse_is_caught(self):
         claim = lambda **more: {"resourceType": "Claim", "id": "c", "insurer": {"reference": "Organization/org-dentaquest"}, **more}
         form = lambda answer: {"resourceType": "QuestionnaireResponse", "questionnaire": "https://x/questionnaire-ctdhp-d4341-pa-dtr", "item": [{"answer": [answer]}]}

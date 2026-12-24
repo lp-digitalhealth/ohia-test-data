@@ -978,7 +978,7 @@
       "fullUrl": "urn:uuid:3a6e52fe-9dd4-521b-a2ac-c8cd7278540a",
       "resource": {
         "resourceType": "Condition",
-        "id": "condition-k04-7-periapical-abscess",
+        "id": "condition-periapical-abscess",
         "clinicalStatus": {
           "coding": [
             {
@@ -996,13 +996,7 @@
           ]
         },
         "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "K04.7",
-              "display": "Periapical abscess without sinus"
-            }
-          ]
+          "text": "Periapical abscess without sinus"
         },
         "bodySite": [
           {
@@ -1027,14 +1021,14 @@
       },
       "request": {
         "method": "PUT",
-        "url": "Condition/condition-k04-7-periapical-abscess"
+        "url": "Condition/condition-periapical-abscess"
       }
     },
     {
       "fullUrl": "urn:uuid:5b54083b-76f8-5aac-acf1-232c7bfee861",
       "resource": {
         "resourceType": "Condition",
-        "id": "condition-k08-89-nonrestorable",
+        "id": "condition-nonrestorable",
         "clinicalStatus": {
           "coding": [
             {
@@ -1052,13 +1046,6 @@
           ]
         },
         "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "K08.89",
-              "display": "Other specified disorders of teeth and supporting structures"
-            }
-          ],
           "text": "Non-restorable tooth — vertical root fracture"
         },
         "bodySite": [
@@ -1089,7 +1076,7 @@
       },
       "request": {
         "method": "PUT",
-        "url": "Condition/condition-k08-89-nonrestorable"
+        "url": "Condition/condition-nonrestorable"
       }
     },
     {
@@ -1485,30 +1472,18 @@
         ],
         "reasonCode": [
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K04.7",
-                "display": "Periapical abscess without sinus"
-              }
-            ]
+            "text": "Periapical abscess without sinus"
           },
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K08.89",
-                "display": "Other specified disorders of teeth and supporting structures"
-              }
-            ]
+            "text": "Non-restorable tooth — vertical root fracture"
           }
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k04-7-periapical-abscess"
+            "reference": "Condition/condition-periapical-abscess"
           },
           {
-            "reference": "Condition/condition-k08-89-nonrestorable"
+            "reference": "Condition/condition-nonrestorable"
           }
         ],
         "bodySite": [
@@ -1586,13 +1561,7 @@
         ],
         "reasonCode": [
           {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "K04.7",
-                "display": "Periapical abscess without sinus"
-              }
-            ]
+            "text": "Periapical abscess without sinus"
           }
         ],
         "priority": 5,
@@ -1715,7 +1684,7 @@
               "text": "Referral clinical basis — diagnosis"
             },
             "valueReference": {
-              "reference": "Condition/condition-k04-7-periapical-abscess"
+              "reference": "Condition/condition-periapical-abscess"
             }
           },
           {
@@ -1723,7 +1692,7 @@
               "text": "Referral clinical basis — diagnosis"
             },
             "valueReference": {
-              "reference": "Condition/condition-k08-89-nonrestorable"
+              "reference": "Condition/condition-nonrestorable"
             }
           }
         ],
@@ -1821,10 +1790,10 @@
         },
         "reasonReference": [
           {
-            "reference": "Condition/condition-k04-7-periapical-abscess"
+            "reference": "Condition/condition-periapical-abscess"
           },
           {
-            "reference": "Condition/condition-k08-89-nonrestorable"
+            "reference": "Condition/condition-nonrestorable"
           }
         ]
       },
@@ -1915,10 +1884,10 @@
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-k04-7-periapical-abscess"
+            "reference": "Condition/condition-periapical-abscess"
           },
           {
-            "reference": "Condition/condition-k08-89-nonrestorable"
+            "reference": "Condition/condition-nonrestorable"
           }
         ],
         "basedOn": [
