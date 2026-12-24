@@ -16,7 +16,7 @@ CASES = [  # what is wrong, file, how, a word in the complaint
      lambda r: next(e["resource"] for e in r["entry"] if e["resource"]["resourceType"] == "Patient").update(note=[{"text": "x"}]), "note"),
     ("a referral without an identifier (ODE)", UC08 + "interaction-02/interaction-02-bundle.json",
      lambda r: [e["resource"].pop("identifier", None) for e in r["entry"] if e["resource"]["resourceType"] == "ServiceRequest"], "ServiceRequest.identifier"),
-    ("a practitioner without a name (US Core)", "durable/practitioners/pract-whitfield.json", lambda r: r.pop("name"), "Practitioner.name"),
+    ("a practitioner without a name (US Core)", "durable/practitioners/pract-whitfield.json", lambda r: r.pop("name"), "us-core-practitioner|6.1.0"),
     ("a code that does not exist", "durable/practitioners/pract-watson.json", lambda r: r.update(gender="X"), "gender"),
 ]
 
