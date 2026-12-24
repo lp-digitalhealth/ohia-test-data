@@ -186,7 +186,7 @@ The core interoperability problem this use case addresses: a pediatric dental pr
 
 6. **Bidirectional summary return to two medical providers simultaneously** — Dr. Watson transmits separate `ClinicalImpression` bundles to two distinct medical providers — the pediatrician and the endocrinologist — via Connie. The test validates whether a dental practice can initiate two simultaneous CDex provider-to-provider pushes to two different organizations through a single HIE routing layer, and whether Connie can route them to the correct endpoints.
 
-7. **Diabetes-periodontal clinical relationship as structured data** — The oral-systemic relationship between Type 1 diabetes and accelerated periodontal disease is the clinical core of this use case. The test validates whether this relationship can be expressed as structured FHIR data — a `Flag` resource to the endocrinologist, a `Condition` reference linking the periodontitis to the diabetes as a contributing condition — rather than a clinical note paragraph that cannot be acted on by a receiving system.
+7. **Diabetes-periodontal clinical relationship as structured data** — The oral-systemic relationship between Type 1 diabetes and accelerated periodontal disease is the clinical core of this use case. The test validates whether this relationship can be expressed as structured FHIR data — a `Flag` resource to the endocrinologist, a `Condition` reference linking the periodontitis to the diabetes (E10.9) as a contributing condition — rather than a clinical note paragraph that cannot be acted on by a receiving system.
 
 8. **`MedicationAdministration` for in-office dental treatment** — Local delivery of chlorhexidine is an in-office dental medication administration that must be communicated to both the pediatrician and the endocrinologist (antibiotic stewardship context; clinical coordination). This use case tests whether `MedicationAdministration` resources from a dental encounter can be transmitted in a CDex summary push to medical providers.
 
@@ -488,7 +488,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Performer** | Dr. David Watson, DDS | Performing dental provider |
 | **Performed DateTime** | 2026-05-28 | Date of procedure |
 | **Body Site** | Two quadrants (lower anterior; upper anterior) | Affected periodontal quadrants |
-| **Reason Reference** | Aggressive periodontitis, localized, slight; Type 1 diabetes (elevated periodontal risk) | Linked diagnoses |
+| **Reason Reference** | Aggressive periodontitis, localized, slight; Type 1 diabetes, E10.9 (elevated periodontal risk) | Linked diagnoses |
 | **Note** | Supragingival and subgingival scaling and root planing completed in two quadrants. Chlorhexidine chip placed at affected sites following SRP. Patient tolerance good. | Operative note |
 
 #### Procedure (Local Antimicrobial Delivery)
@@ -512,7 +512,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Performer** | Dr. David Watson, DDS | Administering provider |
 | **Effective DateTime** | 2026-05-28 | Date of administration |
 | **Dosage** | Per periodontal site — number of chips documented in operative note | Site-specific |
-| **Reason Reference** | Aggressive periodontitis; diabetes (elevated bacterial risk) | Clinical indication |
+| **Reason Reference** | Aggressive periodontitis; diabetes, E10.9 (elevated bacterial risk) | Clinical indication |
 | **Note** | Transmitted to pediatrician and endocrinologist in encounter summary for antibiotic stewardship awareness and care coordination. | Coordination note |
 
 #### ClinicalImpression (Encounter Summary — to Pediatrician, via Connie)
@@ -534,7 +534,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Date** | 2026-05-28 | Date of summary |
 | **Assessor** | Dr. David Watson, DDS | Dental provider |
 | **Recipient** | Pediatric Endocrinologist — Connecticut | Via Connie routing |
-| **Summary** | Timothy Jones, six-year-old male with Type 1 diabetes, seen 2026-05-28 for dental evaluation. Aggressive periodontitis, localized, slight, confirmed. Periodontal disease progression accelerated by poorly controlled glycemia — this relationship is bidirectional: periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing performed (D4341 ×2). Chlorhexidine 2.5% chip placed at affected periodontal sites (D4381). Most recent HbA1c requested from chart if available — not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management. | Encounter summary |
+| **Summary** | Timothy Jones, six-year-old male with Type 1 diabetes (E10.9), seen 2026-05-28 for dental evaluation. Aggressive periodontitis, localized, slight, confirmed. Periodontal disease progression accelerated by poorly controlled glycemia — this relationship is bidirectional: periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing performed (D4341 ×2). Chlorhexidine 2.5% chip placed at affected periodontal sites (D4381). Most recent HbA1c requested from chart if available — not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management. | Encounter summary |
 | **Flag Transmitted** | Periodontitis-glycemic dysregulation risk — recommend HbA1c review and diabetes management reassessment | Diabetes-oral health clinical advisory |
 | **Recommendations** | 1. Review HbA1c trend in context of periodontitis diagnosis; 2. Advise family on oral-systemic connection — improved glycemic control supports periodontal healing; 3. Coordinate recall with dental provider at six months | Clinical advisory |
 
@@ -542,9 +542,9 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 ### 6. Clinical Codes & Mappings
 
-#### ICD-10 Diagnosis Codes (medical records only)
+#### ICD-10 Diagnosis Codes
 
-Dr. Watson's findings are text. Dentists do not code diagnoses.
+Medical diagnoses have a code. Dr. Watson's dental diagnosis is text.
 
 | Code | Description | Application |
 |---|---|---|

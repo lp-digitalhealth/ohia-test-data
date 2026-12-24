@@ -14,7 +14,7 @@ ICD codes are not wanted for dental. The dentist states the diagnosis in words a
 
 The direction is an open terminology code set for dental diagnoses, with SNOMED CT as the candidate. A code would be optional, beside the text, and never required.
 
-Claims to a medical plan carry ICD-10 codes.
+Medical diagnoses, such as asthma or diabetes, carry their ICD-10 code, also in a dentist's record. Claims to a medical plan carry ICD-10 codes.
 
 ## Datasets
 
