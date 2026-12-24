@@ -50,12 +50,12 @@ Folder naming: the request named the use-case folder `uc08-kidney`, with `base/`
 - Organization/practice telecom numbers and e-mail addresses, the `.example.org` endpoint addresses, and the `UC08-HUMANA-MA-2027-*` plan class values are synthetic.
 - The Humana organization has no address; none is given in the narrative.
 - `Coverage.type` uses v3-ActCode `MCPOL` (medical) and `EHCPOL` (dental) as the nearest codes; `insplan-humana-medicare-advantage-2027` benefit text restates the narrative and is **not** verified against a Humana policy (narrative open items).
-- Narrative ⚠️ items carried through unverified: Kidney and Hypertension Center legal name and NPI (none given), Humana plan, contract ID and dental plan code.
+- Narrative ⚠️ items carried through unverified: Kidney and Hypertension Center legal name, Humana plan, contract ID and dental plan code.
 
 ## Validation (run 2026-12-17, HL7 validator CLI, FHIR 4.0.1, US Core 6.1.0, terminology server off)
 
 - All 31 individual files and the bundle parse; every local reference resolves; no duplicate ids in the bundle.
-- **One error, corrected since:** the NPI of `pract-helen-voss` failed the US Core check-digit constraint (`us-core-17`). On 2026-12-24 the owner had it changed to `1000000046`, which passes the check digit. The validator has not been run again on this folder.
+- **One error, corrected since:** the NPI of `pract-helen-voss` failed the US Core check-digit constraint (`us-core-17`). All NPIs here are now test numbers from `npi/registry.json`, and all pass the check digit. The validator has not been run again on this folder.
 - Warnings only: narrative (`dom-6`), terminology the offline validator cannot check (NUCC taxonomy, BCP-47, USPS state), and the `ode-*` profile canonicals, which do not resolve yet, so **ODE profile conformance has not been checked**.
 - Not run: ODE profile validation (profiles not published at the canonical), loading into `ohia-fhir-test-server`.
 

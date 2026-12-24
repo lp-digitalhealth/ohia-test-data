@@ -2,7 +2,7 @@
 
 CMS Connectathon dental interoperability test dataset.
 
-- Real organizations and organization NPIs. Synthetic patient. Fictional practitioners with placeholder NPIs.
+- Real organization names. Synthetic patient. Fictional practitioners. Every NPI is a test number from `npi/registry.json`, not the organization's own.
 - Contains CDT codes, used with ADA permission solely for OHIA Connectathon testing. Descriptions are shorthand, not ADA nomenclature.
 - ⚠️ marks an unverified item. All are listed in Appendix 7.
 - Clinical content needs clinician review before use.
@@ -230,7 +230,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 | Element | The Kidney and Hypertension Center (referring) | Northside Health Center (rendering) | UC Health (transplant center) |
 |---|---|---|---|
 | Legal name | ⚠️ | City of Cincinnati (Cincinnati Health Department) | University of Cincinnati Medical Center, LLC |
-| NPI ⚠️ | Not looked up | 1922154327 | 1033154026 |
+| NPI (test) | 2900000219 | 2900000227 | 2900000235 |
 | Address | 4805 Montgomery Road #156, Cincinnati, OH 45212 | 3917 Spring Grove Avenue, Cincinnati, OH 45223 | 234 Goodman Street, Cincinnati, OH 45219 |
 | System | EHR ⚠️ | Practice management system ⚠️, interim FHIR server | EHR ⚠️ |
 | Role | Sends the dental referral; receives the oral evaluation report; requests the prior authorization | Examines, treats, reports | Receives the transplant referral (step 10) |
@@ -243,10 +243,10 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 
 ### 4. Practitioners (fictional)
 
-| Name | Role | Organization | Placeholder NPI | Taxonomy |
+| Name | Role | Organization | Test NPI | Taxonomy |
 |---|---|---|---|---|
-| Helen Voss, MD | Nephrologist; referring | The Kidney and Hypertension Center | 1000000046 | `207RN0300X` |
-| Samuel Okafor, DDS | General dentist; rendering | Northside | 1000000087 | `1223G0001X` |
+| Helen Voss, MD | Nephrologist; referring | The Kidney and Hypertension Center | 2100000241 | `207RN0300X` |
+| Samuel Okafor, DDS | General dentist; rendering | Northside | 2100000258 | `1223G0001X` |
 
 ### 5. Workflow Data
 
@@ -382,7 +382,7 @@ Universal tooth numbering.
 
 **Verify**
 
-- Organization NPIs in NPPES; the nephrology practice's legal name and NPI
+- The nephrology practice's legal name
 - That the nephrology practice uses a certified EHR, so Angela's app can retrieve her records
 - Dr. Voss's name against the practice's provider list
 - Northside practice management system; whether Northside performs these extractions

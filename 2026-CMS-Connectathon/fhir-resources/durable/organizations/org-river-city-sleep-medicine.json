@@ -8,6 +8,10 @@
   },
   "identifier": [
     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "2900000136"
+    },
+    {
       "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
       "value": "uc05-river-city-sleep-medicine"
     }

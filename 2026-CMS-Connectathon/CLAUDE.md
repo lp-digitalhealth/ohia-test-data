@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.4  
-**Updated:** 2026-12-23 (guide profiles for documents, photos, visits and findings)  
+**Document version:** 7.5  
+**Updated:** 2026-12-24 (one registry for NPIs)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -69,6 +69,7 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 │   └── sample-images/      (CC BY 4.0, see ATTRIBUTION.md)
 ├── 360x/                   (UC08A: messages, documents, packages, the practice's own records, and the checks that run on them)
 ├── hl7v2/                  (UC01 only, one order)
+├── npi/                    (the one list of test NPIs, with its generator and validator)
 └── use-cases/              (UC01 to UC08; UC07-companion-guide.md is in the UC07 folder)
 ```
 
@@ -225,6 +226,18 @@ When adding coded data:
 Sample images are the one exception to "synthetic only" (owner decision, 2026-12-02): de-identified radiographs from an openly licensed research dataset may be used when watermarked "SAMPLE" and credited in `fhir-resources/sample-images/ATTRIBUTION.md`. They keep their own license (CC BY 4.0), never Apache 2.0, and never depict a scenario's patient. Do not add an image whose license forbids commercial use or requires share-alike.
 
 Identifiers must be synthetic and deterministic enough for testing. Never commit real member IDs, provider credentials, secrets, access tokens, or protected health information.
+
+### NPIs (owner, 2026-12-24)
+
+`npi/registry.json` is the only source of NPIs. Never type one by hand, and never use a real provider's NPI unless the owner supplies it and confirms permission.
+
+- A test NPI starts with 2: `21` + 7 digits + check digit is a person (Type 1), `29` + 7 digits + check digit is an organization (Type 2). This is our convention, not a CMS rule.
+- Type 1 goes on `Practitioner`, Type 2 on `Organization`. `PractitionerRole` links them. The same provider has the same NPI in every file, whatever the resource id.
+- Payers get no NPI. They keep their payer identifier.
+- For a new provider: `node npi/generate.js individual` (or `organization`), add the entry to the registry, use it, then run the validator.
+- After any change: `node npi/validate.js` and `node --test npi/npi.test.js`.
+- By hand only: `node npi/check-registry.js` asks the public NPI Registry whether any test NPI was issued.
+- A change to Dr. Voss or Dr. Okafor is made in `360x/tools/facts.py`; then rebuild the messages and records.
 
 ## 11. Validation requirements
 

@@ -317,6 +317,6 @@ Only **Interaction 1 — Tuesday Night Pain** (teledentistry platform to PMS: th
 | Outbound sending by the test server (8.5) | Test server team | Not built |
 | Photos inline vs ARex | Owner | Decided: ARex, two entries |
 | The referral's allergy list: the narrative says the referral carries `AllergyIntolerance` but names no allergy, so none is authored yet | Owner | Awaiting the owner |
-| Three UC04a NPIs (Meridian, Barton Springs, Dr. Webb) fail the Luhn check; they predate this change and also appear in the narrative's Appendix A | Owner | Open |
+| Three UC04a NPIs (Meridian, Barton Springs, Dr. Webb) failed the Luhn check | Owner | Done 2026-12-24: every NPI comes from `npi/registry.json` |
 | Whether any of I2–I5 are in scope (the patient app is optional) | Owner | TBD |
 | Reset policy between participants | Owner | TBD |

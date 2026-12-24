@@ -322,7 +322,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 
 | FHIR Element | Value | System/Note |
 |---|---|---|
-| **Organization NPI** | 1437423514 | System: `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000011 | System: `http://hl7.org/fhir/sid/us-npi`. Test number, not the organization's own |
 | **Organization Name** | Fox Chase Cancer Center Medical Group, Inc | Legal name |
 | **Alias** | Fox Chase Cancer Center; FCCC | Common usage |
 | **Address** | 333 Cottman Avenue, Philadelphia, PA 19111 | Main campus |
@@ -340,7 +340,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 
 | FHIR Element | Value | System/Note |
 |---|---|---|
-| **Organization NPI** | 1205234382 | System: `http://hl7.org/fhir/sid/us-npi` |
+| **Organization NPI** | 2900000029 | System: `http://hl7.org/fhir/sid/us-npi`. Test number, not the organization's own |
 | **Organization Name** | Penn Dental Medicine | Official name |
 | **Alias** | Penn Dental Family Practice; PDFP; Penn Dental | Usage variants |
 | **Parent Organization** | University of Pennsylvania Health System | Academic affiliation |
@@ -381,7 +381,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 
 | FHIR Element | Value | System/Note |
 |---|---|---|
-| **NPI** | 1000000021 | System: `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000019 | System: `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Thomas Mark Whitfield, MD | Given: Thomas; Middle: Mark; Family: Whitfield |
 | **Title** | Service Chief, Head & Neck Radiation Oncology | Official title |
 | **Gender** | Male | `http://hl7.org/fhir/ValueSet/administrative-gender` |
@@ -398,7 +398,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 
 | FHIR Element | Value | System/Note |
 |---|---|---|
-| **NPI** | 1000000034 | System: `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000027 | System: `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Cecelia Marie Osei, MD, FACS | Given: Cecelia; Middle: Marie; Suffix: FACS |
 | **Title** | Chair, Department of Surgical Oncology | Official title |
 | **Gender** | Female | `http://hl7.org/fhir/ValueSet/administrative-gender` |
@@ -417,7 +417,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 
 | FHIR Element | Value | System/Note |
 |---|---|---|
-| **NPI** | 1000000047 | System: `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000035 | System: `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Thomas Paul Bellweather, DMD, MMSc | Given: Thomas; Middle: Paul; Suffix: MMSc |
 | **Title** | Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist | Academic & clinical title — confirmed current per Penn Dental Medicine |
 | **Gender** | Male | `http://hl7.org/fhir/ValueSet/administrative-gender` |
@@ -436,7 +436,7 @@ Any `Encounter` resources built for this use case must match this 7-encounter en
 
 | FHIR Element | Value | System/Note |
 |---|---|---|
-| **NPI** | 1000000050 | System: `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000043 | System: `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Priya Nandakumar, MS, FACMP | Given: Teh; Family: Nandakumar |
 | **Title** | Medical Physicist, Head & Neck Radiation Oncology | Professional title |
 | **Gender** | Not specified | — |

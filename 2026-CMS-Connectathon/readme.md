@@ -12,6 +12,7 @@
 │                          for why these are two different axes.
 ├── fhir-resources/        The actual loadable FHIR content, organized by interaction.
 ├── 360x/                  IHE 360X referral messages, documents and packages, with checks.
+├── npi/                   The one list of test NPIs, with its generator and validator.
 ├── hl7v2/                 Sample HL7 v2 messages, same interaction organization.
 └── companion-guides/      Prep guidance + readiness checklists per use case.
 ```

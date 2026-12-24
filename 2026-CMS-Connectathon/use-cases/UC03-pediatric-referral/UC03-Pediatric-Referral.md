@@ -302,7 +302,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1437823056 | `http://hl7.org/fhir/sid/us-npi` (synthetic — flagged) |
+| **Organization NPI** | 2900000052 | `http://hl7.org/fhir/sid/us-npi` (synthetic — flagged) |
 | **Organization Name** | Northeast Medical Group — Pediatrics (Yale New Haven Health) | Real institution — NEMG is Yale New Haven Health's physician foundation; referring pediatric practice. Individual clinicians are fictional |
 | **Address** | 20 York Street, New Haven, CT 06510 | Yale New Haven Health campus, New Haven, Connecticut |
 | **Phone** | (203) 555-0220 | Synthetic |
@@ -315,7 +315,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1578293047 | `http://hl7.org/fhir/sid/us-npi` (synthetic — flagged) |
+| **Organization NPI** | 2900000060 | `http://hl7.org/fhir/sid/us-npi` (synthetic — flagged) |
 | **Organization Name** | Cornell Scott-Hill Health Center | Real New Haven FQHC that accepts HUSKY and provides pediatric dental services; individual clinicians are fictional |
 | **Address** | 428 Columbus Avenue, New Haven, CT 06519 | Verified — Cornell Scott-Hill Health Center main site, New Haven, Connecticut |
 | **Phone** | (203) 555-0188 | Synthetic |
@@ -373,7 +373,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **Organization NPI** | 1689203741 | `http://hl7.org/fhir/sid/us-npi` (synthetic — flagged) |
+| **Organization NPI** | 2900000086 | `http://hl7.org/fhir/sid/us-npi` (synthetic — flagged) |
 | **Organization Name** | Yale Children's Diabetes Program — Yale New Haven Children's Hospital | Real pediatric Type 1 diabetes program; supplies the endocrinologist + dietitian for the care team. Individual clinicians are fictional |
 | **Type** | Pediatric Specialty Practice | Organization type |
 | **Specialty** | Pediatric Endocrinology | Specialty |
@@ -388,7 +388,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1538472091 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000076 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | Laura Ann Smith, MD | Given: Laura; Family: Smith |
 | **Qualification** | MD — Doctor of Medicine | Medical degree |
 | **License Number** | CT-MD-047821 | Connecticut medical license (synthetic) |
@@ -402,7 +402,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1649203058 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000084 | `http://hl7.org/fhir/sid/us-npi` |
 | **Full Name** | David Michael Watson, DDS | Given: David; Family: Watson |
 | **Qualification** | DDS — Doctor of Dental Surgery | Dental degree |
 | **License Number** | CT-DDS-052917 | Connecticut dental license (synthetic) |
@@ -416,7 +416,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | FHIR Element | Value | System / Note |
 |---|---|---|
-| **NPI** | 1729384102 | `http://hl7.org/fhir/sid/us-npi` |
+| **NPI** | 2100000092 | `http://hl7.org/fhir/sid/us-npi` |
 | **Qualification** | MD — Pediatric Endocrinology | Specialty |
 | **Specialty Code (Taxonomy)** | 2080P0202X | Pediatric Endocrinology |
 | **Organization** | Yale Children's Diabetes Program — Yale New Haven Children's Hospital | Employment |

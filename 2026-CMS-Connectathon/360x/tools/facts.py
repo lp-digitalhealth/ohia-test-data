@@ -19,9 +19,9 @@ DENTAL = {
 KIDNEY_MRN_OID, DENTAL_MRN_OID = OID + ".1.1", OID + ".2.1"
 REFERRAL_OID, APPOINTMENT_OID = OID + ".1.2", OID + ".2.2"
 REFERRAL_ID = "REF-2027-008"
-VOSS = {"npi": "1000000046", "given": "Helen", "family": "Voss", "suffix": "MD",
+VOSS = {"npi": "2100000241", "given": "Helen", "family": "Voss", "suffix": "MD",
         "taxonomy": ("207RN0300X", "Nephrology"), "org": KIDNEY}
-OKAFOR = {"npi": "1000000087", "given": "Samuel", "family": "Okafor", "suffix": "DDS",
+OKAFOR = {"npi": "2100000258", "given": "Samuel", "family": "Okafor", "suffix": "DDS",
           "taxonomy": ("1223G0001X", "General Practice Dentistry"), "org": DENTAL}
 PATIENT = {"given": "Angela", "family": "Brooks", "birth": "19680912", "sex": "F",
            "street": "2714 Hackberry Street", "city": "Cincinnati", "state": "OH", "zip": "45206",

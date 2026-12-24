@@ -5,7 +5,7 @@
     "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"]
   },
   "identifier": [
-    { "system": "http://hl7.org/fhir/sid/us-npi", "value": "1000000047" },
+    { "system": "http://hl7.org/fhir/sid/us-npi", "value": "2100000035" },
     { "system": "http://www.pa.gov/fhir/dental-license", "value": "PA-DDS-000123" }
   ],
   "active": true,

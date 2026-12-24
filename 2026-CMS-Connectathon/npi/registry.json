@@ -1,0 +1,1210 @@
+{
+  "about": "The one list of test NPIs for the OHIA test data. See README.md in this folder. No NPI here was issued to anyone; checked in the public NPI Registry on 2026-12-24.",
+  "taxonomySource": "NUCC Health Care Provider Taxonomy, version 25.0 (January 2025), the newest file that could be read. A newer version exists and was not checked. \"verified\" means: the code and its meaning are in version 25.0.",
+  "realOrganizationNames": "An entry with realOrganizationName has the name of a real organization and a test NPI that is not its own. No street address is given. Renaming them is a separate task.",
+  "exceptions": [
+    {
+      "path": "2026-usrealm-testdata/",
+      "reason": "a separate dataset that is not changed with this one; it still holds older numbers, some of them real"
+    },
+    {
+      "path": "2026-CMS-Connectathon/npi/npi.test.js",
+      "reason": "the unit tests hold wrong numbers on purpose"
+    }
+  ],
+  "providers": [
+    {
+      "key": "marcus-whitfield",
+      "npi": "2100000019",
+      "entityType": 1,
+      "name": "Marcus Whitfield, MD",
+      "role": "Radiation oncologist",
+      "taxonomy": {
+        "code": "2085R0001X",
+        "display": "Radiology, Radiation Oncology",
+        "verified": true
+      },
+      "address": {
+        "city": "Philadelphia",
+        "state": "PA"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": "fccc",
+      "resources": [
+        "Practitioner/pract-whitfield"
+      ]
+    },
+    {
+      "key": "renata-osei",
+      "npi": "2100000027",
+      "entityType": 1,
+      "name": "Renata Osei, MD, FACS",
+      "role": "Head and neck surgeon",
+      "taxonomy": {
+        "code": "2086X0206X",
+        "display": "Surgery, Surgical Oncology",
+        "verified": true
+      },
+      "address": {
+        "city": "Philadelphia",
+        "state": "PA"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": "fccc",
+      "resources": [
+        "Practitioner/pract-osei"
+      ],
+      "note": "NUCC has no head and neck surgery code. Surgical oncology follows the department in the UC01 role; to be confirmed."
+    },
+    {
+      "key": "andrew-bellweather",
+      "npi": "2100000035",
+      "entityType": 1,
+      "name": "Andrew Bellweather, DMD, MMSc",
+      "role": "Oral medicine specialist",
+      "taxonomy": {
+        "code": "125Q00000X",
+        "display": "Oral Medicine",
+        "verified": true
+      },
+      "address": {
+        "city": "Philadelphia",
+        "state": "PA"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": "penn-dental",
+      "resources": [
+        "Practitioner/pract-bellweather"
+      ]
+    },
+    {
+      "key": "priya-nandakumar",
+      "npi": "2100000043",
+      "entityType": 1,
+      "name": "Priya Nandakumar, MS, FACMP",
+      "role": "Medical physicist",
+      "taxonomy": {
+        "code": null,
+        "display": null,
+        "verified": false
+      },
+      "address": {
+        "city": "Philadelphia",
+        "state": "PA"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": "fccc",
+      "resources": [
+        "Practitioner/pract-nandakumar"
+      ],
+      "note": "No fitting code found: the radiological physics code is for physicians."
+    },
+    {
+      "key": "mary-parker-general",
+      "npi": "2100000050",
+      "entityType": 1,
+      "name": "Mary Elizabeth Parker, DDS",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "1500 South Congress Avenue, Suite 110"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "UC02a",
+        "UC02b"
+      ],
+      "parentOrganization": "south-congress-dental",
+      "resources": [
+        "Practitioner/pract-parker"
+      ],
+      "note": "Not the same person as mary-parker-pediatric."
+    },
+    {
+      "key": "alex-maxil",
+      "npi": "2100000068",
+      "entityType": 1,
+      "name": "Alex James Maxil, DDS, MD",
+      "role": "Oral surgeon",
+      "taxonomy": {
+        "code": "1223S0112X",
+        "display": "Dentist, Oral and Maxillofacial Surgery",
+        "verified": true
+      },
+      "address": {
+        "city": "Austin",
+        "state": "TX"
+      },
+      "useCases": [
+        "UC02a",
+        "UC02b"
+      ],
+      "parentOrganization": "austin-oral-surgery",
+      "resources": [
+        "Practitioner/pract-maxil"
+      ]
+    },
+    {
+      "key": "laura-smith",
+      "npi": "2100000076",
+      "entityType": 1,
+      "name": "Laura Ann Smith, MD",
+      "role": "Pediatrician",
+      "taxonomy": {
+        "code": "208000000X",
+        "display": "Pediatrics",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": "nemg-pediatrics",
+      "resources": [
+        "Practitioner/pract-smith"
+      ]
+    },
+    {
+      "key": "david-watson",
+      "npi": "2100000084",
+      "entityType": 1,
+      "name": "David Michael Watson, DDS",
+      "role": "Pediatric dentist",
+      "taxonomy": {
+        "code": "1223P0221X",
+        "display": "Dentist, Pediatric Dentistry",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": "cornell-scott",
+      "resources": [
+        "Practitioner/pract-watson"
+      ]
+    },
+    {
+      "key": "uc03-endocrinologist",
+      "npi": "2100000092",
+      "entityType": 1,
+      "name": "Pediatric endocrinologist (name withheld)",
+      "role": "Pediatric endocrinologist",
+      "taxonomy": {
+        "code": "2080P0205X",
+        "display": "Pediatrics, Pediatric Endocrinology",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": "yale-diabetes",
+      "resources": [
+        "Practitioner/pract-endo"
+      ]
+    },
+    {
+      "key": "marcus-webb-dds",
+      "npi": "2100000100",
+      "entityType": 1,
+      "name": "Marcus James Webb, DDS",
+      "role": "Teledentist (general dentist)",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC04a",
+        "UC04b",
+        "g10-patient-api"
+      ],
+      "parentOrganization": "meridian-teledental",
+      "resources": [
+        "Practitioner/pract-webb",
+        "Practitioner/sarah-pract-webb"
+      ],
+      "note": "Not the same person as marcus-webb-md."
+    },
+    {
+      "key": "priya-nair",
+      "npi": "2100000118",
+      "entityType": 1,
+      "name": "Priya Nair, DDS",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "2001 Barton Springs Road"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "UC04a",
+        "g10-patient-api"
+      ],
+      "parentOrganization": "barton-springs-dental",
+      "resources": [
+        "Practitioner/pract-nair",
+        "Practitioner/sarah-pract-nair"
+      ]
+    },
+    {
+      "key": "angela-torres",
+      "npi": "2100000126",
+      "entityType": 1,
+      "name": "Angela Maria Torres, DDS",
+      "role": "Teledentist (general dentist)",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC04b"
+      ],
+      "parentOrganization": "meridian-teledental",
+      "resources": []
+    },
+    {
+      "key": "james-okafor",
+      "npi": "2100000134",
+      "entityType": 1,
+      "name": "James Emeka Okafor, DDS",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "2210 Fredericksburg Road"
+        ],
+        "city": "San Antonio",
+        "state": "TX",
+        "postalCode": "78201"
+      },
+      "useCases": [
+        "UC04b"
+      ],
+      "parentOrganization": "mission-trail-dental",
+      "resources": []
+    },
+    {
+      "key": "daniel-mercer",
+      "npi": "2100000142",
+      "entityType": 1,
+      "name": "Daniel Mercer, DMD",
+      "role": "General dentist, dental sleep medicine",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "12276 San Jose Blvd",
+          "Suite 720"
+        ],
+        "city": "Jacksonville",
+        "state": "FL",
+        "postalCode": "32223-8674"
+      },
+      "useCases": [
+        "UC05"
+      ],
+      "parentOrganization": "first-coast-dental-sleep",
+      "resources": [
+        "Practitioner/pract-daniel-mercer"
+      ]
+    },
+    {
+      "key": "priya-nanduri",
+      "npi": "2100000159",
+      "entityType": 1,
+      "name": "Priya Nanduri, MD",
+      "role": "Sleep medicine physician",
+      "taxonomy": {
+        "code": "207RS0012X",
+        "display": "Internal Medicine, Sleep Medicine",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "4500 San Pablo Rd S"
+        ],
+        "city": "Jacksonville",
+        "state": "FL",
+        "postalCode": "32224-1865"
+      },
+      "useCases": [
+        "UC05"
+      ],
+      "parentOrganization": "river-city-sleep",
+      "resources": [
+        "Practitioner/pract-priya-nanduri"
+      ]
+    },
+    {
+      "key": "elena-ruiz",
+      "npi": "2100000167",
+      "entityType": 1,
+      "name": "Elena Ruiz, MD",
+      "role": "Primary care physician",
+      "taxonomy": {
+        "code": "207Q00000X",
+        "display": "Family Medicine",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "10601 San Jose Blvd",
+          "Suite 1401"
+        ],
+        "city": "Jacksonville",
+        "state": "FL",
+        "postalCode": "32257"
+      },
+      "useCases": [
+        "UC05"
+      ],
+      "parentOrganization": "riverbend-family-health",
+      "resources": [
+        "Practitioner/pract-elena-ruiz"
+      ]
+    },
+    {
+      "key": "christine-lee",
+      "npi": "2100000175",
+      "entityType": 1,
+      "name": "Christine Ann Lee, DDS",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "OH"
+      },
+      "useCases": [
+        "UC06"
+      ],
+      "parentOrganization": "uc06-dental-ohio",
+      "resources": []
+    },
+    {
+      "key": "marcus-webb-md",
+      "npi": "2100000183",
+      "entityType": 1,
+      "name": "Marcus James Webb, MD",
+      "role": "Sleep medicine physician",
+      "taxonomy": {
+        "code": "2084S0012X",
+        "display": "Psychiatry & Neurology, Sleep Medicine",
+        "verified": true
+      },
+      "address": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC06"
+      ],
+      "parentOrganization": "ohio-sleep-medicine",
+      "resources": [],
+      "note": "Not the same person as marcus-webb-dds."
+    },
+    {
+      "key": "angela-morris",
+      "npi": "2100000191",
+      "entityType": 1,
+      "name": "Angela Morris, MD",
+      "role": "Primary care physician",
+      "taxonomy": {
+        "code": "207Q00000X",
+        "display": "Family Medicine",
+        "verified": true
+      },
+      "address": null,
+      "useCases": [
+        "UC06"
+      ],
+      "parentOrganization": null,
+      "resources": [],
+      "note": "The story names no practice."
+    },
+    {
+      "key": "mary-parker-pediatric",
+      "npi": "2100000209",
+      "entityType": 1,
+      "name": "Mary Elizabeth Parker, DDS",
+      "role": "Pediatric dentist",
+      "taxonomy": {
+        "code": "1223P0221X",
+        "display": "Dentist, Pediatric Dentistry",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC07",
+        "g10-patient-api"
+      ],
+      "parentOrganization": "pediatric-dental-tx",
+      "resources": [
+        "Practitioner/pract-mary-parker",
+        "Practitioner/joe-pract-mary-parker",
+        "Practitioner/pract-mary-parker-payer"
+      ],
+      "note": "Not the same person as mary-parker-general."
+    },
+    {
+      "key": "max-garcia",
+      "npi": "2100000217",
+      "entityType": 1,
+      "name": "Maximilian Garcia, DDS",
+      "role": "General dentist (restorative)",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC07",
+        "g10-patient-api"
+      ],
+      "parentOrganization": "restorative-dental-tx",
+      "resources": [
+        "Practitioner/pract-max-garcia",
+        "Practitioner/joe-pract-max-garcia",
+        "Practitioner/pract-max-garcia-payer"
+      ]
+    },
+    {
+      "key": "imogen-pell",
+      "npi": "2100000225",
+      "entityType": 1,
+      "name": "Imogen Pell, MD",
+      "role": "Pediatrician",
+      "taxonomy": {
+        "code": "208000000X",
+        "display": "Pediatrics",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "3816 South 1st Street"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "g10-patient-api"
+      ],
+      "parentOrganization": "bluebonnet-pediatrics",
+      "resources": [
+        "Practitioner/joe-pract-medical"
+      ]
+    },
+    {
+      "key": "tobias-wren",
+      "npi": "2100000233",
+      "entityType": 1,
+      "name": "Tobias Wren, MD",
+      "role": "Primary care physician",
+      "taxonomy": {
+        "code": "207Q00000X",
+        "display": "Family Medicine",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "4005 Banister Lane, Building C, Suite 200"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "g10-patient-api"
+      ],
+      "parentOrganization": "mesquite-family-medicine",
+      "resources": [
+        "Practitioner/sarah-pract-medical"
+      ]
+    },
+    {
+      "key": "helen-voss",
+      "npi": "2100000241",
+      "entityType": 1,
+      "name": "Helen Voss, MD",
+      "role": "Nephrologist",
+      "taxonomy": {
+        "code": "207RN0300X",
+        "display": "Internal Medicine, Nephrology",
+        "verified": true
+      },
+      "address": {
+        "city": "Cincinnati",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC08"
+      ],
+      "parentOrganization": "kidney-hypertension",
+      "resources": [
+        "Practitioner/pract-helen-voss"
+      ]
+    },
+    {
+      "key": "samuel-okafor",
+      "npi": "2100000258",
+      "entityType": 1,
+      "name": "Samuel Okafor, DDS",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "city": "Cincinnati",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC08"
+      ],
+      "parentOrganization": "northside-health",
+      "resources": [
+        "Practitioner/pract-samuel-okafor"
+      ]
+    },
+    {
+      "key": "fccc",
+      "npi": "2900000011",
+      "entityType": 2,
+      "name": "Fox Chase Cancer Center Medical Group, Inc",
+      "role": "Hospital / cancer center",
+      "taxonomy": {
+        "code": "284300000X",
+        "display": "Special Hospital",
+        "verified": true
+      },
+      "address": {
+        "city": "Philadelphia",
+        "state": "PA"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-fccc"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "penn-dental",
+      "npi": "2900000029",
+      "entityType": 2,
+      "name": "Penn Dental Medicine",
+      "role": "Dental school group practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "city": "Philadelphia",
+        "state": "PA"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-penndental"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "south-congress-dental",
+      "npi": "2900000037",
+      "entityType": 2,
+      "name": "South Congress Dental Care",
+      "role": "Incorporated solo dental practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "1500 South Congress Avenue, Suite 110"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "UC02a",
+        "UC02b"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-south-congress-dental"
+      ],
+      "note": "The practice of mary-parker-general, who also has a Type 1 NPI."
+    },
+    {
+      "key": "austin-oral-surgery",
+      "npi": "2900000045",
+      "entityType": 2,
+      "name": "Austin Oral Surgery",
+      "role": "Specialty dental practice (oral surgery), several locations",
+      "taxonomy": {
+        "code": "1223S0112X",
+        "display": "Dentist, Oral and Maxillofacial Surgery",
+        "verified": true
+      },
+      "address": {
+        "city": "Austin",
+        "state": "TX"
+      },
+      "useCases": [
+        "UC02a",
+        "UC02b"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-austin-oral-surgery"
+      ],
+      "realOrganizationName": true,
+      "note": "All locations share this NPI: the practice bills as one."
+    },
+    {
+      "key": "nemg-pediatrics",
+      "npi": "2900000052",
+      "entityType": 2,
+      "name": "Northeast Medical Group — Pediatrics (Yale New Haven Health)",
+      "role": "Medical group",
+      "taxonomy": {
+        "code": "208000000X",
+        "display": "Pediatrics",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-nemg"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "cornell-scott",
+      "npi": "2900000060",
+      "entityType": 2,
+      "name": "Cornell Scott-Hill Health Center",
+      "role": "Federally qualified health center",
+      "taxonomy": {
+        "code": "261QF0400X",
+        "display": "Clinic/Center, Federally Qualified Health Center (FQHC)",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-cornell-scott"
+      ],
+      "realOrganizationName": true,
+      "note": "Bills for its dental clinic in the UC03 fixtures."
+    },
+    {
+      "key": "cornell-scott-dental",
+      "npi": "2900000078",
+      "entityType": 2,
+      "name": "Cornell Scott-Hill Health Center — Pediatric Dental Clinic",
+      "role": "Dental clinic of a federally qualified health center (subpart)",
+      "taxonomy": {
+        "code": "261QD0000X",
+        "display": "Clinic/Center, Dental",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": "cornell-scott",
+      "resources": [
+        "Organization/org-cornell-scott-dental"
+      ],
+      "realOrganizationName": true,
+      "note": "A subpart with its own NPI, linked with Organization.partOf."
+    },
+    {
+      "key": "yale-diabetes",
+      "npi": "2900000086",
+      "entityType": 2,
+      "name": "Yale Children's Diabetes Program — Yale New Haven Children's Hospital",
+      "role": "Hospital program",
+      "taxonomy": {
+        "code": "2080P0205X",
+        "display": "Pediatrics, Pediatric Endocrinology",
+        "verified": true
+      },
+      "address": {
+        "city": "New Haven",
+        "state": "CT"
+      },
+      "useCases": [
+        "UC03"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-yale-diabetes"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "meridian-teledental",
+      "npi": "2900000094",
+      "entityType": 2,
+      "name": "Meridian Teledental",
+      "role": "Teledentistry provider",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC04a",
+        "UC04b",
+        "g10-patient-api"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-meridian-teledental",
+        "Organization/sarah-org-meridian-teledental"
+      ],
+      "note": "Virtual care only, no treatment location. NUCC has no teledentistry code."
+    },
+    {
+      "key": "barton-springs-dental",
+      "npi": "2900000102",
+      "entityType": 2,
+      "name": "Barton Springs Dental Group",
+      "role": "Group dental practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "2001 Barton Springs Road"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "UC04a",
+        "g10-patient-api"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-barton-springs-dental",
+        "Organization/sarah-org-barton-springs-dental"
+      ]
+    },
+    {
+      "key": "mission-trail-dental",
+      "npi": "2900000110",
+      "entityType": 2,
+      "name": "Mission Trail Family Dental",
+      "role": "Dental practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "2210 Fredericksburg Road"
+        ],
+        "city": "San Antonio",
+        "state": "TX",
+        "postalCode": "78201"
+      },
+      "useCases": [
+        "UC04b"
+      ],
+      "parentOrganization": null,
+      "resources": []
+    },
+    {
+      "key": "first-coast-dental-sleep",
+      "npi": "2900000128",
+      "entityType": 2,
+      "name": "First Coast Dental Sleep Center",
+      "role": "Specialty dental practice (dental sleep medicine)",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "12276 San Jose Blvd",
+          "Suite 720"
+        ],
+        "city": "Jacksonville",
+        "state": "FL",
+        "postalCode": "32223-8674"
+      },
+      "useCases": [
+        "UC05"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-first-coast-dental-sleep"
+      ]
+    },
+    {
+      "key": "river-city-sleep",
+      "npi": "2900000136",
+      "entityType": 2,
+      "name": "River City Sleep Medicine",
+      "role": "Medical specialty practice (sleep medicine)",
+      "taxonomy": {
+        "code": "261QS1200X",
+        "display": "Clinic/Center, Sleep Disorder Diagnostic",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "4500 San Pablo Rd S"
+        ],
+        "city": "Jacksonville",
+        "state": "FL",
+        "postalCode": "32224-1865"
+      },
+      "useCases": [
+        "UC05"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-river-city-sleep-medicine"
+      ]
+    },
+    {
+      "key": "riverbend-family-health",
+      "npi": "2900000144",
+      "entityType": 2,
+      "name": "Riverbend Family Health — Mandarin",
+      "role": "Primary care practice",
+      "taxonomy": {
+        "code": "261QP2300X",
+        "display": "Clinic/Center, Primary Care",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "10601 San Jose Blvd",
+          "Suite 1401"
+        ],
+        "city": "Jacksonville",
+        "state": "FL",
+        "postalCode": "32257"
+      },
+      "useCases": [
+        "UC05"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-riverbend-family-health"
+      ]
+    },
+    {
+      "key": "uc06-dental-ohio",
+      "npi": "2900000151",
+      "entityType": 2,
+      "name": "General Dental Practice — Ohio (Synthetic)",
+      "role": "Dental practice, also an equipment supplier",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "OH"
+      },
+      "useCases": [
+        "UC06"
+      ],
+      "parentOrganization": null,
+      "resources": []
+    },
+    {
+      "key": "ohio-sleep-medicine",
+      "npi": "2900000169",
+      "entityType": 2,
+      "name": "Ohio Sleep Medicine Institute",
+      "role": "Medical specialty practice (sleep medicine)",
+      "taxonomy": {
+        "code": "261QS1200X",
+        "display": "Clinic/Center, Sleep Disorder Diagnostic",
+        "verified": true
+      },
+      "address": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC06"
+      ],
+      "parentOrganization": null,
+      "resources": [],
+      "realOrganizationName": true
+    },
+    {
+      "key": "pediatric-dental-tx",
+      "npi": "2900000177",
+      "entityType": 2,
+      "name": "Pediatric Dental Practice — Texas (Synthetic)",
+      "role": "Specialty dental practice (pediatric dentistry)",
+      "taxonomy": {
+        "code": "1223P0221X",
+        "display": "Dentist, Pediatric Dentistry",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC07",
+        "g10-patient-api"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-pediatric-dental-tx",
+        "Organization/joe-org-pediatric-dental-tx",
+        "Organization/org-pediatric-dental-tx-payer"
+      ]
+    },
+    {
+      "key": "restorative-dental-tx",
+      "npi": "2900000185",
+      "entityType": 2,
+      "name": "Restorative Dental Practice — Texas (Synthetic)",
+      "role": "Dental practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "state": "TX"
+      },
+      "useCases": [
+        "UC07",
+        "g10-patient-api"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-restorative-dental-tx",
+        "Organization/joe-org-restorative-dental-tx",
+        "Organization/org-restorative-dental-tx-payer"
+      ]
+    },
+    {
+      "key": "bluebonnet-pediatrics",
+      "npi": "2900000193",
+      "entityType": 2,
+      "name": "Bluebonnet Hollow Pediatrics",
+      "role": "Medical group",
+      "taxonomy": {
+        "code": "208000000X",
+        "display": "Pediatrics",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "3816 South 1st Street"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "g10-patient-api"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/joe-org-medical"
+      ]
+    },
+    {
+      "key": "mesquite-family-medicine",
+      "npi": "2900000201",
+      "entityType": 2,
+      "name": "Mesquite Trail Family Medicine",
+      "role": "Primary care practice",
+      "taxonomy": {
+        "code": "207Q00000X",
+        "display": "Family Medicine",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "4005 Banister Lane, Building C, Suite 200"
+        ],
+        "city": "Austin",
+        "state": "TX",
+        "postalCode": "78704"
+      },
+      "useCases": [
+        "g10-patient-api"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/sarah-org-medical"
+      ]
+    },
+    {
+      "key": "kidney-hypertension",
+      "npi": "2900000219",
+      "entityType": 2,
+      "name": "The Kidney and Hypertension Center",
+      "role": "Medical specialty practice (nephrology)",
+      "taxonomy": {
+        "code": "207RN0300X",
+        "display": "Internal Medicine, Nephrology",
+        "verified": true
+      },
+      "address": {
+        "city": "Cincinnati",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC08"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-kidney-hypertension-center"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "northside-health",
+      "npi": "2900000227",
+      "entityType": 2,
+      "name": "Northside Health Center",
+      "role": "Public health dental clinic",
+      "taxonomy": {
+        "code": "261QD0000X",
+        "display": "Clinic/Center, Dental",
+        "verified": true
+      },
+      "address": {
+        "city": "Cincinnati",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC08"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-northside-health-center"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "uc-medical-center",
+      "npi": "2900000235",
+      "entityType": 2,
+      "name": "University of Cincinnati Medical Center, LLC",
+      "role": "Hospital",
+      "taxonomy": {
+        "code": "282N00000X",
+        "display": "General Acute Care Hospital",
+        "verified": true
+      },
+      "address": {
+        "city": "Cincinnati",
+        "state": "OH"
+      },
+      "useCases": [
+        "UC08"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-uc-health"
+      ],
+      "realOrganizationName": true
+    }
+  ]
+}
