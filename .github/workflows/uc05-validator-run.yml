@@ -6,6 +6,9 @@ permissions:
   contents: read
 jobs:
   validate:
+    strategy:
+      fail-fast: false
+      matrix: { pas: ["2.0.1", "2.2.1"] }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -38,8 +41,8 @@ jobs:
           P
           ls files
           java -Xmx6g -jar validator_cli.jar files/*.json -version 4.0.1 -ig ode-ig/fsh-generated/resources \
-            -ig hl7.fhir.us.core#6.1.0 -ig hl7.fhir.uv.cow#1.0.0-ballot -ig hl7.fhir.us.davinci-pas#2.0.1 \
-            -output report.json > validator.log 2>&1 || true
+            -ig hl7.fhir.us.core#6.1.0 -ig hl7.fhir.uv.cow#1.0.0-ballot -ig hl7.fhir.us.davinci-pas#${{ matrix.pas }} \
+            -allow-example-urls true -output report.json > validator.log 2>&1 || true
           tail -5 validator.log; test -f report.json
           python3 data/.github/tmp/valread.py report.json > summary.txt; cat summary.txt
           python3 - <<'P'
@@ -49,4 +52,4 @@ jobs:
           P
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: uc05-validator, path: "report.json\nvalidator.log" }
+        with: { name: "uc05-validator-${{ matrix.pas }}", path: "report.json\nvalidator.log" }
