@@ -122,6 +122,7 @@ test('a registered NPI on somebody else is found, in every format', () => {
   const record = (npi) => JSON.stringify([{ family: 'Lee', given: 'Ann', npi }]);
   assert.deepEqual(file('clinician.json', record('2100000019')), []);
   one(file('clinician.json', record('2100000027')), /belongs to Bob Ray/);
+  one(file('clinician.json', JSON.stringify([{ family_name: 'Lee', given_name: 'Ann', npi: '2100000027' }])), /belongs to Bob Ray/);
   one(file('clinician.json', record(2100000019)), /is a string/);
   one(file('clinician.json', record('210000001')), /bad format/);
 });
@@ -150,7 +151,7 @@ test('tables in documents name the provider that has the number', () => {
   assert.match(file(own('2100000027', 'Ann Lee, DDS')).join(), /Bob Ray, who is not in the heading/);
   one(file(own('2100000019', 'Sue Lee, DDS')), /"Sue Lee, DDS" is not Ann Lee/);
   assert.match(file(own('210000001', 'Ann Lee, DDS')).join(), /210000001 has a bad format/);
-  const list = (npi) => `| Name | NPI | Role |\n|---|---|---|\n| Ann Lee, DDS | ${npi} | Dentist |`;
+  const list = (npi) => `| Name | Test NPI | Role |\n|---|---|---|\n| Ann Lee, DDS | ${npi} | Dentist |`;
   assert.deepEqual(file(list('2100000019')), []);
   one(file(list('2100000027')), /not in this row/);
   one(file(list('1000000048')), /1000000048 has a bad|1000000048 is not in the registry/);

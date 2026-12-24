@@ -121,7 +121,8 @@ function checkFile(name, text, registry, seen = new Set()) {
     else if ('value' in node && node.type && [].concat(node.type.coding || []).some((c) => c.code === 'NPI')) problems.add(`${name}: ${owner || 'identifier'}: ${node.value} is typed NPI but its system is ${node.system}`);
     if ('npi' in node && node.npi !== null && typeof node.npi !== 'object') { // a plain data record, such as clinician.json
       const p = number(node.npi, `${name}: "npi"`);
-      if (node.family !== undefined) sameName(p, `${name}: "npi"`, { family: node.family, given: node.given });
+      const family = node.family || node.family_name;
+      if (family !== undefined) sameName(p, `${name}: "npi"`, { family, given: node.given || node.given_name });
     }
     for (const child of Object.values(node)) walk(child, owner);
   };
@@ -144,7 +145,7 @@ function checkFile(name, text, registry, seen = new Set()) {
         person = own;
         if (own && !(heading.includes(own.family) && heading.includes(own.given.slice(0, 3)))) problems.add(`${where}: ${cells[1]} belongs to ${own.given} ${own.family}, who is not in the heading "${heading.replace(/^#+ /, '')}"`);
       } else if (person && cells[0] === 'Full Name' && !(cells[1].startsWith(`${person.given} `) && cells[1].includes(person.family))) problems.add(`${where}: the full name "${cells[1]}" is not ${person.given} ${person.family}, who has the NPI in this table`);
-      else if (npiColumn < 0) npiColumn = cells.findIndex((c) => /^NPI\b/.test(c)); // a header row with an NPI column
+      else if (npiColumn < 0) npiColumn = cells.findIndex((c) => /\bNPI\b/.test(c)); // a header row with an NPI column
       else if (/^\d+$/.test(cells[npiColumn] || '')) {
         const p = number(cells[npiColumn], where); const own = personName(p);
         if (own && !line.includes(own.family)) problems.add(`${where}: ${p.npi} belongs to ${own.given} ${own.family}, who is not in this row`);
