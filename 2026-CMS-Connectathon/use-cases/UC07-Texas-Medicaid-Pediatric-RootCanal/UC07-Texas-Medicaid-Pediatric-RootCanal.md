@@ -108,7 +108,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | **Da Vinci Coverage Requirements Discovery (CRD)** | Fired at treatment-plan order entry in Dr. Garcia's EHR; determines that PA is required and what is needed for D3320, D2950, and D2740 |
 | **Da Vinci Documentation Templates and Rules (DTR)** | Retrieves DentaQuest's questionnaire, pre-populates it from EHR data, and identifies that clinical notes and images are required |
 | **Da Vinci Prior Authorization Support (PAS)** | Submits the PA request to DentaQuest and receives the `ClaimResponse` with PA approval and PA number |
-| **Attachment Reference Exchange (ARex)** (Onyx Technology; draft/provisional; canonical `http://fhir.onyxhealth.io/us/arex/ImplementationGuide/onyx.fhir.us.arex`) | Delivers the PA's supporting notes and images out-of-band as a signed, digest-verified manifest of individually retrievable content objects, avoiding inline base64 attachments in the PAS transaction |
+| **Attachment Reference Exchange (ARex)** (Onyx Technology; draft v0.2.0; accepted by HL7's FAST to become an HL7 specification, and adopted on that assumption; canonical `http://fhir.onyxhealth.io/us/arex/ImplementationGuide/onyx.fhir.us.arex`) | Delivers the PA's supporting notes and images out-of-band as a signed, digest-verified manifest of individually retrievable content objects, avoiding inline base64 attachments in the PAS transaction |
 | **Oral Health Data Exchange IG (ODE)** | Under development; governs structured exchange of tooth-level findings, CDT-coded procedures, radiographic findings, and the post-treatment summary between the two dental practices |
 
 ---

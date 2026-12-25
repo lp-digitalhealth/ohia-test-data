@@ -106,7 +106,7 @@ This use case exercises a **virtual-to-in-office provider referral** spanning a 
 | `DiagnosticReport` | US Core / ODE | Periapical radiograph report (LOINC 62443-7) from in-office evaluation |
 | `ImagingStudy` | US Core | Periapical radiographic image referenced in `DiagnosticReport` |
 | `Procedure` | US Core / ODE | Root canal therapy (D3310, tooth #9, FDI 21) and a single-surface lingual direct composite (D2330, tooth #9, FDI 21) performed by in-office provider; teledentistry encounter (D9995) |
-| `List` / `DocumentReference` / `Provenance` | ARex (Onyx; draft) | Manifest, content entries and signed provenance for the patient-submitted intraoral photos, so the photos travel by reference instead of inline |
+| `List` / `DocumentReference` / `Provenance` | ARex (Onyx; draft, accepted by HL7's FAST to become an HL7 specification) | Manifest, content entries and signed provenance for the patient-submitted intraoral photos, so the photos travel by reference instead of inline |
 | `ClinicalImpression` | ODE | Structured post-treatment encounter summary transmitted from in-office practice to teledentistry provider via CDex |
 | `CarePlan` | US Core | Post-treatment care instructions; surfaced to patient application |
 | `Task` | CDex | Tracks the open referral as an actionable item; closed on receipt of encounter summary |
@@ -525,7 +525,7 @@ This use case exercises a **virtual-to-in-office provider referral in a Medicaid
 | `Observation` | US Core / ODE | Symptom findings from virtual encounter; periapical and bitewing findings from in-office imaging |
 | `ServiceRequest` | US Core / ODE | Structured referral; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Two uses: (1) a clinical-note wrapper for the virtual encounter's structured findings; (2) the patient-submitted **intraoral photos** (`image/jpeg`, `author` = Patient, non-radiographic), delivered **by reference through an ARex manifest** and not inline, correlated to tooth #3 via the symptom `Observation.derivedFrom` since R4 `DocumentReference` has no body-site element |
-| `List` / `DocumentReference` / `Provenance` | ARex (Onyx; draft) | Manifest, content entries and signed provenance for the patient-submitted intraoral photos, so the photos travel by reference instead of inline |
+| `List` / `DocumentReference` / `Provenance` | ARex (Onyx; draft, accepted by HL7's FAST to become an HL7 specification) | Manifest, content entries and signed provenance for the patient-submitted intraoral photos, so the photos travel by reference instead of inline |
 | `Appointment` / `AppointmentResponse` | US Core | In-office appointment and confirmation |
 | `DiagnosticReport` | US Core / ODE | Periapical (LOINC 62443-7) and bitewing (LOINC 46386-9) radiograph reports |
 | `Procedure` | US Core / ODE | D7210 (tooth #3); D2940 ×2; D9995 (teledentistry encounter) |

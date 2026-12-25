@@ -196,6 +196,10 @@ Transport is direction-dependent:
 
 Do not re-derive this choice for every scenario. Confirm the participants and apply the established direction rule.
 
+### ARex (owner, 2026-12-24)
+
+ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. Use it for an image a provider sends to a payer, for any document that needs to be transferred, and for an image that is not DICOM (UC04a's phone photos). At this event UC07's radiographs between the two dentists also go by ARex, as PNG copies; WADO-RS comes later. The validator checks ARex files against the copy of ARex 0.2.0 in `validation/arex/`.
+
 ## 9. Implementation-guide discipline
 
 Do not infer profile behavior from resource names or from a different implementation guide.
