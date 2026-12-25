@@ -53,3 +53,4 @@ There is no LOINC code for a periodontal risk assessment score, so it is text.
 - The pocket depths
 - `D4341` (four or more teeth in a quadrant) for a localized disease; `D4342` is for one to three teeth
 - Home care teaching at the first visit
+- Both reports sent only after the treatment, a month after the diagnosis

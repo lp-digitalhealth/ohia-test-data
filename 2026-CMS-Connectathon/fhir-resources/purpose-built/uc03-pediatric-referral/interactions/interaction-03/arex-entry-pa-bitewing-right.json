@@ -8,13 +8,7 @@
   },
   "status": "current",
   "type": {
-    "coding": [
-      {
-        "system": "http://www.ada.org/cdt",
-        "code": "D0272",
-        "display": "Bitewings - two radiographic images"
-      }
-    ]
+    "text": "Bitewing radiograph, right"
   },
   "subject": {
     "reference": "Patient/patient-timothy-jones",

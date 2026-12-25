@@ -52,7 +52,7 @@ First visit: comprehensive evaluation, periodontal risk assessment and two bitew
 - `diagnosticreport-perio-risk-assessment.json` — DiagnosticReport (Periodontal Risk Assessment — medical-necessity backing for the PA)
 - `diagnosticreport-bitewings.json` — DiagnosticReport (two bitewings, D0272)
 - `arex-manifest-pa-radiographs.json`, `arex-entry-pa-bitewing-right.json`, `arex-entry-pa-bitewing-left.json`, `arex-provenance-pa-radiographs.json` — **ARex** List, DocumentReference x2 and Provenance: the two images for Gainwell, until 2026-09-12. The signature is a placeholder. The image in `arex-payloads/` is a sample, not this patient's; see [`ATTRIBUTION.md`](../../../sample-images/ATTRIBUTION.md)
-- `servicerequest-srp-order.json` — ServiceRequest, D4341 SRP order (`SRP-2026-UC03-001`) — **triggers CRD**; `reasonCode` in words, `supportingInfo` → PRA
+- `servicerequest-srp-order.json` — ServiceRequest, D4341 SRP order (`SRP-2026-UC03-001`) — **triggers CRD**; `reasonCode` in words, `supportingInfo` → PRA and bitewing report
 - `questionnaireresponse-srp-pa-dtr.json` — QuestionnaireResponse (completed **DTR**, answers the durable CTDHP D4341 Questionnaire)
 - `claim-d4341-priorauth.json` — Claim (**PAS** PA request, `use: preauthorization`, two D4341 quadrants)
 - `claimresponse-d4341-priorauth.json` — ClaimResponse (**approved**; `preAuthRef` **CT-HUSKYB-PA-2026-00318**, carried to I5; Gainwell insurer)

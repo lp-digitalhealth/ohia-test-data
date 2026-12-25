@@ -26,4 +26,4 @@ This is the third proof point for the claims-sharing profile generalizing across
 
 ## What's deliberately NOT part of this interaction
 
-The well-child visit's own medical billing (Dr. Smith's oral health assessment, billed under the medical benefit, likely CPT 99461 or equivalent) — the source doc explicitly puts this out of scope for this dental Connectathon use case.
+The well-child visit's own medical billing (Dr. Smith's oral health assessment, billed under the medical benefit) — the source doc explicitly puts this out of scope for this dental Connectathon use case.

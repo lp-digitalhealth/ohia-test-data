@@ -11,7 +11,7 @@
   "item": [
     {
       "linkId": "1",
-      "text": "Quadrant(s) treated (UR / UL / LR / LL)",
+      "text": "Quadrant(s) to be treated (UR / UL / LR / LL)",
       "type": "string",
       "repeats": true
     },

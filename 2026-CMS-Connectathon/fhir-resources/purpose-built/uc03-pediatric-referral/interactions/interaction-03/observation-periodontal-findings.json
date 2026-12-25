@@ -67,11 +67,5 @@
     {
       "text": "Per-site periodontal findings supporting the periodontitis diagnosis and the D4341 scaling and root planing plan. Findings captured as text-valued components; no LOINC/SNOMED codes asserted for the individual periodontal measures (text-only per project verification discipline)."
     }
-  ],
-  "derivedFrom": [
-    {
-      "reference": "DiagnosticReport/diagnosticreport-bitewings",
-      "display": "Bitewings, right and left"
-    }
   ]
 }

@@ -215,7 +215,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 > **BeneCare role clarification:** BeneCare is the Administrative Services Organization (ASO) that **administers the CTDHP dental plan** — provider network, Plan-Net directory, referral coordination, member services, and PA/post-procedure review intake. BeneCare **facilitates** administration; it is **not** the claims payer and does **not** adjudicate 837D claims. The Plan-Net provider directory query is directed at the CTDHP/BeneCare network directory; the 837D claim is routed to **Gainwell** (CMAP), which adjudicates and pays it.
 
-> **Medical billing note:** No medical benefit claim is in scope for this use case. All services are billed under the dental benefit. The pediatric oral health assessment performed by Dr. Smith at the well-child visit is billed under the medical benefit (CPT 99461 or equivalent well-child code with oral health component) by Northeast Medical Group; that transaction is out of scope for this dental Connectathon use case.
+> **Medical billing note:** No medical benefit claim is in scope for this use case. All services are billed under the dental benefit. The pediatric oral health assessment performed by Dr. Smith at the well-child visit is billed under the medical benefit by Northeast Medical Group; that transaction is out of scope for this dental Connectathon use case.
 
 ### CDT Codes in Scope
 
@@ -230,7 +230,6 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 
 | LOINC Code | Description | FHIR Resource | Use in This Case |
 |---|---|---|---|
-| `32485-7` | Comprehensive oral examination | `DiagnosticReport` | D0150 comprehensive evaluation — Dr. Watson |
 | `72166-2` | Tobacco smoking status | `Observation` | Tobacco smoke exposure documented at well-child visit (Z77.22) |
 | `4548-4` | Hemoglobin A1c | `Observation` | HbA1c — surfaced from Epic via Care Everywhere if available; supports diabetes-periodontal clinical context |
 | `41995-2` | Blood glucose monitoring device panel | `Observation` | CGM data — surfaced from Epic if available; contextualizes glycemic control for dental provider |
@@ -564,14 +563,13 @@ Medical diagnoses have a code. Dr. Watson's dental diagnosis is text.
 | `72166-2` | Tobacco smoking status | `Observation` | Standard |
 | `4548-4` | Hemoglobin A1c | `Observation` | Standard; surfaced from Epic if available |
 | `41995-2` | Blood glucose monitoring device panel | `Observation` | Standard; CGM data if available |
-| `32485-7` | Comprehensive oral examination | `DiagnosticReport` | Standard |
 | *[NO CODE]* | Periodontal risk assessment score | `Observation` / `DiagnosticReport` | **GAP: No established LOINC code — named ODE IG test objective** |
 
 ---
 
 ### 7. Timeline & Dates
 
-Timothy's age, all dates and what the radiographs show are assumptions, for a dentist to confirm.
+Assumed, for a dentist to confirm: Timothy's age, all dates, what the radiographs show, the pocket depths, `D4341` (four or more teeth in a quadrant) for a localized disease, home care teaching at the first visit, and both reports sent only after the treatment.
 
 #### Service Timeline
 
@@ -599,7 +597,6 @@ Timothy's age, all dates and what the radiographs show are assumptions, for a de
 | Constraint | Target | Rationale |
 |---|---|---|
 | **Pre-encounter record delivery** | At least 7 days before dental appointment | Dental provider review and treatment planning before encounter |
-| **Prior authorization decision** | Within 15 business days | The Connecticut dental provider manual says to allow 15 business days |
 | **Appointment lead time** | Three months from referral | Reflects real-world Husky B pediatric dental access — an access gap this use case is designed to surface |
 | **Encounter summary return — pediatrician** | Same day as the treatment | Enables Dr. Smith to act on periodontitis diagnosis at next medical visit |
 | **Encounter summary return — endocrinologist** | Same day as the treatment | Enables glycemic review in context of periodontal disease burden |

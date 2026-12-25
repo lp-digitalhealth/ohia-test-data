@@ -12,9 +12,9 @@ DATA = ROOT / "fhir-resources"
 UC03 = DATA / "purpose-built" / "uc03-pediatric-referral"
 PAYER = [p for p in (DATA / "durable").rglob("*.json") if "ctdhp" in p.name]
 DOCUMENTS = [*(ROOT / "use-cases" / "UC03-pediatric-referral").rglob("*.md"), ROOT / "companion-guides" / "UC03-companion-guide.md",
-             UC03 / "interactions" / "README.md"]
+             UC03 / "interactions" / "README.md", ROOT / "companion-guides" / "stakeholder-matrix.md"]
 # The old story: a chip, a child of six, the old dates, gingivitis that became periodontitis during the wait
-OLD_STORY = re.compile(r"chlorhexidine|D4381|\bsix-year|2026-02-28|2026-05-2[189]|gingivitis has progressed|progress(ed|ion) (to|from)", re.I)
+OLD_STORY = re.compile(r"chlorhexidine|D4381|\b(six|6)-year|2026-02-28|2026-05-2[189]|gingivitis has progressed|progress(ed|ion) (to|from)", re.I)
 EVALUATION, APPROVAL, TREATMENT = "2026-08-13", "2026-09-02", "2026-09-15"
 
 
@@ -30,8 +30,12 @@ def interaction(number, name):
     return read(UC03 / "interactions" / f"interaction-{number:02}" / f"{name}.json")
 
 
+def entries(number):
+    return [e["resource"] for e in interaction(number, f"interaction-{number:02}-bundle")["entry"]]
+
+
 def bundle(number):
-    return {key(e["resource"]): e["resource"] for e in interaction(number, f"interaction-{number:02}-bundle")["entry"]}
+    return {key(r): r for r in entries(number)}
 
 
 def references(node):
@@ -77,6 +81,27 @@ class Story(unittest.TestCase):
             with self.subTest(id=procedure["id"]):
                 self.assertEqual(expected[cdt(procedure["code"])], procedure["performedDateTime"][:10])
                 self.assertEqual(visits[procedure["encounter"]["reference"]], procedure["performedDateTime"][:10])
+
+    def test_every_step_is_finished_and_on_its_day(self):
+        records = bundle(5)
+        expected = {
+            "Encounter/encounter-03-dental-eval": "finished", "Encounter/encounter-03-dental-treatment": "finished",
+            "ServiceRequest/servicerequest-srp-order": "completed", "Task/task-srp-pa-tracking": "completed",
+            "Claim/claim-d4341-priorauth": "active", "ClaimResponse/claimresponse-d4341-priorauth": "active",
+            "DiagnosticReport/diagnosticreport-bitewings": "final"}
+        self.assertEqual(expected, {k: records[k]["status"] for k in expected})
+        self.assertEqual({"completed"}, {r["status"] for r in records.values() if r["resourceType"] == "Procedure"})
+        answer = records["ClaimResponse/claimresponse-d4341-priorauth"]
+        self.assertEqual("complete", answer["outcome"])
+        self.assertIn("Approved", json.dumps(answer))
+        self.assertEqual(EVALUATION, records["ServiceRequest/servicerequest-srp-order"]["authoredOn"][:10])
+        self.assertEqual(EVALUATION, records["DiagnosticReport/diagnosticreport-bitewings"]["effectiveDateTime"][:10])
+        self.assertEqual(EVALUATION, records["Appointment/appointment-dental"]["start"][:10])
+
+    def test_the_dentists_diagnosis_is_kept(self):
+        code = interaction(3, "condition-periodontitis")["code"]
+        self.assertEqual("Aggressive periodontitis, localized, slight", code["text"])
+        self.assertNotIn("coding", code)
 
     def test_the_summaries_and_the_claim_follow_the_treatment(self):
         for name in ("clinicalimpression-summary-pediatrician", "clinicalimpression-summary-endocrinologist"):
@@ -131,6 +156,27 @@ class Bundles(unittest.TestCase):
             records = bundle(number)
             missing = {r for v in records.values() for r in references(v) if r not in records}
             self.assertEqual(set(), missing, f"interaction {number}")
+
+    def test_no_record_is_twice_and_none_is_left_out(self):
+        for number in range(1, 6):
+            names = [key(r) for r in entries(number)]
+            self.assertEqual(len(names), len(set(names)), f"interaction {number}")
+            for path in (UC03 / "interactions" / f"interaction-{number:02}").glob("*.json"):
+                content = read(path)
+                # The Bundle of interaction 4 holds the referral as sent; the pediatrician closes it afterwards
+                if "-bundle" in path.name or path.name == "servicerequest-referral-completed.json":
+                    continue
+                self.assertIn(content, entries(number), f"interaction {number}: {path.name}")
+
+    def test_the_documents_give_the_right_number_of_entries(self):
+        for path in (ROOT / "companion-guides" / "UC03-companion-guide.md", UC03 / "interactions" / "README.md"):
+            found = [int(n) for n in re.findall(r"\*\*(\d+) entries\*\*", path.read_text(encoding="utf-8"))]
+            self.assertEqual([len(entries(n)) for n in range(1, 6)], found, path.name)
+
+    def test_a_finding_is_not_derived_from_a_report(self):
+        """R4 does not allow it, and HAPI refuses the Bundle. HL7's validator does not report it."""
+        for name, record in bundle(5).items():
+            self.assertFalse([r for r in references(record.get("derivedFrom", [])) if r.startswith("DiagnosticReport/")], name)
 
     def test_only_the_pediatrician_closes_the_referral(self):
         steps = [("requested", "active"), ("requested", "active"), ("in-progress", "active"), ("completed", "active"), ("completed", "completed")]

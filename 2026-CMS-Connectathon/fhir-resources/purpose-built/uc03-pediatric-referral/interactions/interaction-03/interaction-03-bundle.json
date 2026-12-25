@@ -3837,12 +3837,6 @@
           {
             "text": "Per-site periodontal findings supporting the periodontitis diagnosis and the D4341 scaling and root planing plan. Findings captured as text-valued components; no LOINC/SNOMED codes asserted for the individual periodontal measures (text-only per project verification discipline)."
           }
-        ],
-        "derivedFrom": [
-          {
-            "reference": "DiagnosticReport/diagnosticreport-bitewings",
-            "display": "Bitewings, right and left"
-          }
         ]
       },
       "request": {
@@ -3946,7 +3940,7 @@
         ],
         "note": [
           {
-            "text": "Comprehensive oral evaluation performed at the referral visit; establishes Timothy's dental home. Covered once per provider per benefit year under HUSKY B; does not require prior authorization."
+            "text": "Comprehensive oral evaluation performed at the first dental visit; establishes Timothy's dental home. Covered once per provider per benefit year under HUSKY B; does not require prior authorization."
           }
         ]
       },
@@ -4152,7 +4146,7 @@
         "item": [
           {
             "linkId": "1",
-            "text": "Quadrant(s) treated (UR / UL / LR / LL)",
+            "text": "Quadrant(s) to be treated (UR / UL / LR / LL)",
             "answer": [
               {
                 "valueString": "LR"
@@ -4425,13 +4419,7 @@
         },
         "status": "current",
         "type": {
-          "coding": [
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D0272",
-              "display": "Bitewings - two radiographic images"
-            }
-          ]
+          "text": "Bitewing radiograph, left"
         },
         "subject": {
           "reference": "Patient/patient-timothy-jones",
@@ -4481,13 +4469,7 @@
         },
         "status": "current",
         "type": {
-          "coding": [
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D0272",
-              "display": "Bitewings - two radiographic images"
-            }
-          ]
+          "text": "Bitewing radiograph, right"
         },
         "subject": {
           "reference": "Patient/patient-timothy-jones",
@@ -4847,7 +4829,7 @@
         "item": [
           {
             "linkId": "1",
-            "text": "Quadrant(s) treated (UR / UL / LR / LL)",
+            "text": "Quadrant(s) to be treated (UR / UL / LR / LL)",
             "type": "string",
             "repeats": true
           },
