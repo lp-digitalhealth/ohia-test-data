@@ -1,53 +1,50 @@
-# UC03-I3: Three Months Later
+# UC03-I3: Dental Visit and Prior Authorization
 
-**Dates:** 2026-08-13 (evaluation, radiographs, prior authorization request), 2026-09-02 (approval).
+**Corresponds to:** 2026-08-13 (visit and request) and 2026-09-02 (approval).
+
+**Setting:** Cornell Scott-Hill Health Center ↔ Connie ↔ BeneCare and Gainwell
 
 ## What happens
 
-**Dental visit, 2026-08-13.** Timothy, 7, comes with his grandparents. Dr. Watson has the records from interaction 2: Type 1 diabetes, insulin, pump, CGM, and the gingivitis recorded in May.
+**Visit, August 13.** Timothy comes with his grandparents. Dr. Watson has his records.
 
-- Comprehensive oral evaluation (`D0150`) and periodontal risk assessment.
-- Probing: localized 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss.
-- Two bitewings (`D0272`): bone loss at the lower right and lower left first primary molars. No bone loss at the other teeth shown.
-- Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it.
-- Plan: scaling and root planing, lower right and lower left quadrants (`D4341` ×2).
-- The hygienist teaches Timothy and his grandmother brushing and flossing (`D1330`).
+- Comprehensive oral evaluation (`D0150`) and periodontal risk assessment
+- 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss ⚠️
+- Two bitewings (`D0272`): bone loss at the lower right and lower left first primary molars ⚠️
+- Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it
+- Plan: scaling and root planing, lower right and lower left quadrants (`D4341` × 2)
+- The hygienist teaches Timothy and his grandmother brushing and flossing (`D1330`)
 
-**Prior authorization.** `D4341` needs prior authorization under HUSKY B.
+**Prior authorization.** Dr. Watson signs the order, and the plan returns that prior authorization is required. The questionnaire is completed from the record. The request goes through Connie to BeneCare for intake and Gainwell for the decision, with the risk assessment and the radiograph report. Gainwell retrieves the two images.
 
-1. Dr. Watson signs the order. The CRD check returns the requirement.
-2. The DTR form is completed from the record.
-3. The PAS request goes to Gainwell through Connie, with the risk assessment and the radiograph report. BeneCare handles the intake.
-4. Gainwell retrieves the two images by ARex.
-5. Approved 2026-09-02, valid to 2026-12-02.
+Gainwell approves on September 2 (`CT-HUSKYB-PA-2026-00318`, valid through December 2, 2026).
 
-The use case ends here. Timothy's treatment continues. Interactions 4 and 5 happen while the request is with the plan.
+## What Timothy's Parent Sees (patient-facing)
 
-## What Timothy's guardians see
+Nothing.
 
-Nothing in this interaction. The next notification is in interaction 4.
+## Key resources exchanged in this interaction
 
-## Resources
-
-| Step | Resources |
+| Resource | Content |
 |---|---|
-| Dental visit | `Encounter`, `Condition` (diagnosis in words), `Observation` ×2 (periodontal findings, tooth development), `DiagnosticReport` ×2 (risk assessment, bitewings), `Procedure` ×3 (`D0150`, `D0272`, `D1330`), `Communication` |
-| Prior authorization | `ServiceRequest` (the order), `QuestionnaireResponse`, `Claim`, `ClaimResponse` (`preAuthRef`), `Task` |
-| Radiographs to the plan | ARex: `List` (manifest), `DocumentReference` ×2, `Provenance` |
-| Referral | `Task`, now `in-progress`, with Dr. Watson as owner |
+| `Task` (referral) | `in-progress` |
+| `Encounter`, `Procedure` × 3 | The visit; `D0150`, `D0272`, `D1330` |
+| `Observation` × 2, `Condition` | Periodontal findings; tooth development; the diagnosis, as text |
+| `DiagnosticReport` × 2 | Risk assessment; bitewings |
+| `ServiceRequest` | Order for scaling and root planing |
+| `QuestionnaireResponse` | The completed questionnaire |
+| `Claim`, `ClaimResponse` | The request and the approval |
+| `List`, `DocumentReference` × 2 | ARex manifest and the two images, available until September 12 |
 
-## What to test
+## Why this matters for testing
 
-- Mixed dentition and periodontal disease in a child, in the ODE profiles.
-- The whole prior authorization cycle: routed by Connie, taken in by BeneCare, decided by Gainwell.
-- The order stays `active` after the approval. No `Procedure` or claim line for `D4341`: the treatment is not done.
-- The plan retrieves the images before the ARex manifest expires on 2026-09-12.
+1. The prior authorization fires at the treatment order, not at the referral.
+2. BeneCare takes the request in; Gainwell decides.
+3. The plan retrieves the images by reference before the manifest expires.
+4. The order stays `active`. Treatment has not been done.
+5. A child with both baby and adult teeth fits the ODE profiles.
 
-There is no LOINC code for a periodontal risk assessment score, so it is text.
+## What's deliberately NOT part of this interaction
 
-## Assumed, for a dentist to confirm
-
-- Timothy's age and all dates
-- What the bitewings show, and whether other radiographs are needed
-- The pocket depths
-- `D4341` (four or more teeth in a quadrant) for a localized disease; `D4342` is for one to three teeth
+- The scaling and root planing. The use case ends with the approval.
+- X12 278.

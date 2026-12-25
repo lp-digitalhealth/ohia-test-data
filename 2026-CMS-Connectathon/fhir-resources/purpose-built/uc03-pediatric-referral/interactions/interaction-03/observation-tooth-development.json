@@ -37,7 +37,7 @@
       "display": "Dr. David Watson, DDS"
     }
   ],
-  "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following early loss of two primary incisors; one permanent lower central incisor partially erupted. Restoration/monitoring of the partially erupted incisor deferred to recall.",
+  "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following loss of two primary incisors; one permanent lower central incisor partially erupted. Monitor the partially erupted incisor at recall.",
   "note": [
     {
       "text": "Timothy has a mix of primary and permanent teeth present at once — the source use case calls this out specifically as an ODE modeling consideration (a genuinely pediatric picture the profiles must represent). Captured text-only; no coded dentition value asserted."

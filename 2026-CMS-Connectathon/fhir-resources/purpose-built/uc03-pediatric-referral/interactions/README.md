@@ -1,91 +1,94 @@
-# UC03 Per-Interaction FHIR Resources
+# UC03 FHIR Resources by Interaction
 
-Pediatric dental referral for **Timothy Jones** (age 7, Type 1 diabetes), covered by **Connecticut HUSKY B** dental (CTDHP), with the referral and clinical records routed through **Connie**, Connecticut's statewide HIE. **All five interactions (I1–I5) are built as FHIR resources** (see [`../../../../use-cases/UC03-pediatric-referral/interactions/README.md`](../../../../use-cases/UC03-pediatric-referral/interactions/README.md) for the business writeups).
+Files for [UC03](../../../../use-cases/UC03-pediatric-referral/UC03-Pediatric-Referral.md), Timothy Jones, 7, HUSKY B. Setup, load order and expected results are in the [companion guide](../../../../companion-guides/UC03-companion-guide.md).
 
-Transactional resources specific to each interaction live here; base/registry resources live in [`../base/`](../base/) and the durable registry [`../../../durable/`](../../../durable/).
+Each folder holds the new files of one interaction and a transaction Bundle with everything up to that interaction. Shared files are in [`../base/`](../base/) and [`../../../durable/`](../../../durable/).
 
-## What makes UC03 structurally different (don't pattern-match from UC01/UC02)
+| Bundle | Entries |
+|---|---:|
+| [`interaction-01-bundle.json`](interaction-01/interaction-01-bundle.json) | 44 |
+| [`interaction-02-bundle.json`](interaction-02/interaction-02-bundle.json) | 48 |
+| [`interaction-03-bundle.json`](interaction-03/interaction-03-bundle.json) | 70 |
+| [`interaction-04-bundle.json`](interaction-04/interaction-04-bundle.json) | 80 |
+| [`interaction-05-bundle.json`](interaction-05/interaction-05-bundle.json) | 81 |
 
-- **No DICOM.** There are no radiographs at referral. The two bitewings taken in I3 go to the plan by ARex, as PNG copies. No `ImagingStudy`, no WADO-RS.
-- **No HL7v2.** UC03 is entirely FHIR — no PCC-55/`OMG^O19` wire message, no MLLP.
-- **No IHE 360X bridge.** Routing is via **Connie (HIE)**, which replaces the 360X transport. The referral `Task` is `ode-referral-task` but its `note` reflects HIE routing, not a bridge.
-- **No CRD/DTR/PAS at the *referral* (I1/I2), but the full cycle runs in I3, after the dental visit.** The referral is a *covered evaluation* — coverage is confirmed active, no PA. At I3, the planned D4341 scaling & root planing **does** require prior authorization: CRD `order-sign` → DTR `Questionnaire` → PAS `Claim`/`ClaimResponse`, all **routed through Connie**, PA intake at **BeneCare**, DTR/PAS + adjudication by **Gainwell**. The durable CTDHP PA trio (PlanDefinition/Library/Questionnaire) + CDS-Hooks discovery live in [`../../../durable/payer-rules/`](../../../durable/payer-rules/) and [`../../../durable/cds-hooks/`](../../../durable/cds-hooks/).
-- **Pre-existing clinical baseline lives in `base/`.** Timothy's diabetes `Condition` (E10.9), insulin `MedicationRequest`, the CGM + insulin-pump `Device`s, and his `CareTeam` predate the well-child visit — they are referenced (I1) and transmitted (I2), never re-asserted per interaction.
-- **The Connecticut payer split:** `Coverage.payor` is **Gainwell** (fiscal agent that pays claims); the **Plan-Net directory** query targets **CTDHP/BeneCare** (ASO). No dental MCO.
+## Interaction 1 — 2026-05-14 to 05-19
 
-## Interaction 1 — A Routine Checkup Finds Something Else (built) — 2026-05-14 → appointment 2026-08-13
+| File | Type | Purpose |
+|---|---|---|
+| `servicerequest-referral.json` | ServiceRequest | Referral, `REF-2026-UC03-001` |
+| `task-referral-tracking.json` | Task | Referral `Task`: `requested`, `referral-sent` |
+| `task-referral-tracking-accepted.json` | Task | Referral `Task`, version 2: `accepted`, May 19. In the Interaction 2 bundle |
+| `appointment-dental.json` | Appointment | Dental visit, booked for August 13 |
+| `encounter-01-well-child.json` | Encounter | Well-child visit, May 14 |
+| `observation-oral-health-assessment.json` | Observation | Oral health assessment: gingivitis, tooth loss, pain, no dental home |
+| `documentreference-oral-health-assessment.json` | DocumentReference | The same assessment as a text note |
+| `observation-tobacco-smoke.json` | Observation | Tobacco smoke at home, as text |
+| `condition-k05-00-gingivitis.json` | Condition | Gingivitis, `K05.00` |
+| `condition-z77-22-tobacco.json` | Condition | Tobacco smoke exposure, `Z77.22` |
+| `flag-diabetes-perio-risk.json` | Flag | Diabetes raises periodontal risk |
+| `provenance-referral.json` | Provenance | Dr. Smith as author, Connie as transmitter |
 
-Well-child visit where Dr. Smith (pediatrician) does an oral-health assessment, raises a diabetes→periodontal risk `Flag`, and creates a dental referral routed via Connie to BeneCare (Plan-Net → Dr. Watson).
+The Interaction 1 Bundle has the `Task` as sent. The accepted version is in the Interaction 2 Bundle.
 
-- `encounter-01-well-child.json` — Encounter (well-child visit, Dr. Smith, NEMG, POS 11)
-- `observation-oral-health-assessment.json` — Observation (gingivitis / tooth loss / pain / no dental home, as components; **text-only code**)
-- `observation-tobacco-smoke.json` — Observation (household tobacco smoke exposure, LOINC 72166-2 per source mapping)
-- `condition-k05-00-gingivitis.json`, `condition-z77-22-tobacco.json` — Condition x2 (ICD-10-CM K05.00, Z77.22; new this visit). Diabetes E10.9 lives in `base/`, referenced not re-asserted
-- `flag-diabetes-perio-risk.json` — Flag (active systemic-disease risk; diabetes → periodontal; references the E10.9 Condition)
-- `servicerequest-referral.json` — ServiceRequest, `ode-medical-to-dental-referral`: `urn:ohia:referral-id` `REF-2026-UC03-001`, `reasonCode` K05.00 + E10.9, `supportingInfo` → Flag/insulin/2 Devices/DocumentReference, `insurance` → Coverage, `occurrenceDateTime` 2026-08-13. **No PA, no imaging.**
-- `documentreference-oral-health-assessment.json` — DocumentReference (text clinical-note wrapper for the oral-health findings — **not an image**)
-- `task-referral-tracking.json` — Task, `ode-referral-task`: task-code `fulfill`, `businessStatus: referral-sent`, `focus` → referral, no `owner` yet. Note reflects **Connie HIE routing, no 360X bridge**
-- `provenance-referral.json` — Provenance (author Dr. Smith/NEMG; **transmitter Connie**)
-- `appointment-dental.json` — Appointment (created ~2026-05-19, `start` 2026-08-13; Timothy + Dr. Watson + location; `basedOn` the referral)
-- `interaction-01-bundle.json` — self-contained transaction bundle: registry + base + I1 (**44 entries**)
+## Interaction 2 — 2026-08-06
 
-## Interaction 2 — Records Before the Visit (built) — 2026-08-06
+| File | Type | Purpose |
+|---|---|---|
+| `bundle-preencounter-records.json` | Bundle | The records: 11 resources, type `collection` |
+| `task-records-delivery.json` | Task | Tracks the delivery. Not the referral `Task` |
+| `provenance-records-delivery.json` | Provenance | Dr. Smith as author, Connie as transmitter |
+| `auditevent-records-routing.json` | AuditEvent | Routing by Connie |
 
-A week before the appointment, Dr. Smith's practice pushes Timothy's pre-encounter medical records (discrete FHIR, via Care Everywhere) through Connie to the dental practice — driven by the accompanying caregiver being a grandparent with limited medical history.
+## Interaction 3 — 2026-08-13, approved 09-02
 
-- `bundle-preencounter-records.json` — Bundle (**type `collection`**): the CDex payload pushed Epic → Connie → dental — Patient, 3 Conditions (E10.9/K05.00/Z77.22), insulin Med, 2 Devices, CareTeam, oral-health Observation, Flag, well-child Encounter (**11 members**). Distinct from the transaction load bundle below
-- `task-records-delivery.json` — Task, CDex records delivery — **separate from the referral Task**; `owner` = receiving dental org; `status: completed` on Connie-confirmed receipt; `focus`/`output` → the collection bundle
-- `provenance-records-delivery.json` — Provenance (author Dr. Smith/NEMG; transmitter Connie; source = Care Everywhere discrete FHIR; the insulin came to NEMG from the family's app)
-- `auditevent-records-routing.json` — AuditEvent (Connie routing hop, source→destination, outcome success — chain of custody)
-- `interaction-02-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 (**48 entries**; includes the collection bundle as a stored resource so the delivery Task/Provenance/AuditEvent references resolve)
+| File | Type | Purpose |
+|---|---|---|
+| `task-referral-tracking-inprogress.json` | Task | Referral `Task`, version 3: `in-progress` |
+| `appointment-dental-fulfilled.json` | Appointment | The appointment, `fulfilled`. Same resource as in Interaction 1 |
+| `encounter-03-dental-eval.json` | Encounter | First dental visit, August 13 |
+| `observation-periodontal-findings.json` | Observation | Pockets, bleeding, attachment loss, bone loss |
+| `observation-tooth-development.json` | Observation | Baby and adult teeth present |
+| `condition-periodontitis.json` | Condition | Aggressive periodontitis, localized, slight; text, no code |
+| `diagnosticreport-perio-risk-assessment.json` | DiagnosticReport | Periodontal risk assessment |
+| `diagnosticreport-bitewings.json` | DiagnosticReport | Bitewing report |
+| `procedure-d0150-comprehensive-eval.json` | Procedure | Comprehensive oral evaluation, `D0150` |
+| `procedure-d0272-bitewings.json` | Procedure | Two bitewings, `D0272` |
+| `procedure-d1330-oral-hygiene.json` | Procedure | Oral hygiene instructions, `D1330` |
+| `communication-oral-hygiene-education.json` | Communication | What was taught, to Timothy and his grandmother |
+| `servicerequest-srp-order.json` | ServiceRequest | Order for scaling and root planing, `D4341`, two quadrants |
+| `questionnaireresponse-srp-pa-dtr.json` | QuestionnaireResponse | Completed questionnaire |
+| `claim-d4341-priorauth.json` | Claim | Prior authorization request |
+| `arex-manifest-pa-radiographs.json` | List | ARex manifest, available until September 12 |
+| `arex-entry-pa-bitewing-right.json` | DocumentReference | ARex entry, right bitewing |
+| `arex-entry-pa-bitewing-left.json` | DocumentReference | ARex entry, left bitewing |
+| `arex-provenance-pa-radiographs.json` | Provenance | ARex signature (placeholder) |
+| `task-srp-pa-tracking.json` | Task | Tracks the prior authorization. Not the referral `Task` |
+| `claimresponse-d4341-priorauth.json` | ClaimResponse | Approval, September 2 |
 
-**No patient-facing notification at I2** — provider-to-provider. The guardian-proxy `Subscription` (in `base/`) must fire nothing here.
+The image in `arex-payloads/` is a sample, not this patient's; see [`ATTRIBUTION.md`](../../../sample-images/ATTRIBUTION.md).
 
-## Interaction 3 — Three Months Later (built) — 2026-08-13 (dental visit, PA request), 2026-09-02 (approval)
+## Interaction 4 — 2026-08-13
 
-Comprehensive evaluation, periodontal risk assessment and two bitewings. Diagnosis **aggressive periodontitis, localized, slight**. Plan: **scaling and root planing (D4341), lower right and lower left quadrants**, which needs prior authorization under HUSKY B. Signing the order starts the CRD → DTR → PAS cycle (routed via Connie; PA intake at BeneCare; DTR/PAS and decision by Gainwell). The use case ends with the approval; the order stays `active`.
+| File | Type | Purpose |
+|---|---|---|
+| `clinicalimpression-summary-pediatrician.json` | ClinicalImpression | Report to Dr. Smith |
+| `clinicalimpression-summary-endocrinologist.json` | ClinicalImpression | Report to the endocrinologist |
+| `flag-perio-glycemic-risk.json` | Flag | Periodontitis may worsen glycemic control |
+| `careplan-perio.json` | CarePlan | Home care, planned treatment, recall, coordination |
+| `task-summary-delivery-pediatrician.json` | Task | Tracks delivery to Dr. Smith |
+| `task-summary-delivery-endocrinologist.json` | Task | Tracks delivery to the endocrinologist |
+| `provenance-summary-pediatrician.json` | Provenance | Author and transmitter, first report |
+| `provenance-summary-endocrinologist.json` | Provenance | Author and transmitter, second report |
+| `auditevent-summary-pediatrician.json` | AuditEvent | Routing by Connie, first report |
+| `auditevent-summary-endocrinologist.json` | AuditEvent | Routing by Connie, second report |
+| `task-referral-tracking-completed.json` | Task | Referral `Task`, version 4: `completed` |
+| `servicerequest-referral-completed.json` | ServiceRequest | Referral as closed by the pediatric practice. In the Interaction 5 bundle |
 
-- `encounter-03-dental-eval.json` — Encounter (dental visit, 2026-08-13: evaluation and radiographs)
-- `condition-periodontitis.json` — Condition (confirmed diagnosis, in words: aggressive periodontitis, localized, slight)
-- `observation-periodontal-findings.json`, `observation-tooth-development.json` — Observation x2 (periodontal findings by site; mixed-dentition status)
-- `diagnosticreport-perio-risk-assessment.json` — DiagnosticReport (Periodontal Risk Assessment — medical-necessity backing for the PA)
-- `diagnosticreport-bitewings.json` — DiagnosticReport (two bitewings, D0272)
-- `arex-manifest-pa-radiographs.json`, `arex-entry-pa-bitewing-right.json`, `arex-entry-pa-bitewing-left.json`, `arex-provenance-pa-radiographs.json` — **ARex** List, DocumentReference x2 and Provenance: the two images for Gainwell, until 2026-09-12. The signature is a placeholder. The image in `arex-payloads/` is a sample, not this patient's; see [`ATTRIBUTION.md`](../../../sample-images/ATTRIBUTION.md)
-- `servicerequest-srp-order.json` — ServiceRequest, D4341 SRP order (`SRP-2026-UC03-001`) — **triggers CRD**; `reasonCode` in words, `supportingInfo` → PRA and bitewing report
-- `questionnaireresponse-srp-pa-dtr.json` — QuestionnaireResponse (completed **DTR**, answers the durable CTDHP D4341 Questionnaire)
-- `claim-d4341-priorauth.json` — Claim (**PAS** PA request, `use: preauthorization`, two D4341 quadrants)
-- `claimresponse-d4341-priorauth.json` — ClaimResponse (**approved**; `preAuthRef` **CT-HUSKYB-PA-2026-00318**; Gainwell insurer)
-- `task-srp-pa-tracking.json` — Task (dedicated PA-tracking Task for the SRP authorization)
-- `task-referral-tracking-inprogress.json` — Task (**snapshot** of the I1 referral Task → `in-progress`, `owner` = Dr. Watson; same `id`)
-- `procedure-d0150-comprehensive-eval.json` — Procedure (D0150 comprehensive oral evaluation)
-- `procedure-d0272-bitewings.json` — Procedure (D0272 two bitewings)
-- `procedure-d1330-oral-hygiene.json` — Procedure (D1330 oral hygiene instructions)
-- `communication-oral-hygiene-education.json` — Communication (oral-hygiene education to guardian)
-- `interaction-03-bundle.json` — self-contained transaction bundle: registry + base + I1–I3 incl. the durable CTDHP PA trio (**70 entries**)
+The dental practice does not send the completed referral. The pediatric practice completes it after the reports arrive. See the CMS folder's `CLAUDE.md`, section 7.
 
-**PA cycle is back-office — no patient-facing notification at I3.**
+## Interaction 5 — 2026-08-14
 
-## Interaction 4 — Telling Both Doctors (built) — 2026-08-13 (the day of the dental visit; dual summaries, referral closes)
-
-Dr. Watson transmits two simultaneous structured summaries through Connie — one to the pediatrician, one to the endocrinologist — and the referral `Task` closes to `outcome-final`.
-
-- `clinicalimpression-summary-pediatrician.json`, `clinicalimpression-summary-endocrinologist.json` — ClinicalImpression x2 (dental encounter summaries; the endocrinologist's carries the new perio→glycemic Flag)
-- `flag-perio-glycemic-risk.json` — Flag (**new** periodontal→glycemic risk — points the **opposite direction** from I1's diabetes→periodontal Flag; the two must not be conflated)
-- `careplan-perio.json` — CarePlan (periodontal care plan: planned treatment, recall, hygiene, diabetes-team coordination; surfaces to the guardian app)
-- `servicerequest-referral-completed.json` — ServiceRequest (the **referrer's** update of the I1 referral → `status: completed`; same `id`). The treating practice does not send this: the interaction 4 Bundle carries the referral unchanged (`active`), and the pediatrician's system completes it after the summaries arrive. See the CMS folder's `CLAUDE.md`, section 7
-- `task-referral-tracking-completed.json` — Task (**snapshot** of the referral Task → `completed`, `businessStatus: outcome-final`; same `id`)
-- `task-summary-delivery-pediatrician.json`, `task-summary-delivery-endocrinologist.json` — Task x2 (CDex summary-delivery, one per recipient)
-- `provenance-summary-pediatrician.json`, `provenance-summary-endocrinologist.json` — Provenance x2 (authorship + Connie transmission)
-- `auditevent-summary-pediatrician.json`, `auditevent-summary-endocrinologist.json` — AuditEvent x2 (Connie routing per recipient — the **dual-routing** chain of custody)
-- `interaction-04-bundle.json` — self-contained transaction bundle: registry + base + I1–I4 (**80 entries**)
-
-**This** milestone (visit-complete / care-plan) is the one that fires to the guardian-proxy app — the provider-to-provider summary routing itself fires nothing.
-
-## Interaction 5 — Billing Timothy's Visit (built) — 2026-08-14 (claims-sharing)
-
-- `eob-timothy-dental-claims-sharing.json` — ExplanationOfBenefit, no profile: **three** line items (D0150, D0272, D1330); D4341 is not on it, because it is not done; Gainwell insurer, Cornell Scott provider. Third claims-sharing payer context (after Medicaid/UC02a, commercial/UC02b) — a CHIP fiscal-agent model
-- `interaction-05-bundle.json` — self-contained transaction bundle: registry + base + I1–I5 (**81 entries**)
-
-## Verification
-
-All resources were verified programmatically: JSON validity, cross-reference id resolution (every `reference` resolves), and date/code consistency; all five transaction bundles plus the I2 collection bundle were assembled and validated (**44 / 48 / 70 / 80 / 81** transaction entries + 11-member collection confirmed). The I3+ bundles include the durable CTDHP D4341 PA trio (`PlanDefinition` / `Library` / `Questionnaire`), matching UC02a's PA-bundle pattern. Cumulative snapshots override earlier versions of the same `id` (referral `Task`: sent → in-progress → completed; referral `ServiceRequest`: active → completed). Per project discipline, codes not confidently verified are **text-only** (no `coding`): the oral-health assessment code, the insulin medication (no RxNorm in the source), and both `Device` `type`s. Standard codes used: ICD-10-CM K05.00 / Z77.22 / E10.9, LOINC 72166-2, CDT D0150 / D0272 / D1330 / D4341, and NUCC taxonomies 208000000X / 1223P0221X / 2080P0205X.
+| File | Type | Purpose |
+|---|---|---|
+| `eob-timothy-dental-claims-sharing.json` | ExplanationOfBenefit | Claim data: `D0150`, `D0272`, `D1330` |

@@ -1,0 +1,102 @@
+{
+  "resourceType": "Task",
+  "id": "task-referral-tracking",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2026-UC03-001"
+    }
+  ],
+  "status": "accepted",
+  "businessStatus": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+        "code": "appointment-booked",
+        "display": "Appointment Booked"
+      }
+    ]
+  },
+  "intent": "order",
+  "priority": "routine",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill"
+      }
+    ]
+  },
+  "focus": {
+    "reference": "ServiceRequest/servicerequest-referral",
+    "display": "Referral: Pediatric dental evaluation"
+  },
+  "for": {
+    "reference": "Patient/patient-timothy-jones",
+    "display": "Timothy Jones"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-01-well-child",
+    "display": "Well-child visit, 2026-05-14"
+  },
+  "authoredOn": "2026-05-14T09:40:00-04:00",
+  "lastModified": "2026-05-19T10:00:00-04:00",
+  "requester": {
+    "reference": "Organization/org-nemg",
+    "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
+  },
+  "input": [
+    {
+      "type": {
+        "text": "Referral supporting resource — dental diagnosis"
+      },
+      "valueReference": {
+        "reference": "Condition/condition-k05-00-gingivitis",
+        "display": "Plaque-induced gingivitis"
+      }
+    },
+    {
+      "type": {
+        "text": "Referral supporting resource — systemic risk flag"
+      },
+      "valueReference": {
+        "reference": "Flag/flag-diabetes-perio-risk",
+        "display": "Type 1 diabetes — elevated periodontal/infection/healing risk"
+      }
+    },
+    {
+      "type": {
+        "text": "Referral supporting resource — oral health assessment"
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-oral-health-assessment",
+        "display": "Oral health assessment findings"
+      }
+    }
+  ],
+  "note": [
+    {
+      "text": "Version of 2026-05-19 of the referral Task (same id as the interaction 1 version): accepted, appointment booked, Dr. Watson set as owner."
+    }
+  ],
+  "owner": {
+    "reference": "PractitionerRole/role-watson",
+    "display": "Dr. David Watson, DDS — Cornell Scott-Hill Health Center"
+  },
+  "output": [
+    {
+      "type": {
+        "text": "Appointment"
+      },
+      "valueReference": {
+        "reference": "Appointment/appointment-dental",
+        "display": "2026-08-13, 09:00, Dr. Watson"
+      }
+    }
+  ]
+}

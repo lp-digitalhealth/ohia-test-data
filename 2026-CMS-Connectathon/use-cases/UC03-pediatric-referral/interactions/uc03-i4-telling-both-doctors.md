@@ -1,32 +1,43 @@
-# UC03-I4: Telling Both Doctors
+# UC03-I4: Reports to Both Doctors
 
-**Corresponds to:** 2026-08-13, the day of the dental visit.
+**Corresponds to:** 2026-08-13, after the dental visit.
+
+**Setting:** Cornell Scott-Hill Health Center → Connie → Northeast Medical Group and Yale Children's Diabetes Program
 
 ## What happens
 
-Dr. Watson doesn't just document what happened — he tells the two medical providers who actually need to know, at the same time, through Connie. One summary goes to Dr. Smith, the pediatrician who referred Timothy in the first place: the periodontitis diagnosis, what is planned for it, the home-care plan. A second, different summary goes to Timothy's pediatric endocrinologist — someone who was never part of the referral relationship at all, but who needs to know because periodontitis and glycemic control run in both directions. Poor glucose control raises the risk and speed of periodontal disease; the periodontal disease can, in turn, make glucose control harder to manage. Dr. Watson's summary to the endocrinologist says as much directly, and recommends a review of Timothy's HbA1c in that light.
+Dr. Watson sends two reports at the same time.
 
-Timothy's guardian proxy app updates to show the visit is done, with Dr. Watson's care plan attached.
+**To Dr. Smith:** aggressive periodontitis, localized, slight; scaling and root planing planned, authorization requested; oral hygiene taught; recall in six months ⚠️. He asks her to reinforce oral hygiene at medical visits.
 
-## What Timothy's Guardians See (patient-facing)
+**To the endocrinologist:** the diagnosis and planned treatment. Periodontitis and poor glycemic control make each other worse. No HbA1c was in the records received. He recommends a review of HbA1c and glycemic control.
 
-📱 **Notification:** *"Dental visit complete — care plan available."*
+Once both reports are delivered, the referral `Task` closes. Dr. Smith's practice then completes the referral.
+
+## What Timothy's Parent Sees (patient-facing)
+
+📱 *"Timothy's dental visit summary and care plan are available."*
 
 ## Key resources exchanged in this interaction
 
-**Two separate `ClinicalImpression` resources**, not one resource sent twice — different recipients, different emphasis:
-
-- To Dr. Smith: diagnosis, planned treatment, oral hygiene care plan, a recommendation to reinforce hygiene at medical visits
-- To the endocrinologist: diagnosis, the diabetes-periodontal relationship explicitly stated, and a recommendation to review HbA1c
-
-**Two distinct `Flag` resources, pointed in opposite directions — worth being precise about, since they're easy to conflate:** Interaction 1's `Flag` said *diabetes elevates periodontal risk* (medical condition informing dental risk). This interaction creates a **new, separate** `Flag`, going the other way — *periodontal disease may be complicating glycemic control* — sent specifically to the endocrinologist. These are not the same resource reused; they're two different clinical claims, in opposite directions, and should be modeled as two distinct `Flag` resources.
-
-Also: `CarePlan` (surfaced to the guardian app), `ServiceRequest.status` updated to `completed`, `Task` closure for both outbound pushes once Connie confirms delivery, and `Provenance`/`AuditEvent` entries for both routed transmissions.
+| Resource | Content |
+|---|---|
+| `ClinicalImpression` × 2 | One report for each doctor |
+| `Flag` | Periodontitis may worsen glycemic control |
+| `CarePlan` | Home care, planned treatment, recall, coordination with the diabetes team |
+| `Task` (delivery) × 2 | One for each report |
+| `Provenance` × 2, `AuditEvent` × 2 | Author and routing of each report |
+| `Task` (referral) | `completed`, `outcome-final` |
+| `ServiceRequest` (referral) | `completed`, by Dr. Smith's practice |
 
 ## Why this matters for testing
 
-This is its own named cross-cutting test objective in the source doc, distinct from the encounter itself: whether a dental practice can fire two simultaneous CDex pushes to two different organizations through Connie as the central HIE routing hub, and whether Connie correctly routes each to the right endpoint. It's also the interaction where the diabetes-periodontal relationship has to become genuinely structured data — a `Flag`, not a sentence in a note — since that's the whole clinical point of sending anything to the endocrinologist at all.
+1. Connie routes two different reports to two organizations.
+2. The endocrinologist was not part of the referral and still gets the result.
+3. The two flags point in opposite directions: diabetes to gums in Interaction 1, gums to diabetes here.
+4. The dental practice closes the `Task`. Only the referring practice closes the referral.
 
 ## What's deliberately NOT part of this interaction
 
-Getting Dr. Watson's practice paid — that's Interaction 5.
+- The prior authorization decision. It is still open on this date.
+- The endocrinologist's answer.

@@ -888,7 +888,7 @@
         "recordedDate": "2025-02-28",
         "note": [
           {
-            "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an ED visit, one year before the well-child exam. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
+            "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an emergency department visit. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
           }
         ]
       },
@@ -947,7 +947,7 @@
           "type": "permit",
           "period": {
             "start": "2026-05-14",
-            "end": "2027-02-28"
+            "end": "2027-05-13"
           },
           "actor": [
             {
@@ -1066,7 +1066,7 @@
         ],
         "identifier": [
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ]
@@ -1091,7 +1091,7 @@
         },
         "note": [
           {
-            "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Transmitted to the dental practice in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+            "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
           }
         ]
       },
@@ -1115,7 +1115,7 @@
         },
         "note": [
           {
-            "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+            "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
           }
         ]
       },
@@ -1173,7 +1173,7 @@
         },
         "identifier": [
           {
-            "system": "https://yalenewhavenhealth.org/fhir/mrn",
+            "system": "https://nemg.example.org/fhir/mrn",
             "value": "YNHH-MRN-20190505-TJ"
           },
           {
@@ -1181,7 +1181,7 @@
             "value": "PDENT-CT-2026-0028"
           },
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ],
@@ -1534,7 +1534,7 @@
       "resource": {
         "resourceType": "Appointment",
         "id": "appointment-dental",
-        "status": "booked",
+        "status": "fulfilled",
         "serviceCategory": [
           {
             "coding": [
@@ -1557,7 +1557,7 @@
             "display": "Plaque-induced gingivitis"
           }
         ],
-        "description": "New-patient pediatric dental evaluation for Timothy Jones with Dr. Watson at Cornell Scott-Hill Health Center. Earliest available appointment is three months out.",
+        "description": "New-patient pediatric dental evaluation for Timothy Jones with Dr. Watson at Cornell Scott-Hill Health Center. Kept.",
         "supportingInformation": [
           {
             "reference": "ServiceRequest/servicerequest-referral",
@@ -2017,13 +2017,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "72166-2",
-              "display": "Tobacco smoking status"
-            }
-          ],
           "text": "Household tobacco smoke exposure"
         },
         "subject": {
@@ -2042,11 +2035,11 @@
           }
         ],
         "valueCodeableConcept": {
-          "text": "Household includes tobacco smoke exposure (environmental risk factor; corresponds to Condition Z77.22)"
+          "text": "Someone in the household smokes tobacco"
         },
         "note": [
           {
-            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (7-year-old) patient's own smoking."
+            "text": "Exposure at home, not Timothy's own smoking. Paired with Condition/condition-z77-22-tobacco. The code is text."
           }
         ]
       },
@@ -2201,7 +2194,6 @@
           "reference": "Encounter/encounter-01-well-child",
           "display": "Well-child visit, 2026-05-14"
         },
-        "occurrenceDateTime": "2026-08-13",
         "authoredOn": "2026-05-14",
         "requester": {
           "reference": "PractitionerRole/role-smith",
@@ -2243,7 +2235,7 @@
         ],
         "note": [
           {
-            "text": "Medical-to-dental referral created in Epic at the well-child visit and routed through Connie (Connecticut's statewide HIE) to BeneCare (the CTDHP ASO), whose Plan-Net directory identifies Dr. Watson at Cornell Scott-Hill Health Center (HUSKY B, accepting new patients, within 20 miles). This is a referral for a COVERED evaluation, not a treatment order: no CRD/prior-authorization fires here (the dental benefit is confirmed active); CRD — and DTR/PAS via Gainwell if a planned procedure needs it — applies at the dental visit, not at referral. The scheduled appointment is 2026-08-13, three months out. No imaging accompanies this referral: no radiographs were taken at the well-child visit; the dental practice takes its own."
+            "text": "Medical-to-dental referral, created in Epic at the well-child visit. BeneCare's directory lists Dr. Watson at Cornell Scott-Hill Health Center (HUSKY B, accepting new patients, within 20 miles); the referral goes to that practice through Connie. The evaluation is a covered service, so no prior authorization applies at the referral. No radiographs were taken at the well-child visit. The appointment is a separate record (Appointment/appointment-dental)."
           }
         ]
       },
@@ -2328,9 +2320,27 @@
               "reference": "Flag/flag-diabetes-perio-risk",
               "display": "Type 1 diabetes — elevated periodontal/infection/healing risk"
             }
+          },
+          {
+            "type": {
+              "text": "Referral supporting resource — oral health assessment"
+            },
+            "valueReference": {
+              "reference": "DocumentReference/documentreference-oral-health-assessment",
+              "display": "Oral health assessment findings"
+            }
           }
         ],
         "output": [
+          {
+            "type": {
+              "text": "Appointment"
+            },
+            "valueReference": {
+              "reference": "Appointment/appointment-dental",
+              "display": "2026-08-13, 09:00, Dr. Watson"
+            }
+          },
           {
             "type": {
               "text": "Referral outcome — encounter summary to pediatrician"
@@ -2366,7 +2376,7 @@
         ],
         "note": [
           {
-            "text": "Task snapshot as of Interaction 4 (2026-08-13, 11:07) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
+            "text": "Version of 2026-08-13, 11:07, of the referral Task (same id as the earlier versions): completed, after both summaries were delivered. Earlier versions: requested (2026-05-14), accepted (2026-05-19), in progress (2026-08-13, 09:05). The prior authorization has its own Task (task-srp-pa-tracking)."
           }
         ]
       },
@@ -2392,7 +2402,7 @@
             "display": "create"
           }
         ],
-        "action": "R",
+        "action": "C",
         "recorded": "2026-08-06T08:05:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — pre-encounter records routed via Connie and received at the dental practice.",
@@ -2625,7 +2635,7 @@
               },
               "identifier": [
                 {
-                  "system": "https://yalenewhavenhealth.org/fhir/mrn",
+                  "system": "https://nemg.example.org/fhir/mrn",
                   "value": "YNHH-MRN-20190505-TJ"
                 },
                 {
@@ -2633,7 +2643,7 @@
                   "value": "PDENT-CT-2026-0028"
                 },
                 {
-                  "system": "http://ct.medicaid.gov/beneficiary",
+                  "system": "https://ctdhp.example.org/fhir/member-id",
                   "value": "CT-MCD-HB-0082341"
                 }
               ],
@@ -2742,7 +2752,7 @@
               "recordedDate": "2025-02-28",
               "note": [
                 {
-                  "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an ED visit, one year before the well-child exam. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
+                  "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an emergency department visit. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
                 }
               ]
             }
@@ -2929,7 +2939,7 @@
               },
               "note": [
                 {
-                  "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Transmitted to the dental practice in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+                  "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
                 }
               ]
             }
@@ -2949,7 +2959,7 @@
               },
               "note": [
                 {
-                  "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+                  "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
                 }
               ]
             }
@@ -3355,8 +3365,8 @@
               "coding": [
                 {
                   "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
-                  "code": "11",
-                  "display": "Office"
+                  "code": "50",
+                  "display": "Federally Qualified Health Center"
                 }
               ]
             },
@@ -3420,8 +3430,8 @@
               "coding": [
                 {
                   "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
-                  "code": "11",
-                  "display": "Office"
+                  "code": "50",
+                  "display": "Federally Qualified Health Center"
                 }
               ]
             },
@@ -3784,7 +3794,12 @@
         "serviceProvider": {
           "reference": "Organization/org-cornell-scott",
           "display": "Cornell Scott-Hill Health Center"
-        }
+        },
+        "appointment": [
+          {
+            "reference": "Appointment/appointment-dental"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -3910,7 +3925,7 @@
             "display": "Dr. David Watson, DDS"
           }
         ],
-        "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following early loss of two primary incisors; one permanent lower central incisor partially erupted. Restoration/monitoring of the partially erupted incisor deferred to recall.",
+        "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following loss of two primary incisors; one permanent lower central incisor partially erupted. Monitor the partially erupted incisor at recall.",
         "note": [
           {
             "text": "Timothy has a mix of primary and permanent teeth present at once — the source use case calls this out specifically as an ODE modeling consideration (a genuinely pediatric picture the profiles must represent). Captured text-only; no coded dentition value asserted."
@@ -4450,7 +4465,7 @@
             "display": "create"
           }
         ],
-        "action": "R",
+        "action": "C",
         "recorded": "2026-08-13T11:06:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — dental encounter summary and periodontal->glycemic risk Flag routed via Connie and received at the endocrinologist's endpoint.",
@@ -4560,7 +4575,7 @@
             "display": "create"
           }
         ],
-        "action": "R",
+        "action": "C",
         "recorded": "2026-08-13T11:06:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — dental encounter summary routed via Connie and received at the pediatrician's Epic endpoint.",
@@ -4817,7 +4832,7 @@
             }
           }
         ],
-        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. Please reinforce oral hygiene at medical visits.",
+        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Partially erupted lower central incisor to be monitored at recall. Please reinforce oral hygiene at medical visits.",
         "note": [
           {
             "text": "Structured encounter summary returned to the referring pediatrician (Dr. Smith, NEMG) via Connie — one of two simultaneous summaries at Interaction 4 (the other goes to the endocrinologist). This summary closes the referral loop (see the completed referral Task and ServiceRequest). Transmitted as discrete FHIR, not a PDF."

@@ -13,7 +13,7 @@
       "display": "create"
     }
   ],
-  "action": "R",
+  "action": "C",
   "recorded": "2026-08-06T08:05:00-04:00",
   "outcome": "0",
   "outcomeDesc": "Success — pre-encounter records routed via Connie and received at the dental practice.",

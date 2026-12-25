@@ -55,5 +55,10 @@
   "serviceProvider": {
     "reference": "Organization/org-cornell-scott",
     "display": "Cornell Scott-Hill Health Center"
-  }
+  },
+  "appointment": [
+    {
+      "reference": "Appointment/appointment-dental"
+    }
+  ]
 }

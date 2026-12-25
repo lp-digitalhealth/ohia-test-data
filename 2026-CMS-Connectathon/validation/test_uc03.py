@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "fhir-resources"
 UC03 = DATA / "purpose-built" / "uc03-pediatric-referral"
 PAYER = [p for p in (DATA / "durable").rglob("*.json") if "ctdhp" in p.name]
-DOCUMENTS = [*(ROOT / "use-cases" / "UC03-pediatric-referral").rglob("*.md"), ROOT / "companion-guides" / "UC03-companion-guide.md",
+DOCUMENTS = [*(ROOT / "use-cases" / "UC03-pediatric-referral").rglob("*.md"), *(ROOT / "companion-guides").glob("UC03-*.md"),
              UC03 / "interactions" / "README.md", ROOT / "companion-guides" / "stakeholder-matrix.md"]
 # The old story: a chip, a child of six, the old dates, gingivitis that became periodontitis during the wait
 OLD_STORY = re.compile(r"chlorhexidine|D4381|\b(six|6)-year|2026-02-28|2026-05-2[189]|2026-09-1[56]|second (dental )?visit|two dental visits|gingivitis has progressed|progress(ed|ion) (to|from)", re.I)
@@ -132,6 +132,57 @@ class Story(unittest.TestCase):
         self.assertEqual(at("ClinicalImpression/clinicalimpression-summary-pediatrician", "date"),
                          at("ClinicalImpression/clinicalimpression-summary-endocrinologist", "date"))
 
+    def test_the_dental_practice_accepts_and_books_before_the_visit(self):
+        """One Task: sent, accepted with an owner and the appointment, in progress, completed."""
+        versions = [interaction(1, "task-referral-tracking"), interaction(1, "task-referral-tracking-accepted"),
+                    interaction(3, "task-referral-tracking-inprogress"), interaction(4, "task-referral-tracking-completed")]
+        self.assertEqual({"task-referral-tracking"}, {t["id"] for t in versions})
+        self.assertEqual(["requested", "accepted", "in-progress", "completed"], [t["status"] for t in versions])
+        self.assertNotIn("owner", versions[0])
+        for task in versions[1:]:
+            self.assertEqual("PractitionerRole/role-watson", task["owner"]["reference"])
+            self.assertIn("Appointment/appointment-dental", list(references(task["output"])))
+        booked = bundle(2)["Appointment/appointment-dental"]
+        self.assertEqual(("booked", versions[1]["lastModified"][:10]), (booked["status"], booked["created"][:10]))
+
+    def test_the_referral_task_moves_forward_and_keeps_its_input(self):
+        versions = [interaction(n, name) for n, name in ((1, "task-referral-tracking"), (1, "task-referral-tracking-accepted"),
+                    (3, "task-referral-tracking-inprogress"), (4, "task-referral-tracking-completed"))]
+        self.assertEqual(["referral-sent", "appointment-booked", "appointment-booked", "outcome-final"],
+                         [v["businessStatus"]["coding"][0]["code"] for v in versions])
+        for version in versions:
+            self.assertEqual(versions[0]["input"], version["input"])
+
+    def test_the_referral_as_sent_does_not_know_the_appointment(self):
+        for number, name in ((1, "servicerequest-referral"), (4, "servicerequest-referral-completed")):
+            referral = interaction(number, name)
+            self.assertNotIn("occurrenceDateTime", referral)
+        self.assertNotIn(VISIT, json.dumps(interaction(1, "servicerequest-referral")))
+
+    def test_the_documents_give_the_numbers_in_the_data(self):
+        use_case = (ROOT / "use-cases" / "UC03-pediatric-referral" / "UC03-Pediatric-Referral.md").read_text(encoding="utf-8")
+        for resource in bundle(5).values():
+            if resource["resourceType"] in ("Practitioner", "Organization"):
+                for identifier in resource.get("identifier", []):
+                    if identifier.get("system", "").endswith("us-npi"):
+                        with self.subTest(resource=key(resource)):
+                            self.assertIn(identifier["value"], use_case)
+        answer = interaction(3, "claimresponse-d4341-priorauth")
+        self.assertEqual({answer["preAuthRef"]}, set(re.findall(r"CT-HUSKYB-PA-[\d-]*\d", "".join(d.read_text(encoding="utf-8") for d in DOCUMENTS))))
+        self.assertIn(answer["preAuthPeriod"]["end"], use_case)
+
+    def test_the_appointment_is_kept(self):
+        self.assertEqual("fulfilled", bundle(3)["Appointment/appointment-dental"]["status"])
+        self.assertIn("Appointment/appointment-dental", list(references(bundle(3)["Encounter/encounter-03-dental-eval"]["appointment"])))
+
+    def test_smoke_at_home_is_not_his_own_smoking(self):
+        """LOINC 72166-2 is the patient's own smoking status."""
+        self.assertNotIn("coding", interaction(1, "observation-tobacco-smoke")["code"])
+
+    def test_the_words_the_dentist_did_not_use(self):
+        for name, record in bundle(5).items():
+            self.assertNotRegex(json.dumps(record), r"(?i)restoration|early loss", name)
+
     def test_the_claim_has_only_what_was_done(self):
         claim = interaction(5, "eob-timothy-dental-claims-sharing")
         self.assertEqual("2026-08-14", claim["created"])
@@ -151,7 +202,7 @@ class Story(unittest.TestCase):
         self.assertTrue(request["careTeam"][0]["extension"][0]["valueBoolean"])
         for item in request["item"]:
             self.assertEqual("24", item["category"]["coding"][0]["code"])
-            self.assertEqual("11", item["locationCodeableConcept"]["coding"][0]["code"])
+            self.assertEqual("50", item["locationCodeableConcept"]["coding"][0]["code"])
             self.assertEqual(["HS", "I"], [e["valueCodeableConcept"]["coding"][0]["code"] for e in item["extension"]])
 
     def test_the_plan_can_get_the_radiographs_in_time(self):
@@ -166,6 +217,11 @@ class Story(unittest.TestCase):
             attachment = entry["content"][0]["attachment"]
             self.assertEqual(len(image), attachment["size"])
             self.assertEqual(hashlib.sha256(image).hexdigest(), attachment["extension"][0]["extension"][1]["valueString"])
+
+    def test_no_real_patient_number_system(self):
+        for record in ("Patient/patient-timothy-jones", "Coverage/coverage-timothy-jones-huskyb"):
+            for identifier in bundle(5)[record]["identifier"]:
+                self.assertRegex(identifier["system"], r"^https://[a-z]+\.example\.org/")
 
     def test_no_real_server_address(self):
         for name, record in bundle(5).items():
@@ -186,15 +242,29 @@ class Bundles(unittest.TestCase):
             self.assertEqual(len(names), len(set(names)), f"interaction {number}")
             for path in (UC03 / "interactions" / f"interaction-{number:02}").glob("*.json"):
                 content = read(path)
-                # The Bundle of interaction 4 holds the referral as sent; the pediatrician closes it afterwards
-                if "-bundle" in path.name or path.name == "servicerequest-referral-completed.json":
+                if re.match(r"interaction-0\d-bundle", path.name):
                     continue
-                self.assertIn(content, entries(number), f"interaction {number}: {path.name}")
+                # The referral as sent, and as the dentist returns it, is in the Bundle; the next one has the other side's answer
+                later = path.name in ("task-referral-tracking-accepted.json", "servicerequest-referral-completed.json")
+                self.assertIn(content, entries(number + later), f"interaction {number}: {path.name}")
 
     def test_the_documents_give_the_right_number_of_entries(self):
         for path in (ROOT / "companion-guides" / "UC03-companion-guide.md", UC03 / "interactions" / "README.md"):
-            found = [int(n) for n in re.findall(r"\*\*(\d+) entries\*\*", path.read_text(encoding="utf-8"))]
-            self.assertEqual([len(entries(n)) for n in range(1, 6)], found, path.name)
+            found = re.findall(r"^\| \[`interaction-0(\d)-bundle\.json`\]\([^)]*\) \| (\d+) \|", path.read_text(encoding="utf-8"), re.M)
+            self.assertEqual([(str(n), str(len(entries(n)))) for n in range(1, 6)], found, path.name)
+
+    def test_the_guide_lists_every_file_and_every_link_works(self):
+        guide = (ROOT / "companion-guides" / "UC03-companion-guide.md").read_text(encoding="utf-8")
+        for path in UC03.rglob("*.json"):
+            self.assertIn(f"`{path.name}`]", guide)
+        for path in DOCUMENTS:
+            for link, anchor in re.findall(r"\]\(([^)#\s]*)#?([^)\s]*)\)", path.read_text(encoding="utf-8")):
+                target = path.parent / link if link else path
+                if not link.startswith("http"):
+                    self.assertTrue(target.exists(), f"{path.name}: {link}")
+                    if anchor:
+                        headings = re.findall(r"(?m)^#+ (.+)$", target.read_text(encoding="utf-8"))
+                        self.assertIn(anchor, [re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings], path.name)
 
     def test_a_finding_is_not_derived_from_a_report(self):
         """R4 does not allow it, and HAPI refuses the Bundle. HL7's validator does not report it."""
@@ -202,7 +272,7 @@ class Bundles(unittest.TestCase):
             self.assertFalse([r for r in references(record.get("derivedFrom", [])) if r.startswith("DiagnosticReport/")], name)
 
     def test_only_the_pediatrician_closes_the_referral(self):
-        steps = [("requested", "active"), ("requested", "active"), ("in-progress", "active"), ("completed", "active"), ("completed", "completed")]
+        steps = [("requested", "active"), ("accepted", "active"), ("in-progress", "active"), ("completed", "active"), ("completed", "completed")]
         for number, expected in enumerate(steps, 1):
             records = bundle(number)
             found = tuple(records[k]["status"] for k in ("Task/task-referral-tracking", "ServiceRequest/servicerequest-referral"))

@@ -1,36 +1,44 @@
-# UC03-I2: Records Before the Visit
+# UC03-I2: Medical Records Before the Visit
 
-**Corresponds to:** 2026-08-06 — a full week before Timothy's appointment, and roughly three months after the referral was created.
+**Corresponds to:** 2026-08-06, one week before the dental visit.
+
+**Setting:** Northeast Medical Group → Connie → Cornell Scott-Hill Health Center
 
 ## What happens
 
-Timothy's appointment is a week away. He'll be accompanied by his grandparents, who know he has diabetes and who his pediatrician is — and not much else. Without something changing that, Dr. Watson would have only what came with the referral in May: the gingivitis, the diabetes risk, the insulin, the pump and the CGM. The care team, the tobacco exposure and the visit record would be missing.
+Timothy's grandparents will bring him to the dentist. They know that he has diabetes and who his pediatrician is.
 
-Northeast Medical Group's Epic system — the Yale New Haven Health instance, with Care Everywhere enabled — makes Timothy's record available. Connie, Connecticut's statewide health information exchange and the central hub that already routed the referral in Interaction 1, routes the records too: not a document, not a PDF summary, but discrete FHIR data pulled from Epic and pushed through to Dr. Watson's practice at Cornell Scott-Hill Health Center, a full week before Timothy ever walks in. Diagnoses, active medications, the devices he's wearing, his full care team, and the oral health findings from May — all of it arrives in time to actually inform how Dr. Watson prepares.
+Dr. Smith's practice sends his records from Epic through Connie, as discrete data:
 
-## What Timothy's Guardians See (patient-facing)
+- Type 1 diabetes, gingivitis, tobacco smoke exposure
+- Insulin lispro, as reported by the family
+- CGM and insulin pump
+- Care team: pediatrician, endocrinologist, dietitian
+- The May oral health assessment, the diabetes flag and the well-child visit
 
-📱 **Notification:** *(none — this is a provider-to-provider clinical data exchange; nothing here is patient-facing)*
+Dr. Watson reviews them before the visit.
+
+## What Timothy's Parent Sees (patient-facing)
+
+Nothing.
 
 ## Key resources exchanged in this interaction
 
-A single `Bundle`, routed Northeast Medical Group → Connie → Dr. Watson's interim FHIR server at Cornell Scott-Hill Health Center, containing:
-
-- `Patient` (Timothy's demographics)
-- `Condition` ×3 — E10.9, K05.00, Z77.22, all now transmitted as existing findings (not newly asserted — these were created back in Interaction 1, or earlier for E10.9)
-- `MedicationRequest` — insulin lispro, patient-reported, from Timothy's personal health record app; also sent with the referral in Interaction 1
-- `Device` ×2 — the CGM and the insulin pump
-- `CareTeam` — Dr. Smith, the pediatric endocrinologist, and the registered dietitian
-- `Observation` — the oral health assessment findings from the well-child visit
-- `Flag` — the Type 1 diabetes/elevated periodontal risk flag created in Interaction 1
-- `Encounter` — a summary of the well-child visit itself
-
-Also: a `Task` (per this use case's own resource table) specifically tracking this delivery until Connie confirms it reached the dental practice, and `Provenance`/`AuditEvent` entries logging the routing itself — Connie's role here is meant to be auditable, not just a pass-through.
+| Resource | Content |
+|---|---|
+| `Bundle` (collection) | The records, 11 resources |
+| `Task` | Tracks this delivery. Separate from the referral `Task` |
+| `Provenance` | Dr. Smith as author, Connie as transmitter |
+| `AuditEvent` | Connie's log of the routing |
 
 ## Why this matters for testing
 
-This is the primary test objective of the entire use case, not one interaction among several — the source doc says so directly. Two genuinely first-of-kind things are being tested at once: whether a **state HIE** (Connie) can serve as a practical routing intermediary for dental-relevant medical data, rather than requiring direct endpoint-to-endpoint configuration between every pair of organizations; and whether an **Epic Care Everywhere**-enabled endpoint can be queried for discrete, actionable FHIR resources instead of the CCDs/PDFs it's historically produced. The real clinical stakes are also worth naming: this is explicitly a *pre-encounter* delivery, arriving a week ahead — not concurrent with a referral send the way UC01 and UC02's imaging did.
+1. The records arrive a week before the visit, not with the referral.
+2. The dental system stores diagnoses, medicine, devices and care team as separate records, not as a document.
+3. The insulin is shown as reported by the family.
+4. The parent is not notified.
 
 ## What's deliberately NOT part of this interaction
 
-The actual dental evaluation — Dr. Watson has the records now, but hasn't seen Timothy yet. That's Interaction 3.
+- Laboratory results. No HbA1c is in the records.
+- A change to the referral or its `Task`.

@@ -2,7 +2,9 @@
   "resourceType": "ServiceRequest",
   "id": "servicerequest-referral",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"]
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
+    ]
   },
   "identifier": [
     {
@@ -65,7 +67,6 @@
     "reference": "Encounter/encounter-01-well-child",
     "display": "Well-child visit, 2026-05-14"
   },
-  "occurrenceDateTime": "2026-08-13",
   "authoredOn": "2026-05-14",
   "requester": {
     "reference": "PractitionerRole/role-smith",
@@ -107,7 +108,7 @@
   ],
   "note": [
     {
-      "text": "Medical-to-dental referral created in Epic at the well-child visit and routed through Connie (Connecticut's statewide HIE) to BeneCare (the CTDHP ASO), whose Plan-Net directory identifies Dr. Watson at Cornell Scott-Hill Health Center (HUSKY B, accepting new patients, within 20 miles). This is a referral for a COVERED evaluation, not a treatment order: no CRD/prior-authorization fires here (the dental benefit is confirmed active); CRD — and DTR/PAS via Gainwell if a planned procedure needs it — applies at the dental visit, not at referral. The scheduled appointment is 2026-08-13, three months out. No imaging accompanies this referral: no radiographs were taken at the well-child visit; the dental practice takes its own."
+      "text": "Medical-to-dental referral, created in Epic at the well-child visit. BeneCare's directory lists Dr. Watson at Cornell Scott-Hill Health Center (HUSKY B, accepting new patients, within 20 miles); the referral goes to that practice through Connie. The evaluation is a covered service, so no prior authorization applies at the referral. No radiographs were taken at the well-child visit. The appointment is a separate record (Appointment/appointment-dental)."
     }
   ]
 }
