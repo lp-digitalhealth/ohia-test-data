@@ -1475,6 +1475,13 @@
         ],
         "specialty": [
           {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "125Q00000X",
+                "display": "Oral Medicine Dentistry"
+              }
+            ],
             "text": "Oral medicine"
           }
         ],
@@ -1529,6 +1536,13 @@
         ],
         "specialty": [
           {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207Y00000X",
+                "display": "Otolaryngology Physician"
+              }
+            ],
             "text": "Otolaryngology"
           }
         ],
@@ -1577,6 +1591,13 @@
         ],
         "specialty": [
           {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207Q00000X",
+                "display": "Family Medicine Physician"
+              }
+            ],
             "text": "Family medicine"
           }
         ],
@@ -1678,6 +1699,11 @@
                 "system": "http://snomed.info/sct",
                 "code": "419321007",
                 "display": "Surgical oncology"
+              },
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "2086X0206X",
+                "display": "Surgical Oncology Physician"
               }
             ],
             "text": "Chair, Department of Surgical Oncology"
@@ -1739,6 +1765,11 @@
                 "system": "http://snomed.info/sct",
                 "code": "419815003",
                 "display": "Radiation oncology"
+              },
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "2085R0001X",
+                "display": "Radiation Oncology Physician"
               }
             ],
             "text": "Service Chief, Head & Neck Radiation Oncology"

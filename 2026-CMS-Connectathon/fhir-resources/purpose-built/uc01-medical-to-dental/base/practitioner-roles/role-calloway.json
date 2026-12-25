@@ -28,6 +28,13 @@
   ],
   "specialty": [
     {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Y00000X",
+          "display": "Otolaryngology Physician"
+        }
+      ],
       "text": "Otolaryngology"
     }
   ],

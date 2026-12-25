@@ -58,7 +58,7 @@
       "resources": [
         "Practitioner/pract-osei"
       ],
-      "note": "NUCC has no head and neck surgery code. Surgical oncology follows the department in the UC01 role; to be confirmed."
+      "note": "NUCC has no head and neck surgery code. Surgical oncology follows the department in the UC01 role. Confirmed by the product owner, December 2026."
     },
     {
       "key": "andrew-bellweather",
@@ -831,31 +831,6 @@
       ],
       "realOrganizationName": true,
       "note": "Bills for its dental clinic in the UC03 fixtures."
-    },
-    {
-      "key": "cornell-scott-dental",
-      "npi": "2900000078",
-      "entityType": 2,
-      "name": "Cornell Scott-Hill Health Center — Pediatric Dental Clinic",
-      "role": "Dental clinic of a federally qualified health center (subpart)",
-      "taxonomy": {
-        "code": "261QD0000X",
-        "display": "Clinic/Center, Dental",
-        "verified": true
-      },
-      "address": {
-        "city": "New Haven",
-        "state": "CT"
-      },
-      "useCases": [
-        "UC03"
-      ],
-      "parentOrganization": "cornell-scott",
-      "resources": [
-        "Organization/org-cornell-scott-dental"
-      ],
-      "realOrganizationName": true,
-      "note": "A subpart with its own NPI, linked with Organization.partOf."
     },
     {
       "key": "yale-diabetes",

@@ -35,7 +35,7 @@ Counts are files on disk as of the UC01 change of 2026-12-25 (the earlier figure
 
 **UC08A (oral evaluation before kidney transplant, Humana Medicare Advantage) added** organizations `org-kidney-hypertension-center` (referring nephrology practice; legal name not yet looked up), `org-northside-health-center` (Cincinnati Health Department dental clinic), `org-uc-health` (transplant center, narrative step 10; not used by I2), `org-humana` and `org-humana-dental` (payer ID `73288` on the dental entity); practitioners `pract-helen-voss` (nephrologist) and `pract-samuel-okafor` (general dentist), both fictional; locations `loc-kidney-hypertension-center`, `loc-northside-health-center`; endpoints `endpoint-kidney-hypertension-center`, `endpoint-northside-health-center` (interim FHIR server), `endpoint-humana` (hypothetical address from the narrative); and `insplan-humana-medicare-advantage-2027`. No payer-rule set was added: I1 (coverage requirements) is not built yet.
 
-**NPIs (2026-12-24).** Every NPI here is a test number from [`npi/registry.json`](../../npi/README.md). `org-cornell-scott-dental` was added as the example of a subpart with its own NPI: it is `partOf` `org-cornell-scott`. No scenario uses it yet; UC03 still bills under the health center.
+**NPIs (2026-12-24).** Every NPI here is a test number from [`npi/registry.json`](../../npi/README.md). UC03 bills under the health center, `org-cornell-scott`.
 
 ## What is shared across more than one use case (the reuse payoff)
 

@@ -1,6 +1,11 @@
 {
   "resourceType": "Practitioner",
   "id": "pract-maxil",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
+  },
   "identifier": [
     {
       "system": "http://hl7.org/fhir/sid/us-npi",
@@ -11,9 +16,16 @@
   "name": [
     {
       "family": "Maxil",
-      "given": ["Alex", "James"],
-      "prefix": ["Dr."],
-      "suffix": ["DDS, MD"]
+      "given": [
+        "Alex",
+        "James"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "suffix": [
+        "DDS, MD"
+      ]
     }
   ],
   "telecom": [

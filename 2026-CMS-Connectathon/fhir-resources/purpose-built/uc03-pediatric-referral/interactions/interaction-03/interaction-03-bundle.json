@@ -7,6 +7,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-nemg",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -59,6 +64,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-cornell-scott",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -111,6 +121,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-connie",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "active": true,
         "type": [
           {
@@ -150,6 +165,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-ctdhp",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "active": true,
         "type": [
           {
@@ -179,6 +199,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-benecare",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "active": true,
         "type": [
           {
@@ -212,6 +237,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-gainwell",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "active": true,
         "type": [
           {
@@ -241,6 +271,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-yale-diabetes",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -283,6 +318,11 @@
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-smith",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -335,6 +375,11 @@
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-watson",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -387,6 +432,11 @@
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-endo",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -396,7 +446,15 @@
         "active": true,
         "name": [
           {
-            "text": "Pediatric Endocrinologist (name withheld — care team member)"
+            "text": "Pediatric Endocrinologist (name withheld — care team member)",
+            "_family": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+                  "valueCode": "masked"
+                }
+              ]
+            }
           }
         ],
         "qualification": [
@@ -441,6 +499,11 @@
       "resource": {
         "resourceType": "Location",
         "id": "loc-nemg",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
         "status": "active",
         "name": "Northeast Medical Group — Pediatrics, New Haven",
         "type": [
@@ -479,6 +542,11 @@
       "resource": {
         "resourceType": "Location",
         "id": "loc-cornell-scott",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
         "status": "active",
         "name": "Cornell Scott-Hill Health Center — Dental",
         "type": [
@@ -1244,6 +1312,11 @@
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-endo",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
         "active": true,
         "practitioner": {
           "reference": "Practitioner/pract-endo",
@@ -1274,6 +1347,13 @@
               }
             ]
           }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(203) 555-0126",
+            "use": "work"
+          }
         ]
       },
       "request": {
@@ -1286,6 +1366,11 @@
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-smith",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
         "active": true,
         "practitioner": {
           "reference": "Practitioner/pract-smith",
@@ -1340,6 +1425,11 @@
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-watson",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
         "active": true,
         "practitioner": {
           "reference": "Practitioner/pract-watson",

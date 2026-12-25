@@ -1,6 +1,11 @@
 {
   "resourceType": "Organization",
   "id": "org-austin-oral-surgery",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
   "identifier": [
     {
       "system": "http://hl7.org/fhir/sid/us-npi",
@@ -29,7 +34,9 @@
   ],
   "address": [
     {
-      "line": ["711 W. 38th Street, Suite A-1"],
+      "line": [
+        "711 W. 38th Street, Suite A-1"
+      ],
       "city": "Austin",
       "state": "TX",
       "postalCode": "78705",

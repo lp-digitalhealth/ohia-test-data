@@ -27,7 +27,6 @@ It cannot see everything: it does not read images or PDF files, it does not know
 ## Good to know
 
 - **Real organization names.** Entries marked `realOrganizationName` use the name of a real organization with a test NPI that is not its own.
-- **A subpart:** `cornell-scott-dental` is part of `cornell-scott`, with its own NPI.
 - **A shared NPI:** Austin Oral Surgery uses one for all its locations, because it bills as one practice.
 - **An incorporated solo dentist:** `mary-parker-general` and the practice `south-congress-dental` each have one.
 - **No NPI** (`withoutNpi` in the registry): payers, CVS Pharmacy, SunCoast Oral Appliance Lab, and the unnamed dietitian and dental hygienist of UC03.

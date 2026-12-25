@@ -1,6 +1,11 @@
 {
   "resourceType": "Location",
   "id": "loc-nemg",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+    ]
+  },
   "status": "active",
   "name": "Northeast Medical Group — Pediatrics, New Haven",
   "type": [
@@ -16,7 +21,9 @@
     }
   ],
   "address": {
-    "line": ["20 York Street"],
+    "line": [
+      "20 York Street"
+    ],
     "city": "New Haven",
     "state": "CT",
     "postalCode": "06510",

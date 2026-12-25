@@ -33,6 +33,11 @@
           "system": "http://snomed.info/sct",
           "code": "419321007",
           "display": "Surgical oncology"
+        },
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "2086X0206X",
+          "display": "Surgical Oncology Physician"
         }
       ],
       "text": "Chair, Department of Surgical Oncology"
