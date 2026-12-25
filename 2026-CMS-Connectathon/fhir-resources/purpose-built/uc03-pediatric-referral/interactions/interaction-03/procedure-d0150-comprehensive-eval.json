@@ -21,7 +21,7 @@
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval"
   },
-  "performedDateTime": "2026-05-28",
+  "performedDateTime": "2026-08-13",
   "performer": [
     {
       "actor": {
@@ -37,7 +37,7 @@
   ],
   "note": [
     {
-      "text": "Comprehensive oral evaluation performed at the referral visit; establishes Timothy's dental home. Covered once per provider per benefit year under HUSKY B; does not require prior authorization."
+      "text": "Comprehensive oral evaluation performed at the first dental visit; establishes Timothy's dental home. Covered once per provider per benefit year under HUSKY B; does not require prior authorization."
     }
   ]
 }

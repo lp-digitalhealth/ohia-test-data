@@ -40,10 +40,10 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "authoredOn": "2026-02-28T09:40:00-05:00",
-  "lastModified": "2026-05-28T09:05:00-04:00",
+  "authoredOn": "2026-05-14T09:40:00-04:00",
+  "lastModified": "2026-08-13T09:05:00-04:00",
   "requester": {
     "reference": "Organization/org-nemg",
     "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
@@ -77,7 +77,7 @@
   ],
   "note": [
     {
-      "text": "STATUS SNAPSHOT NOTE: this is the Interaction 3 (2026-05-28) version of the referral-tracking Task (same id as the Interaction 1 version). status advances to in-progress and Task.owner is now set to the accepting dental provider (Dr. Watson / Cornell Scott-Hill) — owner was intentionally unset at Interaction 1. businessStatus advances to 'accepted'. The single referral Coordination Task is closed to outcome-final at Interaction 4 once the encounter summaries return. This referral Task is distinct from the SRP prior-authorization Task (task-srp-pa-tracking), which tracks a different Request."
+      "text": "STATUS SNAPSHOT NOTE: this is the Interaction 3 (2026-08-13) version of the referral-tracking Task (same id as the Interaction 1 version). status advances to in-progress and Task.owner is now set to the accepting dental provider (Dr. Watson / Cornell Scott-Hill) — owner was intentionally unset at Interaction 1. businessStatus advances to 'accepted'. The single referral Coordination Task is closed to outcome-final at Interaction 4 once the encounter summaries return. This referral Task is distinct from the SRP prior-authorization Task (task-srp-pa-tracking), which tracks a different Request."
     }
   ]
 }

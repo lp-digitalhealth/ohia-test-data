@@ -19,9 +19,9 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "sent": "2026-05-28T10:05:00-04:00",
+  "sent": "2026-08-13T09:40:00-04:00",
   "sender": {
     "reference": "Organization/org-cornell-scott",
     "display": "Cornell Scott-Hill Health Center — dental hygienist"
@@ -38,7 +38,7 @@
   ],
   "payload": [
     {
-      "contentString": "Oral hygiene education: proper brushing technique, daily flossing, and age-appropriate toothpaste guidance for a six-year-old with mixed dentition and elevated periodontal risk from Type 1 diabetes. Toothbrush, toothpaste, and floss dispensed. Reinforced coordination of dental care with diabetes management."
+      "contentString": "Oral hygiene education: proper brushing technique, daily flossing, and age-appropriate toothpaste guidance for a seven-year-old with mixed dentition and elevated periodontal risk from Type 1 diabetes. Toothbrush, toothpaste, and floss dispensed. Reinforced coordination of dental care with diabetes management."
     }
   ],
   "note": [

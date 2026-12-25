@@ -17,7 +17,7 @@ The three PNG files in this folder are **real dental radiographs from a publishe
 | File here | Source file in the dataset | Used in the test data as |
 |---|---|---|
 | `sample-radiograph-periapical.png` | `Dataset/Testing/Images/107.jpg` | UC07 periapical radiograph (interaction 1) and its copy sent with the prior authorization (interaction 2) |
-| `sample-radiograph-bitewing-standin.png` | `Dataset/Testing/Images/74.jpg` | UC07 bitewing radiograph (interactions 1 and 2). **It is a periapical radiograph standing in for a bitewing:** no bitewing image under a license this repository can carry was found |
+| `sample-radiograph-bitewing-standin.png` | `Dataset/Testing/Images/74.jpg` | UC07 bitewing radiograph (interactions 1 and 2) and both UC03 bitewings (interaction 3). **It is a periapical radiograph standing in for a bitewing:** no bitewing image under a license this repository can carry was found |
 | `sample-radiograph-postop.png` | `Dataset/Testing/Images/100.jpg` | UC07 post-treatment radiograph (interaction 4) |
 
 ## Changes made to each image

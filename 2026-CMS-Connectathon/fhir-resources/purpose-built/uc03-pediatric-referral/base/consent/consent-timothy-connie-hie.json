@@ -26,7 +26,7 @@
     "reference": "Patient/patient-timothy-jones",
     "display": "Timothy Jones"
   },
-  "dateTime": "2026-02-28",
+  "dateTime": "2026-05-14",
   "performer": [
     {
       "reference": "RelatedPerson/relatedperson-timothy-guardian",
@@ -45,7 +45,7 @@
   "provision": {
     "type": "permit",
     "period": {
-      "start": "2026-02-28",
+      "start": "2026-05-14",
       "end": "2027-02-28"
     },
     "actor": [

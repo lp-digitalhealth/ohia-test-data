@@ -32,9 +32,9 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "effectiveDateTime": "2026-05-28",
+  "effectiveDateTime": "2026-08-13",
   "performer": [
     {
       "reference": "PractitionerRole/role-watson",
@@ -51,5 +51,5 @@
       "display": "Tooth development / dentition status"
     }
   ],
-  "conclusion": "Elevated periodontal risk. Localized slight aggressive periodontitis confirmed in the context of Type 1 diabetes. Scaling and root planing (two quadrants) with localized antimicrobial delivery indicated; reinforce oral hygiene and coordinate with diabetes care team."
+  "conclusion": "Elevated periodontal risk. Aggressive periodontitis, localized, slight, with Type 1 diabetes. Scaling and root planing, lower right and lower left quadrants. Reinforce oral hygiene and coordinate with the diabetes care team."
 }

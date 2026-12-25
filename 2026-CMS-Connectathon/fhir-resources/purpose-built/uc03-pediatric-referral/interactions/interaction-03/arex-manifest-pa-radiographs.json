@@ -1,0 +1,77 @@
+{
+  "resourceType": "List",
+  "id": "arex-manifest-pa-radiographs",
+  "meta": {
+    "profile": [
+      "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-manifest"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-expires",
+      "valueInstant": "2026-09-12T13:55:00Z"
+    },
+    {
+      "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-requires-access-token",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-transaction-context",
+      "extension": [
+        {
+          "url": "businessIdentifier",
+          "valueIdentifier": {
+            "system": "http://ctdhp.example.org/pa-request-id",
+            "value": "PA-REQ-2026-UC03-001"
+          }
+        },
+        {
+          "url": "requestingOrganization",
+          "valueReference": {
+            "reference": "Organization/org-gainwell"
+          }
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://cornellscott.example.org/arex/manifest-id",
+      "value": "MAN-2026-0813-0001"
+    }
+  ],
+  "status": "current",
+  "mode": "snapshot",
+  "title": "Radiographs for prior authorization PA-REQ-2026-UC03-001",
+  "code": {
+    "coding": [
+      {
+        "system": "http://fhir.onyxhealth.io/us/arex/CodeSystem/arex-manifest-type",
+        "code": "attachment-set",
+        "display": "Attachment set"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/patient-timothy-jones",
+    "display": "Timothy Jones"
+  },
+  "date": "2026-08-13T13:55:00Z",
+  "entry": [
+    {
+      "item": {
+        "reference": "DocumentReference/arex-entry-pa-bitewing-right"
+      }
+    },
+    {
+      "item": {
+        "reference": "DocumentReference/arex-entry-pa-bitewing-left"
+      }
+    }
+  ],
+  "note": [
+    {
+      "text": "Gainwell retrieves the images until 2026-09-12 (30 days). Both entries use the same sample radiograph (DenPAR dataset, CC BY 4.0, watermarked SAMPLE; not this patient's). The digest is the SHA-256 of the file in arex-payloads/."
+    }
+  ]
+}

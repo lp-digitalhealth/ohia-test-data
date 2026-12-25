@@ -1,0 +1,40 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-d0272-bitewings",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D0272",
+        "display": "Bitewings - two radiographic images"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/patient-timothy-jones",
+    "display": "Timothy Jones"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-03-dental-eval"
+  },
+  "performedDateTime": "2026-08-13T09:20:00-04:00",
+  "performer": [
+    {
+      "actor": {
+        "reference": "PractitionerRole/role-watson",
+        "display": "Dr. David Watson, DDS"
+      }
+    }
+  ],
+  "report": [
+    {
+      "reference": "DiagnosticReport/diagnosticreport-bitewings"
+    }
+  ]
+}

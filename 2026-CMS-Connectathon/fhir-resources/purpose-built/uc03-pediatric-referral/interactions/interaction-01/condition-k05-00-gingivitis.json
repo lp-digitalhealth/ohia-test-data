@@ -47,16 +47,16 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-01-well-child",
-    "display": "Well-child visit, 2026-02-28"
+    "display": "Well-child visit, 2026-05-14"
   },
-  "recordedDate": "2026-02-28",
+  "recordedDate": "2026-05-14",
   "asserter": {
     "reference": "PractitionerRole/role-smith",
     "display": "Dr. Laura Smith, MD"
   },
   "note": [
     {
-      "text": "Newly identified at the well-child visit by Dr. Smith; a primary clinical reason for the dental referral. Alongside the diabetes (E10.9), this drives the periodontal risk picture."
+      "text": "Found by Dr. Smith at the well-child visit; a reason for the dental referral. No periodontal probing or radiographs at this visit, and the severity was not recognized. Referred as routine."
     }
   ]
 }

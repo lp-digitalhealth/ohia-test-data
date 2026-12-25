@@ -31,10 +31,11 @@
     "display": "Timothy Jones"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-eval"
+    "reference": "Encounter/encounter-03-dental-eval",
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "authoredOn": "2026-05-28T11:00:00-04:00",
-  "lastModified": "2026-05-28T11:06:00-04:00",
+  "authoredOn": "2026-08-13T11:00:00-04:00",
+  "lastModified": "2026-08-13T11:06:00-04:00",
   "requester": {
     "reference": "Organization/org-cornell-scott",
     "display": "Cornell Scott-Hill Health Center"
@@ -45,12 +46,20 @@
   },
   "output": [
     {
-      "type": { "text": "Delivered summary" },
-      "valueReference": { "reference": "ClinicalImpression/clinicalimpression-summary-pediatrician" }
+      "type": {
+        "text": "Delivered summary"
+      },
+      "valueReference": {
+        "reference": "ClinicalImpression/clinicalimpression-summary-pediatrician"
+      }
     },
     {
-      "type": { "text": "Care plan included" },
-      "valueReference": { "reference": "CarePlan/careplan-perio" }
+      "type": {
+        "text": "Care plan included"
+      },
+      "valueReference": {
+        "reference": "CarePlan/careplan-perio"
+      }
     }
   ],
   "note": [

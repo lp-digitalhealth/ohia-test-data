@@ -2,7 +2,7 @@
   "resourceType": "Bundle",
   "id": "bundle-preencounter-records",
   "type": "collection",
-  "timestamp": "2026-05-21T08:00:00-04:00",
+  "timestamp": "2026-08-06T08:00:00-04:00",
   "entry": [
     {
       "fullUrl": "urn:uuid:deb98236-9170-5467-ab1e-9778b70df896",
@@ -191,16 +191,16 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "recordedDate": "2026-02-28",
+        "recordedDate": "2026-05-14",
         "asserter": {
           "reference": "PractitionerRole/role-smith",
           "display": "Dr. Laura Smith, MD"
         },
         "note": [
           {
-            "text": "Newly identified at the well-child visit by Dr. Smith; a primary clinical reason for the dental referral. Alongside the diabetes (E10.9), this drives the periodontal risk picture."
+            "text": "Found by Dr. Smith at the well-child visit; a reason for the dental referral. No periodontal probing or radiographs at this visit, and the severity was not recognized. Referred as routine."
           }
         ]
       }
@@ -258,9 +258,9 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "recordedDate": "2026-02-28",
+        "recordedDate": "2026-05-14",
         "asserter": {
           "reference": "PractitionerRole/role-smith",
           "display": "Dr. Laura Smith, MD"
@@ -292,7 +292,7 @@
           "reference": "Patient/patient-timothy-jones",
           "display": "Timothy Jones"
         },
-        "authoredOn": "2025-12-01",
+        "authoredOn": "2026-03-02",
         "dosageInstruction": [
           {
             "text": "Insulin lispro delivered continuously via insulin pump with mealtime boluses, dosed to glycemic targets per endocrinology management"
@@ -340,7 +340,7 @@
         },
         "note": [
           {
-            "text": "Patient-worn insulin pump, started ~2025-12-01, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+            "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
           }
         ]
       }
@@ -461,9 +461,9 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "effectiveDateTime": "2026-02-28",
+        "effectiveDateTime": "2026-05-14",
         "performer": [
           {
             "reference": "PractitionerRole/role-smith",
@@ -532,11 +532,11 @@
           "display": "Timothy Jones"
         },
         "period": {
-          "start": "2026-02-28"
+          "start": "2026-05-14"
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
         "author": {
           "reference": "PractitionerRole/role-smith",
@@ -578,8 +578,8 @@
           }
         ],
         "period": {
-          "start": "2026-02-28T09:00:00-05:00",
-          "end": "2026-02-28T09:40:00-05:00"
+          "start": "2026-05-14T09:00:00-04:00",
+          "end": "2026-05-14T09:40:00-04:00"
         },
         "location": [
           {
