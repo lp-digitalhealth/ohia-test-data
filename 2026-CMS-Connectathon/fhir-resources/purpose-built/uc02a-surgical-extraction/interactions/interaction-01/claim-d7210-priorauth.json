@@ -50,6 +50,12 @@
   },
   "careTeam": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-careTeamClaimScope",
+          "valueBoolean": true
+        }
+      ],
       "sequence": 1,
       "provider": {
         "reference": "PractitionerRole/role-parker",
@@ -79,7 +85,42 @@
   ],
   "item": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-serviceItemRequestType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1525",
+                "code": "HS",
+                "display": "Health Services Review"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-certificationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1322",
+                "code": "I",
+                "display": "Initial"
+              }
+            ]
+          }
+        }
+      ],
       "sequence": 1,
+      "category": {
+        "coding": [
+          {
+            "system": "https://codesystem.x12.org/005010/1365",
+            "code": "40",
+            "display": "Oral Surgery"
+          }
+        ]
+      },
       "productOrService": {
         "coding": [
           {
@@ -98,6 +139,15 @@
           }
         ],
         "text": "Tooth #30"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
       }
     }
   ],
