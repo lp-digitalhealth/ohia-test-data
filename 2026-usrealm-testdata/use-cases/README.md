@@ -2,9 +2,9 @@
 ## Patient Use Cases: Clinical Scenarios, Encounter Summaries, and Claims Data
 
 
-**Practice:** Harrodsburg Family Dentistry · 517 Legion Dr, Harrodsburg, KY 40330 · (859) 734-7709
-**Rendering Provider:** Dr. Philip Barsotti, DMD · NPI: 1568030203 · KY Dental License: 10615
-**Organization NPI:** 1245734763
+**Practice:** Harrodsburg Family Dentistry · 517 Legion Dr, Harrodsburg, KY 40330 · (859) 555-0186
+**Rendering Provider:** Dr. Nathan Ellery, DMD · NPI: 2100000282 · KY Dental License: KY-DMD-000121
+**Organization NPI:** 2900000250
 **Dataset Version:** 1.0 · March 2026
 
 ---
@@ -70,12 +70,12 @@ All nine FHIR bundles in this dataset are pre-loaded into the Onyx OnyxOS FHIR s
 
 | Entity | Name | Identifier | Verified Against |
 |---|---|---|---|
-| Rendering provider | Philip Barsotti, DMD | NPI 1568030203 | NPPES Registry |
-| Practice organization | Harrodsburg Family Dentistry | NPI 1245734763 | NPPES Registry |
-| KY Dental License | Philip Barsotti, DMD | License 10615 | NPPES Registry |
+| Rendering provider | Nathan Ellery, DMD | NPI 2100000282 | Fictional |
+| Practice organization | Harrodsburg Family Dentistry | NPI 2900000250 | Fictional |
+| KY Dental License | Nathan Ellery, DMD | License KY-DMD-000121 | Fictional |
 | NUCC taxonomy | General Dentist | 1223G0001X | NUCC |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 | | NPPES Registry |
-| Practice phone | (859) 734-7709 | | NPPES Registry |
+| Practice phone | (859) 555-0186 | | Fictional |
 
 ### Payer Identifiers
 
@@ -110,9 +110,9 @@ Passwords are distributed via the OHIA coordination channel and are not publishe
 
 ### 4.1 Business Overview
 
-Emily Watkins schedules her semiannual preventive dental visit at Harrodsburg Family Dentistry. Dr. Philip Barsotti completes her routine examination, professional cleaning, and bitewing X-rays. Emily is covered under a Delta Dental PPO plan through her employer, KY River Health Cooperative. The office confirms she is active on the plan and that preventive services are covered at 100% with no deductible. The claim is submitted, processed without issue, and Emily receives an Explanation of Benefits showing no out-of-pocket cost.
+Emily Watkins schedules her semiannual preventive dental visit at Harrodsburg Family Dentistry. Dr. Nathan Ellery completes her routine examination, professional cleaning, and bitewing X-rays. Emily is covered under a Delta Dental PPO plan through her employer, KY River Health Cooperative. The office confirms she is active on the plan and that preventive services are covered at 100% with no deductible. The claim is submitted, processed without issue, and Emily receives an Explanation of Benefits showing no out-of-pocket cost.
 
-Two months later, Emily returns for a follow-up. A small area of decay noted during her March visit has progressed, and Dr. Barsotti places a one-surface tooth-colored filling on the upper left second premolar. Emily's plan covers this type of service at 80% after her annual deductible. Since she has not yet used any benefits that require a deductible this year, her full $50 annual deductible is applied first, and she pays the remaining coinsurance balance of $22. The filling is completed in a single appointment without complications.
+Two months later, Emily returns for a follow-up. A small area of decay noted during her March visit has progressed, and Dr. Ellery places a one-surface tooth-colored filling on the upper left second premolar. Emily's plan covers this type of service at 80% after her annual deductible. Since she has not yet used any benefits that require a deductible this year, her full $50 annual deductible is applied first, and she pays the remaining coinsurance balance of $22. The filling is completed in a single appointment without complications.
 
 Emily's total out-of-pocket expense for the year — covering two visits, one cleaning, four X-rays, one exam, and one filling — is $72.
 
@@ -178,8 +178,8 @@ Emily's total out-of-pocket expense for the year — covering two visits, one cl
 | Group number | KYRHC-2026-001 |
 | Payer | Delta Dental of Kentucky |
 | EDI payer ID | 38217 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | March 12, 2026 |
 | Place of service | Office (11) |
@@ -220,8 +220,8 @@ Emily's total out-of-pocket expense for the year — covering two visits, one cl
 | Group number | KYRHC-2026-001 |
 | Payer | Delta Dental of Kentucky |
 | EDI payer ID | 38217 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | May 22, 2026 |
 | Place of service | Office (11) |
@@ -269,7 +269,7 @@ Emily's total out-of-pocket expense for the year — covering two visits, one cl
 
 Jason Morales calls Harrodsburg Family Dentistry seeking an emergency appointment. He has been in severe pain for three days — lower right jaw, swelling, and difficulty chewing. The office schedules him same-day as a new patient.
 
-Dr. Philip Barsotti examines Jason, takes periapical X-rays of the affected area, and determines that tooth #30 — the lower right first molar — has a fracture extending below the gum line that cannot be repaired. The only treatment option is extraction. Jason agrees, the tooth is removed at the same appointment, and he leaves without pain.
+Dr. Nathan Ellery examines Jason, takes periapical X-rays of the affected area, and determines that tooth #30 — the lower right first molar — has a fracture extending below the gum line that cannot be repaired. The only treatment option is extraction. Jason agrees, the tooth is removed at the same appointment, and he leaves without pain.
 
 Jason is covered through a Cigna Dental PPO at his employer, Ohio River Manufacturing. His plan covers the exam, X-rays, and similar basic services at 80% after the deductible. Extractions, however, fall under the oral surgery benefit category, which is covered at 70%. This means two different rates apply to the same visit. Jason has not used any dental benefits this year, so his $50 annual deductible also applies at this visit. His total out-of-pocket for the day is $114.
 
@@ -322,8 +322,8 @@ Extraction performed under local anesthesia. Uncomplicated forceps removal of to
 | Group number | ORM-2026-001 |
 | Payer | Cigna Dental Health of Kentucky, Inc. |
 | EDI payer ID | 62308 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | April 8, 2026 |
 | Place of service | Office (11) |
@@ -364,11 +364,11 @@ Extraction performed under local anesthesia. Uncomplicated forceps removal of to
 
 Laura Jennings calls Harrodsburg Family Dentistry reporting worsening pain in her upper right jaw over the past week. She is new to the practice and a recent enrollee on her employer's dental plan. The office brings her in the same day.
 
-Dr. Philip Barsotti examines Laura, takes X-rays, and determines that tooth #3 — the upper right first molar — has irreversible pulpitis. The nerve inside the tooth is dying, which is the source of her pain. Root canal therapy is the appropriate treatment to save the tooth, followed by a porcelain crown to protect what remains of the tooth structure afterward. Because Laura is in significant pain, Dr. Barsotti provides emergency palliative treatment at this first visit to relieve her discomfort while the practice prepares the necessary paperwork.
+Dr. Nathan Ellery examines Laura, takes X-rays, and determines that tooth #3 — the upper right first molar — has irreversible pulpitis. The nerve inside the tooth is dying, which is the source of her pain. Root canal therapy is the appropriate treatment to save the tooth, followed by a porcelain crown to protect what remains of the tooth structure afterward. Because Laura is in significant pain, Dr. Ellery provides emergency palliative treatment at this first visit to relieve her discomfort while the practice prepares the necessary paperwork.
 
 Laura's plan through Anthem Blue Cross and Blue Shield of Kentucky requires predetermination before root canal therapy and crown procedures can be performed. The practice submits an authorization request to Anthem with supporting X-rays and a clinical narrative, and Anthem approves the root canal and crown within a week. The core buildup — a foundation placed inside the tooth to support the crown if insufficient natural tooth structure remains — is conditionally approved pending confirmation at the time of the crown preparation appointment.
 
-The root canal is completed two weeks after the initial visit. The following month, Dr. Barsotti prepares the tooth for the crown, confirms that the buildup is clinically necessary, documents this in a narrative submitted with the claim, and seats the final crown at the same appointment. The conditional authorization is satisfied. All three treatment services are processed by Anthem under the original authorization number.
+The root canal is completed two weeks after the initial visit. The following month, Dr. Ellery prepares the tooth for the crown, confirms that the buildup is clinically necessary, documents this in a narrative submitted with the claim, and seats the final crown at the same appointment. The conditional authorization is satisfied. All three treatment services are processed by Anthem under the original authorization number.
 
 Laura's total out-of-pocket cost for the year across all three dental visits is $835.
 
@@ -482,8 +482,8 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | Payer | Anthem Blue Cross and Blue Shield of Kentucky |
 | EDI payer ID | 026033 |
 | EDI gateway | Availity (Anthem's designated EDI partner) |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | June 3, 2026 |
 | Place of service | Office (11) |
@@ -530,8 +530,8 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | Payer | Anthem Blue Cross and Blue Shield of Kentucky |
 | EDI payer ID | 026033 |
 | EDI gateway | Availity |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | June 17, 2026 |
 | Place of service | Office (11) |
@@ -575,8 +575,8 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | Payer | Anthem Blue Cross and Blue Shield of Kentucky |
 | EDI payer ID | 026033 |
 | EDI gateway | Availity |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | July 15, 2026 |
 | Place of service | Office (11) |
@@ -678,12 +678,6 @@ The following identifiers are created solely for testing purposes and have no re
 ### Verification Links
 
 ```
-Harrodsburg Family Dentistry — Practice NPI 1245734763:
-  https://npiregistry.cms.hhs.gov/search?number=1245734763
-
-Dr. Philip Barsotti, DMD — Provider NPI 1568030203:
-  https://npiregistry.cms.hhs.gov/search?number=1568030203
-
 Onyx OnyxOS API Documentation:
   https://docs.safhir.io/onyxos_api_documentation.html
 
@@ -693,4 +687,4 @@ Onyx Developer Portal:
 
 ---
 
-*This document is prepared in support of the OHIA Connectathon and the January 2027 HL7 dental FHIR implementation guide ballot. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners.*
+*This document is prepared in support of the OHIA Connectathon and the January 2027 HL7 dental FHIR implementation guide ballot. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners.*

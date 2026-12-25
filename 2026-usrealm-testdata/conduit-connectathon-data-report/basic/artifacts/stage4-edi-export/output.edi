@@ -3,7 +3,7 @@ GS*HC*HEYDONTO*CLEARINGHOUSE*20260413*1057*1*X*005010X224A2~
 ST*837*0001*005010X224A2~
 BHT*0019*00*000000001*20260413*1057*CH~
 HL*1**20*1~
-NM1*85*2*Harrodsburg Family Dentistry*****XX*1245734763~
+NM1*85*2*Harrodsburg Family Dentistry*****XX*2900000250~
 N3*517 Legion Dr~
 N4*Harrodsburg*KY*40330~
 HL*2*1*22*0~
@@ -24,7 +24,7 @@ LX*4~
 SV3*AD:D7140*185****1~
 TOO*JP*30~
 HL*3**20*1~
-NM1*85*2*Harrodsburg Family Dentistry*****XX*1245734763~
+NM1*85*2*Harrodsburg Family Dentistry*****XX*2900000250~
 N3*517 Legion Dr~
 N4*Harrodsburg*KY*40330~
 HL*4*3*22*0~
@@ -38,7 +38,7 @@ LX*1~
 SV3*AD:D2391*180****1~
 TOO*JP*13~
 HL*5**20*1~
-NM1*85*2*Harrodsburg Family Dentistry*****XX*1245734763~
+NM1*85*2*Harrodsburg Family Dentistry*****XX*2900000250~
 N3*517 Legion Dr~
 N4*Harrodsburg*KY*40330~
 HL*6*5*22*0~
@@ -48,7 +48,7 @@ DMG*D8*19940302*F~
 NM1*PR*2*DELTA DENTAL OF KENTUCKY*****PI*~
 CLM*Claim-claim-emily-watkins-20260312*220***11:B:1*Y*A*Y*I~
 DTP*472*D8*20260312~
-NM1*82*1*BARSOTTI*PHILIP****XX*1568030203~
+NM1*82*1*ELLERY*NATHAN****XX*2100000282~
 PRV*PE*PXC*1223G0001X~
 LX*1~
 SV3*AD:D0120*55****1~
@@ -57,7 +57,7 @@ SV3*AD:D0274*70****1~
 LX*3~
 SV3*AD:D1110*95****1~
 HL*7**20*1~
-NM1*85*2*Harrodsburg Family Dentistry*****XX*1245734763~
+NM1*85*2*Harrodsburg Family Dentistry*****XX*2900000250~
 N3*517 Legion Dr~
 N4*Harrodsburg*KY*40330~
 HL*8*7*22*0~
@@ -75,7 +75,7 @@ LX*2~
 SV3*AD:D2740*1350****1~
 TOO*JP*3~
 HL*9**20*1~
-NM1*85*2*Harrodsburg Family Dentistry*****XX*1245734763~
+NM1*85*2*Harrodsburg Family Dentistry*****XX*2900000250~
 N3*517 Legion Dr~
 N4*Harrodsburg*KY*40330~
 HL*10*9*22*0~
@@ -97,7 +97,7 @@ LX*4~
 SV3*AD:D9110*60****1~
 TOO*JP*3~
 HL*11**20*1~
-NM1*85*2*Harrodsburg Family Dentistry*****XX*1245734763~
+NM1*85*2*Harrodsburg Family Dentistry*****XX*2900000250~
 N3*517 Legion Dr~
 N4*Harrodsburg*KY*40330~
 HL*12*11*22*0~

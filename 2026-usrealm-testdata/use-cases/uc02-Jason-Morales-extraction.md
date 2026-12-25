@@ -6,7 +6,7 @@
 
 Jason Morales calls Harrodsburg Family Dentistry seeking an emergency appointment. He has been in severe pain for three days — lower right jaw, swelling, and difficulty chewing. The office schedules him same-day as a new patient.
 
-Dr. Philip Barsotti examines Jason, takes periapical X-rays of the affected area, and determines that tooth #30 — the lower right first molar — has a fracture extending below the gum line that cannot be repaired. The only treatment option is extraction. Jason agrees, the tooth is removed at the same appointment, and he leaves without pain.
+Dr. Nathan Ellery examines Jason, takes periapical X-rays of the affected area, and determines that tooth #30 — the lower right first molar — has a fracture extending below the gum line that cannot be repaired. The only treatment option is extraction. Jason agrees, the tooth is removed at the same appointment, and he leaves without pain.
 
 Jason is covered through a Cigna Dental PPO at his employer, Ohio River Manufacturing. His plan covers the exam, X-rays, and similar basic services at 80% after the deductible. Extractions, however, fall under the oral surgery benefit category, which is covered at 70%. This means two different rates apply to the same visit. Jason has not used any dental benefits this year, so his $50 annual deductible also applies at this visit. His total out-of-pocket for the day is $114.
 
@@ -59,8 +59,8 @@ Extraction performed under local anesthesia. Uncomplicated forceps removal of to
 | Group number | ORM-2026-001 |
 | Payer | Cigna Dental Health of Kentucky, Inc. |
 | EDI payer ID | 62308 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | April 8, 2026 |
 | Place of service | Office (11) |
@@ -94,5 +94,5 @@ Extraction performed under local anesthesia. Uncomplicated forceps removal of to
 > **Clearinghouse note — new patient:** Jason has no prior claims history with this practice or this payer for plan year 2026. His $50 annual individual deductible had not previously been applied. After this claim processes, his deductible balance is $0 for the remainder of plan year 2026.
 
 ---
-*This document is prepared in support of the OHIA Connectathon. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners. Provided for use only as part of OHIA or Connectathon events.*
+*This document is prepared in support of the OHIA Connectathon. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners. Provided for use only as part of OHIA or Connectathon events.*
 

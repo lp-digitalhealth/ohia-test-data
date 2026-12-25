@@ -37,14 +37,14 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:practitionerrole-barsotti-lex",
+      "fullUrl": "urn:uuid:practitionerrole-ellery-lex",
       "resource": {
         "resourceType": "PractitionerRole",
-        "id": "practitionerrole-barsotti-lex",
+        "id": "practitionerrole-ellery-lex",
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:practitioner-barsotti",
-          "display": "Dr. Philip Barsotti, DMD"
+          "reference": "urn:uuid:practitioner-ellery",
+          "display": "Dr. Nathan Ellery, DMD"
         },
         "organization": {
           "reference": "urn:uuid:org-lexington-family-dental",

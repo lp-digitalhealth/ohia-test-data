@@ -4,12 +4,12 @@
   "type": "collection",
   "entry": [
     {
-      "fullUrl": "urn:uuid:slot-barsotti-hrb-1",
+      "fullUrl": "urn:uuid:slot-ellery-hrb-1",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-hrb-1",
+        "id": "slot-ellery-hrb-1",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-hrb"
+          "reference": "urn:uuid:schedule-ellery-hrb"
         },
         "status": "free",
         "start": "2026-06-02T09:00:00-05:00",
@@ -17,12 +17,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-hrb-2",
+      "fullUrl": "urn:uuid:slot-ellery-hrb-2",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-hrb-2",
+        "id": "slot-ellery-hrb-2",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-hrb"
+          "reference": "urn:uuid:schedule-ellery-hrb"
         },
         "status": "busy",
         "start": "2026-06-03T09:00:00-05:00",
@@ -30,12 +30,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-hrb-3",
+      "fullUrl": "urn:uuid:slot-ellery-hrb-3",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-hrb-3",
+        "id": "slot-ellery-hrb-3",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-hrb"
+          "reference": "urn:uuid:schedule-ellery-hrb"
         },
         "status": "free",
         "start": "2026-07-14T09:00:00-05:00",
@@ -43,12 +43,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-hrb-4",
+      "fullUrl": "urn:uuid:slot-ellery-hrb-4",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-hrb-4",
+        "id": "slot-ellery-hrb-4",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-hrb"
+          "reference": "urn:uuid:schedule-ellery-hrb"
         },
         "status": "busy",
         "start": "2026-07-15T09:00:00-05:00",
@@ -56,12 +56,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-hrb-5",
+      "fullUrl": "urn:uuid:slot-ellery-hrb-5",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-hrb-5",
+        "id": "slot-ellery-hrb-5",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-hrb"
+          "reference": "urn:uuid:schedule-ellery-hrb"
         },
         "status": "free",
         "start": "2026-07-16T09:00:00-05:00",

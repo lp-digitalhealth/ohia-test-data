@@ -110,7 +110,7 @@
               {
                 "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-itemTraceNumber",
                 "valueIdentifier": {
-                  "system": "https://harrodsburgfamilydentistry.com/preauth-trace",
+                  "system": "https://harrodsburgfamilydentistry.example.org/preauth-trace",
                   "value": "HFD-TRACE-2026-001"
                 }
               }
@@ -188,7 +188,7 @@
               {
                 "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-itemTraceNumber",
                 "valueIdentifier": {
-                  "system": "https://harrodsburgfamilydentistry.com/preauth-trace",
+                  "system": "https://harrodsburgfamilydentistry.example.org/preauth-trace",
                   "value": "HFD-TRACE-2026-002"
                 }
               }
@@ -267,7 +267,7 @@
               {
                 "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-itemTraceNumber",
                 "valueIdentifier": {
-                  "system": "https://harrodsburgfamilydentistry.com/preauth-trace",
+                  "system": "https://harrodsburgfamilydentistry.example.org/preauth-trace",
                   "value": "HFD-TRACE-2026-003"
                 }
               }

@@ -1,5 +1,7 @@
 # OHIA Connectathon — Data Overlap Analysis
 
+> **Changed December 2026:** the dentist's name and license, the NPIs, and the practice's phone, email and web address in this report and its files were replaced with fictional ones. Delta Dental's payer ID is no longer labeled as an NPI. The results are as first reported.
+
 > **Date**: 2026-04-13
 >
 > **Purpose**: Document exactly which OHIA files Conduit uses in each data transformation report, what was modified, and what was augmented.
@@ -22,7 +24,7 @@ The OHIA 2026 US Realm test data repository contains 9 FHIR R4 bundles across 3 
 | 8 | `uc03_laura_jennings_b5_rct.json` | Laura Jennings | UC03: RCT treatment | Claim, EOB |
 | 9 | `uc03-laura_jennings_b6_crown.json` | Laura Jennings | UC03: Crown | Claim, EOB |
 
-All 9 bundles use **CDT codes** (ADA `http://www.ada.org/cdt`), single practice (Harrodsburg Family Dentistry), single provider (Dr. Philip Barsotti, NPI 1568030203).
+All 9 bundles use **CDT codes** (ADA `http://www.ada.org/cdt`), single practice (Harrodsburg Family Dentistry), single provider (Dr. Nathan Ellery, NPI 2100000282).
 
 **Source location**: `ohia-test-data/2026-usrealm-testdata/fhir-resources/`
 
@@ -78,7 +80,7 @@ These occur because the file was round-tripped through a JSON parser. The FHIR c
 
 ### Data Findings During Processing
 
-1. **Practitioner ID inconsistency (OHIA data)**: Emily encounter 1 uses `practitioner-philip-barsotti` while all other bundles use `practitioner-barsotti` — both with NPI 1568030203. Our Tier 1 NPI-based identity resolution correctly merged these into a single Practitioner record.
+1. **Practitioner ID inconsistency (OHIA data)**: Emily encounter 1 uses `practitioner-nathan-ellery` while all other bundles use `practitioner-ellery` — both with NPI 2100000282. Our Tier 1 NPI-based identity resolution correctly merged these into a single Practitioner record.
 
 2. **Cross-claim reference error (OHIA data)**: Emily encounter 2 references `claim-emily-watkins` which does not exist. Corrected to `claim-emily-watkins-20260312` as documented above.
 
@@ -112,15 +114,15 @@ Two data feeds, each combining OHIA data with augmented clinical resources:
 
 | Data | Source | Specific Changes |
 |------|--------|-----------------|
-| Emily encounter 1 (CDT) | **OHIA — modified** | Practitioner ID `practitioner-philip-barsotti` → `practitioner-barsotti` (all references); member ID system URL `memberid` → `member-id` |
-| Emily encounter 2 (CDT) | **OHIA — modified** | Payer org identifier system changed from `http://hl7.org/fhir/sid/us-npi` to `https://www.deltadentalky.com`; license identifier code `MD` → `SL`, system `dental-license` → `dental/license`; cross-claim reference `claim-emily-watkins` → `claim-emily-watkins-20260312` |
+| Emily encounter 1 (CDT) | **OHIA — modified** | Practitioner ID `practitioner-nathan-ellery` → `practitioner-ellery` (all references); member ID system URL `memberid` → `member-id` |
+| Emily encounter 2 (CDT) | **OHIA — modified** | Payer org identifier system changed (the OHIA source has the same change since December 2026) from `http://hl7.org/fhir/sid/us-npi` to `https://www.deltadentalky.com`; license identifier code `MD` → `SL`, system `dental-license` → `dental/license`; cross-claim reference `claim-emily-watkins` → `claim-emily-watkins-20260312` |
 | Jason encounter 1 (CDT) | **OHIA — identical** | No changes |
 | Laura bundles 1, 3, 4, 5, 6 (CPT) | **OHIA — recoded** | CDT procedure codes replaced with CPT equivalents, coding system URLs changed from `ada.org/cdt` to `ama-assn.org/cpt` |
 | Laura bundle 2 DTR | **OHIA — copied unchanged** | DTR resources (Questionnaire, QuestionnaireResponse, Condition, DocumentReference) contain no procedure codes; file is byte-identical to OHIA source |
 | Lexington site master data (9 files) | **Conduit-authored** | Appointments, encounters, procedures, conditions, locations, practitioners, practitioner roles, schedules, slots for Lexington Family Dental practice |
-| Harrodsburg site master data (9 files) | **Conduit-authored** | Same resource types for Harrodsburg Family Dentistry practice — demo data anchored on Harrodsburg/Barsotti identifiers reused from OHIA and publicly verifiable via NPPES |
+| Harrodsburg site master data (9 files) | **Conduit-authored** | Same resource types for Harrodsburg Family Dentistry practice — demo data anchored on Harrodsburg/Ellery identifiers reused from OHIA |
 | Lexington practice metadata | **Conduit-authored** | Practice name, address, Dr. Sarah Chen — not verified against NPPES |
-| Harrodsburg practice metadata | **OHIA/NPPES-verified identifiers** | Harrodsburg Family Dentistry, NPI 1245734763, Dr. Philip Barsotti, NPI 1568030203 — identifiers from OHIA data, verifiable via NPPES |
+| Harrodsburg practice metadata | **OHIA identifiers** | Harrodsburg Family Dentistry, NPI 2900000250, Dr. Nathan Ellery, NPI 2100000282 — fictional identifiers from OHIA data |
 
 ### Pipeline Stages (Augmented Report)
 

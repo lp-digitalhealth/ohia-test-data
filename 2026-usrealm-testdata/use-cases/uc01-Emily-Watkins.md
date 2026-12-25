@@ -4,9 +4,9 @@
 
 ### 1.1 Business Overview
 
-Emily Watkins schedules her semiannual preventive dental visit at Harrodsburg Family Dentistry. Dr. Philip Barsotti completes her routine examination, professional cleaning, and bitewing X-rays. Emily is covered under a Delta Dental PPO plan through her employer, KY River Health Cooperative. The office confirms she is active on the plan and that preventive services are covered at 100% with no deductible. The claim is submitted, processed without issue, and Emily receives an Explanation of Benefits showing no out-of-pocket cost.
+Emily Watkins schedules her semiannual preventive dental visit at Harrodsburg Family Dentistry. Dr. Nathan Ellery completes her routine examination, professional cleaning, and bitewing X-rays. Emily is covered under a Delta Dental PPO plan through her employer, KY River Health Cooperative. The office confirms she is active on the plan and that preventive services are covered at 100% with no deductible. The claim is submitted, processed without issue, and Emily receives an Explanation of Benefits showing no out-of-pocket cost.
 
-Two months later, Emily returns for a follow-up. A small area of decay noted during her March visit has progressed, and Dr. Barsotti places a one-surface tooth-colored filling on the upper left second premolar. Emily's plan covers this type of service at 80% after her annual deductible. Since she has not yet used any benefits that require a deductible this year, her full $50 annual deductible is applied first, and she pays the remaining coinsurance balance of $22. The filling is completed in a single appointment without complications.
+Two months later, Emily returns for a follow-up. A small area of decay noted during her March visit has progressed, and Dr. Ellery places a one-surface tooth-colored filling on the upper left second premolar. Emily's plan covers this type of service at 80% after her annual deductible. Since she has not yet used any benefits that require a deductible this year, her full $50 annual deductible is applied first, and she pays the remaining coinsurance balance of $22. The filling is completed in a single appointment without complications.
 
 Emily's total out-of-pocket expense for the year — covering two visits, one cleaning, four X-rays, one exam, and one filling — is $72.
 
@@ -72,8 +72,8 @@ Emily's total out-of-pocket expense for the year — covering two visits, one cl
 | Group number | KYRHC-2026-001 |
 | Payer | Delta Dental of Kentucky |
 | EDI payer ID | 38217 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | March 12, 2026 |
 | Place of service | Office (11) |
@@ -114,8 +114,8 @@ Emily's total out-of-pocket expense for the year — covering two visits, one cl
 | Group number | KYRHC-2026-001 |
 | Payer | Delta Dental of Kentucky |
 | EDI payer ID | 38217 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | May 22, 2026 |
 | Place of service | Office (11) |
@@ -156,4 +156,4 @@ Emily's total out-of-pocket expense for the year — covering two visits, one cl
 | **Year total** | | **$400.00** | **$20.00** | **$380.00** | **$308.00** | **$72.00** |
 
 ---
-*This document is prepared in support of the OHIA Connectathon. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners. Provided for use only as part of OHIA or Connectathon events.*
+*This document is prepared in support of the OHIA Connectathon. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners. Provided for use only as part of OHIA or Connectathon events.*

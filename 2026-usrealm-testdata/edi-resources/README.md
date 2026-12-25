@@ -10,7 +10,7 @@
 
 This folder contains X12 837D (Dental) EDI transaction files and supporting element-level reference materials for the three synthetic patient scenarios used at the OHIA Connectathon. The files are intended for clearinghouse vendors, EDI analysts, and dental IT staff who want to inspect transaction structure, validate adjudication logic, or cross-reference X12 837D representation against the FHIR-based equivalents hosted on the Onyx OnyxOS server.
 
-**These are synthetic test transactions.** All patient names, member IDs, group numbers, and authorization numbers are fabricated for testing purposes only. Provider NPIs and payer EDI IDs are real, publicly available identifiers used solely in a test context.
+**These are synthetic test transactions.** All patient names, member IDs, group numbers, and authorization numbers are fabricated for testing purposes only. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used solely in a test context.
 
 ---
 
@@ -71,7 +71,7 @@ Each `.txt` file is a well-formed X12 837D (Health Care Claim: Dental) transacti
 |------|-------------|-------|
 | ISA/GS | Interchange and functional group envelope | Sender/receiver IDs; payer EDI IDs as listed above |
 | ST/SE | Transaction set wrapper | One per encounter within the file |
-| Loop 2000A | Billing Provider Hierarchy | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Loop 2000A | Billing Provider Hierarchy | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Loop 2000B | Subscriber Hierarchy | Patient as subscriber in all three scenarios |
 | Loop 2300 | Claim Information | Includes `REF*G1` predetermination reference where required |
 | Loop 2400 | Service Line Detail | CDT procedure codes, tooth numbers (TOO segment), surface codes |
@@ -170,4 +170,4 @@ For the full FHIR bundle inventory, Connectathon test case descriptions, and Ony
 
 *OHIA Connectathon Test Dataset · Version 1.0 · March 2026*  
 *Facilitator: Mark Marciante, Leavitt Partners (an HMA Company)*  
-*All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context.*
+*All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context.*

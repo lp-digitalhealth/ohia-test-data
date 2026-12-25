@@ -4,15 +4,15 @@
   "type": "collection",
   "entry": [
     {
-      "fullUrl": "urn:uuid:schedule-barsotti-hrb",
+      "fullUrl": "urn:uuid:schedule-ellery-hrb",
       "resource": {
         "resourceType": "Schedule",
-        "id": "schedule-barsotti-hrb",
+        "id": "schedule-ellery-hrb",
         "active": true,
         "actor": [
           {
-            "reference": "urn:uuid:practitioner-barsotti",
-            "display": "Dr. Philip Barsotti"
+            "reference": "urn:uuid:practitioner-ellery",
+            "display": "Dr. Nathan Ellery"
           },
           {
             "reference": "urn:uuid:location-harrodsburg-main",

@@ -5,11 +5,11 @@
 
 Laura Jennings calls Harrodsburg Family Dentistry reporting worsening pain in her upper right jaw over the past week. She is new to the practice and a recent enrollee on her employer's dental plan. The office brings her in the same day.
 
-Dr. Philip Barsotti examines Laura, takes X-rays, and determines that tooth #3 — the upper right first molar — has irreversible pulpitis. The nerve inside the tooth is dying, which is the source of her pain. Root canal therapy is the appropriate treatment to save the tooth, followed by a porcelain crown to protect what remains of the tooth structure afterward. Because Laura is in significant pain, Dr. Barsotti provides emergency palliative treatment at this first visit to relieve her discomfort while the practice prepares the necessary paperwork.
+Dr. Nathan Ellery examines Laura, takes X-rays, and determines that tooth #3 — the upper right first molar — has irreversible pulpitis. The nerve inside the tooth is dying, which is the source of her pain. Root canal therapy is the appropriate treatment to save the tooth, followed by a porcelain crown to protect what remains of the tooth structure afterward. Because Laura is in significant pain, Dr. Ellery provides emergency palliative treatment at this first visit to relieve her discomfort while the practice prepares the necessary paperwork.
 
 Laura's plan through Anthem Blue Cross and Blue Shield of Kentucky requires predetermination before root canal therapy and crown procedures can be performed. The practice submits an authorization request to Anthem with supporting X-rays and a clinical narrative, and Anthem approves the root canal and crown within a week. The core buildup — a foundation placed inside the tooth to support the crown if insufficient natural tooth structure remains — is conditionally approved pending confirmation at the time of the crown preparation appointment.
 
-The root canal is completed two weeks after the initial visit. The following month, Dr. Barsotti prepares the tooth for the crown, confirms that the buildup is clinically necessary, documents this in a narrative submitted with the claim, and seats the final crown at the same appointment. The conditional authorization is satisfied. All three treatment services are processed by Anthem under the original authorization number.
+The root canal is completed two weeks after the initial visit. The following month, Dr. Ellery prepares the tooth for the crown, confirms that the buildup is clinically necessary, documents this in a narrative submitted with the claim, and seats the final crown at the same appointment. The conditional authorization is satisfied. All three treatment services are processed by Anthem under the original authorization number.
 
 Laura's total out-of-pocket cost for the year across all three dental visits is $835.
 
@@ -123,8 +123,8 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | Payer | Anthem Blue Cross and Blue Shield of Kentucky |
 | EDI payer ID | 026033 |
 | EDI gateway | Availity (Anthem's designated EDI partner) |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | June 3, 2026 |
 | Place of service | Office (11) |
@@ -171,8 +171,8 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | Payer | Anthem Blue Cross and Blue Shield of Kentucky |
 | EDI payer ID | 026033 |
 | EDI gateway | Availity |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | June 17, 2026 |
 | Place of service | Office (11) |
@@ -216,8 +216,8 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | Payer | Anthem Blue Cross and Blue Shield of Kentucky |
 | EDI payer ID | 026033 |
 | EDI gateway | Availity |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | July 15, 2026 |
 | Place of service | Office (11) |
@@ -260,4 +260,4 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 
 ---
 
-*This document is prepared in support of the OHIA Connectathon. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners. Provided for use only as part of OHIA or Connectathon events.*
+*This document is prepared in support of the OHIA Connectathon. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners. Provided for use only as part of OHIA or Connectathon events.*

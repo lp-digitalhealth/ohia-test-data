@@ -51,8 +51,8 @@
         },
         "onsetDateTime": "2026-06-03",
         "asserter": {
-          "reference": "urn:uuid:practitioner-barsotti",
-          "display": "Dr. Philip Barsotti"
+          "reference": "urn:uuid:practitioner-ellery",
+          "display": "Dr. Nathan Ellery"
         }
       }
     }
