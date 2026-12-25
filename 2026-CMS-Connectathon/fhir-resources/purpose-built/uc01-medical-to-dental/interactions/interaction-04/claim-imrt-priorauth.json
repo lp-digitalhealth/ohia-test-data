@@ -141,10 +141,6 @@
           }
         ]
       },
-      "servicedPeriod": {
-        "start": "2026-08-10",
-        "end": "2026-09-28"
-      },
       "locationCodeableConcept": {
         "coding": [
           {
@@ -206,10 +202,6 @@
             "display": "IMRT device(s), design and construction"
           }
         ]
-      },
-      "servicedPeriod": {
-        "start": "2026-08-10",
-        "end": "2026-09-28"
       },
       "locationCodeableConcept": {
         "coding": [

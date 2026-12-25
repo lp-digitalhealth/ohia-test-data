@@ -56,13 +56,5 @@
         "display": "Fox Chase Cancer Center"
       }
     }
-  ],
-  "entity": [
-    {
-      "role": "source",
-      "what": {
-        "display": "360X referral request (OMG^O19), converted by the bridge. The medicines are patient-reported: John shared them from the personal health record app he chose."
-      }
-    }
   ]
 }

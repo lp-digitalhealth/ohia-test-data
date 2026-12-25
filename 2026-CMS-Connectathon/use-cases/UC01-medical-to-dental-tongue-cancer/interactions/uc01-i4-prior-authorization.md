@@ -1,6 +1,6 @@
 # UC01-I4: Prior Authorization
 
-**Corresponds to:** 2026-07-29, 08:45 through 2026-08-04, 13:00.
+**Corresponds to:** 2026-07-29, 09:00 through 2026-08-04, 13:00.
 
 **Setting:** Fox Chase Cancer Center ↔ Independence Blue Cross; Independence Blue Cross → John's app
 

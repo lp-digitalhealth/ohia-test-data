@@ -32,12 +32,6 @@
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "focus": [
-    {
-      "reference": "Condition/condition-john-smith-tongue-cancer",
-      "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
-    }
-  ],
   "effectiveDateTime": "2026-06",
   "performer": [
     {

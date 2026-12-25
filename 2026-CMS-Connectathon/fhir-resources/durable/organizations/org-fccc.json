@@ -29,9 +29,9 @@
   "name": "Fox Chase Cancer Center Medical Group, Inc",
   "alias": ["Fox Chase Cancer Center", "FCCC"],
   "telecom": [
-    { "system": "phone", "value": "(215) 728-6900", "use": "work" },
-    { "system": "fax", "value": "(215) 728-1185", "use": "work" },
-    { "system": "url", "value": "https://fhir.foxchasecancercenter.org/r4", "use": "work" }
+    { "system": "phone", "value": "(215) 555-0150", "use": "work" },
+    { "system": "fax", "value": "(215) 555-0154", "use": "work" },
+    { "system": "url", "value": "https://fccc.example.org/fhir/r4", "use": "work" }
   ],
   "address": [
     {

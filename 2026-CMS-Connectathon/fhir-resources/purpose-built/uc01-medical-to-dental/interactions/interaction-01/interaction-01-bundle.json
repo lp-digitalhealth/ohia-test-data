@@ -32,7 +32,7 @@
         "payloadMimeType": [
           "application/fhir+json"
         ],
-        "address": "https://fhir.foxchasecancercenter.org/r4",
+        "address": "https://fccc.example.org/fhir/r4",
         "header": [
           "Note: Hypothetical FHIR server for OHIA Connectathon test purposes"
         ]
@@ -72,7 +72,7 @@
         "payloadMimeType": [
           "application/fhir+json"
         ],
-        "address": "https://fhir-interim.dental.upenn.edu/r4",
+        "address": "https://penndental.example.org/fhir/r4",
         "header": [
           "Note: Interim/bridge FHIR server standing in for Eaglesoft (Patterson Dental EHR), which has no native FHIR capability; test/interim server for OHIA Connectathon purposes"
         ]
@@ -112,7 +112,7 @@
         "payloadMimeType": [
           "application/fhir+json"
         ],
-        "address": "https://api.ibx.com/fhir/r4",
+        "address": "https://ibx.example.org/fhir/r4",
         "header": [
           "Note: Hypothetical payer API for OHIA Connectathon test purposes; supports Da Vinci PAS, PDex, and CARIN Blue Button use in this scenario"
         ]
@@ -162,17 +162,17 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
+            "value": "(215) 555-0150",
             "use": "work"
           },
           {
             "system": "fax",
-            "value": "(215) 728-1185",
+            "value": "(215) 555-0154",
             "use": "work"
           },
           {
             "system": "url",
-            "value": "https://fhir.foxchasecancercenter.org/r4",
+            "value": "https://fccc.example.org/fhir/r4",
             "use": "work"
           }
         ],
@@ -244,18 +244,18 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           },
           {
             "system": "phone",
-            "value": "(215) 898-8965",
+            "value": "(215) 555-0156",
             "use": "work",
             "rank": 2
           },
           {
             "system": "url",
-            "value": "https://fhir-interim.dental.upenn.edu/r4",
+            "value": "https://penndental.example.org/fhir/r4",
             "use": "work"
           }
         ],
@@ -336,12 +336,12 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "1-888-718-3333",
+            "value": "(215) 555-0157",
             "use": "work"
           },
           {
             "system": "url",
-            "value": "https://api.ibx.com/fhir/r4",
+            "value": "https://ibx.example.org/fhir/r4",
             "use": "work"
           }
         ],
@@ -464,7 +464,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
+            "value": "(215) 555-0150",
             "use": "work"
           }
         ],
@@ -523,12 +523,12 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           },
           {
             "system": "phone",
-            "value": "(215) 898-8965",
+            "value": "(215) 555-0156",
             "use": "work",
             "rank": 2
           }
@@ -617,7 +617,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2847",
+            "value": "(215) 555-0151",
             "use": "work"
           },
           {
@@ -707,7 +707,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2951",
+            "value": "(215) 555-0153",
             "use": "work"
           },
           {
@@ -797,7 +797,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           },
           {
@@ -877,7 +877,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2865",
+            "value": "(215) 555-0152",
             "use": "work"
           },
           {
@@ -901,7 +901,7 @@
         "qualification": [
           {
             "code": {
-              "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP); role in this use case: Dosimetric Dental Contouring (DDC) data provider"
+              "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP)"
             }
           }
         ]
@@ -1475,7 +1475,7 @@
         ],
         "specialty": [
           {
-            "text": "Oral medicine — Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
+            "text": "Oral medicine"
           }
         ],
         "location": [
@@ -1487,7 +1487,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           }
         ]
@@ -1619,7 +1619,7 @@
         ],
         "specialty": [
           {
-            "text": "Medical Physicist, Head & Neck Radiation Oncology; Dosimetric Dental Contouring (DDC) data provider [SNOMED code pending verification]"
+            "text": "Medical physicist"
           }
         ],
         "location": [
@@ -1631,7 +1631,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2865",
+            "value": "(215) 555-0152",
             "use": "work"
           }
         ]
@@ -1692,7 +1692,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2951",
+            "value": "(215) 555-0153",
             "use": "work"
           }
         ]
@@ -1753,7 +1753,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2847",
+            "value": "(215) 555-0151",
             "use": "work"
           }
         ]
@@ -2058,20 +2058,6 @@
               "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
               "code": "HPAYMT",
               "display": "healthcare payment"
-            }
-          ],
-          "class": [
-            {
-              "system": "http://hl7.org/fhir/resource-types",
-              "code": "DocumentReference"
-            },
-            {
-              "system": "http://hl7.org/fhir/resource-types",
-              "code": "DiagnosticReport"
-            },
-            {
-              "system": "http://hl7.org/fhir/resource-types",
-              "code": "Observation"
             }
           ]
         }
@@ -2574,12 +2560,6 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "focus": [
-          {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
-          }
-        ],
         "effectiveDateTime": "2026-06",
         "performer": [
           {
@@ -2947,21 +2927,20 @@
         "category": [
           "medication"
         ],
-        "criticality": "high",
         "code": {
           "coding": [
             {
-              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-              "code": "7980",
-              "display": "Penicillin G"
+              "system": "http://snomed.info/sct",
+              "code": "764146007",
+              "display": "Penicillin"
             }
-          ]
+          ],
+          "text": "Penicillin"
         },
         "patient": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "recordedDate": "2010-06-15",
         "reaction": [
           {
             "manifestation": [
@@ -2974,8 +2953,7 @@
                   }
                 ]
               }
-            ],
-            "severity": "moderate"
+            ]
           }
         ],
         "note": [
@@ -3015,7 +2993,6 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "authoredOn": "2024-03-12",
         "dosageInstruction": [
           {
             "text": "Take 1 tablet by mouth once daily for hypertension",
@@ -3074,7 +3051,6 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "authoredOn": "2024-03-12",
         "dosageInstruction": [
           {
             "text": "Take 1 tablet by mouth once daily for hyperlipidemia",
@@ -3133,11 +3109,10 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "authoredOn": "2026-06-20",
         "reasonReference": [
           {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+            "reference": "Condition/condition-john-smith-cancer-pain",
+            "display": "Cancer pain"
           }
         ],
         "dosageInstruction": [
@@ -3157,7 +3132,7 @@
         ],
         "note": [
           {
-            "text": "From John's personal health record, in the app he chose. Prescribed by the referring oncology team as part of pain management for tongue cancer. This record does not name the prescriber."
+            "text": "From John's personal health record, in the app he chose. This record does not name the prescriber."
           }
         ]
       },
@@ -3246,11 +3221,6 @@
               "system": "http://www.ama-assn.org/go/cpt",
               "code": "77301",
               "display": "IMRT plan"
-            },
-            {
-              "system": "http://www.ama-assn.org/go/cpt",
-              "code": "77338",
-              "display": "IMRT device(s), design and construction"
             }
           ],
           "text": "Intensity-modulated radiation therapy (IMRT), head and neck"
@@ -3296,7 +3266,18 @@
         "occurrencePeriod": {
           "start": "2026-08-10",
           "end": "2026-09-28"
-        }
+        },
+        "orderDetail": [
+          {
+            "coding": [
+              {
+                "system": "http://www.ama-assn.org/go/cpt",
+                "code": "77338",
+                "display": "IMRT device(s), design and construction"
+              }
+            ]
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -3524,8 +3505,8 @@
           "coding": [
             {
               "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-              "code": "received",
-              "display": "Received"
+              "code": "referral-sent",
+              "display": "Referral Sent"
             }
           ]
         },
@@ -3667,14 +3648,6 @@
             "who": {
               "reference": "Organization/org-fccc",
               "display": "Fox Chase Cancer Center"
-            }
-          }
-        ],
-        "entity": [
-          {
-            "role": "source",
-            "what": {
-              "display": "360X referral request (OMG^O19), converted by the bridge. The medicines are patient-reported: John shared them from the personal health record app he chose."
             }
           }
         ]

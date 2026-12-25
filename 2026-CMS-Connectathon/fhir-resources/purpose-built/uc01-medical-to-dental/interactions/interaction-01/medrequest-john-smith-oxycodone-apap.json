@@ -2,7 +2,9 @@
   "resourceType": "MedicationRequest",
   "id": "medrequest-john-smith-oxycodone-apap",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
+    ]
   },
   "status": "active",
   "intent": "plan",
@@ -20,11 +22,10 @@
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "authoredOn": "2026-06-20",
   "reasonReference": [
     {
-      "reference": "Condition/condition-john-smith-tongue-cancer",
-      "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+      "reference": "Condition/condition-john-smith-cancer-pain",
+      "display": "Cancer pain"
     }
   ],
   "dosageInstruction": [
@@ -33,14 +34,18 @@
       "asNeededBoolean": true,
       "route": {
         "coding": [
-          { "system": "http://snomed.info/sct", "code": "26643006", "display": "Oral route" }
+          {
+            "system": "http://snomed.info/sct",
+            "code": "26643006",
+            "display": "Oral route"
+          }
         ]
       }
     }
   ],
   "note": [
     {
-      "text": "From John's personal health record, in the app he chose. Prescribed by the referring oncology team as part of pain management for tongue cancer. This record does not name the prescriber."
+      "text": "From John's personal health record, in the app he chose. This record does not name the prescriber."
     }
   ]
 }

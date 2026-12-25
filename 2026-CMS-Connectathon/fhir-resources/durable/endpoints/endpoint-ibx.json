@@ -24,7 +24,7 @@
     }
   ],
   "payloadMimeType": ["application/fhir+json"],
-  "address": "https://api.ibx.com/fhir/r4",
+  "address": "https://ibx.example.org/fhir/r4",
   "header": [
     "Note: Hypothetical payer API for OHIA Connectathon test purposes; supports Da Vinci PAS, PDex, and CARIN Blue Button use in this scenario"
   ]

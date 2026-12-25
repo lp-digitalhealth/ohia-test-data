@@ -82,20 +82,6 @@
         "code": "HPAYMT",
         "display": "healthcare payment"
       }
-    ],
-    "class": [
-      {
-        "system": "http://hl7.org/fhir/resource-types",
-        "code": "DocumentReference"
-      },
-      {
-        "system": "http://hl7.org/fhir/resource-types",
-        "code": "DiagnosticReport"
-      },
-      {
-        "system": "http://hl7.org/fhir/resource-types",
-        "code": "Observation"
-      }
     ]
   }
 }

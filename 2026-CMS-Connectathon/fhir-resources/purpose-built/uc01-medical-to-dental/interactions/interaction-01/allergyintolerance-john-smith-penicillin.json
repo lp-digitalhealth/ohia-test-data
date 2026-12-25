@@ -27,21 +27,20 @@
   "category": [
     "medication"
   ],
-  "criticality": "high",
   "code": {
     "coding": [
       {
-        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-        "code": "7980",
-        "display": "Penicillin G"
+        "system": "http://snomed.info/sct",
+        "code": "764146007",
+        "display": "Penicillin"
       }
-    ]
+    ],
+    "text": "Penicillin"
   },
   "patient": {
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "recordedDate": "2010-06-15",
   "reaction": [
     {
       "manifestation": [
@@ -54,8 +53,7 @@
             }
           ]
         }
-      ],
-      "severity": "moderate"
+      ]
     }
   ],
   "note": [

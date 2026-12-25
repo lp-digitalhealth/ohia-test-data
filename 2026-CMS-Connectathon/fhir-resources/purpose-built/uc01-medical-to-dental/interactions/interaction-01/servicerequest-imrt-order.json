@@ -26,11 +26,6 @@
         "system": "http://www.ama-assn.org/go/cpt",
         "code": "77301",
         "display": "IMRT plan"
-      },
-      {
-        "system": "http://www.ama-assn.org/go/cpt",
-        "code": "77338",
-        "display": "IMRT device(s), design and construction"
       }
     ],
     "text": "Intensity-modulated radiation therapy (IMRT), head and neck"
@@ -76,5 +71,16 @@
   "occurrencePeriod": {
     "start": "2026-08-10",
     "end": "2026-09-28"
-  }
+  },
+  "orderDetail": [
+    {
+      "coding": [
+        {
+          "system": "http://www.ama-assn.org/go/cpt",
+          "code": "77338",
+          "display": "IMRT device(s), design and construction"
+        }
+      ]
+    }
+  ]
 }

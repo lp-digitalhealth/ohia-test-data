@@ -58,7 +58,7 @@ The `ServiceRequest` is the referral and is updated only by the cancer center. T
 
 | Date | `Task` | `ServiceRequest` | File |
 |---|---|---|---|
-| 07-06 | `requested`, `received` | `active` | [`task-360x-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral.json) |
+| 07-06 | `requested`, `referral-sent` | `active` | [`task-360x-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral.json) |
 | 07-07 | `accepted`, owner Dr. Bellweather | `active` | [`task-360x-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral-accepted.json) |
 | 07-09 | `accepted`, dose request in `note` | `active` | [`task-360x-dental-referral-dose-request.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/task-360x-dental-referral-dose-request.json) |
 | 07-14 | `in-progress` | `active` | [`task-360x-dental-referral-in-progress.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/task-360x-dental-referral-in-progress.json) |
@@ -77,7 +77,7 @@ The `ServiceRequest` is the referral and is updated only by the cancer center. T
 
 ### 4a. Cancer center / EHR (I1–I4)
 
-1. Load [`patient-john-smith.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/base/patients/patient-john-smith.json) and [`coverage-john-smith.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/base/coverage/coverage-john-smith.json).
+1. Load the durable and base files ([section 11](#11-resource-index)).
 2. **I1:** Sign [`servicerequest-imrt-order.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/servicerequest-imrt-order.json). Call the payer's `order-sign` service and display the response. Open the questionnaire and save it with item 4 unanswered.
 3. **I1:** Send [`servicerequest-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/servicerequest-dental-referral.json) and [`task-360x-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral.json) with the referenced resources, or send [`OMG_O19-dental-referral-request.hl7`](../hl7v2/uc01-medical-to-dental/interaction-01/OMG_O19-dental-referral-request.hl7) to a 360X bridge.
 4. **I2:** Return [`observation-tooth30-radiation-dose.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/observation-tooth30-radiation-dose.json).
@@ -96,7 +96,7 @@ Dental findings carry no diagnosis code. `C02.1` on the encounters comes from th
 
 1. Load [`insplan-ibx-pc65ppo.json`](../fhir-resources/durable/insurance-plans/insplan-ibx-pc65ppo.json), [`plandef-ibx-imrt-pa-rule.json`](../fhir-resources/durable/payer-rules/plan-definitions/plandef-ibx-imrt-pa-rule.json), [`lib-ibx-imrt-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-ibx-imrt-pa-logic.json) and [`questionnaire-ibx-imrt-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-ibx-imrt-pa-dtr.json).
 2. **I1:** Expose the `order-sign` service in [`cds-hooks-discovery-ibx.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-ibx.json). For `77301` and `77338`, return prior authorization required, with the questionnaire. No sample card is provided.
-3. **I4:** Accept [`claim-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claim-imrt-priorauth.json). Return [`claimresponse-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claimresponse-imrt-priorauth.json).
+3. **I4:** Accept the request at `Claim/$submit`: [`claim-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claim-imrt-priorauth.json) in a PAS request Bundle. Return [`claimresponse-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claimresponse-imrt-priorauth.json) in a PAS response Bundle.
 4. **I4:** Make [`eob-imrt-priorauth-ppa.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/eob-imrt-priorauth-ppa.json) available to John's app.
 
 The rule library is not executable. A fixed response is sufficient.
@@ -134,7 +134,7 @@ See [section 6](#6-patient-facing-app).
 | 07-28 | "Penn Dental Medicine sent your oral evaluation report to Fox Chase Cancer Center." | `Task` `outcome-final` |
 | 08-04 | "Your radiation treatment is approved." | New prior authorization `ExplanationOfBenefit` from IBX |
 
-- The subscription fires on every change to the `Task`. Display nothing for the dose request or the start of treatment.
+- The subscription fires when the `Task` status, business status or output changes. The dose request does not fire it. Display nothing for the start of treatment.
 - The approval does not come from the subscription. The app reads it from IBX's Patient Access API.
 - The appointment time is in the notification text only. There is no `Appointment` resource.
 
@@ -146,7 +146,7 @@ See [section 6](#6-patient-facing-app).
 
 ### Part A — Full sequence
 
-1. Load durable and base files ([section 11](#11-resource-index)).
+1. Load durable and base files in one transaction; organizations and endpoints reference each other ([section 11](#11-resource-index)).
 2. Sign the IMRT order and receive the CRD response.
 3. Open the questionnaire. Save it with item 4 unanswered.
 4. Send the referral, `Task` and `Provenance`.
@@ -177,7 +177,7 @@ Receiving system only: load [`interaction-01-bundle.json`](../fhir-resources/pur
 | [`servicerequest-imrt-order.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/servicerequest-imrt-order.json) | ServiceRequest | IMRT order, `77301` and `77338` |
 | [`questionnaireresponse-imrt-pa-dtr.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/questionnaireresponse-imrt-pa-dtr.json) | QuestionnaireResponse | Questionnaire, `in-progress`, item 4 open |
 | [`servicerequest-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/servicerequest-dental-referral.json) | ServiceRequest | Referral |
-| [`task-360x-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral.json) | Task | Referral `Task`: `requested`, `received` |
+| [`task-360x-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral.json) | Task | Referral `Task`: `requested`, `referral-sent` |
 | [`task-360x-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral-accepted.json) | Task | Referral `Task`, version 2: `accepted`, July 7. Not in a bundle |
 | [`provenance-dental-referral.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/provenance-dental-referral.json) | Provenance | Referral authorship |
 | [`encounter-01-imrt-order.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/encounter-01-imrt-order.json) | Encounter | Radiation oncology visit, July 6 |
@@ -278,7 +278,7 @@ Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc01-medical
 ### Part A — Continuing from Interaction 3
 
 1. Answer item 4 of the questionnaire with the oral evaluation report. Set it to `completed`.
-2. Submit the prior authorization with five attachments.
+2. Build the PAS request Bundle: [`claim-imrt-priorauth.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/claim-imrt-priorauth.json) first, then every resource it references. Submit it to `Claim/$submit`.
 3. Return the approval.
 4. Show the decision in John's app.
 
@@ -295,6 +295,7 @@ Load [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical
 
 ### Notes
 
+- No PAS Bundle is provided. [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) loads a test server; it is not the request.
 - The request is for IMRT only. The dental procedures are not on it.
 - `Claim.supportingInfo` points to the attachments. For a payer that takes attachments separately, send the same files with CDex `$submit-attachment`, matched on the control number (`ATT-UC01-001` to `ATT-UC01-005`).
 - X12 codes on the request: `HS` (health services review), `I` (initial), `6` (radiation therapy). Place of service `22`, outpatient hospital.
@@ -314,7 +315,7 @@ Load [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical
 
 ## 11. Resource Index
 
-Load order: durable, base, then interactions in sequence. Or load one bundle, which includes everything up to that interaction.
+Load order: durable and base in one transaction, then interactions in sequence. Or load one bundle, which includes everything up to that interaction.
 
 | Bundle | Resources | New |
 |---|---:|---:|

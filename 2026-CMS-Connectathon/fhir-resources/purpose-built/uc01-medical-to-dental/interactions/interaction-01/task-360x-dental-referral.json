@@ -17,8 +17,8 @@
     "coding": [
       {
         "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-        "code": "received",
-        "display": "Received"
+        "code": "referral-sent",
+        "display": "Referral Sent"
       }
     ]
   },

@@ -38,8 +38,8 @@
   "name": "Independence Blue Cross, Inc",
   "alias": ["IBX", "Independence"],
   "telecom": [
-    { "system": "phone", "value": "1-888-718-3333", "use": "work" },
-    { "system": "url", "value": "https://api.ibx.com/fhir/r4", "use": "work" }
+    { "system": "phone", "value": "(215) 555-0157", "use": "work" },
+    { "system": "url", "value": "https://ibx.example.org/fhir/r4", "use": "work" }
   ],
   "address": [
     {

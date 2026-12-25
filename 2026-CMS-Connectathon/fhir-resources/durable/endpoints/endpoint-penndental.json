@@ -24,7 +24,7 @@
     }
   ],
   "payloadMimeType": ["application/fhir+json"],
-  "address": "https://fhir-interim.dental.upenn.edu/r4",
+  "address": "https://penndental.example.org/fhir/r4",
   "header": [
     "Note: Interim/bridge FHIR server standing in for Eaglesoft (Patterson Dental EHR), which has no native FHIR capability; test/interim server for OHIA Connectathon purposes"
   ]

@@ -290,7 +290,7 @@ Penicillin allergy: hives, moderate.
 | Legal name | Fox Chase Cancer Center Medical Group, Inc | Penn Dental Medicine |
 | NPI (test) | 2900000011 | 2900000029 |
 | Address | 333 Cottman Avenue, Philadelphia, PA 19111 | 240 South 40th Street, Philadelphia, PA 19104 |
-| Phone | (215) 728-6900 | (215) 898-4615 |
+| Phone | (215) 555-0150 | (215) 555-0155 |
 | System | Oracle Health (Cerner) | Eaglesoft, interim FHIR server |
 | Role | Orders IMRT; sends the referral; receives the oral evaluation report; requests the prior authorization | Examines, treats, reports |
 
@@ -298,7 +298,7 @@ Penicillin allergy: hives, moderate.
 |---|---|
 | Payer ID | 54704 |
 | Address | 1901 Market Street, Philadelphia, PA 19103 |
-| FHIR endpoint (hypothetical) | `https://api.ibx.com/fhir/r4` |
+| FHIR endpoint (hypothetical) | `https://ibx.example.org/fhir/r4` |
 
 ### 4. Practitioners (fictional)
 

@@ -22,8 +22,7 @@
     "coding": [
       {
         "system": "http://www.ada.org/cdt",
-        "code": "D0330",
-        "display": "Panoramic radiographic image"
+        "code": "D0330"
       },
       {
         "system": "http://loinc.org",

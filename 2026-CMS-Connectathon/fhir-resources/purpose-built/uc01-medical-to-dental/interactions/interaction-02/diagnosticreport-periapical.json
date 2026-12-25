@@ -22,8 +22,7 @@
     "coding": [
       {
         "system": "http://www.ada.org/cdt",
-        "code": "D0220",
-        "display": "Intraoral - periapical first radiographic image"
+        "code": "D0220"
       },
       {
         "system": "http://loinc.org",
