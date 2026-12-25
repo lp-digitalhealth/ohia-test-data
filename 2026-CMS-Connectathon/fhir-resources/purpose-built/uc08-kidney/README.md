@@ -2,8 +2,8 @@
 
 Angela Brooks, Humana Medicare Advantage. **Interactions 2 to 6 are built.** I1 and I7 wait for Humana's requirement to be confirmed. UC08B has no files.
 
-- Story: [UC08A](../../../use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md)
-- Interactions: [summaries](../../../use-cases/UC08-Kidney-dialysis-clearance/interactions/README.md)
+- Story: [UC08A](../../../use-cases/UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md)
+- Interactions: [summaries](../../../use-cases/UC08-kidney-oral-evaluation/interactions/README.md)
 - What each file is for: [companion guide](../../../companion-guides/UC08-companion-guide.md)
 - The same referral as 360X messages: [`360x/`](../../../360x/README.md)
 
@@ -22,7 +22,7 @@ Each bundle is cumulative and loads by itself. All entries are `PUT` by id, so l
 ## Modeling
 
 - **Referral.** The requested service is text. No CPT or HCPCS code describes an oral evaluation before transplant.
-- **One referral `Task`**, `task-dental-clearance-referral`. Four files hold its four versions. A bundle holds one.
+- **One referral `Task`**, `task-oral-evaluation-referral`. Four files hold its four versions. A bundle holds one.
 - **Only the nephrology practice changes the `ServiceRequest`.** Its completed version is a separate file.
 - **Medications in the referral** are in the note, as text, without doses (product owner, 2026-12-23).
 - **Three medication sources stay apart:** the note (I2), Angela's list (I3), Humana's history (I4).
@@ -31,7 +31,6 @@ Each bundle is cumulative and loads by itself. All entries are `PUT` by id, so l
 - **The report (I6)** is a `DiagnosticReport` on `ode-oral-evaluation-report`, with the outcome "Findings, treatment complete".
 - **CDT codes:** `D0150`, `D0170`, `D0210`, `D0330`, `D4341`, `D7140`.
 - **Subscriptions** match every `Task` for Angela, including the information request.
-- File names and record ids that contain "clearance" are kept, because other systems load the data by them.
 
 ## Assumptions (not in the story)
 

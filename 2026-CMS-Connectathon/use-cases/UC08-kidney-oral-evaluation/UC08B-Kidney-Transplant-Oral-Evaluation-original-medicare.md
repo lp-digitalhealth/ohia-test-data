@@ -25,7 +25,7 @@ CMS Connectathon dental interoperability test dataset.
   - [Timeline](#6-timeline)
   - [Open Items](#7-open-items)
 
-See also: [interactions](interactions/README.md), [companion guide](../../companion-guides/UC08-companion-guide.md), [readiness checklist](../../companion-guides/UC08-readiness-checklist.md), [UC08A](UC08A-Kidney-Transplant-Dental-Clearance.md) (Humana Medicare Advantage).
+See also: [interactions](interactions/README.md), [companion guide](../../companion-guides/UC08-companion-guide.md), [readiness checklist](../../companion-guides/UC08-readiness-checklist.md), [UC08A](UC08A-Kidney-Transplant-Oral-Evaluation.md) (Humana Medicare Advantage).
 
 ---
 

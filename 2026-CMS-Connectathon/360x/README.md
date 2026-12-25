@@ -6,7 +6,7 @@ IHE 360X is how many medical record systems send referrals today: an HL7 v2 mess
 
 ## The kidney referral (UC08A)
 
-Dr. Voss, a kidney specialist, refers Angela Brooks to a dentist before a kidney transplant. Story: [UC08A](../use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md). Every v2 message in readable form: [`uc08-kidney/MESSAGES.md`](uc08-kidney/MESSAGES.md).
+Dr. Voss, a kidney specialist, refers Angela Brooks to a dentist before a kidney transplant. Story: [UC08A](../use-cases/UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md). Every v2 message in readable form: [`uc08-kidney/MESSAGES.md`](uc08-kidney/MESSAGES.md).
 
 | Folder in `uc08-kidney/` | What it is | v2 message | Clinical document |
 |---|---|---|---|

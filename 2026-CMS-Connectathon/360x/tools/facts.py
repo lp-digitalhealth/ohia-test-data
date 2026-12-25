@@ -1,6 +1,6 @@
 """The facts of the kidney referral (UC08A), stated once.
 
-Source: use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md
+Source: use-cases/UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md
 All people are synthetic. Object identifiers under 2.999 are the registered example range.
 """
 OID = "2.999.360.8"

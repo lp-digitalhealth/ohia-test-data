@@ -56,5 +56,6 @@ python3 validate.py --jar validator_cli.jar --guide ode-ig/fsh-generated/resourc
 | `test_uc01.py` | Fails if UC01's data or documents go back to the old story, if a step has the wrong status or date, if the report does not answer the open questionnaire item, or if a Bundle differs from the files |
 | `test_uc03.py` | Fails if UC03's referral, acceptance, visit, prior authorization, reports and claim are out of order, if a document has a broken link, or a number or date that is not in the data, if the scaling is shown as done or billed, if chlorhexidine comes back, if a treated area differs between records, or if a Bundle differs from the files |
 | `test_prior_auth.py` | Fails if a prior authorization request lacks a part that the Da Vinci profile requires, or if an error on the list about that profile is about anything but a CDT code |
+| `test_uc08.py` | Fails if the word "clearance" comes back in a UC08 name, id or text, or if a link in its documents is broken |
 | `test_reported_medicines.py` | Fails if a medicine the patient shared from an app is missing from the referral, or is recorded as an order (UC01, UC03) |
 | `broken_on_purpose.py` | Breaks good files and expects the validator to notice each |
