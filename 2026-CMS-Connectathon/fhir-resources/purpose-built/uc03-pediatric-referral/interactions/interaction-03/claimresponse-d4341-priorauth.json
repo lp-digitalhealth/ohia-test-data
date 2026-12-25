@@ -8,7 +8,7 @@
   },
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA approval confirms medical necessity and coverage eligibility at time of review — not a guarantee of payment. Final reimbursement still depends on Timothy's HUSKY B eligibility on the date of service and a clean claim. Adjudicated by Gainwell (DSS fiscal agent) via CMAP; PA intake coordinated by the BeneCare ASO; routed through Connie. The preAuthRef is carried forward onto the D4341 lines of the Interaction 5 claims-sharing EOB.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA approval confirms medical necessity and coverage eligibility at time of review — not a guarantee of payment. Final reimbursement still depends on Timothy's HUSKY B eligibility on the date of service and a clean claim. Adjudicated by Gainwell (DSS fiscal agent) via CMAP; PA intake coordinated by the BeneCare ASO; routed through Connie. The treatment itself is not part of UC03, so the preAuthRef is not on the Interaction 5 claim.</p></div>"
   },
   "identifier": [
     {

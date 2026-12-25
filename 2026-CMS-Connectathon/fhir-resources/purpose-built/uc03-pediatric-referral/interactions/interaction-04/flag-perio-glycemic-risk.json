@@ -25,11 +25,11 @@
     "display": "Timothy Jones"
   },
   "period": {
-    "start": "2026-09-15"
+    "start": "2026-08-13"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-treatment",
-    "display": "Scaling and root planing visit, 2026-09-15"
+    "reference": "Encounter/encounter-03-dental-eval",
+    "display": "Dental evaluation, 2026-08-13"
   },
   "author": {
     "reference": "PractitionerRole/role-watson",

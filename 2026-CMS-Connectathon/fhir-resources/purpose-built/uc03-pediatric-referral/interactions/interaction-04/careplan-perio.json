@@ -3,17 +3,17 @@
   "id": "careplan-perio",
   "status": "active",
   "intent": "plan",
-  "title": "Post-treatment periodontal care plan — Timothy Jones",
+  "title": "Periodontal care plan — Timothy Jones",
   "subject": {
     "reference": "Patient/patient-timothy-jones",
     "display": "Timothy Jones"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-treatment",
-    "display": "Scaling and root planing visit, 2026-09-15"
+    "reference": "Encounter/encounter-03-dental-eval",
+    "display": "Dental evaluation, 2026-08-13"
   },
   "period": {
-    "start": "2026-09-15"
+    "start": "2026-08-13"
   },
   "author": {
     "reference": "PractitionerRole/role-watson",
@@ -33,6 +33,12 @@
       }
     },
     {
+      "reference": {
+        "reference": "ServiceRequest/servicerequest-srp-order",
+        "display": "Scaling and root planing, lower right and lower left quadrants, once the plan approves"
+      }
+    },
+    {
       "detail": {
         "kind": "Appointment",
         "status": "not-started",
@@ -49,7 +55,7 @@
   ],
   "note": [
     {
-      "text": "Post-treatment care plan surfaced to Timothy's guardian-facing app alongside the visit-complete milestone at Interaction 4. Recall interval and oral-hygiene reinforcement reflect the elevated periodontal risk from Type 1 diabetes."
+      "text": "Care plan surfaced to Timothy's guardian-facing app alongside the visit-complete milestone at Interaction 4. Recall interval and oral-hygiene reinforcement reflect the elevated periodontal risk from Type 1 diabetes."
     }
   ]
 }

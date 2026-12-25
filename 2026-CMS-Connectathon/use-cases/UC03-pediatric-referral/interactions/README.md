@@ -4,9 +4,9 @@ Clinician-readable writeups for UC03 (Pediatric Periodontitis / Type 1 Diabetes)
 
 - **UC03-I1: A Routine Checkup Finds Something Else** (`uc03-i1-checkup-finds-something-else.md`) — well-child exam, oral health assessment, Plan-Net provider search, referral creation (2026-05-14 – ~05-19)
 - **UC03-I2: Records Before the Visit** (`uc03-i2-records-before-visit.md`) — **the use case's own named primary test objective** — medical records delivered via Connie (state HIE) a full week before the appointment (2026-08-06), not concurrent with the referral send the way UC01/UC02's imaging was
-- **UC03-I3: Three Months Later** (`uc03-i3-three-months-later.md`) — evaluation, bitewings and **aggressive periodontitis** diagnosis (2026-08-13), prior authorization approved (2026-09-02), treatment at a second visit (2026-09-15). The two-quadrant scaling and root planing (D4341) is modeled as **two `Procedure` resources** (one per quadrant → two EOB lines), and D4341 **requires prior authorization**, so the full CRD → DTR → PAS cycle runs between the two visits
-- **UC03-I4: Telling Both Doctors** (`uc03-i4-telling-both-doctors.md`) — two simultaneous summaries, to the pediatrician and the endocrinologist, via Connie (2026-09-15). **Precision note:** two distinct `Flag` resources are needed, pointed in opposite directions (diabetes→periodontal risk vs. periodontal→glycemic risk) — not the same Flag reused
-- **UC03-I5: Billing Timothy's Visit** (`uc03-i5-billing-timothys-visit.md`) — third proof point for the claims-sharing profile, this time on a CHIP fiscal-agent model (DSS → Gainwell adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). **Coverage status:** D4341 **requires PA** (built at I3)
+- **UC03-I3: Three Months Later** (`uc03-i3-three-months-later.md`) — evaluation, bitewings and **aggressive periodontitis** diagnosis (2026-08-13), scaling and root planing ordered (D4341, two quadrants). D4341 **requires prior authorization**, so the full CRD → DTR → PAS cycle runs here, approved 2026-09-02. The use case ends before the treatment
+- **UC03-I4: Telling Both Doctors** (`uc03-i4-telling-both-doctors.md`) — two simultaneous summaries, to the pediatrician and the endocrinologist, via Connie (2026-08-13). **Precision note:** two distinct `Flag` resources are needed, pointed in opposite directions (diabetes→periodontal risk vs. periodontal→glycemic risk) — not the same Flag reused
+- **UC03-I5: Billing Timothy's Visit** (`uc03-i5-billing-timothys-visit.md`) — third proof point for the claims-sharing profile, this time on a CHIP fiscal-agent model (DSS → Gainwell adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Three lines (2026-08-14); D4341 is not on the claim, because it is not done
 
 ## Build status
 
@@ -14,4 +14,4 @@ Clinician-readable writeups for UC03 (Pediatric Periodontitis / Type 1 Diabetes)
 
 ## Radiographs
 
-No radiographs go with the referral. The two bitewings taken at the first dental visit go to the plan by ARex, as PNG copies. There is no `ImagingStudy` and no DICOM in UC03.
+No radiographs go with the referral. The two bitewings taken at the dental visit go to the plan by ARex, as PNG copies. There is no `ImagingStudy` and no DICOM in UC03.

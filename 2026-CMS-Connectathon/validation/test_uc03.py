@@ -14,8 +14,8 @@ PAYER = [p for p in (DATA / "durable").rglob("*.json") if "ctdhp" in p.name]
 DOCUMENTS = [*(ROOT / "use-cases" / "UC03-pediatric-referral").rglob("*.md"), ROOT / "companion-guides" / "UC03-companion-guide.md",
              UC03 / "interactions" / "README.md", ROOT / "companion-guides" / "stakeholder-matrix.md"]
 # The old story: a chip, a child of six, the old dates, gingivitis that became periodontitis during the wait
-OLD_STORY = re.compile(r"chlorhexidine|D4381|\b(six|6)-year|2026-02-28|2026-05-2[189]|gingivitis has progressed|progress(ed|ion) (to|from)", re.I)
-EVALUATION, APPROVAL, TREATMENT = "2026-08-13", "2026-09-02", "2026-09-15"
+OLD_STORY = re.compile(r"chlorhexidine|D4381|\b(six|6)-year|2026-02-28|2026-05-2[189]|2026-09-1[56]|second (dental )?visit|two dental visits|gingivitis has progressed|progress(ed|ion) (to|from)", re.I)
+VISIT, APPROVAL = "2026-08-13", "2026-09-02"
 
 
 def read(path):
@@ -66,27 +66,28 @@ class Story(unittest.TestCase):
             day = date.fromisoformat(visit["period"]["start"][:10])
             self.assertEqual(7, day.year - born.year - ((day.month, day.day) < (born.month, born.day)), visit["id"])
 
-    def test_the_treatment_waits_for_the_approval(self):
+    def test_one_dental_visit_and_the_scaling_is_ordered_not_done(self):
+        """The use case ends after the first dental visit. The treatment is assumed to continue."""
         records = bundle(5)
-        self.assertEqual(EVALUATION, records["Claim/claim-d4341-priorauth"]["created"][:10])
+        visits = [r for r in records.values() if r["resourceType"] == "Encounter" and "dental" in r["id"]]
+        self.assertEqual([VISIT], [v["period"]["start"][:10] for v in visits])
+        done = [r for r in records.values() if r["resourceType"] == "Procedure"]
+        self.assertEqual([("D0150", VISIT), ("D0272", VISIT), ("D1330", VISIT)], sorted((cdt(p["code"]), p["performedDateTime"][:10]) for p in done))
+        order = records["ServiceRequest/servicerequest-srp-order"]
+        self.assertEqual(("D4341", "active", VISIT), (cdt(order["code"]), order["status"], order["authoredOn"][:10]))
+        self.assertIn("ServiceRequest/servicerequest-srp-order", list(references(records["CarePlan/careplan-perio"]["activity"])))
+
+    def test_the_plan_approves_after_the_request(self):
+        records = bundle(5)
+        self.assertEqual(VISIT, records["Claim/claim-d4341-priorauth"]["created"][:10])
         answer = records["ClaimResponse/claimresponse-d4341-priorauth"]
         self.assertEqual(APPROVAL, answer["created"][:10])
-        self.assertLessEqual(answer["preAuthPeriod"]["start"], TREATMENT)
-        self.assertGreaterEqual(answer["preAuthPeriod"]["end"], TREATMENT)
-        visits = {"Encounter/encounter-03-dental-eval": EVALUATION, "Encounter/encounter-03-dental-treatment": TREATMENT}
-        expected = {"D0150": EVALUATION, "D0272": EVALUATION, "D1330": EVALUATION, "D4341": TREATMENT}
-        done = [r for r in records.values() if r["resourceType"] == "Procedure"]
-        self.assertEqual(sorted([*expected, "D4341"]), sorted(cdt(p["code"]) for p in done))
-        for procedure in done:
-            with self.subTest(id=procedure["id"]):
-                self.assertEqual(expected[cdt(procedure["code"])], procedure["performedDateTime"][:10])
-                self.assertEqual(visits[procedure["encounter"]["reference"]], procedure["performedDateTime"][:10])
+        self.assertEqual(APPROVAL, answer["preAuthPeriod"]["start"])
 
-    def test_every_step_is_finished_and_on_its_day(self):
+    def test_every_other_step_is_finished_and_on_its_day(self):
         records = bundle(5)
         expected = {
-            "Encounter/encounter-03-dental-eval": "finished", "Encounter/encounter-03-dental-treatment": "finished",
-            "ServiceRequest/servicerequest-srp-order": "completed", "Task/task-srp-pa-tracking": "completed",
+            "Encounter/encounter-03-dental-eval": "finished", "Task/task-srp-pa-tracking": "completed",
             "Claim/claim-d4341-priorauth": "active", "ClaimResponse/claimresponse-d4341-priorauth": "active",
             "DiagnosticReport/diagnosticreport-bitewings": "final"}
         self.assertEqual(expected, {k: records[k]["status"] for k in expected})
@@ -94,32 +95,31 @@ class Story(unittest.TestCase):
         answer = records["ClaimResponse/claimresponse-d4341-priorauth"]
         self.assertEqual("complete", answer["outcome"])
         self.assertIn("Approved", json.dumps(answer))
-        self.assertEqual(EVALUATION, records["ServiceRequest/servicerequest-srp-order"]["authoredOn"][:10])
-        self.assertEqual(EVALUATION, records["DiagnosticReport/diagnosticreport-bitewings"]["effectiveDateTime"][:10])
-        self.assertEqual(EVALUATION, records["Appointment/appointment-dental"]["start"][:10])
+        self.assertEqual(VISIT, records["DiagnosticReport/diagnosticreport-bitewings"]["effectiveDateTime"][:10])
+        self.assertEqual(VISIT, records["Appointment/appointment-dental"]["start"][:10])
 
     def test_the_dentists_diagnosis_is_kept(self):
         code = interaction(3, "condition-periodontitis")["code"]
         self.assertEqual("Aggressive periodontitis, localized, slight", code["text"])
         self.assertNotIn("coding", code)
 
-    def test_the_summaries_and_the_claim_follow_the_treatment(self):
+    def test_both_doctors_hear_on_the_day_of_the_visit(self):
         for name in ("clinicalimpression-summary-pediatrician", "clinicalimpression-summary-endocrinologist"):
-            self.assertEqual(TREATMENT, interaction(4, name)["date"][:10])
+            summary = interaction(4, name)
+            self.assertEqual(VISIT, summary["date"][:10])
+            self.assertIn("Planned: scaling and root planing", summary["summary"])
+
+    def test_the_claim_has_only_what_was_done(self):
         claim = interaction(5, "eob-timothy-dental-claims-sharing")
-        self.assertGreater(claim["created"], TREATMENT)
+        self.assertEqual("2026-08-14", claim["created"])
         lines = [(cdt(i["productOrService"]), i["servicedDate"]) for i in claim["item"]]
-        self.assertEqual([("D0150", EVALUATION), ("D0272", EVALUATION), ("D1330", EVALUATION), ("D4341", TREATMENT), ("D4341", TREATMENT)], lines)
-        approved = [i for i in claim["item"] if i.get("informationSequence") == [1]]
-        self.assertEqual(["D4341", "D4341"], [cdt(i["productOrService"]) for i in approved])
-        self.assertEqual(interaction(3, "claimresponse-d4341-priorauth")["preAuthRef"], claim["supportingInfo"][0]["valueString"])
+        self.assertEqual([("D0150", VISIT), ("D0272", VISIT), ("D1330", VISIT)], lines)
+        self.assertNotIn(interaction(3, "claimresponse-d4341-priorauth")["preAuthRef"], json.dumps(claim))
 
     def test_the_same_two_areas_everywhere(self):
         areas = {"Lower right quadrant", "Lower left quadrant"}
-        request, claim = interaction(3, "claim-d4341-priorauth"), interaction(5, "eob-timothy-dental-claims-sharing")
-        self.assertEqual(areas, {i["bodySite"]["text"] for i in request["item"]})
-        self.assertEqual(areas, {i["bodySite"]["text"] for i in claim["item"] if "bodySite" in i})
-        self.assertEqual(areas, {interaction(3, f"procedure-d4341-srp-{q}")["bodySite"][0]["text"] for q in ("lr", "ll")})
+        self.assertEqual(areas, {i["bodySite"]["text"] for i in interaction(3, "claim-d4341-priorauth")["item"]})
+        self.assertIn("lower right, lower left", interaction(3, "servicerequest-srp-order")["code"]["text"])
         for path in DOCUMENTS:
             self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)(upper|lower) anterior", path.name)
 

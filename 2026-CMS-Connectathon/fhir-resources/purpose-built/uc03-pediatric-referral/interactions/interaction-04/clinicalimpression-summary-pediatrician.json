@@ -10,10 +10,10 @@
     "display": "Timothy Jones"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-treatment",
-    "display": "Scaling and root planing visit, 2026-09-15"
+    "reference": "Encounter/encounter-03-dental-eval",
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "date": "2026-09-15T11:00:00-04:00",
+  "date": "2026-08-13T11:00:00-04:00",
   "assessor": {
     "reference": "PractitionerRole/role-watson",
     "display": "Dr. David Watson, DDS — Cornell Scott-Hill Health Center"
@@ -32,16 +32,12 @@
       "reference": "Procedure/procedure-d0272-bitewings"
     },
     {
-      "reference": "Procedure/procedure-d4341-srp-lr",
-      "display": "D4341 SRP, lower right"
-    },
-    {
-      "reference": "Procedure/procedure-d4341-srp-ll",
-      "display": "D4341 SRP, lower left"
-    },
-    {
       "reference": "Procedure/procedure-d1330-oral-hygiene",
       "display": "D1330 oral hygiene instructions"
+    },
+    {
+      "reference": "ServiceRequest/servicerequest-srp-order",
+      "display": "Scaling and root planing, ordered"
     }
   ],
   "finding": [
@@ -52,7 +48,7 @@
       }
     }
   ],
-  "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Scaling and root planing, lower right and lower left quadrants (D4341 x2), 2026-09-15, after prior authorization. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
+  "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
   "note": [
     {
       "text": "Structured encounter summary returned to the referring pediatrician (Dr. Smith, NEMG) via Connie — one of two simultaneous summaries at Interaction 4 (the other goes to the endocrinologist). This summary closes the referral loop (see the completed referral Task and ServiceRequest). Transmitted as discrete FHIR, not a PDF."

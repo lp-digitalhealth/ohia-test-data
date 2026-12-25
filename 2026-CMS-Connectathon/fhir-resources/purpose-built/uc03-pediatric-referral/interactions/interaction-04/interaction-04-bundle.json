@@ -2297,11 +2297,11 @@
           "display": "Timothy Jones"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
         "authoredOn": "2026-05-14T09:40:00-04:00",
-        "lastModified": "2026-09-15T11:05:00-04:00",
+        "lastModified": "2026-08-13T11:05:00-04:00",
         "requester": {
           "reference": "Organization/org-nemg",
           "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
@@ -2366,7 +2366,7 @@
         ],
         "note": [
           {
-            "text": "Task snapshot as of Interaction 4 (2026-09-15, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
+            "text": "Task snapshot as of Interaction 4 (2026-08-13, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
           }
         ]
       },
@@ -3494,7 +3494,7 @@
         },
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA approval confirms medical necessity and coverage eligibility at time of review — not a guarantee of payment. Final reimbursement still depends on Timothy's HUSKY B eligibility on the date of service and a clean claim. Adjudicated by Gainwell (DSS fiscal agent) via CMAP; PA intake coordinated by the BeneCare ASO; routed through Connie. The preAuthRef is carried forward onto the D4341 lines of the Interaction 5 claims-sharing EOB.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA approval confirms medical necessity and coverage eligibility at time of review — not a guarantee of payment. Final reimbursement still depends on Timothy's HUSKY B eligibility on the date of service and a clean claim. Adjudicated by Gainwell (DSS fiscal agent) via CMAP; PA intake coordinated by the BeneCare ASO; routed through Connie. The treatment itself is not part of UC03, so the preAuthRef is not on the Interaction 5 claim.</p></div>"
         },
         "identifier": [
           {
@@ -4022,134 +4022,6 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:c1c03955-5a47-5731-ae50-9ea4ceda4fc9",
-      "resource": {
-        "resourceType": "Procedure",
-        "id": "procedure-d4341-srp-ll",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
-          ]
-        },
-        "status": "completed",
-        "code": {
-          "coding": [
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D4341",
-              "display": "Periodontal scaling and root planing — four or more teeth per quadrant"
-            }
-          ],
-          "text": "Scaling and root planing — lower left quadrant"
-        },
-        "subject": {
-          "reference": "Patient/patient-timothy-jones",
-          "display": "Timothy Jones"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
-        },
-        "performedDateTime": "2026-09-15",
-        "performer": [
-          {
-            "actor": {
-              "reference": "PractitionerRole/role-watson",
-              "display": "Dr. David Watson, DDS"
-            }
-          }
-        ],
-        "bodySite": [
-          {
-            "text": "Lower left quadrant"
-          }
-        ],
-        "reasonReference": [
-          {
-            "reference": "Condition/condition-periodontitis"
-          }
-        ],
-        "basedOn": [
-          {
-            "reference": "ServiceRequest/servicerequest-srp-order"
-          }
-        ],
-        "note": [
-          {
-            "text": "Scaling and root planing, lower left quadrant. The second of two D4341 quadrant Procedures (the other is the lower right, procedure-d4341-srp-lr) — modeled as two separate Procedure resources to match CDT per-quadrant billing granularity, producing two line items on the Interaction 5 claims-sharing EOB. Performed under approved prior authorization (preAuthRef CT-HUSKYB-PA-2026-00318)."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Procedure/procedure-d4341-srp-ll"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:148accc9-c817-5459-b021-19e0b5d3d16f",
-      "resource": {
-        "resourceType": "Procedure",
-        "id": "procedure-d4341-srp-lr",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
-          ]
-        },
-        "status": "completed",
-        "code": {
-          "coding": [
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D4341",
-              "display": "Periodontal scaling and root planing — four or more teeth per quadrant"
-            }
-          ],
-          "text": "Scaling and root planing — lower right quadrant"
-        },
-        "subject": {
-          "reference": "Patient/patient-timothy-jones",
-          "display": "Timothy Jones"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
-        },
-        "performedDateTime": "2026-09-15",
-        "performer": [
-          {
-            "actor": {
-              "reference": "PractitionerRole/role-watson",
-              "display": "Dr. David Watson, DDS"
-            }
-          }
-        ],
-        "bodySite": [
-          {
-            "text": "Lower right quadrant"
-          }
-        ],
-        "reasonReference": [
-          {
-            "reference": "Condition/condition-periodontitis"
-          }
-        ],
-        "basedOn": [
-          {
-            "reference": "ServiceRequest/servicerequest-srp-order"
-          }
-        ],
-        "note": [
-          {
-            "text": "Scaling and root planing, lower right quadrant. One of two D4341 quadrant Procedures (the other is the lower left, procedure-d4341-srp-ll) — modeled as two separate Procedure resources to match CDT per-quadrant billing granularity, producing two line items on the Interaction 5 claims-sharing EOB. Performed under approved prior authorization (preAuthRef CT-HUSKYB-PA-2026-00318)."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Procedure/procedure-d4341-srp-lr"
-      }
-    },
-    {
       "fullUrl": "urn:uuid:ce458ee0-7646-5e61-8cab-a9c562dd38cc",
       "resource": {
         "resourceType": "QuestionnaireResponse",
@@ -4249,7 +4121,7 @@
             "value": "SRP-2026-UC03-001"
           }
         ],
-        "status": "completed",
+        "status": "active",
         "intent": "order",
         "priority": "routine",
         "code": {
@@ -4304,7 +4176,7 @@
         ],
         "note": [
           {
-            "text": "The signed SRP order that triggers coverage-requirements discovery (CRD) at the first dental visit. D4341 requires prior authorization under HUSKY B, so the order-sign CRD check (PlanDefinition/plandef-ctdhp-d4341-pa-rule) surfaces the PA requirement; DTR completes QuestionnaireResponse/questionnaireresponse-srp-pa-dtr and PAS submits Claim/claim-d4341-priorauth, approved via ClaimResponse/claimresponse-d4341-priorauth. Routed through Connie; PA intake at BeneCare (CTDHP ASO); DTR/PAS run and adjudicated by Gainwell (DSS fiscal agent). Approved 2026-09-02; performed 2026-09-15."
+            "text": "The signed SRP order that triggers coverage-requirements discovery (CRD) at the first dental visit. D4341 requires prior authorization under HUSKY B, so the order-sign CRD check (PlanDefinition/plandef-ctdhp-d4341-pa-rule) surfaces the PA requirement; DTR completes QuestionnaireResponse/questionnaireresponse-srp-pa-dtr and PAS submits Claim/claim-d4341-priorauth, approved via ClaimResponse/claimresponse-d4341-priorauth. Routed through Connie; PA intake at BeneCare (CTDHP ASO); DTR/PAS run and adjudicated by Gainwell (DSS fiscal agent). Approved 2026-09-02. The treatment itself is not part of UC03."
           }
         ]
       },
@@ -4579,7 +4451,7 @@
           }
         ],
         "action": "R",
-        "recorded": "2026-09-15T11:06:00-04:00",
+        "recorded": "2026-08-13T11:06:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — dental encounter summary and periodontal->glycemic risk Flag routed via Connie and received at the endocrinologist's endpoint.",
         "agent": [
@@ -4689,7 +4561,7 @@
           }
         ],
         "action": "R",
-        "recorded": "2026-09-15T11:06:00-04:00",
+        "recorded": "2026-08-13T11:06:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — dental encounter summary routed via Connie and received at the pediatrician's Epic endpoint.",
         "agent": [
@@ -4782,17 +4654,17 @@
         "id": "careplan-perio",
         "status": "active",
         "intent": "plan",
-        "title": "Post-treatment periodontal care plan — Timothy Jones",
+        "title": "Periodontal care plan — Timothy Jones",
         "subject": {
           "reference": "Patient/patient-timothy-jones",
           "display": "Timothy Jones"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
         "period": {
-          "start": "2026-09-15"
+          "start": "2026-08-13"
         },
         "author": {
           "reference": "PractitionerRole/role-watson",
@@ -4812,6 +4684,12 @@
             }
           },
           {
+            "reference": {
+              "reference": "ServiceRequest/servicerequest-srp-order",
+              "display": "Scaling and root planing, lower right and lower left quadrants, once the plan approves"
+            }
+          },
+          {
             "detail": {
               "kind": "Appointment",
               "status": "not-started",
@@ -4828,7 +4706,7 @@
         ],
         "note": [
           {
-            "text": "Post-treatment care plan surfaced to Timothy's guardian-facing app alongside the visit-complete milestone at Interaction 4. Recall interval and oral-hygiene reinforcement reflect the elevated periodontal risk from Type 1 diabetes."
+            "text": "Care plan surfaced to Timothy's guardian-facing app alongside the visit-complete milestone at Interaction 4. Recall interval and oral-hygiene reinforcement reflect the elevated periodontal risk from Type 1 diabetes."
           }
         ]
       },
@@ -4851,10 +4729,10 @@
           "display": "Timothy Jones"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
-        "date": "2026-09-15T11:00:00-04:00",
+        "date": "2026-08-13T11:00:00-04:00",
         "assessor": {
           "reference": "PractitionerRole/role-watson",
           "display": "Dr. David Watson, DDS — Cornell Scott-Hill Health Center"
@@ -4875,7 +4753,7 @@
             }
           }
         ],
-        "summary": "Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing, two quadrants (D4341 x2), 2026-09-15. Most recent HbA1c requested from chart if available - not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
+        "summary": "Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Planned: scaling and root planing, two quadrants (D4341 x2); prior authorization requested. Most recent HbA1c requested from chart if available - not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
         "note": [
           {
             "text": "Structured summary to the pediatric endocrinologist (Yale Children's Diabetes Program) via Connie — the second of the two simultaneous Interaction 4 summaries. Its clinical point is the bidirectional oral-systemic relationship: it carries the NEW periodontal->glycemic risk Flag (flag-perio-glycemic-risk), which points in the OPPOSITE direction from the Interaction 1 diabetes->periodontal Flag. The two Flags must not be conflated."
@@ -4901,10 +4779,10 @@
           "display": "Timothy Jones"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
-        "date": "2026-09-15T11:00:00-04:00",
+        "date": "2026-08-13T11:00:00-04:00",
         "assessor": {
           "reference": "PractitionerRole/role-watson",
           "display": "Dr. David Watson, DDS — Cornell Scott-Hill Health Center"
@@ -4923,16 +4801,12 @@
             "reference": "Procedure/procedure-d0272-bitewings"
           },
           {
-            "reference": "Procedure/procedure-d4341-srp-lr",
-            "display": "D4341 SRP, lower right"
-          },
-          {
-            "reference": "Procedure/procedure-d4341-srp-ll",
-            "display": "D4341 SRP, lower left"
-          },
-          {
             "reference": "Procedure/procedure-d1330-oral-hygiene",
             "display": "D1330 oral hygiene instructions"
+          },
+          {
+            "reference": "ServiceRequest/servicerequest-srp-order",
+            "display": "Scaling and root planing, ordered"
           }
         ],
         "finding": [
@@ -4943,7 +4817,7 @@
             }
           }
         ],
-        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Scaling and root planing, lower right and lower left quadrants (D4341 x2), 2026-09-15, after prior authorization. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
+        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
         "note": [
           {
             "text": "Structured encounter summary returned to the referring pediatrician (Dr. Smith, NEMG) via Connie — one of two simultaneous summaries at Interaction 4 (the other goes to the endocrinologist). This summary closes the referral loop (see the completed referral Task and ServiceRequest). Transmitted as discrete FHIR, not a PDF."
@@ -4984,11 +4858,11 @@
           "display": "Timothy Jones"
         },
         "period": {
-          "start": "2026-09-15"
+          "start": "2026-08-13"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
         "author": {
           "reference": "PractitionerRole/role-watson",
@@ -5019,7 +4893,7 @@
             "display": "Periodontal->glycemic risk Flag"
           }
         ],
-        "recorded": "2026-09-15T11:06:00-04:00",
+        "recorded": "2026-08-13T11:06:00-04:00",
         "activity": {
           "coding": [
             {
@@ -5094,7 +4968,7 @@
             "display": "Summary delivery Task (pediatrician)"
           }
         ],
-        "recorded": "2026-09-15T11:06:00-04:00",
+        "recorded": "2026-08-13T11:06:00-04:00",
         "activity": {
           "coding": [
             {
@@ -5189,11 +5063,11 @@
           "display": "Timothy Jones"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
-        "authoredOn": "2026-09-15T11:00:00-04:00",
-        "lastModified": "2026-09-15T11:06:00-04:00",
+        "authoredOn": "2026-08-13T11:00:00-04:00",
+        "lastModified": "2026-08-13T11:06:00-04:00",
         "requester": {
           "reference": "Organization/org-cornell-scott",
           "display": "Cornell Scott-Hill Health Center"
@@ -5266,11 +5140,11 @@
           "display": "Timothy Jones"
         },
         "encounter": {
-          "reference": "Encounter/encounter-03-dental-treatment",
-          "display": "Scaling and root planing visit, 2026-09-15"
+          "reference": "Encounter/encounter-03-dental-eval",
+          "display": "Dental evaluation, 2026-08-13"
         },
-        "authoredOn": "2026-09-15T11:00:00-04:00",
-        "lastModified": "2026-09-15T11:06:00-04:00",
+        "authoredOn": "2026-08-13T11:00:00-04:00",
+        "lastModified": "2026-08-13T11:06:00-04:00",
         "requester": {
           "reference": "Organization/org-cornell-scott",
           "display": "Cornell Scott-Hill Health Center"
@@ -5600,72 +5474,6 @@
       "request": {
         "method": "PUT",
         "url": "DiagnosticReport/diagnosticreport-bitewings"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:a9001ea9-5240-56f2-b0bb-a32d4613017b",
-      "resource": {
-        "resourceType": "Encounter",
-        "id": "encounter-03-dental-treatment",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
-            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
-          ]
-        },
-        "text": {
-          "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Second dental visit, after the prior authorization was approved on 2026-09-02. Scaling and root planing, lower right and lower left quadrants.</p></div>"
-        },
-        "status": "finished",
-        "class": {
-          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-          "code": "AMB",
-          "display": "ambulatory"
-        },
-        "type": [
-          {
-            "text": "Scaling and root planing"
-          }
-        ],
-        "subject": {
-          "reference": "Patient/patient-timothy-jones",
-          "display": "Timothy Jones"
-        },
-        "basedOn": [
-          {
-            "reference": "ServiceRequest/servicerequest-srp-order",
-            "display": "Scaling and root planing, two quadrants"
-          }
-        ],
-        "participant": [
-          {
-            "individual": {
-              "reference": "PractitionerRole/role-watson",
-              "display": "Dr. David Watson, DDS"
-            }
-          }
-        ],
-        "period": {
-          "start": "2026-09-15T09:00:00-04:00",
-          "end": "2026-09-15T10:00:00-04:00"
-        },
-        "location": [
-          {
-            "location": {
-              "reference": "Location/loc-cornell-scott",
-              "display": "Cornell Scott-Hill Health Center — Dental, New Haven"
-            }
-          }
-        ],
-        "serviceProvider": {
-          "reference": "Organization/org-cornell-scott",
-          "display": "Cornell Scott-Hill Health Center"
-        }
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Encounter/encounter-03-dental-treatment"
       }
     },
     {

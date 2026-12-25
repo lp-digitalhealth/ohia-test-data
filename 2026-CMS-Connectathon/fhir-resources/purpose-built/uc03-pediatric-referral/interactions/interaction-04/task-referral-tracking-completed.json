@@ -41,11 +41,11 @@
     "display": "Timothy Jones"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-treatment",
-    "display": "Scaling and root planing visit, 2026-09-15"
+    "reference": "Encounter/encounter-03-dental-eval",
+    "display": "Dental evaluation, 2026-08-13"
   },
   "authoredOn": "2026-05-14T09:40:00-04:00",
-  "lastModified": "2026-09-15T11:05:00-04:00",
+  "lastModified": "2026-08-13T11:05:00-04:00",
   "requester": {
     "reference": "Organization/org-nemg",
     "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
@@ -110,7 +110,7 @@
   ],
   "note": [
     {
-      "text": "Task snapshot as of Interaction 4 (2026-09-15, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
+      "text": "Task snapshot as of Interaction 4 (2026-08-13, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
     }
   ]
 }

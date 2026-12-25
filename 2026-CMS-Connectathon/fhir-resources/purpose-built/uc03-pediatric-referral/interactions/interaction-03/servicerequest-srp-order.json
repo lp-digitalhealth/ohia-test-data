@@ -12,7 +12,7 @@
       "value": "SRP-2026-UC03-001"
     }
   ],
-  "status": "completed",
+  "status": "active",
   "intent": "order",
   "priority": "routine",
   "code": {
@@ -67,7 +67,7 @@
   ],
   "note": [
     {
-      "text": "The signed SRP order that triggers coverage-requirements discovery (CRD) at the first dental visit. D4341 requires prior authorization under HUSKY B, so the order-sign CRD check (PlanDefinition/plandef-ctdhp-d4341-pa-rule) surfaces the PA requirement; DTR completes QuestionnaireResponse/questionnaireresponse-srp-pa-dtr and PAS submits Claim/claim-d4341-priorauth, approved via ClaimResponse/claimresponse-d4341-priorauth. Routed through Connie; PA intake at BeneCare (CTDHP ASO); DTR/PAS run and adjudicated by Gainwell (DSS fiscal agent). Approved 2026-09-02; performed 2026-09-15."
+      "text": "The signed SRP order that triggers coverage-requirements discovery (CRD) at the first dental visit. D4341 requires prior authorization under HUSKY B, so the order-sign CRD check (PlanDefinition/plandef-ctdhp-d4341-pa-rule) surfaces the PA requirement; DTR completes QuestionnaireResponse/questionnaireresponse-srp-pa-dtr and PAS submits Claim/claim-d4341-priorauth, approved via ClaimResponse/claimresponse-d4341-priorauth. Routed through Connie; PA intake at BeneCare (CTDHP ASO); DTR/PAS run and adjudicated by Gainwell (DSS fiscal agent). Approved 2026-09-02. The treatment itself is not part of UC03."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "eob-timothy-dental-claims-sharing",
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>UC03's claims-sharing proof point: the third payer context for the ODEDentalClaim profile after Medicaid (UC02a) and commercial (UC02b) — now a CHIP program on a fiscal-agent model (Connecticut DSS sponsor -&gt; Gainwell fiscal agent adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Insurer is Gainwell; billing provider is Cornell Scott-Hill. Five line items: D0150, D0272 and D1330 on 2026-08-13, and D4341 x2 (one per quadrant, matching the two Procedure resources built at Interaction 3) on 2026-09-15. CDT alone is required; no CPT crosswalk applies (dental-payer direction).</p><p>PA number CT-HUSKYB-PA-2026-00318 (from the Interaction 3 ClaimResponse) is carried forward here via supportingInfo and linked to the two D4341 lines (informationSequence).</p><p>Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication. Also out of scope: Dr. Smith's well-child medical claim (billed under the medical benefit), which is a separate billing event not part of this dental claims-sharing package.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>UC03's claims-sharing proof point: the third payer context for the ODEDentalClaim profile after Medicaid (UC02a) and commercial (UC02b) — now a CHIP program on a fiscal-agent model (Connecticut DSS sponsor -&gt; Gainwell fiscal agent adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Insurer is Gainwell; billing provider is Cornell Scott-Hill. Three line items, all on 2026-08-13: D0150, D0272 and D1330. CDT alone is required; no CPT crosswalk applies (dental-payer direction).</p><p>The scaling and root planing (D4341) is ordered but not done, so it is not on this claim, and neither is its prior authorization number.</p><p>Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication. Also out of scope: Dr. Smith's well-child medical claim (billed under the medical benefit), which is a separate billing event not part of this dental claims-sharing package.</p></div>"
   },
   "identifier": [
     {
@@ -26,7 +26,7 @@
     "reference": "Patient/patient-timothy-jones",
     "display": "Timothy Jones"
   },
-  "created": "2026-09-16",
+  "created": "2026-08-14",
   "insurer": {
     "reference": "Organization/org-gainwell",
     "display": "Gainwell Technologies (CMAP fiscal agent — adjudicates and pays HUSKY dental claims)"
@@ -84,13 +84,6 @@
     {
       "sequence": 1,
       "category": {
-        "text": "Prior authorization reference (D4341 scaling and root planing)"
-      },
-      "valueString": "CT-HUSKYB-PA-2026-00318"
-    },
-    {
-      "sequence": 2,
-      "category": {
         "text": "Referring provider's referral"
       },
       "valueReference": {
@@ -143,50 +136,6 @@
         ]
       },
       "servicedDate": "2026-08-13",
-      "quantity": {
-        "value": 1
-      }
-    },
-    {
-      "sequence": 4,
-      "informationSequence": [
-        1
-      ],
-      "productOrService": {
-        "coding": [
-          {
-            "system": "http://www.ada.org/cdt",
-            "code": "D4341",
-            "display": "Periodontal scaling and root planing — four or more teeth per quadrant"
-          }
-        ]
-      },
-      "bodySite": {
-        "text": "Lower right quadrant"
-      },
-      "servicedDate": "2026-09-15",
-      "quantity": {
-        "value": 1
-      }
-    },
-    {
-      "sequence": 5,
-      "informationSequence": [
-        1
-      ],
-      "productOrService": {
-        "coding": [
-          {
-            "system": "http://www.ada.org/cdt",
-            "code": "D4341",
-            "display": "Periodontal scaling and root planing — four or more teeth per quadrant"
-          }
-        ]
-      },
-      "bodySite": {
-        "text": "Lower left quadrant"
-      },
-      "servicedDate": "2026-09-15",
       "quantity": {
         "value": 1
       }

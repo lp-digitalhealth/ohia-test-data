@@ -107,7 +107,7 @@
   ],
   "note": [
     {
-      "text": "STATUS SNAPSHOT NOTE: this is the Interaction 4 (2026-09-15) version of the referral ServiceRequest (same id as the Interaction 1 version), status updated to completed once the encounter summaries close the referral loop. See the Interaction 1 version for the original active status when the referral was first sent."
+      "text": "STATUS SNAPSHOT NOTE: this is the Interaction 4 (2026-08-13) version of the referral ServiceRequest (same id as the Interaction 1 version), status updated to completed once the encounter summaries close the referral loop. See the Interaction 1 version for the original active status when the referral was first sent."
     }
   ]
 }

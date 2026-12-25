@@ -1,10 +1,10 @@
 # UC03-I3: Three Months Later
 
-**Dates:** 2026-08-13 (evaluation, radiographs, prior authorization request), 2026-09-02 (approval), 2026-09-15 (treatment).
+**Dates:** 2026-08-13 (evaluation, radiographs, prior authorization request), 2026-09-02 (approval).
 
 ## What happens
 
-**First dental visit, 2026-08-13.** Timothy, 7, comes with his grandparents. Dr. Watson has the records from interaction 2: Type 1 diabetes, insulin, pump, CGM, and the gingivitis recorded in May.
+**Dental visit, 2026-08-13.** Timothy, 7, comes with his grandparents. Dr. Watson has the records from interaction 2: Type 1 diabetes, insulin, pump, CGM, and the gingivitis recorded in May.
 
 - Comprehensive oral evaluation (`D0150`) and periodontal risk assessment.
 - Probing: localized 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss.
@@ -21,7 +21,7 @@
 4. Gainwell retrieves the two images by ARex.
 5. Approved 2026-09-02, valid to 2026-12-02.
 
-**Second dental visit, 2026-09-15.** Scaling and root planing, lower right and lower left quadrants.
+The use case ends here. Timothy's treatment continues. Interactions 4 and 5 happen while the request is with the plan.
 
 ## What Timothy's guardians see
 
@@ -31,17 +31,16 @@ Nothing in this interaction. The next notification is in interaction 4.
 
 | Step | Resources |
 |---|---|
-| First visit | `Encounter`, `Condition` (diagnosis in words), `Observation` ×2 (periodontal findings, tooth development), `DiagnosticReport` ×2 (risk assessment, bitewings), `Procedure` ×3 (`D0150`, `D0272`, `D1330`), `Communication` |
+| Dental visit | `Encounter`, `Condition` (diagnosis in words), `Observation` ×2 (periodontal findings, tooth development), `DiagnosticReport` ×2 (risk assessment, bitewings), `Procedure` ×3 (`D0150`, `D0272`, `D1330`), `Communication` |
 | Prior authorization | `ServiceRequest` (the order), `QuestionnaireResponse`, `Claim`, `ClaimResponse` (`preAuthRef`), `Task` |
 | Radiographs to the plan | ARex: `List` (manifest), `DocumentReference` ×2, `Provenance` |
-| Second visit | `Encounter`, `Procedure` ×2 (`D4341`, one per quadrant) |
 | Referral | `Task`, now `in-progress`, with Dr. Watson as owner |
 
 ## What to test
 
 - Mixed dentition and periodontal disease in a child, in the ODE profiles.
 - The whole prior authorization cycle: routed by Connie, taken in by BeneCare, decided by Gainwell.
-- The treatment is dated after the approval, and both `D4341` lines carry its number in interaction 5.
+- The order stays `active` after the approval. No `Procedure` or claim line for `D4341`: the treatment is not done.
 - The plan retrieves the images before the ARex manifest expires on 2026-09-12.
 
 There is no LOINC code for a periodontal risk assessment score, so it is text.
@@ -52,5 +51,3 @@ There is no LOINC code for a periodontal risk assessment score, so it is text.
 - What the bitewings show, and whether other radiographs are needed
 - The pocket depths
 - `D4341` (four or more teeth in a quadrant) for a localized disease; `D4342` is for one to three teeth
-- Home care teaching at the first visit
-- Both reports sent only after the treatment, a month after the diagnosis

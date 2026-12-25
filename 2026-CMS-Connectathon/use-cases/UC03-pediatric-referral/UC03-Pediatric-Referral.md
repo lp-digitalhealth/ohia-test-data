@@ -69,7 +69,7 @@ Dr. Smith recommends that Timothy follow up with a **pediatric dental provider**
 
 **With structured record exchange:** Dr. Watson receives Timothy's medical records from Northeast Medical Group **prior to the dental encounter**, transmitted through **Connie** (Connecticut Health Information Exchange) using a FHIR-based provider-to-provider push via CDex. The records — routed by Connie from the Epic FHIR endpoint at Yale New Haven Health — include Timothy's diagnoses, active medications, CGM device, care team, and the oral health assessment findings documented by Dr. Smith. The insulin is patient-reported, from the family's app. The records arrive in time for Dr. Watson to review before Timothy's appointment.
 
-**First dental visit, August 13, 2026:** Dr. Watson conducts a **comprehensive oral evaluation** (`D0150`) and a **periodontal risk assessment (PRA)**, and takes **two bitewings** (`D0272`). He finds 4–5 mm pockets with bleeding, and bone loss at the lower right and lower left first primary molars. Diagnosis: **aggressive periodontitis, localized, slight**. The gingivitis seen in May was the visible part of it.
+**Dental visit, August 13, 2026:** Dr. Watson conducts a **comprehensive oral evaluation** (`D0150`) and a **periodontal risk assessment (PRA)**, and takes **two bitewings** (`D0272`). He finds 4–5 mm pockets with bleeding, and bone loss at the lower right and lower left first primary molars. Diagnosis: **aggressive periodontitis, localized, slight**. The gingivitis seen in May was the visible part of it.
 
 Treatment plan:
 
@@ -78,11 +78,11 @@ Treatment plan:
 
 **Prior authorization:** `D4341` needs prior authorization under Husky B. Dr. Watson sends the request after the visit, with the PRA and the radiograph report; the plan retrieves the two images by ARex. Approved September 2, 2026.
 
-**Second dental visit, September 15, 2026:** scaling and root planing, lower right and lower left quadrants.
+The use case ends here. Timothy's treatment continues.
 
-**Bidirectional summary return:** After the treatment, Dr. Watson transmits a **structured encounter summary** to two members of Timothy's medical care team:
+**Bidirectional summary return:** The same day as the visit, Dr. Watson transmits a **structured encounter summary** to two members of Timothy's medical care team:
 
-1. **Dr. Smith** (pediatrician) — including the periodontitis diagnosis, treatment performed, and oral hygiene care plan
+1. **Dr. Smith** (pediatrician) — including the periodontitis diagnosis, the planned treatment, and the oral hygiene care plan
 2. **Timothy's pediatric endocrinologist** — including the periodontitis diagnosis, the documented diabetes-periodontal relationship, and a note on the bidirectional oral-systemic risk: periodontitis exacerbates glycemic dysregulation, and poor glycemic control accelerates periodontal disease progression
 
 Both summaries are transmitted as structured FHIR data via CDex provider-to-provider push, through Connie as the central routing hub.
@@ -104,12 +104,12 @@ Timothy's patient record — accessible through the Husky B patient application 
 | **Medical records transmitted to dental provider — via Connie:** Northeast Medical Group transmits Timothy's medical records to Dr. Watson's practice prior to the dental encounter, routed through Connie (Connecticut HIE). | Da Vinci CDex / US Core / Connie HIE | `Bundle` (patient summary): `Patient`, `Condition` (E10.9, K05.00, Z77.22), `MedicationRequest` (insulin lispro), `Device` (CGM, insulin pump), `CareTeam` (pediatrician, endocrinologist, dietitian), `Observation` (oral health findings); transmitted via CDex provider-to-provider push, routed through Connie FHIR endpoint. |
 | **Medical records received at dental practice:** Dr. Watson reviews Timothy's full medical context — diabetes status, medications, CGM device, care team, oral health findings — before the encounter begins. | US Core / ODE (Under Development) | `Bundle` received via interim FHIR server at pediatric dental practice; surfaced in dental provider workflow prior to appointment. |
 | **Comprehensive oral evaluation and periodontal risk assessment:** Dr. Watson completes a full evaluation, PRA and two bitewings, and diagnoses periodontitis. | US Core / ODE (Under Development) | `Encounter` (in-office, POS 11); `Condition` (aggressive periodontitis, localized, slight); `Observation` (periodontal findings per site, tooth development status); `DiagnosticReport` (PRA; bitewings, D0272); radiographs to the plan by ARex. |
-| **Treatment performed:** After approval, at a second visit, Dr. Watson performs scaling and root planing. | US Core / ODE (Under Development) | `Encounter` (second visit); `Procedure` ×2 (D4341 — scaling and root planing, one per quadrant). |
+| **Treatment ordered:** Dr. Watson orders scaling and root planing and requests prior authorization. | US Core; Da Vinci DTR / PAS; ARex | `ServiceRequest` (D4341, two quadrants); `QuestionnaireResponse`; `Claim` and `ClaimResponse`; ARex manifest for the two bitewings. |
 | **Oral hygiene education:** Dental hygienist provides oral hygiene education to patient and grandmother. | US Core / ODE (Under Development) | `Procedure` (D1330 — oral hygiene instructions); `Communication` (education delivered to guardian); oral hygiene supplies documented in encounter notes. |
-| **Encounter summary returned to pediatrician — via Connie:** Dr. Watson transmits a structured summary to Dr. Smith at Northeast Medical Group, routed through Connie. | Da Vinci CDex / ODE (Under Development) / Connie HIE | `ClinicalImpression` (encounter summary); `Condition` (aggressive periodontitis, confirmed); `Procedure` (completed); `CarePlan` (post-treatment oral hygiene, recall frequency); CDex provider-to-provider push routed through Connie to Epic FHIR endpoint at Yale New Haven Health. |
+| **Encounter summary returned to pediatrician — via Connie:** Dr. Watson transmits a structured summary to Dr. Smith at Northeast Medical Group, routed through Connie. | Da Vinci CDex / ODE (Under Development) / Connie HIE | `ClinicalImpression` (encounter summary); `Condition` (aggressive periodontitis, confirmed); `Procedure` (completed); `CarePlan` (planned treatment, oral hygiene, recall frequency); CDex provider-to-provider push routed through Connie to Epic FHIR endpoint at Yale New Haven Health. |
 | **Encounter summary returned to endocrinologist — via Connie:** Dr. Watson transmits a structured summary to Timothy's pediatric endocrinologist, including the diabetes-periodontal relationship. | Da Vinci CDex / ODE (Under Development) / Connie HIE | Separate `ClinicalImpression` push to endocrinologist FHIR endpoint via Connie; includes diabetes-periodontal bidirectional risk notation; `Flag` recommending glycemic review given the periodontal disease. |
 | **Patient application updated:** Timothy's Husky B patient application (guardian proxy) shows the dental encounter complete with care plan. | FHIR Subscriptions Backport IG / US Core | Subscription event on `ServiceRequest` status change; `CarePlan` surfaced to guardian proxy application via SMART App Launch. |
-| **Claims submission:** Pediatric dental practice submits 837D to Gainwell (CMAP) for dental services rendered. | X12 837D | 837D: D0150, D0272, D1330, D4341 ×2 (quadrants); POS 11; Dr. Watson as rendering provider; Timothy's Husky B Medicaid ID on claim; adjudicated and paid by Gainwell, not BeneCare. |
+| **Claims submission:** Pediatric dental practice submits 837D to Gainwell (CMAP) for dental services rendered. | X12 837D | 837D: D0150, D0272, D1330; POS 11; Dr. Watson as rendering provider; Timothy's Husky B Medicaid ID on claim; adjudicated and paid by Gainwell, not BeneCare. |
 
 ---
 
@@ -154,7 +154,7 @@ The core interoperability problem this use case addresses: a pediatric dental pr
 | `CareTeam` | US Core | Timothy's full care team — pediatrician, endocrinologist, registered dietitian — transmitted with medical records bundle to dental practice |
 | `Organization` | US Core / Plan-Net | Northeast Medical Group (Yale New Haven Health, Epic instance); Cornell Scott-Hill Health Center (dental); Connie HIE (routing hub); CTDHP dental plan + BeneCare ASO; Gainwell/CMAP (fiscal agent/payer); Yale Children's Diabetes Program (endocrinology) |
 | `Location` | US Core | Northeast Medical Group (POS 11); pediatric dental practice (POS 11); both in Connecticut |
-| `Encounter` | US Core | Well-child exam (Northeast Medical Group, Dr. Smith, POS 11); two dental encounters, evaluation and treatment (pediatric dental practice, Dr. Watson, POS 11) |
+| `Encounter` | US Core | Well-child exam (Northeast Medical Group, Dr. Smith, POS 11); dental encounter (pediatric dental practice, Dr. Watson, POS 11) |
 | `Condition` | US Core / ODE | E10.9 (Type 1 diabetes, without complications); K05.00 (acute gingivitis, plaque-induced — documented at well-child visit); aggressive periodontitis, localized, slight, in words (confirmed at dental encounter); Z77.22 (tobacco smoke exposure) |
 | `Flag` | US Core | Type 1 diabetes — elevated periodontal risk flag created by Dr. Smith and transmitted with referral and medical records bundle to dental practice; post-encounter flag from Dr. Watson to endocrinologist noting periodontitis-glycemic dysregulation relationship |
 | `Observation` | US Core / ODE | Oral health assessment findings from well-child visit (gingivitis, tooth loss, pain); periodontal findings per site from dental examination; CGM device readings (if available — surfaced from Epic via Care Everywhere); tooth development status (primary vs. permanent tooth eruption) |
@@ -163,9 +163,9 @@ The core interoperability problem this use case addresses: a pediatric dental pr
 | `ServiceRequest` | US Core / ODE | Structured referral from Dr. Smith to pediatric dental practice; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Oral health assessment findings from well-child visit, transmitted as supporting documentation with referral; the two ARex image entries |
 | `DiagnosticReport` | US Core / ODE | Periodontal risk assessment (PRA) completed by Dr. Watson; structured findings supporting periodontitis diagnosis; bitewing report |
-| `Procedure` | US Core / ODE | D0150 (comprehensive oral evaluation); D0272 (two bitewings); D4341 (scaling and root planing, per quadrant ×2); D1330 (oral hygiene instructions) |
-| `ClinicalImpression` | ODE | (1) Structured encounter summary from dental practice to pediatrician — periodontitis diagnosis, treatment, care plan; (2) Separate structured summary to endocrinologist — periodontitis diagnosis, diabetes-periodontal relationship, recommendation for glycemic review |
-| `CarePlan` | US Core | Post-treatment plan including oral hygiene regimen, recall frequency, permanent restoration follow-up; surfaced to guardian proxy application |
+| `Procedure` | US Core / ODE | D0150 (comprehensive oral evaluation); D0272 (two bitewings); D1330 (oral hygiene instructions) |
+| `ClinicalImpression` | ODE | (1) Structured encounter summary from dental practice to pediatrician — periodontitis diagnosis, planned treatment, care plan; (2) Separate structured summary to endocrinologist — periodontitis diagnosis, diabetes-periodontal relationship, recommendation for glycemic review |
+| `CarePlan` | US Core | Planned treatment, oral hygiene regimen, recall frequency, permanent restoration follow-up; surfaced to guardian proxy application |
 | `Appointment` / `AppointmentResponse` | US Core | Dental appointment created by practice; response surfaced to guardian proxy application |
 | `Task` | CDex | Tracks the open referral as an actionable item at the dental practice; tracks each outbound summary as a task until delivery confirmed by Connie routing layer |
 | `Subscription` / `SubscriptionStatus` | FHIR Subscriptions Backport IG | Push notifications to guardian proxy application at referral creation, appointment confirmation, encounter complete |
@@ -208,10 +208,10 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | X12 Transaction | Trigger | Scope Note |
 |---|---|---|
 | **270 / 271** — Eligibility & Benefit Inquiry / Response | New Haven pediatric practice verifies Timothy's Husky B dental eligibility at referral creation; Dr. Watson's practice verifies at check-in | Queries the Husky B dental benefit via Gainwell/CMAP; confirms active Husky B enrollment, covered pediatric dental services, and annual benefit limits |
-| **837D** — Dental Claim (Pediatric Dental Practice) | Dr. Watson's practice submits claim to Gainwell (CMAP) for all dental services rendered | CDT D0150 (comprehensive oral evaluation), D0272 (two bitewings) and D1330 (oral hygiene instructions) on 2026-08-13; D4341 ×2 (scaling and root planing, two quadrants) on 2026-09-15; POS 11; Dr. Watson as rendering provider; Timothy's Husky B Medicaid ID on claim. Prior authorization/post-procedure review, where required, is handled by CTDHP/BeneCare; the claim itself is adjudicated and paid by Gainwell |
+| **837D** — Dental Claim (Pediatric Dental Practice) | Dr. Watson's practice submits claim to Gainwell (CMAP) for all dental services rendered | CDT D0150 (comprehensive oral evaluation), D0272 (two bitewings) and D1330 (oral hygiene instructions) on 2026-08-13; POS 11; Dr. Watson as rendering provider; Timothy's Husky B Medicaid ID on claim. Prior authorization/post-procedure review, where required, is handled by CTDHP/BeneCare; the claim itself is adjudicated and paid by Gainwell |
 | **835** — Remittance Advice | Gainwell (CMAP) adjudicates and returns remittance | Connecticut Medicaid / Husky B fee schedule rates; claim adjustment reason codes; any benefit limitation denials surfaced as named test findings |
 
-> **Note on CRD / DTR / PAS / 278:** Coverage-requirements discovery does **not** fire at the I1 referral — that is a referral for a *covered evaluation*, so the benefit is simply confirmed active. **CRD fires at the first dental visit (I3)** when Dr. Watson plans a procedure. **D4341 (scaling and root planing) requires prior authorization** under the HUSKY B benefit — so the full **CRD → DTR → PAS (X12 278)** cycle is exercised at I3: CRD surfaces the PA requirement, and **DTR and PAS are performed downstream by Gainwell** (the DSS fiscal agent), routed through **Connie** with PA intake handled by CTDHP/BeneCare. The resulting `preAuthRef` is carried on the D4341 lines of the I5 claims package. A [Connecticut Medicaid bulletin from 2023](https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb23_69.pdf&URI=Bulletins/pb23_69.pdf) states the prior authorization requirement.
+> **Note on CRD / DTR / PAS / 278:** Coverage-requirements discovery does **not** fire at the I1 referral — that is a referral for a *covered evaluation*, so the benefit is simply confirmed active. **CRD fires at the first dental visit (I3)** when Dr. Watson plans a procedure. **D4341 (scaling and root planing) requires prior authorization** under the HUSKY B benefit — so the full **CRD → DTR → PAS (X12 278)** cycle is exercised at I3: CRD surfaces the PA requirement, and **DTR and PAS are performed downstream by Gainwell** (the DSS fiscal agent), routed through **Connie** with PA intake handled by CTDHP/BeneCare. The I5 claims package does not carry the `preAuthRef`: the scaling is approved but not done. A [Connecticut Medicaid bulletin from 2023](https://www.ctdssmap.com/CTPortal/Information/Get-Download-File?Filename=pb23_69.pdf&URI=Bulletins/pb23_69.pdf) states the prior authorization requirement.
 
 > **BeneCare role clarification:** BeneCare is the Administrative Services Organization (ASO) that **administers the CTDHP dental plan** — provider network, Plan-Net directory, referral coordination, member services, and PA/post-procedure review intake. BeneCare **facilitates** administration; it is **not** the claims payer and does **not** adjudicate 837D claims. The Plan-Net provider directory query is directed at the CTDHP/BeneCare network directory; the 837D claim is routed to **Gainwell** (CMAP), which adjudicates and pays it.
 
@@ -224,7 +224,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | `D0150` | Comprehensive oral evaluation — new or established patient | Pediatric dental practice / Dr. Watson | Covered; once per provider per benefit year |
 | `D0272` | Bitewings - two radiographic images | Pediatric dental practice / Dr. Watson | Not checked |
 | `D1330` | Oral hygiene instructions | Pediatric dental practice / Dental hygienist | Covered; confirm frequency limits under Husky B |
-| `D4341` | Periodontal scaling and root planing — four or more teeth per quadrant | Pediatric dental practice / Dr. Watson | Covered; **requires prior authorization** — PA cycle (CRD/DTR/PAS) exercised in I3; billed as two lines (two quadrants); medical-necessity documentation required for a pediatric patient |
+| `D4341` | Periodontal scaling and root planing — four or more teeth per quadrant | Pediatric dental practice / Dr. Watson | Covered; **requires prior authorization** — PA cycle (CRD/DTR/PAS) exercised in I3; requested for two quadrants; not done or billed in this use case; medical-necessity documentation required for a pediatric patient |
 
 ### LOINC Codes in Scope
 
@@ -289,7 +289,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Dental Network** | CTDHP / BeneCare provider network | In-network dental providers |
 | **Annual Dental Maximum** | Per Connecticut Medicaid fee schedule | Confirm current Husky B benefit year |
 | **Preventive / Diagnostic** | Covered | D0150, D1330 |
-| **Periodontal Treatment** | Covered; prior authorization required | D4341 — unusual for pediatric patient; PA (CRD/DTR/PAS) obtained before the treatment visit; medical necessity required |
+| **Periodontal Treatment** | Covered; prior authorization required | D4341 — unusual for pediatric patient; PA (CRD/DTR/PAS) obtained in I3; medical necessity required |
 | **Claims Payer / Fiscal Agent EDI ID** | CT-CMAP-EDI | Gainwell / CMAP — HIPAA X12 claims routing and adjudication (synthetic) |
 | **Claims Payer (Gainwell/CMAP) FHIR Endpoint** | `https://gainwell.example.org/fhir/r4` | Synthetic FHIR API — Gainwell/CMAP (eligibility, claims) |
 | **CTDHP / BeneCare FHIR Endpoint** | `https://benecare.example.org/fhir/r4` | Synthetic FHIR API — Plan-Net directory, referral coordination, PA intake |
@@ -411,7 +411,7 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Organization** | Cornell Scott-Hill Health Center | Employment |
 | **Husky B Participation** | Active — CTDHP / BeneCare network | Confirmed via Plan-Net |
 | **Place of Service** | 11 — Office | In-office setting |
-| **Role in Use Case** | Receiving dental provider; sender of bidirectional encounter summaries | Dental evaluation, PRA, treatment; transmits summaries to pediatrician and endocrinologist |
+| **Role in Use Case** | Receiving dental provider; sender of bidirectional encounter summaries | Dental evaluation, PRA, treatment plan; transmits summaries to pediatrician and endocrinologist |
 
 #### Pediatric Endocrinologist (Unnamed — Care Team Member)
 
@@ -479,20 +479,19 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | **Onset** | Not known; diagnosed 2026-08-13 | Gingivitis recorded 2026-05-14, not probed or imaged |
 | **Note** | Type 1 diabetes is a contributing condition. Mixed dentition — primary and partially erupted permanent teeth present. PRA completed and documented. | Clinical note |
 
-#### Procedure (Scaling and Root Planing)
+#### ServiceRequest (Scaling and Root Planing Order)
 
 | FHIR Element | Value | Notes |
 |---|---|---|
-| **Status** | Completed | Procedure performed |
+| **Status** | Active | Ordered, not done in this use case |
 | **Code** | D4341 (CDT) | Periodontal scaling and root planing — four or more teeth per quadrant |
 | **Subject** | Timothy Jones | Patient reference |
-| **Performer** | Dr. David Watson, DDS | Performing dental provider |
-| **Performed DateTime** | 2026-09-15 | Second dental visit |
-| **Body Site** | Lower right quadrant; lower left quadrant | Affected periodontal quadrants |
-| **Reason Reference** | Aggressive periodontitis, localized, slight; Type 1 diabetes, E10.9 (elevated periodontal risk) | Linked diagnoses |
-| **Note** | Supragingival and subgingival scaling and root planing completed in two quadrants. Patient tolerance good. | Operative note |
+| **Requester** | Dr. David Watson, DDS | Dental provider |
+| **Authored On** | 2026-08-13 | Dental visit |
+| **Areas** | Lower right quadrant; lower left quadrant | Affected periodontal quadrants |
+| **Reason** | Aggressive periodontitis, localized, slight | In words |
 
-#### Radiographs (First Dental Visit)
+#### Radiographs
 
 | FHIR Element | Value | Notes |
 |---|---|---|
@@ -506,10 +505,10 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | FHIR Element | Value | Notes |
 |---|---|---|
 | **Status** | Completed | Summary complete |
-| **Date** | 2026-09-15 | Date of summary |
+| **Date** | 2026-08-13 | Date of summary |
 | **Assessor** | Dr. David Watson, DDS | Dental provider |
 | **Recipient** | Dr. Laura Smith, MD — Northeast Medical Group | Via Connie routing |
-| **Summary** | Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Scaling and root planing, lower right and lower left quadrants (D4341 ×2), 2026-09-15, after prior authorization. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. | Encounter summary |
+| **Summary** | Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 ×2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. | Encounter summary |
 | **Recommendations** | 1. Six-month dental recall with periodontal reassessment; 2. Reinforce oral hygiene at medical visits; 3. Periodontal disease and glycemic control are bidirectionally linked — coordination with endocrinologist recommended | Care plan |
 
 #### ClinicalImpression (Encounter Summary — to Endocrinologist, via Connie)
@@ -517,10 +516,10 @@ Timothy's dental services are covered under **Husky B** (Connecticut CHIP). The 
 | FHIR Element | Value | Notes |
 |---|---|---|
 | **Status** | Completed | Summary complete |
-| **Date** | 2026-09-15 | Date of summary |
+| **Date** | 2026-08-13 | Date of summary |
 | **Assessor** | Dr. David Watson, DDS | Dental provider |
 | **Recipient** | Pediatric Endocrinologist — Connecticut | Via Connie routing |
-| **Summary** | Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Scaling and root planing, two quadrants (D4341 ×2), 2026-09-15. Most recent HbA1c requested from chart if available — not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management. | Encounter summary |
+| **Summary** | Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Planned: scaling and root planing, two quadrants (D4341 ×2); prior authorization requested. Most recent HbA1c requested from chart if available — not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management. | Encounter summary |
 | **Flag Transmitted** | Periodontitis-glycemic dysregulation risk — recommend HbA1c review and diabetes management reassessment | Diabetes-oral health clinical advisory |
 | **Recommendations** | 1. Review HbA1c trend in context of periodontitis diagnosis; 2. Advise family on oral-systemic connection — improved glycemic control supports periodontal healing; 3. Coordinate recall with dental provider at six months | Clinical advisory |
 
@@ -554,7 +553,7 @@ Medical diagnoses have a code. Dr. Watson's dental diagnosis is text.
 | `D0150` | Comprehensive oral evaluation — new or established patient | Dr. Watson | Covered under Husky B |
 | `D0272` | Bitewings - two radiographic images | Dr. Watson | Not checked |
 | `D1330` | Oral hygiene instructions | Dental hygienist | Covered; confirm frequency limits |
-| `D4341` | Periodontal scaling and root planing — four or more teeth per quadrant | Dr. Watson | Covered; **requires prior authorization** (PA cycle after the first visit); billed as two lines (two quadrants); medical necessity documentation required for pediatric patient |
+| `D4341` | Periodontal scaling and root planing — four or more teeth per quadrant | Dr. Watson | Covered; **requires prior authorization** (PA cycle after the visit); requested for two quadrants; not done or billed in this use case; medical necessity documentation required for pediatric patient |
 
 #### LOINC Codes
 
@@ -569,7 +568,7 @@ Medical diagnoses have a code. Dr. Watson's dental diagnosis is text.
 
 ### 7. Timeline & Dates
 
-Assumed, for a dentist to confirm: Timothy's age, all dates, what the radiographs show, the pocket depths, `D4341` (four or more teeth in a quadrant) for a localized disease, home care teaching at the first visit, and both reports sent only after the treatment.
+Assumed, for a dentist to confirm: Timothy's age, all dates, what the radiographs show, the pocket depths, `D4341` (four or more teeth in a quadrant) for a localized disease, and the recall at six months.
 
 #### Service Timeline
 
@@ -583,14 +582,13 @@ Assumed, for a dentist to confirm: Timothy's age, all dates, what the radiograph
 | **Appointment scheduled with Dr. Watson** | ~2026-05-19 | Practice staff | Dental PMS |
 | **Medical records bundle transmitted via Connie** | 2026-08-06 | Northeast Medical Group | Epic FHIR → Connie → Interim FHIR server |
 | **Medical records received at dental practice** | 2026-08-06 | Dental practice system | Interim FHIR server |
-| **First dental visit — evaluation, bitewings, OHE** | 2026-08-13 | Dr. Watson / Hygienist | Dental PMS |
+| **Dental visit — evaluation, bitewings, OHE** | 2026-08-13 | Dr. Watson / Hygienist | Dental PMS |
 | **Prior authorization requested** | 2026-08-13 | Dr. Watson | CRD, DTR, PAS → Connie → Gainwell; images by ARex |
+| **Encounter summary transmitted to Dr. Smith — via Connie** | 2026-08-13 | Dr. Watson | CDex → Connie → Epic FHIR (Yale New Haven Health) |
+| **Encounter summary transmitted to endocrinologist — via Connie** | 2026-08-13 | Dr. Watson | CDex → Connie → Endocrinology FHIR endpoint |
+| **Guardian proxy application updated — encounter complete** | 2026-08-13 | Patient application | FHIR Subscription event |
+| **837D submitted to Gainwell (CMAP)** | 2026-08-14 | Dental practice billing | D0150, D0272, D1330 → Gainwell/CMAP EDI (adjudicated + paid by Gainwell) |
 | **Prior authorization approved** | 2026-09-02 | Gainwell | PAS response |
-| **Second dental visit — scaling and root planing** | 2026-09-15 | Dr. Watson | Dental PMS |
-| **Encounter summary transmitted to Dr. Smith — via Connie** | 2026-09-15 | Dr. Watson | CDex → Connie → Epic FHIR (Yale New Haven Health) |
-| **Encounter summary transmitted to endocrinologist — via Connie** | 2026-09-15 | Dr. Watson | CDex → Connie → Endocrinology FHIR endpoint |
-| **Guardian proxy application updated — encounter complete** | 2026-09-15 | Patient application | FHIR Subscription event |
-| **837D submitted to Gainwell (CMAP)** | 2026-09-16 | Dental practice billing | D0150, D0272, D1330, D4341 ×2 → Gainwell/CMAP EDI (adjudicated + paid by Gainwell) |
 
 #### Key Timeline Constraints
 
@@ -598,12 +596,12 @@ Assumed, for a dentist to confirm: Timothy's age, all dates, what the radiograph
 |---|---|---|
 | **Pre-encounter record delivery** | At least 7 days before dental appointment | Dental provider review and treatment planning before encounter |
 | **Appointment lead time** | Three months from referral | Reflects real-world Husky B pediatric dental access — an access gap this use case is designed to surface |
-| **Encounter summary return — pediatrician** | Same day as the treatment | Enables Dr. Smith to act on periodontitis diagnosis at next medical visit |
-| **Encounter summary return — endocrinologist** | Same day as the treatment | Enables glycemic review in context of periodontal disease burden |
+| **Encounter summary return — pediatrician** | Same day as the dental visit | Enables Dr. Smith to act on periodontitis diagnosis at next medical visit |
+| **Encounter summary return — endocrinologist** | Same day as the dental visit | Enables glycemic review in context of periodontal disease burden |
 
 #### Key Access Gap Surfaced by This Use Case
 
-> The three-month gap between referral creation (May 14) and available dental appointment (August 13) reflects a real access constraint in Connecticut's Husky B pediatric dental network — a finding that is itself clinically significant. It delayed the diagnosis: the periodontitis was found only at the dental visit, and treatment followed a month later, after prior authorization.
+> The three-month gap between referral creation (May 14) and available dental appointment (August 13) reflects a real access constraint in Connecticut's Husky B pediatric dental network — a finding that is itself clinically significant. It delayed the diagnosis: the periodontitis was found only at the dental visit.
 
 ---
 
