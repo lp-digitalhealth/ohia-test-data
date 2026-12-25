@@ -1,0 +1,88 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "questionnaireresponse-imrt-pa-dtr",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-imrt-order",
+      "display": "IMRT order"
+    }
+  ],
+  "questionnaire": "http://ibx.com/fhir/Questionnaire/imrt-pa-dtr|1.1.0",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-01-imrt-order"
+  },
+  "authored": "2026-07-29T08:45:00-04:00",
+  "author": {
+    "reference": "PractitionerRole/role-whitfield",
+    "display": "Marcus Whitfield, MD"
+  },
+  "item": [
+    {
+      "linkId": "1",
+      "text": "Diagnosis and stage",
+      "answer": [
+        {
+          "valueString": "Squamous cell carcinoma, right lateral border of tongue, T3 N2b M0, stage IVA"
+        }
+      ]
+    },
+    {
+      "linkId": "2",
+      "text": "Treatment site",
+      "answer": [
+        {
+          "valueString": "Tongue and neck"
+        }
+      ]
+    },
+    {
+      "linkId": "3",
+      "text": "Planned total dose (Gy) and number of fractions",
+      "answer": [
+        {
+          "valueString": "70 Gy in 35 fractions"
+        }
+      ]
+    },
+    {
+      "linkId": "4",
+      "text": "Dentist's consultation before radiation to the head and neck: oral evaluation report",
+      "answer": [
+        {
+          "valueReference": {
+            "reference": "DiagnosticReport/diagnosticreport-oral-evaluation",
+            "display": "Oral evaluation report, 2026-07-28"
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "5",
+      "text": "Rendering facility name and NPI",
+      "answer": [
+        {
+          "valueString": "Fox Chase Cancer Center, NPI 2900000011"
+        }
+      ]
+    },
+    {
+      "linkId": "6",
+      "text": "Ordering physician name and NPI",
+      "answer": [
+        {
+          "valueString": "Marcus Whitfield, MD, NPI 2100000019"
+        }
+      ]
+    }
+  ]
+}

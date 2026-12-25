@@ -8,18 +8,20 @@
       "value": "IBX-DTR-IMRT-001"
     }
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "IBXImrtPriorAuthDTR",
   "title": "IBX IMRT Prior Authorization — Documentation Requirements",
   "status": "active",
   "experimental": false,
   "publisher": "Independence Blue Cross, Inc",
-  "description": "Da Vinci DTR questionnaire completed by the ordering provider (or auto-populated via CQL/SDC pre-population) to satisfy IBX's IMRT prior authorization documentation requirements. Referenced by PlanDefinition/plandef-ibx-imrt-pa-rule.",
-  "subjectType": ["Patient"],
+  "description": "Da Vinci DTR questionnaire for IBX's IMRT prior authorization. Completed by the ordering provider, from the record where possible. Referenced by PlanDefinition/plandef-ibx-imrt-pa-rule. The dentist's consultation (item 4) is a test rule, not a published Independence Blue Cross policy.",
+  "subjectType": [
+    "Patient"
+  ],
   "item": [
     {
       "linkId": "1",
-      "text": "Diagnosis requiring IMRT",
+      "text": "Diagnosis and stage",
       "type": "string",
       "required": true
     },
@@ -31,37 +33,24 @@
     },
     {
       "linkId": "3",
-      "text": "Planned total dose (Gy) and fractionation schedule",
+      "text": "Planned total dose (Gy) and number of fractions",
       "type": "string",
       "required": true
     },
     {
       "linkId": "4",
-      "text": "Has a pre-treatment dental clearance been completed?",
-      "type": "boolean",
+      "text": "Dentist's consultation before radiation to the head and neck: oral evaluation report",
+      "type": "reference",
       "required": true
     },
     {
       "linkId": "5",
-      "text": "If dental clearance is pending, planned/actual radiation start date",
-      "type": "date",
-      "required": false,
-      "enableWhen": [
-        {
-          "question": "4",
-          "operator": "=",
-          "answerBoolean": false
-        }
-      ]
-    },
-    {
-      "linkId": "6",
       "text": "Rendering facility name and NPI",
       "type": "string",
       "required": true
     },
     {
-      "linkId": "7",
+      "linkId": "6",
       "text": "Ordering physician name and NPI",
       "type": "string",
       "required": true

@@ -9,11 +9,10 @@
   "target": [
     {
       "reference": "ServiceRequest/servicerequest-dental-referral",
-      "display": "Referral: Pre-radiation dental clearance evaluation"
+      "display": "Oral evaluation before radiation to the head and neck"
     },
     {
-      "reference": "Task/task-360x-dental-referral",
-      "display": "360X referral tracking Task"
+      "reference": "Task/task-360x-dental-referral"
     }
   ],
   "recorded": "2026-07-06T10:30:00-04:00",
@@ -39,7 +38,7 @@
       },
       "who": {
         "reference": "PractitionerRole/role-whitfield",
-        "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
+        "display": "Marcus Whitfield, MD"
       }
     },
     {
@@ -62,7 +61,7 @@
     {
       "role": "source",
       "what": {
-        "display": "OMG^O19 HL7 v2.5.1 message (PCC-55 Referral Request), translated by the ODE/360X bridge into this FHIR referral bundle. The medicines are patient-reported: John shared them with the cancer center from his personal health record app."
+        "display": "360X referral request (OMG^O19), converted by the bridge. The medicines are patient-reported: John shared them from the personal health record app he chose."
       }
     }
   ]

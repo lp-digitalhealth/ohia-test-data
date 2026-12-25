@@ -8,7 +8,7 @@
   },
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>This PA request is for the IMRT/radiation service itself (the same service flagged as requiring prior authorization back in Interaction 1's order-sign CRD evaluation) — NOT a claim for Dr. Bellweather's dental procedures. The dental clearance is included here only as supporting evidence that the prerequisite condition (dental clearance) has been satisfied. Uses Da Vinci PAS, which replaces the legacy X12 278 transaction entirely with FHIR Claim/ClaimResponse — the 278 is out of scope for this use case.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Prior authorization request for IMRT. The oral evaluation report is supporting documentation. The dental procedures are not part of the request.</p></div>"
   },
   "identifier": [
     {
@@ -31,7 +31,7 @@
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "created": "2026-08-01T09:00:00-04:00",
+  "created": "2026-07-29T09:00:00-04:00",
   "insurer": {
     "reference": "Organization/org-ibx",
     "display": "Independence Blue Cross, Inc"
@@ -50,29 +50,31 @@
   },
   "careTeam": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-careTeamClaimScope",
+          "valueBoolean": true
+        }
+      ],
       "sequence": 1,
       "provider": {
         "reference": "PractitionerRole/role-whitfield",
-        "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
-      },
-      "responsible": true,
-      "role": {
-        "coding": [
-          {
-            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBClaimCareTeamRole",
-            "code": "rendering",
-            "display": "Rendering provider"
-          }
-        ]
+        "display": "Marcus Whitfield, MD"
       }
     }
   ],
   "diagnosis": [
     {
       "sequence": 1,
-      "diagnosisReference": {
-        "reference": "Condition/condition-john-smith-tongue-cancer",
-        "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "C02.1",
+            "display": "Malignant neoplasm of border of tongue"
+          }
+        ],
+        "text": "Squamous cell carcinoma, right lateral border of tongue, T3 N2b M0, stage IVA"
       }
     }
   ],
@@ -82,52 +84,408 @@
       "focal": true,
       "coverage": {
         "reference": "Coverage/coverage-john-smith",
-        "display": "John Smith's IBX Personal Choice 65 PPO coverage"
+        "display": "Personal Choice 65 PPO"
       }
     }
   ],
   "item": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-serviceItemRequestType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1525",
+                "code": "HS",
+                "display": "Health Services Review"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-certificationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1322",
+                "code": "I",
+                "display": "Initial"
+              }
+            ]
+          }
+        }
+      ],
       "sequence": 1,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        1
+      ],
+      "category": {
+        "coding": [
+          {
+            "system": "https://codesystem.x12.org/005010/1365",
+            "code": "6",
+            "display": "Radiation Therapy"
+          }
+        ]
+      },
       "productOrService": {
         "coding": [
           {
             "system": "http://www.ama-assn.org/go/cpt",
             "code": "77301",
             "display": "IMRT plan"
-          },
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2026-08-10",
+        "end": "2026-09-28"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "22",
+            "display": "On Campus-Outpatient Hospital"
+          }
+        ]
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-serviceItemRequestType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1525",
+                "code": "HS",
+                "display": "Health Services Review"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-certificationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1322",
+                "code": "I",
+                "display": "Initial"
+              }
+            ]
+          }
+        }
+      ],
+      "sequence": 2,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        1
+      ],
+      "category": {
+        "coding": [
+          {
+            "system": "https://codesystem.x12.org/005010/1365",
+            "code": "6",
+            "display": "Radiation Therapy"
+          }
+        ]
+      },
+      "productOrService": {
+        "coding": [
           {
             "system": "http://www.ama-assn.org/go/cpt",
             "code": "77338",
             "display": "IMRT device(s), design and construction"
           }
-        ],
-        "text": "Intensity-Modulated Radiation Therapy (IMRT), head & neck — same planning codes as the original order (Interaction 1), not the eventual delivery/billing codes (77385/77386/77387)"
+        ]
       },
       "servicedPeriod": {
-        "start": "2026-08-24"
+        "start": "2026-08-10",
+        "end": "2026-09-28"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "22",
+            "display": "On Campus-Outpatient Hospital"
+          }
+        ]
       }
     }
   ],
   "supportingInfo": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-documentInformation",
+          "extension": [
+            {
+              "url": "reportTypeCode",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/755",
+                    "code": "PY",
+                    "display": "Physician's Report"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "transmissionMethod",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/756",
+                    "code": "EL",
+                    "display": "Electronically Only"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "controlNumber",
+              "valueString": "ATT-UC01-001"
+            },
+            {
+              "url": "description",
+              "valueString": "Oral evaluation report"
+            }
+          ]
+        }
+      ],
       "sequence": 1,
       "category": {
-        "text": "Dental clearance documentation, transmitted as a CDex unsolicited attachment"
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
+            "code": "additionalInformation"
+          }
+        ]
       },
       "valueReference": {
-        "reference": "ClinicalImpression/clinicalimpression-dental-clearance",
-        "display": "Dental clearance for head & neck IMRT"
+        "reference": "DocumentReference/documentreference-oral-evaluation-report"
       }
     },
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-documentInformation",
+          "extension": [
+            {
+              "url": "reportTypeCode",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/755",
+                    "code": "OZ",
+                    "display": "Support Data for Claim"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "transmissionMethod",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/756",
+                    "code": "EL",
+                    "display": "Electronically Only"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "controlNumber",
+              "valueString": "ATT-UC01-002"
+            },
+            {
+              "url": "description",
+              "valueString": "Completed questionnaire"
+            }
+          ]
+        }
+      ],
       "sequence": 2,
       "category": {
-        "text": "DTR-completed documentation requirement"
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
+            "code": "additionalInformation"
+          }
+        ]
       },
       "valueReference": {
-        "reference": "Questionnaire/questionnaire-ibx-imrt-pa-dtr",
-        "display": "IBX IMRT Prior Authorization — Documentation Requirements"
+        "reference": "QuestionnaireResponse/questionnaireresponse-imrt-pa-dtr"
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-documentInformation",
+          "extension": [
+            {
+              "url": "reportTypeCode",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/755",
+                    "code": "OZ",
+                    "display": "Support Data for Claim"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "transmissionMethod",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/756",
+                    "code": "EL",
+                    "display": "Electronically Only"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "controlNumber",
+              "valueString": "ATT-UC01-003"
+            },
+            {
+              "url": "description",
+              "valueString": "Pathology report"
+            }
+          ]
+        }
+      ],
+      "sequence": 3,
+      "category": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
+            "code": "additionalInformation"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-pathology"
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-documentInformation",
+          "extension": [
+            {
+              "url": "reportTypeCode",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/755",
+                    "code": "OZ",
+                    "display": "Support Data for Claim"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "transmissionMethod",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/756",
+                    "code": "EL",
+                    "display": "Electronically Only"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "controlNumber",
+              "valueString": "ATT-UC01-004"
+            },
+            {
+              "url": "description",
+              "valueString": "Imaging report"
+            }
+          ]
+        }
+      ],
+      "sequence": 4,
+      "category": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
+            "code": "additionalInformation"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-imaging"
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-documentInformation",
+          "extension": [
+            {
+              "url": "reportTypeCode",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/755",
+                    "code": "PY",
+                    "display": "Physician's Report"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "transmissionMethod",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://codesystem.x12.org/005010/756",
+                    "code": "EL",
+                    "display": "Electronically Only"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "controlNumber",
+              "valueString": "ATT-UC01-005"
+            },
+            {
+              "url": "description",
+              "valueString": "Tumor board note"
+            }
+          ]
+        }
+      ],
+      "sequence": 5,
+      "category": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
+            "code": "additionalInformation"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-tumor-board"
       }
     }
   ]

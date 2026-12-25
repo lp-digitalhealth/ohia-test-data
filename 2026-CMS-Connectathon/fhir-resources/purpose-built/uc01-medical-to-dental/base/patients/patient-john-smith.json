@@ -2,7 +2,9 @@
   "resourceType": "Patient",
   "id": "patient-john-smith",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+    ]
   },
   "extension": [
     {
@@ -29,19 +31,14 @@
       "system": "http://foxchasecancercenter.org/fhir/mrn",
       "type": {
         "coding": [
-          { "system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MR", "display": "Medical Record Number" }
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical Record Number"
+          }
         ]
       },
       "value": "JS-2026-4582"
-    },
-    {
-      "system": "http://hl7.org/fhir/sid/us-mbi",
-      "type": {
-        "coding": [
-          { "system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MB", "display": "Member Number" }
-        ]
-      },
-      "value": "H1234567800"
     }
   ],
   "active": true,
@@ -49,19 +46,32 @@
     {
       "use": "official",
       "family": "Smith",
-      "given": ["John"]
+      "given": [
+        "John"
+      ]
     }
   ],
   "telecom": [
-    { "system": "phone", "value": "(215) 555-0147", "use": "mobile" },
-    { "system": "email", "value": "john.smith.1962@email.com", "use": "home" }
+    {
+      "system": "phone",
+      "value": "(215) 555-0147",
+      "use": "mobile"
+    },
+    {
+      "system": "email",
+      "value": "john.smith@example.com",
+      "use": "home"
+    }
   ],
   "gender": "male",
   "birthDate": "1962-11-14",
   "address": [
     {
       "use": "home",
-      "line": ["1847 Spruce Street", "Apt 3B"],
+      "line": [
+        "1847 Spruce Street",
+        "Apt 3B"
+      ],
       "city": "Philadelphia",
       "state": "PA",
       "postalCode": "19103",
@@ -81,10 +91,20 @@
     {
       "language": {
         "coding": [
-          { "system": "urn:ietf:bcp:47", "code": "en", "display": "English" }
+          {
+            "system": "urn:ietf:bcp:47",
+            "code": "en",
+            "display": "English"
+          }
         ]
       },
       "preferred": true
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "PractitionerRole/role-feldstrand",
+      "display": "Nora Feldstrand, MD"
     }
   ]
 }

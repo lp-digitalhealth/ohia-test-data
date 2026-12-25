@@ -2,7 +2,9 @@
   "resourceType": "DiagnosticReport",
   "id": "diagnosticreport-periapical",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+    ]
   },
   "status": "final",
   "category": [
@@ -29,23 +31,28 @@
         "display": "Single view Teeth Document XR"
       }
     ],
-    "text": "Periapical radiograph"
+    "text": "Periapical radiographs, teeth #4 and #30"
   },
   "subject": {
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
   "encounter": {
-    "reference": "Encounter/encounter-02-dental-exam",
-    "display": "Dental exam & radiographs, 2026-07-23"
+    "reference": "Encounter/encounter-02-dental-exam"
   },
-  "effectiveDateTime": "2026-07-23",
-  "issued": "2026-07-23T15:00:00-04:00",
+  "effectiveDateTime": "2026-07-09",
+  "issued": "2026-07-09T15:15:00-04:00",
   "performer": [
     {
-      "reference": "Practitioner/pract-bellweather",
-      "display": "Dr. Andrew Bellweather"
+      "reference": "PractitionerRole/role-bellweather",
+      "display": "Andrew Bellweather, DMD, MMSc"
     }
   ],
-  "conclusion": "Periapical views of teeth #4, #17, and #30 confirm findings consistent with the panoramic survey: tooth #4 shows a periapical lesion appropriate for standard extraction; tooth #17 is impacted; tooth #30 is structurally sound but sits within the planned high-dose radiation field."
+  "conclusion": "Tooth #4: deep caries, periapical radiolucency. Tooth #30: advanced bone loss.",
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-referral",
+      "display": "Oral evaluation before radiation to the head and neck"
+    }
+  ]
 }

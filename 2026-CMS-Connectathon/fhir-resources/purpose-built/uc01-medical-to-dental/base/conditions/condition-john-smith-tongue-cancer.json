@@ -1,0 +1,77 @@
+{
+  "resourceType": "Condition",
+  "id": "condition-john-smith-tongue-cancer",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+    ]
+  },
+  "clinicalStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active",
+        "display": "Active"
+      }
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed",
+        "display": "Confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item",
+          "display": "Problem List Item"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "code": "C02.1",
+        "display": "Malignant neoplasm of border of tongue"
+      }
+    ],
+    "text": "Squamous cell carcinoma, right lateral border of tongue, T3 N2b M0, stage IVA"
+  },
+  "bodySite": [
+    {
+      "text": "Right lateral border of tongue"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "recordedDate": "2026-06",
+  "recorder": {
+    "reference": "PractitionerRole/role-calloway",
+    "display": "Idris Calloway, MD"
+  },
+  "stage": [
+    {
+      "summary": {
+        "text": "Stage IVA (T3 N2b M0)"
+      },
+      "assessment": [
+        {
+          "reference": "Observation/observation-john-smith-cancer-stage"
+        }
+      ],
+      "type": {
+        "text": "Clinical stage"
+      }
+    }
+  ]
+}

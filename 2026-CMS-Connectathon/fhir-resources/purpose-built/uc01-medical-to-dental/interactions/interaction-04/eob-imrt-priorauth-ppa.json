@@ -8,7 +8,7 @@
   },
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Delivered to John's patient-facing app via the Da Vinci PDex PPA (Prior Authorization) profile, within one business day of the PA decision, per this use case's PDex requirement. CARIN Blue Button is the patient access API framework the app implements to query this data from IBX's endpoint. No financial/adjudication amounts included -- this reflects PA status only, not a reimbursement remittance.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The prior authorization decision, for John's app (Da Vinci PDex prior authorization profile). No amounts.</p></div>"
   },
   "identifier": [
     {
@@ -31,7 +31,7 @@
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "created": "2026-08-03T13:00:00-04:00",
+  "created": "2026-08-04T13:00:00-04:00",
   "insurer": {
     "reference": "Organization/org-ibx",
     "display": "Independence Blue Cross, Inc"
@@ -47,7 +47,7 @@
       "focal": true,
       "coverage": {
         "reference": "Coverage/coverage-john-smith",
-        "display": "John Smith's IBX Personal Choice 65 PPO coverage"
+        "display": "Personal Choice 65 PPO"
       }
     }
   ],
@@ -60,18 +60,38 @@
             "system": "http://www.ama-assn.org/go/cpt",
             "code": "77301",
             "display": "IMRT plan"
-          },
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2026-08-10",
+        "end": "2026-09-28"
+      }
+    },
+    {
+      "sequence": 2,
+      "productOrService": {
+        "coding": [
           {
             "system": "http://www.ama-assn.org/go/cpt",
             "code": "77338",
             "display": "IMRT device(s), design and construction"
           }
-        ],
-        "text": "Intensity-Modulated Radiation Therapy (IMRT), head & neck"
+        ]
       },
       "servicedPeriod": {
-        "start": "2026-08-24"
+        "start": "2026-08-10",
+        "end": "2026-09-28"
       }
+    }
+  ],
+  "preAuthRef": [
+    "IBX-PA-20260804-001"
+  ],
+  "preAuthRefPeriod": [
+    {
+      "start": "2026-08-04",
+      "end": "2027-02-04"
     }
   ]
 }

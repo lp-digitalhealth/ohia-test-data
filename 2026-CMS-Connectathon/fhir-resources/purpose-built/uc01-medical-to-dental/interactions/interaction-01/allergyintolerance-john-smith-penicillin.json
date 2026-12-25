@@ -2,7 +2,9 @@
   "resourceType": "AllergyIntolerance",
   "id": "allergyintolerance-john-smith-penicillin",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"
+    ]
   },
   "clinicalStatus": {
     "coding": [
@@ -22,7 +24,9 @@
       }
     ]
   },
-  "category": ["medication"],
+  "category": [
+    "medication"
+  ],
   "criticality": "high",
   "code": {
     "coding": [
@@ -56,7 +60,7 @@
   ],
   "note": [
     {
-      "text": "Relevant to dental treatment planning: antibiotic prophylaxis/post-extraction infection management at Penn Dental should avoid penicillin-class antibiotics (e.g., amoxicillin)."
+      "text": "Hives. Avoid penicillin-class antibiotics, including amoxicillin."
     }
   ]
 }

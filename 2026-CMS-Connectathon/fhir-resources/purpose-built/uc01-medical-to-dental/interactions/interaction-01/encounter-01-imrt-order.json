@@ -2,7 +2,9 @@
   "resourceType": "Encounter",
   "id": "encounter-01-imrt-order",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+    ]
   },
   "status": "finished",
   "class": {
@@ -19,7 +21,7 @@
           "display": "Patient encounter procedure"
         }
       ],
-      "text": "Radiation oncology consultation and treatment order visit"
+      "text": "Radiation oncology visit"
     }
   ],
   "subject": {
@@ -29,8 +31,8 @@
   "participant": [
     {
       "individual": {
-        "reference": "Practitioner/pract-whitfield",
-        "display": "Dr. Marcus Whitfield"
+        "reference": "PractitionerRole/role-whitfield",
+        "display": "Marcus Whitfield, MD"
       }
     }
   ],
@@ -40,14 +42,14 @@
   },
   "reasonCode": [
     {
-      "text": "Radiation oncology treatment planning for Stage IV squamous cell carcinoma of the tongue; IMRT order entry"
+      "text": "Radiation with chemotherapy for squamous cell carcinoma of the tongue"
     }
   ],
   "diagnosis": [
     {
       "condition": {
         "reference": "Condition/condition-john-smith-tongue-cancer",
-        "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+        "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
       },
       "use": {
         "coding": [

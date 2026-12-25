@@ -26,7 +26,7 @@
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "dateTime": "2026-01-15",
+  "dateTime": "2026-07-06",
   "organization": [
     {
       "reference": "Organization/org-fccc",
@@ -34,13 +34,13 @@
     }
   ],
   "policyRule": {
-    "text": "Authorization for treatment, payment, and healthcare operations (TPO) data exchange under HIPAA; patient has authorized bidirectional clinical data sharing between Fox Chase Cancer Center, Penn Dental Medicine, and Independence Blue Cross specifically to coordinate pre-radiation dental clearance and support prior authorization for IMRT treatment"
+    "text": "Authorization to exchange data for treatment, payment and healthcare operations (HIPAA) between Fox Chase Cancer Center, Penn Dental Medicine and Independence Blue Cross, for the oral evaluation before radiation and the prior authorization for IMRT"
   },
   "provision": {
     "type": "permit",
     "period": {
-      "start": "2026-01-15",
-      "end": "2027-01-15"
+      "start": "2026-07-06",
+      "end": "2027-07-06"
     },
     "actor": [
       {
@@ -90,7 +90,7 @@
       },
       {
         "system": "http://hl7.org/fhir/resource-types",
-        "code": "ClinicalImpression"
+        "code": "DiagnosticReport"
       },
       {
         "system": "http://hl7.org/fhir/resource-types",

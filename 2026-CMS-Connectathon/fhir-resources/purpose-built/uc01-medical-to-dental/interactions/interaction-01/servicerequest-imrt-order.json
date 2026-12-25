@@ -2,7 +2,9 @@
   "resourceType": "ServiceRequest",
   "id": "servicerequest-imrt-order",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest"
+    ]
   },
   "status": "active",
   "intent": "order",
@@ -20,40 +22,59 @@
   ],
   "code": {
     "coding": [
-      { "system": "http://www.ama-assn.org/go/cpt", "code": "77301", "display": "IMRT plan" },
-      { "system": "http://www.ama-assn.org/go/cpt", "code": "77338", "display": "IMRT device(s), design and construction" }
+      {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "77301",
+        "display": "IMRT plan"
+      },
+      {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "77338",
+        "display": "IMRT device(s), design and construction"
+      }
     ],
-    "text": "Intensity-Modulated Radiation Therapy (IMRT), head & neck"
+    "text": "Intensity-modulated radiation therapy (IMRT), head and neck"
   },
   "subject": {
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
   "encounter": {
-    "reference": "Encounter/encounter-01-imrt-order",
-    "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
+    "reference": "Encounter/encounter-01-imrt-order"
   },
-  "occurrenceDateTime": "2026-08-10",
-  "authoredOn": "2026-07-06",
+  "authoredOn": "2026-07-06T09:40:00-04:00",
   "requester": {
     "reference": "PractitionerRole/role-whitfield",
-    "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
+    "display": "Marcus Whitfield, MD"
   },
   "reasonReference": [
     {
       "reference": "Condition/condition-john-smith-tongue-cancer",
-      "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+      "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
+    },
+    {
+      "reference": "Condition/condition-john-smith-neck-nodes",
+      "display": "Metastatic right neck nodes"
     }
   ],
   "insurance": [
     {
       "reference": "Coverage/coverage-john-smith",
-      "display": "John Smith's IBX Personal Choice 65 PPO coverage"
+      "display": "Personal Choice 65 PPO"
     }
   ],
   "note": [
     {
-      "text": "Originally planned start date 2026-08-10; subject to revision pending dental clearance per pre-radiation osteoradionecrosis-risk protocol. See ServiceRequest/servicerequest-dental-referral."
+      "text": "70 Gy in 35 fractions, five days a week, with concurrent cisplatin. Planned start 2026-08-10."
     }
-  ]
+  ],
+  "bodySite": [
+    {
+      "text": "Tongue and neck"
+    }
+  ],
+  "occurrencePeriod": {
+    "start": "2026-08-10",
+    "end": "2026-09-28"
+  }
 }

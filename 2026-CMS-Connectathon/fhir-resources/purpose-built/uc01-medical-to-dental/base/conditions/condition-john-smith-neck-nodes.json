@@ -1,0 +1,62 @@
+{
+  "resourceType": "Condition",
+  "id": "condition-john-smith-neck-nodes",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+    ]
+  },
+  "clinicalStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active",
+        "display": "Active"
+      }
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed",
+        "display": "Confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item",
+          "display": "Problem List Item"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "code": "C77.0",
+        "display": "Secondary and unspecified malignant neoplasm of lymph nodes of head, face and neck"
+      }
+    ],
+    "text": "Metastatic right neck nodes"
+  },
+  "bodySite": [
+    {
+      "text": "Right neck"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "recordedDate": "2026-06",
+  "recorder": {
+    "reference": "PractitionerRole/role-calloway",
+    "display": "Idris Calloway, MD"
+  }
+}

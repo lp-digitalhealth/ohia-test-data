@@ -1,0 +1,63 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "documentreference-oral-evaluation-report",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11488-4",
+        "display": "Consult note"
+      }
+    ],
+    "text": "Oral evaluation report"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "date": "2026-07-28T11:30:00-04:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/role-bellweather",
+      "display": "Andrew Bellweather, DMD, MMSc"
+    }
+  ],
+  "custodian": {
+    "reference": "Organization/org-penndental",
+    "display": "Penn Dental Medicine"
+  },
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain; charset=utf-8",
+        "data": "T1JBTCBFVkFMVUFUSU9OIFJFUE9SVCBCRUZPUkUgSEVBRCBBTkQgTkVDSyBSQURJQVRJT04KUGF0aWVudDogSm9obiBTbWl0aCwgRE9CIDE5NjItMTEtMTQKUmVmZXJyYWw6IFJFRi0yMDI2LVVDMDEtMDAxCkRhdGU6IDIwMjYtMDctMjgKRnJvbTogQW5kcmV3IEJlbGx3ZWF0aGVyLCBETUQsIE1NU2MsIFBlbm4gRGVudGFsIE1lZGljaW5lClRvOiBNYXJjdXMgV2hpdGZpZWxkLCBNRCwgRm94IENoYXNlIENhbmNlciBDZW50ZXIKCkZpbmRpbmdzLCAyMDI2LTA3LTA5ClRvb3RoICM0OiBkZWVwIGNhcmllcywgcGVyaWFwaWNhbCBpbmZlY3Rpb247IG5vbi1yZXN0b3JhYmxlLgpUb290aCAjMzA6IGFkdmFuY2VkIHBlcmlvZG9udGl0aXMgd2l0aCBib25lIGxvc3M7IHBvb3IgcHJvZ25vc2lzLiBFeHBlY3RlZCBkb3NlIDUyIEd5IChlc3RpbWF0ZSwgRm94IENoYXNlLCAyMDI2LTA3LTEwKS4KVG9vdGggIzE3OiBmdWxsIGJvbnkgaW1wYWN0aW9uOyBubyBzeW1wdG9tcywgbm8gcGF0aG9sb2d5LgpObyBvdGhlciB0b290aCBuZWVkcyBleHRyYWN0aW9uIGJlZm9yZSByYWRpYXRpb24uCgpUcmVhdG1lbnQKMjAyNi0wNy0xNCAgVGVldGggIzQgYW5kICMzMCBleHRyYWN0ZWQuCgpIZWFsaW5nLCAyMDI2LTA3LTI4CkJvdGggc2l0ZXMgY2xvc2VkLiBObyBpbmZlY3Rpb24uIE5vIGV4cG9zZWQgYm9uZS4KCkxlZnQgaW4gcGxhY2UKVG9vdGggIzE3LgoKRm9sbG93LXVwCkRlbnRhbCB2aXNpdHMgZHVyaW5nIGFuZCBhZnRlciByYWRpYXRpb24uIEF2b2lkIGV4dHJhY3Rpb25zIGluIHRoZSBoaWdoLWRvc2UgYXJlYS4K",
+        "title": "Oral evaluation report"
+      }
+    }
+  ],
+  "context": {
+    "related": [
+      {
+        "reference": "DiagnosticReport/diagnosticreport-oral-evaluation",
+        "display": "Oral evaluation report, 2026-07-28"
+      }
+    ]
+  }
+}

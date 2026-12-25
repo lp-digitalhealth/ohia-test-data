@@ -8,7 +8,7 @@
       "value": "IBX-CRD-IMRT-001"
     }
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "IBXImrtPriorAuthorizationRule",
   "title": "IBX Coverage Requirement: IMRT Prior Authorization",
   "type": {
@@ -28,7 +28,7 @@
   "action": [
     {
       "title": "IMRT requires prior authorization",
-      "description": "If the ordered service is IMRT (CPT 77301, 77338) and the member's plan is IBX Personal Choice 65 PPO (or another IBX Medicare Advantage product), prior authorization is required before the service may proceed.",
+      "description": "If the ordered service is IMRT (CPT 77301, 77338) and the member's plan is IBX Personal Choice 65 PPO (or another IBX Medicare Advantage product), prior authorization is required before the service may proceed. For radiation to the head and neck, the documentation includes a dentist's consultation (test rule, not a published policy).",
       "trigger": [
         {
           "type": "named-event",
