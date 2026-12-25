@@ -14,7 +14,7 @@
     }
   ],
   "action": "R",
-  "recorded": "2026-05-28T11:06:00-04:00",
+  "recorded": "2026-09-15T11:06:00-04:00",
   "outcome": "0",
   "outcomeDesc": "Success — dental encounter summary routed via Connie and received at the pediatrician's Epic endpoint.",
   "agent": [

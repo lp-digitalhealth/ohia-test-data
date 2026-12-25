@@ -31,7 +31,7 @@
     "reference": "Patient/patient-timothy-jones",
     "display": "Timothy Jones"
   },
-  "created": "2026-05-28T09:35:00-04:00",
+  "created": "2026-08-13T10:00:00-04:00",
   "insurer": {
     "reference": "Organization/org-gainwell",
     "display": "Gainwell Technologies (CMAP fiscal agent — HUSKY dental adjudication)"
@@ -50,6 +50,12 @@
   },
   "careTeam": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-careTeamClaimScope",
+          "valueBoolean": true
+        }
+      ],
       "sequence": 1,
       "provider": {
         "reference": "PractitionerRole/role-watson",
@@ -59,9 +65,9 @@
       "role": {
         "coding": [
           {
-            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBClaimCareTeamRole",
-            "code": "rendering",
-            "display": "Rendering provider"
+            "system": "https://codesystem.x12.org/005010/98",
+            "code": "82",
+            "display": "Rendering Provider"
           }
         ]
       }
@@ -79,7 +85,45 @@
   ],
   "item": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-serviceItemRequestType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1525",
+                "code": "HS",
+                "display": "Health Services Review"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-certificationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1322",
+                "code": "I",
+                "display": "Initial"
+              }
+            ]
+          }
+        }
+      ],
       "sequence": 1,
+      "careTeamSequence": [
+        1
+      ],
+      "category": {
+        "coding": [
+          {
+            "system": "https://codesystem.x12.org/005010/1365",
+            "code": "24",
+            "display": "Periodontics"
+          }
+        ]
+      },
       "productOrService": {
         "coding": [
           {
@@ -91,10 +135,60 @@
       },
       "bodySite": {
         "text": "Lower right quadrant"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
+      },
+      "quantity": {
+        "value": 1
       }
     },
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-serviceItemRequestType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1525",
+                "code": "HS",
+                "display": "Health Services Review"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-certificationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1322",
+                "code": "I",
+                "display": "Initial"
+              }
+            ]
+          }
+        }
+      ],
       "sequence": 2,
+      "careTeamSequence": [
+        1
+      ],
+      "category": {
+        "coding": [
+          {
+            "system": "https://codesystem.x12.org/005010/1365",
+            "code": "24",
+            "display": "Periodontics"
+          }
+        ]
+      },
       "productOrService": {
         "coding": [
           {
@@ -106,6 +200,18 @@
       },
       "bodySite": {
         "text": "Lower left quadrant"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
+      },
+      "quantity": {
+        "value": 1
       }
     }
   ],
@@ -126,6 +232,32 @@
       },
       "valueReference": {
         "reference": "QuestionnaireResponse/questionnaireresponse-srp-pa-dtr"
+      }
+    },
+    {
+      "sequence": 3,
+      "category": {
+        "text": "Radiograph report"
+      },
+      "valueReference": {
+        "reference": "DiagnosticReport/diagnosticreport-bitewings",
+        "display": "Bitewings, right and left"
+      }
+    },
+    {
+      "sequence": 4,
+      "category": {
+        "coding": [
+          {
+            "system": "urn:ohia:claim-supporting-info-category",
+            "code": "arex-manifest",
+            "display": "ARex manifest of supporting documents"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "List/arex-manifest-pa-radiographs",
+        "display": "ARex manifest: two bitewing radiographs"
       }
     }
   ]

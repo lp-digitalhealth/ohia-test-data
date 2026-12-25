@@ -28,9 +28,9 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "effectiveDateTime": "2026-05-28",
+  "effectiveDateTime": "2026-08-13",
   "performer": [
     {
       "reference": "PractitionerRole/role-watson",
@@ -39,25 +39,39 @@
   ],
   "component": [
     {
-      "code": { "text": "Lower right quadrant — probing depths" },
+      "code": {
+        "text": "Lower right quadrant — probing depths"
+      },
       "valueString": "Localized 4-5 mm pockets with bleeding on probing at the lower right posterior sextant; early attachment loss."
     },
     {
-      "code": { "text": "Lower left quadrant — probing depths" },
+      "code": {
+        "text": "Lower left quadrant — probing depths"
+      },
       "valueString": "Localized 4-5 mm pockets with bleeding on probing at the lower left posterior sextant; early attachment loss."
     },
     {
-      "code": { "text": "Extent / severity" },
-      "valueString": "Localized (two quadrants), slight severity. Consistent with early-stage aggressive periodontitis in the context of Type 1 diabetes."
+      "code": {
+        "text": "Extent / severity"
+      },
+      "valueString": "Localized (two quadrants), slight."
     },
     {
-      "code": { "text": "Radiographic bone loss" },
-      "valueString": "Early crestal bone changes noted clinically; no advanced bone loss."
+      "code": {
+        "text": "Radiographic bone loss"
+      },
+      "valueString": "Bone loss at the lower right and lower left first primary molars. No bone loss at the other teeth shown. Bitewings, 2026-08-13."
     }
   ],
   "note": [
     {
       "text": "Per-site periodontal findings supporting the periodontitis diagnosis and the D4341 scaling and root planing plan. Findings captured as text-valued components; no LOINC/SNOMED codes asserted for the individual periodontal measures (text-only per project verification discipline)."
+    }
+  ],
+  "derivedFrom": [
+    {
+      "reference": "DiagnosticReport/diagnosticreport-bitewings",
+      "display": "Bitewings, right and left"
     }
   ]
 }

@@ -1,0 +1,155 @@
+"""UC03: the FHIR data tells the story in the use case, and each Bundle holds the same records as the files."""
+import base64
+import hashlib
+import json
+import re
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "fhir-resources"
+UC03 = DATA / "purpose-built" / "uc03-pediatric-referral"
+PAYER = [p for p in (DATA / "durable").rglob("*.json") if "ctdhp" in p.name]
+DOCUMENTS = [*(ROOT / "use-cases" / "UC03-pediatric-referral").rglob("*.md"), ROOT / "companion-guides" / "UC03-companion-guide.md",
+             UC03 / "interactions" / "README.md"]
+# The old story: a chip, a child of six, the old dates, gingivitis that became periodontitis during the wait
+OLD_STORY = re.compile(r"chlorhexidine|D4381|\bsix-year|2026-02-28|2026-05-2[189]|gingivitis has progressed|progress(ed|ion) (to|from)", re.I)
+EVALUATION, APPROVAL, TREATMENT = "2026-08-13", "2026-09-02", "2026-09-15"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def key(resource):
+    return f"{resource['resourceType']}/{resource['id']}"
+
+
+def interaction(number, name):
+    return read(UC03 / "interactions" / f"interaction-{number:02}" / f"{name}.json")
+
+
+def bundle(number):
+    return {key(e["resource"]): e["resource"] for e in interaction(number, f"interaction-{number:02}-bundle")["entry"]}
+
+
+def references(node):
+    if isinstance(node, dict):
+        if isinstance(node.get("reference"), str):
+            yield node["reference"]
+        node = list(node.values())
+    if isinstance(node, list):
+        for value in node:
+            yield from references(value)
+
+
+def cdt(resource):
+    return resource["coding"][0]["code"]
+
+
+class Story(unittest.TestCase):
+    def test_nothing_is_left_of_the_old_story(self):
+        for path in [*UC03.rglob("*.json"), *PAYER, *DOCUMENTS]:
+            with self.subTest(path=path.relative_to(ROOT).as_posix()):
+                self.assertIsNone(OLD_STORY.search(path.read_text(encoding="utf-8")))
+        note = interaction(1, "documentreference-oral-health-assessment")["content"][0]["attachment"]["data"]
+        self.assertIn("2026-05-14", base64.b64decode(note).decode())
+
+    def test_he_is_seven_at_every_visit(self):
+        born = date.fromisoformat(read(UC03 / "base" / "patients" / "patient-timothy-jones.json")["birthDate"])
+        for visit in [e for e in bundle(5).values() if e["resourceType"] == "Encounter"]:
+            day = date.fromisoformat(visit["period"]["start"][:10])
+            self.assertEqual(7, day.year - born.year - ((day.month, day.day) < (born.month, born.day)), visit["id"])
+
+    def test_the_treatment_waits_for_the_approval(self):
+        records = bundle(5)
+        self.assertEqual(EVALUATION, records["Claim/claim-d4341-priorauth"]["created"][:10])
+        answer = records["ClaimResponse/claimresponse-d4341-priorauth"]
+        self.assertEqual(APPROVAL, answer["created"][:10])
+        self.assertLessEqual(answer["preAuthPeriod"]["start"], TREATMENT)
+        self.assertGreaterEqual(answer["preAuthPeriod"]["end"], TREATMENT)
+        visits = {"Encounter/encounter-03-dental-eval": EVALUATION, "Encounter/encounter-03-dental-treatment": TREATMENT}
+        expected = {"D0150": EVALUATION, "D0272": EVALUATION, "D1330": EVALUATION, "D4341": TREATMENT}
+        done = [r for r in records.values() if r["resourceType"] == "Procedure"]
+        self.assertEqual(sorted([*expected, "D4341"]), sorted(cdt(p["code"]) for p in done))
+        for procedure in done:
+            with self.subTest(id=procedure["id"]):
+                self.assertEqual(expected[cdt(procedure["code"])], procedure["performedDateTime"][:10])
+                self.assertEqual(visits[procedure["encounter"]["reference"]], procedure["performedDateTime"][:10])
+
+    def test_the_summaries_and_the_claim_follow_the_treatment(self):
+        for name in ("clinicalimpression-summary-pediatrician", "clinicalimpression-summary-endocrinologist"):
+            self.assertEqual(TREATMENT, interaction(4, name)["date"][:10])
+        claim = interaction(5, "eob-timothy-dental-claims-sharing")
+        self.assertGreater(claim["created"], TREATMENT)
+        lines = [(cdt(i["productOrService"]), i["servicedDate"]) for i in claim["item"]]
+        self.assertEqual([("D0150", EVALUATION), ("D0272", EVALUATION), ("D1330", EVALUATION), ("D4341", TREATMENT), ("D4341", TREATMENT)], lines)
+        approved = [i for i in claim["item"] if i.get("informationSequence") == [1]]
+        self.assertEqual(["D4341", "D4341"], [cdt(i["productOrService"]) for i in approved])
+        self.assertEqual(interaction(3, "claimresponse-d4341-priorauth")["preAuthRef"], claim["supportingInfo"][0]["valueString"])
+
+    def test_the_same_two_areas_everywhere(self):
+        areas = {"Lower right quadrant", "Lower left quadrant"}
+        request, claim = interaction(3, "claim-d4341-priorauth"), interaction(5, "eob-timothy-dental-claims-sharing")
+        self.assertEqual(areas, {i["bodySite"]["text"] for i in request["item"]})
+        self.assertEqual(areas, {i["bodySite"]["text"] for i in claim["item"] if "bodySite" in i})
+        self.assertEqual(areas, {interaction(3, f"procedure-d4341-srp-{q}")["bodySite"][0]["text"] for q in ("lr", "ll")})
+        for path in DOCUMENTS:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)(upper|lower) anterior", path.name)
+
+    def test_the_request_meets_the_pas_profile_parts(self):
+        request = interaction(3, "claim-d4341-priorauth")
+        self.assertTrue(request["careTeam"][0]["extension"][0]["valueBoolean"])
+        for item in request["item"]:
+            self.assertEqual("24", item["category"]["coding"][0]["code"])
+            self.assertEqual("11", item["locationCodeableConcept"]["coding"][0]["code"])
+            self.assertEqual(["HS", "I"], [e["valueCodeableConcept"]["coding"][0]["code"] for e in item["extension"]])
+
+    def test_the_plan_can_get_the_radiographs_in_time(self):
+        sent = set(references(interaction(3, "claim-d4341-priorauth")["supportingInfo"]))
+        self.assertLessEqual({"DiagnosticReport/diagnosticreport-bitewings", "List/arex-manifest-pa-radiographs"}, sent)
+        manifest = interaction(3, "arex-manifest-pa-radiographs")
+        self.assertGreater(manifest["extension"][0]["valueInstant"][:10], APPROVAL)
+        image = (UC03 / "interactions" / "interaction-03" / "arex-payloads" / "radiograph-pa-bitewing.png").read_bytes()
+        for side in ("right", "left"):
+            entry = interaction(3, f"arex-entry-pa-bitewing-{side}")
+            self.assertIn(key(entry), list(references(manifest["entry"])))
+            attachment = entry["content"][0]["attachment"]
+            self.assertEqual(len(image), attachment["size"])
+            self.assertEqual(hashlib.sha256(image).hexdigest(), attachment["extension"][0]["extension"][1]["valueString"])
+
+    def test_no_real_server_address(self):
+        for name, record in bundle(5).items():
+            if record["resourceType"] == "Endpoint":
+                self.assertRegex(record["address"], r"^https://[a-z]+\.example\.org/", name)
+
+
+class Bundles(unittest.TestCase):
+    def test_every_reference_is_in_the_bundle(self):
+        for number in range(1, 6):
+            records = bundle(number)
+            missing = {r for v in records.values() for r in references(v) if r not in records}
+            self.assertEqual(set(), missing, f"interaction {number}")
+
+    def test_only_the_pediatrician_closes_the_referral(self):
+        steps = [("requested", "active"), ("requested", "active"), ("in-progress", "active"), ("completed", "active"), ("completed", "completed")]
+        for number, expected in enumerate(steps, 1):
+            records = bundle(number)
+            found = tuple(records[k]["status"] for k in ("Task/task-referral-tracking", "ServiceRequest/servicerequest-referral"))
+            self.assertEqual(expected, found, f"interaction {number}")
+
+    def test_bundles_hold_the_files(self):
+        files = {}
+        for path in [*(DATA / "durable").rglob("*.json"), *UC03.rglob("*.json")]:
+            content = read(path)
+            if content.get("resourceType") and not re.match(r"interaction-0\d-bundle", path.name):
+                files.setdefault(key(content), []).append(content)
+        for path in [*UC03.rglob("interaction-0?-bundle.json"), *UC03.rglob("bundle-preencounter-records.json")]:
+            for entry in read(path)["entry"]:
+                name = key(entry["resource"])
+                self.assertIn(entry["resource"], files.get(name, []), f"{path.name}: {name} differs from its file")
+
+
+if __name__ == "__main__":
+    unittest.main()

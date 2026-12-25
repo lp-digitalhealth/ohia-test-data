@@ -2,7 +2,9 @@
   "resourceType": "Task",
   "id": "task-referral-tracking",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"]
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
+    ]
   },
   "identifier": [
     {
@@ -39,11 +41,11 @@
     "display": "Timothy Jones"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "reference": "Encounter/encounter-03-dental-treatment",
+    "display": "Scaling and root planing visit, 2026-09-15"
   },
-  "authoredOn": "2026-02-28T09:40:00-05:00",
-  "lastModified": "2026-05-28T11:05:00-04:00",
+  "authoredOn": "2026-05-14T09:40:00-04:00",
+  "lastModified": "2026-09-15T11:05:00-04:00",
   "requester": {
     "reference": "Organization/org-nemg",
     "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
@@ -54,14 +56,18 @@
   },
   "input": [
     {
-      "type": { "text": "Referral supporting resource — dental diagnosis" },
+      "type": {
+        "text": "Referral supporting resource — dental diagnosis"
+      },
       "valueReference": {
         "reference": "Condition/condition-k05-00-gingivitis",
         "display": "Plaque-induced gingivitis"
       }
     },
     {
-      "type": { "text": "Referral supporting resource — systemic risk flag" },
+      "type": {
+        "text": "Referral supporting resource — systemic risk flag"
+      },
       "valueReference": {
         "reference": "Flag/flag-diabetes-perio-risk",
         "display": "Type 1 diabetes — elevated periodontal/infection/healing risk"
@@ -70,25 +76,41 @@
   ],
   "output": [
     {
-      "type": { "text": "Referral outcome — encounter summary to pediatrician" },
-      "valueReference": { "reference": "ClinicalImpression/clinicalimpression-summary-pediatrician" }
+      "type": {
+        "text": "Referral outcome — encounter summary to pediatrician"
+      },
+      "valueReference": {
+        "reference": "ClinicalImpression/clinicalimpression-summary-pediatrician"
+      }
     },
     {
-      "type": { "text": "Referral outcome — encounter summary to endocrinologist" },
-      "valueReference": { "reference": "ClinicalImpression/clinicalimpression-summary-endocrinologist" }
+      "type": {
+        "text": "Referral outcome — encounter summary to endocrinologist"
+      },
+      "valueReference": {
+        "reference": "ClinicalImpression/clinicalimpression-summary-endocrinologist"
+      }
     },
     {
-      "type": { "text": "Confirmed diagnosis" },
-      "valueReference": { "reference": "Condition/condition-periodontitis" }
+      "type": {
+        "text": "Confirmed diagnosis"
+      },
+      "valueReference": {
+        "reference": "Condition/condition-periodontitis"
+      }
     },
     {
-      "type": { "text": "Referral outcome — care plan" },
-      "valueReference": { "reference": "CarePlan/careplan-perio" }
+      "type": {
+        "text": "Referral outcome — care plan"
+      },
+      "valueReference": {
+        "reference": "CarePlan/careplan-perio"
+      }
     }
   ],
   "note": [
     {
-      "text": "Task snapshot as of Interaction 4 (2026-05-28, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
+      "text": "Task snapshot as of Interaction 4 (2026-09-15, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
     }
   ]
 }

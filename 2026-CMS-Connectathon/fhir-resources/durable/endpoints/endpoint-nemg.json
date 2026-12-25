@@ -20,5 +20,5 @@
       ]
     }
   ],
-  "address": "https://epicfhir.yalenewhavenhealth.org/fhir/r4"
+  "address": "https://nemg.example.org/fhir/r4"
 }

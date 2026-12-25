@@ -25,11 +25,11 @@
     "display": "Timothy Jones"
   },
   "period": {
-    "start": "2026-02-28"
+    "start": "2026-05-14"
   },
   "encounter": {
     "reference": "Encounter/encounter-01-well-child",
-    "display": "Well-child visit, 2026-02-28"
+    "display": "Well-child visit, 2026-05-14"
   },
   "author": {
     "reference": "PractitionerRole/role-smith",

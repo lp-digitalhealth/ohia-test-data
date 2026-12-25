@@ -9,7 +9,7 @@
   },
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The dental treatment visit (three months after the well-child referral). Dr. Watson already has Timothy's medical record from the Interaction 2 pre-encounter push via Connie. Place of service 11 (office). This encounter is where UC03's prior-authorization machinery fires: the planned scaling and root planing (D4341) requires PA under HUSKY B, so CRD/DTR/PAS run here (see the PA-cycle resources in this interaction), unlike the covered-evaluation referral at Interaction 1 which triggered no CRD.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>First dental visit, after a three-month wait for an appointment. Evaluation, periodontal risk assessment, two bitewings and oral hygiene education. Scaling and root planing (D4341) needs prior authorization under HUSKY B, so the request goes out after this visit and the treatment waits for the decision.</p></div>"
   },
   "status": "finished",
   "class": {
@@ -19,7 +19,7 @@
   },
   "type": [
     {
-      "text": "Comprehensive dental evaluation, periodontal risk assessment, and periodontal therapy"
+      "text": "Comprehensive dental evaluation with periodontal risk assessment and radiographs"
     }
   ],
   "subject": {
@@ -41,8 +41,8 @@
     }
   ],
   "period": {
-    "start": "2026-05-28T09:00:00-04:00",
-    "end": "2026-05-28T10:15:00-04:00"
+    "start": "2026-08-13T09:00:00-04:00",
+    "end": "2026-08-13T09:45:00-04:00"
   },
   "location": [
     {

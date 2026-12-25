@@ -2,7 +2,9 @@
   "resourceType": "Procedure",
   "id": "procedure-d4341-srp-ll",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
   },
   "status": "completed",
   "code": {
@@ -20,9 +22,10 @@
     "display": "Timothy Jones"
   },
   "encounter": {
-    "reference": "Encounter/encounter-03-dental-eval"
+    "reference": "Encounter/encounter-03-dental-treatment",
+    "display": "Scaling and root planing visit, 2026-09-15"
   },
-  "performedDateTime": "2026-05-28",
+  "performedDateTime": "2026-09-15",
   "performer": [
     {
       "actor": {

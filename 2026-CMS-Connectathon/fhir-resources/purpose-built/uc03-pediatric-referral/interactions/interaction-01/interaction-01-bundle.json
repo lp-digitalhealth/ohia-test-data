@@ -529,7 +529,7 @@
             ]
           }
         ],
-        "address": "https://epicfhir.yalenewhavenhealth.org/fhir/r4"
+        "address": "https://nemg.example.org/fhir/r4"
       },
       "request": {
         "method": "PUT",
@@ -591,7 +591,7 @@
             ]
           }
         ],
-        "address": "https://conniect.org/fhir/r4"
+        "address": "https://connie.example.org/fhir/r4"
       },
       "request": {
         "method": "PUT",
@@ -710,7 +710,7 @@
         "id": "insplan-ctdhp-huskyb",
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The HUSKY B (Connecticut CHIP) dental benefit. Administered by the BeneCare ASO (network, Plan-Net directory, referral coordination, PA/post-procedure review intake) on behalf of CTDHP; claims are adjudicated and paid by Gainwell (the DSS fiscal agent via CMAP), not by CTDHP/BeneCare — there is no dental MCO. Covers pediatric diagnostic/preventive services (e.g. D0150, D1330); periodontal scaling and root planing (D4341) is covered with medical-necessity documentation and is unusual for a pediatric patient; localized antimicrobial delivery (D4381) coverage is uncertain under the pediatric benefit (named open test finding). Connecticut Medicaid fee schedule rates apply. Prior authorization, where it applies, is evaluated at the treatment visit, not at referral.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>The HUSKY B (Connecticut CHIP) dental benefit. Administered by the BeneCare ASO (network, Plan-Net directory, referral coordination, PA/post-procedure review intake) on behalf of CTDHP; claims are adjudicated and paid by Gainwell (the DSS fiscal agent via CMAP), not by CTDHP/BeneCare — there is no dental MCO. Covers pediatric diagnostic/preventive services (e.g. D0150, D1330); periodontal scaling and root planing (D4341) is covered with prior authorization and is unusual for a pediatric patient. Connecticut Medicaid fee schedule rates apply. Prior authorization, where it applies, is evaluated at the dental visit, not at referral.</p></div>"
         },
         "status": "active",
         "type": [
@@ -927,7 +927,7 @@
           "reference": "Patient/patient-timothy-jones",
           "display": "Timothy Jones"
         },
-        "dateTime": "2026-02-28",
+        "dateTime": "2026-05-14",
         "performer": [
           {
             "reference": "RelatedPerson/relatedperson-timothy-guardian",
@@ -946,7 +946,7 @@
         "provision": {
           "type": "permit",
           "period": {
-            "start": "2026-02-28",
+            "start": "2026-05-14",
             "end": "2027-02-28"
           },
           "actor": [
@@ -1013,7 +1013,7 @@
         "id": "coverage-timothy-jones-huskyb",
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>HUSKY B (Connecticut CHIP) dental coverage. Administration model (verified): Connecticut DSS is the program sponsor; Gainwell Technologies (CMAP fiscal agent) adjudicates and pays claims and is named here as payor; the dental benefit is the Connecticut Dental Health Partnership (CTDHP), administered by the BeneCare ASO (network, Plan-Net directory, referral coordination, PA intake — not the claims payer). There is no dental MCO. For Interaction 1 the benefit is simply confirmed active for a covered evaluation referral; no CRD/prior-authorization fires at referral — CRD (and DTR/PAS via Gainwell if a planned procedure needs it) applies at the treatment visit. Fixed plan structure lives on InsurancePlan/insplan-ctdhp-huskyb.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>HUSKY B (Connecticut CHIP) dental coverage. Administration model (verified): Connecticut DSS is the program sponsor; Gainwell Technologies (CMAP fiscal agent) adjudicates and pays claims and is named here as payor; the dental benefit is the Connecticut Dental Health Partnership (CTDHP), administered by the BeneCare ASO (network, Plan-Net directory, referral coordination, PA intake — not the claims payer). There is no dental MCO. For Interaction 1 the benefit is simply confirmed active for a covered evaluation referral; no CRD/prior-authorization fires at referral — CRD (and DTR/PAS via Gainwell if a planned procedure needs it) applies at the dental visit. Fixed plan structure lives on InsurancePlan/insplan-ctdhp-huskyb.</p></div>"
         },
         "status": "active",
         "type": {
@@ -1115,7 +1115,7 @@
         },
         "note": [
           {
-            "text": "Patient-worn insulin pump, started ~2025-12-01, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+            "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
           }
         ]
       },
@@ -1144,7 +1144,7 @@
           "reference": "Patient/patient-timothy-jones",
           "display": "Timothy Jones"
         },
-        "authoredOn": "2025-12-01",
+        "authoredOn": "2026-03-02",
         "dosageInstruction": [
           {
             "text": "Insulin lispro delivered continuously via insulin pump with mealtime boluses, dosed to glycemic targets per endocrinology management"
@@ -1490,7 +1490,7 @@
         },
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Per the HL7 FHIR Subscriptions R4 Backport IG, same pattern established for UC01/UC02: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria, not via a separate extension. This single Subscription spans the whole UC03 episode and is a guardian-proxy subscription (minor patient). Patient-visible milestones: referral created (I1) and appointment confirmed (~I1/I2 boundary); later milestones (encounter complete, care plan available) come at Interaction 4, not yet built. IMPORTANT non-event: the Interaction 2 pre-encounter medical-records exchange (provider-to-provider, via Connie) is NOT a patient-facing milestone and must fire nothing to the guardian app.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Per the HL7 FHIR Subscriptions R4 Backport IG, same pattern established for UC01/UC02: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria, not via a separate extension. This single Subscription spans the whole UC03 episode and is a guardian-proxy subscription (minor patient). Patient-visible milestones: referral created (I1), appointment confirmed (~I1/I2 boundary), and visit-complete / care-plan-available (Interaction 4, when the referral Task reaches outcome-final and CarePlan/careplan-perio is produced) — this last milestone now fires (no longer deferred). IMPORTANT non-events (must fire nothing to the guardian app): (1) the Interaction 2 pre-encounter medical-records exchange (provider-to-provider, via Connie); (2) the Interaction 3 prior-authorization cycle for D4341 (CRD/DTR/PAS is back-office and produces no patient-facing notification); and (3) the Interaction 4 provider-to-provider summary deliveries themselves (only the patient-facing visit-complete/care-plan milestone surfaces, not the backend routing to the pediatrician/endocrinologist).</p></div>"
         },
         "status": "active",
         "contact": [
@@ -1564,9 +1564,9 @@
             "display": "Referral: Pediatric dental evaluation (REF-2026-UC03-001)"
           }
         ],
-        "start": "2026-05-28T09:00:00-04:00",
-        "end": "2026-05-28T09:45:00-04:00",
-        "created": "2026-03-05",
+        "start": "2026-08-13T09:00:00-04:00",
+        "end": "2026-08-13T09:45:00-04:00",
+        "created": "2026-05-19",
         "basedOn": [
           {
             "reference": "ServiceRequest/servicerequest-referral",
@@ -1658,16 +1658,16 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "recordedDate": "2026-02-28",
+        "recordedDate": "2026-05-14",
         "asserter": {
           "reference": "PractitionerRole/role-smith",
           "display": "Dr. Laura Smith, MD"
         },
         "note": [
           {
-            "text": "Newly identified at the well-child visit by Dr. Smith; a primary clinical reason for the dental referral. Alongside the diabetes (E10.9), this drives the periodontal risk picture."
+            "text": "Found by Dr. Smith at the well-child visit; a reason for the dental referral. No periodontal probing or radiographs at this visit, and the severity was not recognized. Referred as routine."
           }
         ]
       },
@@ -1729,9 +1729,9 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "recordedDate": "2026-02-28",
+        "recordedDate": "2026-05-14",
         "asserter": {
           "reference": "PractitionerRole/role-smith",
           "display": "Dr. Laura Smith, MD"
@@ -1784,7 +1784,7 @@
           "reference": "Patient/patient-timothy-jones",
           "display": "Timothy Jones"
         },
-        "date": "2026-02-28T09:40:00-05:00",
+        "date": "2026-05-14T09:40:00-04:00",
         "author": [
           {
             "reference": "PractitionerRole/role-smith",
@@ -1795,9 +1795,9 @@
           {
             "attachment": {
               "contentType": "text/plain",
-              "title": "Oral health assessment — Timothy Jones, 2026-02-28",
-              "creation": "2026-02-28",
-              "data": "T3JhbCBoZWFsdGggYXNzZXNzbWVudCwgd2VsbC1jaGlsZCB2aXNpdCwgMjAyNi0wMi0yOC4gUGF0aWVudDogVGltb3RoeSBKb25lcy4gQXV0aG9yOiBEci4gTGF1cmEgU21pdGgsIE1ELgpHaW5naXZpdGlzOiBTaWduaWZpY2FudCBwbGFxdWUtaW5kdWNlZCBnaW5naXZpdGlzIG9ic2VydmVkIG9uIGV4YW1pbmF0aW9uLgpUb290aCBsb3NzOiBUd28gbG93ZXIgY2VudHJhbCAoYmFieSkgaW5jaXNvcnMgbG9zdDogb25lIHNpdGUgcmVtYWlucyBlZGVudHVsb3VzOyBvbmUgYWR1bHQgdG9vdGggcGFydGlhbGx5IGVydXB0ZWQuClBhaW46IFBhdGllbnQgcmVwb3J0cyBwYWluIGFyb3VuZCB0aGUgYXJlYSBvZiB0aGUgbWlzc2luZyB0ZWV0aC4KRGVudGFsIGhvbWU6IE5vIGVzdGFibGlzaGVkIGRlbnRhbCBob21lOyBwYXRpZW50IGhhcyBuZXZlciBzZWVuIGEgZGVudGFsIHByb3ZpZGVyLgo="
+              "title": "Oral health assessment — Timothy Jones, 2026-05-14",
+              "creation": "2026-05-14",
+              "data": "T3JhbCBoZWFsdGggYXNzZXNzbWVudCwgd2VsbC1jaGlsZCB2aXNpdCwgMjAyNi0wNS0xNC4gUGF0aWVudDogVGltb3RoeSBKb25lcy4gQXV0aG9yOiBEci4gTGF1cmEgU21pdGgsIE1ELgpHaW5naXZpdGlzOiBTaWduaWZpY2FudCBwbGFxdWUtaW5kdWNlZCBnaW5naXZpdGlzIG9ic2VydmVkIG9uIGV4YW1pbmF0aW9uLgpUb290aCBsb3NzOiBUd28gbG93ZXIgY2VudHJhbCAoYmFieSkgaW5jaXNvcnMgbG9zdDogb25lIHNpdGUgcmVtYWlucyBlZGVudHVsb3VzOyBvbmUgYWR1bHQgdG9vdGggcGFydGlhbGx5IGVydXB0ZWQuClBhaW46IFBhdGllbnQgcmVwb3J0cyBwYWluIGFyb3VuZCB0aGUgYXJlYSBvZiB0aGUgbWlzc2luZyB0ZWV0aC4KRGVudGFsIGhvbWU6IE5vIGVzdGFibGlzaGVkIGRlbnRhbCBob21lOyBwYXRpZW50IGhhcyBuZXZlciBzZWVuIGEgZGVudGFsIHByb3ZpZGVyLgo="
             }
           }
         ],
@@ -1805,11 +1805,11 @@
           "encounter": [
             {
               "reference": "Encounter/encounter-01-well-child",
-              "display": "Well-child visit, 2026-02-28"
+              "display": "Well-child visit, 2026-05-14"
             }
           ]
         },
-        "description": "Structured wrapper for Dr. Smith's oral health assessment findings (see Observation/observation-oral-health-assessment), attached to the dental referral. This is a clinical note wrapper, not an imaging document — UC03 has no radiographs at referral."
+        "description": "Structured wrapper for Dr. Smith's oral health assessment findings (see Observation/observation-oral-health-assessment), attached to the dental referral. This is a clinical note wrapper, not an imaging document — no radiographs exist at referral."
       },
       "request": {
         "method": "PUT",
@@ -1850,8 +1850,8 @@
           }
         ],
         "period": {
-          "start": "2026-02-28T09:00:00-05:00",
-          "end": "2026-02-28T09:40:00-05:00"
+          "start": "2026-05-14T09:00:00-04:00",
+          "end": "2026-05-14T09:40:00-04:00"
         },
         "location": [
           {
@@ -1900,11 +1900,11 @@
           "display": "Timothy Jones"
         },
         "period": {
-          "start": "2026-02-28"
+          "start": "2026-05-14"
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
         "author": {
           "reference": "PractitionerRole/role-smith",
@@ -1948,9 +1948,9 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "effectiveDateTime": "2026-02-28",
+        "effectiveDateTime": "2026-05-14",
         "performer": [
           {
             "reference": "PractitionerRole/role-smith",
@@ -2032,9 +2032,9 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "effectiveDateTime": "2026-02-28",
+        "effectiveDateTime": "2026-05-14",
         "performer": [
           {
             "reference": "PractitionerRole/role-smith",
@@ -2046,7 +2046,7 @@
         },
         "note": [
           {
-            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (6-year-old) patient's own smoking."
+            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (7-year-old) patient's own smoking."
           }
         ]
       },
@@ -2070,7 +2070,7 @@
             "display": "Referral tracking Task"
           }
         ],
-        "recorded": "2026-02-28T09:41:00-05:00",
+        "recorded": "2026-05-14T09:41:00-04:00",
         "activity": {
           "coding": [
             {
@@ -2199,10 +2199,10 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "occurrenceDateTime": "2026-05-28",
-        "authoredOn": "2026-02-28",
+        "occurrenceDateTime": "2026-08-13",
+        "authoredOn": "2026-05-14",
         "requester": {
           "reference": "PractitionerRole/role-smith",
           "display": "Dr. Laura Smith, MD — Pediatrics, Northeast Medical Group"
@@ -2243,7 +2243,7 @@
         ],
         "note": [
           {
-            "text": "Medical-to-dental referral created in Epic at the well-child visit and routed through Connie (Connecticut's statewide HIE) to BeneCare (the CTDHP ASO), whose Plan-Net directory identifies Dr. Watson at Cornell Scott-Hill Health Center (HUSKY B, accepting new patients, within 20 miles). This is a referral for a COVERED evaluation, not a treatment order: no CRD/prior-authorization fires here (the dental benefit is confirmed active); CRD — and DTR/PAS via Gainwell if a planned procedure needs it — applies at the treatment visit, not at referral. The scheduled appointment is 2026-05-28, three months out. No imaging accompanies this referral: UC03 involves no radiographs/DICOM at referral time (unlike UC01/UC02); the receiving practice will capture any imaging in-office."
+            "text": "Medical-to-dental referral created in Epic at the well-child visit and routed through Connie (Connecticut's statewide HIE) to BeneCare (the CTDHP ASO), whose Plan-Net directory identifies Dr. Watson at Cornell Scott-Hill Health Center (HUSKY B, accepting new patients, within 20 miles). This is a referral for a COVERED evaluation, not a treatment order: no CRD/prior-authorization fires here (the dental benefit is confirmed active); CRD — and DTR/PAS via Gainwell if a planned procedure needs it — applies at the dental visit, not at referral. The scheduled appointment is 2026-08-13, three months out. No imaging accompanies this referral: no radiographs were taken at the well-child visit; the dental practice takes its own."
           }
         ]
       },
@@ -2298,9 +2298,9 @@
         },
         "encounter": {
           "reference": "Encounter/encounter-01-well-child",
-          "display": "Well-child visit, 2026-02-28"
+          "display": "Well-child visit, 2026-05-14"
         },
-        "authoredOn": "2026-02-28T09:40:00-05:00",
+        "authoredOn": "2026-05-14T09:40:00-04:00",
         "requester": {
           "reference": "Organization/org-nemg",
           "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"

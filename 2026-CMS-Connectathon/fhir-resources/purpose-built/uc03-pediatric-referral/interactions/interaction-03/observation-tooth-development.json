@@ -28,9 +28,9 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "effectiveDateTime": "2026-05-28",
+  "effectiveDateTime": "2026-08-13",
   "performer": [
     {
       "reference": "PractitionerRole/role-watson",

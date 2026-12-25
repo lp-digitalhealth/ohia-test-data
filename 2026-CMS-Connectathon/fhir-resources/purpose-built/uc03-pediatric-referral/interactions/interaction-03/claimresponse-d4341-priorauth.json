@@ -31,7 +31,7 @@
     "reference": "Patient/patient-timothy-jones",
     "display": "Timothy Jones"
   },
-  "created": "2026-05-28T09:50:00-04:00",
+  "created": "2026-09-02T14:00:00-04:00",
   "insurer": {
     "reference": "Organization/org-gainwell",
     "display": "Gainwell Technologies (CMAP fiscal agent)"
@@ -45,10 +45,10 @@
     "display": "D4341 (SRP, two quadrants) prior authorization request"
   },
   "outcome": "complete",
-  "disposition": "Approved. Scaling and root planing (D4341) authorized for two quadrants (lower right, lower left). Medical necessity supported by the periodontal risk assessment and Type 1 diabetes context.",
+  "disposition": "Approved. Scaling and root planing (D4341) authorized for two quadrants (lower right, lower left). Medical necessity supported by the periodontal risk assessment, the bitewings and the Type 1 diabetes.",
   "preAuthRef": "CT-HUSKYB-PA-2026-00318",
   "preAuthPeriod": {
-    "start": "2026-05-28",
-    "end": "2026-08-28"
+    "start": "2026-09-02",
+    "end": "2026-12-02"
   }
 }

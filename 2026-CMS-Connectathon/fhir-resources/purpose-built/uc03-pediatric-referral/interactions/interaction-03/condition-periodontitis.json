@@ -2,7 +2,9 @@
   "resourceType": "Condition",
   "id": "condition-periodontitis",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
+    ]
   },
   "clinicalStatus": {
     "coding": [
@@ -40,16 +42,16 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-03-dental-eval",
-    "display": "Dental evaluation, 2026-05-28"
+    "display": "Dental evaluation, 2026-08-13"
   },
-  "recordedDate": "2026-05-28",
+  "recordedDate": "2026-08-13",
   "asserter": {
     "reference": "PractitionerRole/role-watson",
     "display": "Dr. David Watson, DDS"
   },
   "note": [
     {
-      "text": "Confirmed at the dental visit: the plaque-induced gingivitis found at the well-child visit has progressed to aggressive periodontitis, localized, slight. 'Aggressive' rather than 'chronic' is deliberate and clinically correct: chronic periodontitis is a slow adult disease, whereas the rapid breakdown in a six-year-old with poorly controlled Type 1 diabetes (E10.9) is the aggressive pattern. This Condition is linked to the diabetes as a contributing systemic condition and is transmitted in the Interaction 4 bidirectional summaries."
+      "text": "Diagnosed at the first dental visit by probing and bitewings. The gingivitis recorded on 2026-05-14 was the visible part of it; when the bone loss began is not known. Type 1 diabetes (E10.9) is a contributing condition. Sent to both doctors in interaction 4."
     }
   ]
 }
