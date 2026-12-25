@@ -7,6 +7,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-south-congress-dental",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -59,6 +64,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-austin-oral-surgery",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -111,6 +121,11 @@
       "resource": {
         "resourceType": "Organization",
         "id": "org-dentaquest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
         "identifier": [
           {
             "system": "urn:ohia:payer-edi-id",
@@ -146,6 +161,11 @@
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-parker",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -198,6 +218,11 @@
       "resource": {
         "resourceType": "Practitioner",
         "id": "pract-maxil",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
         "identifier": [
           {
             "system": "http://hl7.org/fhir/sid/us-npi",
@@ -258,6 +283,11 @@
       "resource": {
         "resourceType": "Location",
         "id": "loc-south-congress-dental",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
         "status": "active",
         "name": "South Congress Dental Care",
         "type": [
@@ -289,6 +319,11 @@
       "resource": {
         "resourceType": "Location",
         "id": "loc-austin-oral-surgery",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
         "status": "active",
         "name": "Austin Oral Surgery — Central Austin",
         "type": [
@@ -734,6 +769,11 @@
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-parker",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
         "active": true,
         "practitioner": {
           "reference": "Practitioner/pract-parker",
@@ -788,6 +828,11 @@
       "resource": {
         "resourceType": "PractitionerRole",
         "id": "role-maxil",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
         "active": true,
         "practitioner": {
           "reference": "Practitioner/pract-maxil",

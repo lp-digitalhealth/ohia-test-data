@@ -33,6 +33,11 @@
           "system": "http://snomed.info/sct",
           "code": "419815003",
           "display": "Radiation oncology"
+        },
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "2085R0001X",
+          "display": "Radiation Oncology Physician"
         }
       ],
       "text": "Service Chief, Head & Neck Radiation Oncology"

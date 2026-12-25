@@ -1,6 +1,11 @@
 {
   "resourceType": "Organization",
   "id": "org-connie",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+    ]
+  },
   "active": true,
   "type": [
     {
@@ -15,7 +20,9 @@
     }
   ],
   "name": "Connie — Connecticut Health Information Exchange",
-  "alias": ["Health Information Alliance, Inc."],
+  "alias": [
+    "Health Information Alliance, Inc."
+  ],
   "address": [
     {
       "city": "Hartford",

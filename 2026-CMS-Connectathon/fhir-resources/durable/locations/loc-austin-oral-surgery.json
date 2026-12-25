@@ -1,6 +1,11 @@
 {
   "resourceType": "Location",
   "id": "loc-austin-oral-surgery",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+    ]
+  },
   "status": "active",
   "name": "Austin Oral Surgery — Central Austin",
   "type": [
@@ -16,7 +21,9 @@
     }
   ],
   "address": {
-    "line": ["711 W. 38th Street, Suite A-1"],
+    "line": [
+      "711 W. 38th Street, Suite A-1"
+    ],
     "city": "Austin",
     "state": "TX",
     "postalCode": "78705",

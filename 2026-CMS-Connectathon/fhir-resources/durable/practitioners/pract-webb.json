@@ -1,6 +1,11 @@
 {
   "resourceType": "Practitioner",
   "id": "pract-webb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
+  },
   "identifier": [
     {
       "system": "http://hl7.org/fhir/sid/us-npi",
@@ -11,9 +16,16 @@
   "name": [
     {
       "family": "Webb",
-      "given": ["Marcus", "James"],
-      "prefix": ["Dr."],
-      "suffix": ["DDS"]
+      "given": [
+        "Marcus",
+        "James"
+      ],
+      "prefix": [
+        "Dr."
+      ],
+      "suffix": [
+        "DDS"
+      ]
     }
   ],
   "telecom": [

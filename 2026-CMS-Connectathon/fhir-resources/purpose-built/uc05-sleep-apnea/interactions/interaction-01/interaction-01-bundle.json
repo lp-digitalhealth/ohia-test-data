@@ -1355,6 +1355,11 @@
       "resource": {
         "resourceType": "Location",
         "id": "loc-riverbend-family-health",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-location"
+          ]
+        },
         "status": "active",
         "name": "Riverbend Family Health — Mandarin",
         "mode": "instance",
@@ -1919,6 +1924,13 @@
         ],
         "specialty": [
           {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "1223G0001X",
+                "display": "General Practice Dentistry"
+              }
+            ],
             "text": "General dentistry with dental sleep medicine services"
           }
         ],

@@ -27,6 +27,13 @@
   ],
   "specialty": [
     {
+      "coding": [
+        {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "1223G0001X",
+          "display": "General Practice Dentistry"
+        }
+      ],
       "text": "General dentistry with dental sleep medicine services"
     }
   ],

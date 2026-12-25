@@ -54,7 +54,6 @@ Note: practitioner/role files are named for the fictional identity they contain 
 | `org-commercial-dental-ppo.json` | Commercial Dental PPO (synthetic payer) | UC02b |
 | `org-nemg.json` | Northeast Medical Group / Yale New Haven Health pediatrics | UC03 |
 | `org-cornell-scott.json` | Cornell Scott-Hill Health Center (pediatric dental FQHC) | UC03 |
-| `org-cornell-scott-dental.json` | The health center's pediatric dental clinic, a subpart with its own test NPI (`partOf` `org-cornell-scott`) | not used yet |
 | `org-connie.json` | Connie — Connecticut statewide HIE (routing hub) | UC03 |
 | `org-ctdhp.json` | Connecticut Dental Health Partnership (HUSKY dental plan brand) | UC03 |
 | `org-benecare.json` | BeneCare Dental Plans (ASO administering CTDHP) | UC03 |
