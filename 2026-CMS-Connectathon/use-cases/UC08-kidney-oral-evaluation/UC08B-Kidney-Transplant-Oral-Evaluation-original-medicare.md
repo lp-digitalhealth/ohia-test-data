@@ -41,7 +41,7 @@ Dr. Samuel Okafor, a general dentist, examines her two days later (`D0150`) and 
 
 Angela shares her medications from her app. Dr. Okafor's system also retrieves her medication history from Medicare. Both show Plavix, as does the referral. The referral and Angela's list show her daily low-dose aspirin, which she buys over the counter. Medicare's history does not. ⚠️
 
-Before treating, he asks Dr. Voss's office for her dialysis schedule and recent labs. The office answers the next day and advises a five-day Plavix holiday before the extractions. ⚠️ She receives heparin only during dialysis. All treatment is scheduled on non-dialysis days.
+Before treating, he asks Dr. Voss's office for her dialysis schedule and recent labs. The office answers the next day and advises a five-day Plavix holiday before the extractions. She receives heparin only during dialysis. All treatment is scheduled on non-dialysis days.
 
 Over the next six weeks, Dr. Okafor extracts tooth #19 (`D7140`), removes the roots at #3 (`D7140`), and completes scaling and root planing in all four quadrants (`D4341` × 4: upper right 10, upper left 20, lower left 30, lower right 40). Four weeks later he finds no active infection and sends the oral evaluation report to Dr. Voss as structured data (`D0170`).
 
@@ -54,6 +54,7 @@ Northside bills the exam and infection treatment to Medicare. Angela continues p
 - KDIGO's 2020 transplant candidate guideline (Rec. 10.4.1) suggests a dental evaluation before kidney transplant. Grade 2C.
 - In an OK-CARE survey of 205 kidney care professionals, 80% do not routinely refer patients for dental evaluation and 68.8% report minimal communication with dental professionals. ⚠️
 - CMS pays for a dental exam and infection treatment before transplant, and for dialysis patients, only when coordination between the medical and dental providers is documented.
+- The five-day clopidogrel hold is expert opinion, December 2026.
 
 ---
 
@@ -300,7 +301,7 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 
 - Dialysis Monday, Wednesday, Friday mornings. Schedule invasive care on other days.
 - Heparin during dialysis only. Continue aspirin.
-- Hold clopidogrel five days before the extractions (pending nephrologist interviews).
+- Hold clopidogrel five days before the extractions (expert opinion).
 - Avoid NSAIDs. Dose antibiotics and analgesics for ESRD.
 - Antibiotic prophylaxis: per the nephrologist.
 
@@ -371,7 +372,7 @@ Universal tooth numbering.
 - `D7140` for both teeth; `D0170` for the re-evaluation visit
 - `D0210` and `D0330` on the same date
 - Stage II, Grade B staging with an HbA1c of 7.4%; `K05.322`
-- Clopidogrel indication; the five-day hold and who advises it (pending nephrologist interviews)
+- Clopidogrel indication, and who advises the hold
 - Antibiotic prophylaxis and medication guidance
 - Lab values
 - Report wording

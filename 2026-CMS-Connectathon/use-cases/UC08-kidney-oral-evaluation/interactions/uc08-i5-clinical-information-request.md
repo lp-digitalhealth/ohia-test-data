@@ -29,7 +29,7 @@ Guidance:
 
 - Dialysis Monday, Wednesday and Friday mornings. Invasive care on other days
 - Heparin at dialysis only
-- Continue aspirin. Hold clopidogrel five days before the extractions ⚠️
+- Continue aspirin. Hold clopidogrel five days before the extractions
 - Avoid NSAIDs. Dose antibiotics and analgesics for ESRD
 
 Dr. Okafor schedules the extractions for Thursday, February 11. Angela stops clopidogrel on February 6.
@@ -63,5 +63,5 @@ Nothing.
 
 ## To confirm
 
-- The five-day clopidogrel hold, and who advises it (pending nephrologist interviews).
+- Who advises the clopidogrel hold.
 - Antibiotic prophylaxis. The guidance in the FHIR file does not mention it.
