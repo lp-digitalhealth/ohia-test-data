@@ -169,4 +169,5 @@ test('a row that mentions an NPI is not a heading: the counts below it are not N
   const table = ['| Type | Count |', '|---|---|', '| Practitioner | 1 (NPI:2100000019) |', '| Slot | 10 |'].join('\n');
   assert.deepEqual(checkFile('a.md', table, people()), []);
   assert.equal(checkFile('a.md', ['| Name | NPI |', '|---|---|', '| Slot | 10 |'].join('\n'), people()).length, 1);
+  assert.equal(checkFile('a.md', ['| Name | NPI (Type 2) |', '|---|---|', '| Slot | 10 |'].join('\n'), people()).length, 1);
 });

@@ -115,7 +115,7 @@ Two data feeds, each combining OHIA data with augmented clinical resources:
 | Data | Source | Specific Changes |
 |------|--------|-----------------|
 | Emily encounter 1 (CDT) | **OHIA — modified** | Practitioner ID `practitioner-nathan-ellery` → `practitioner-ellery` (all references); member ID system URL `memberid` → `member-id` |
-| Emily encounter 2 (CDT) | **OHIA — modified** | Payer org identifier system changed from `http://hl7.org/fhir/sid/us-npi` to `https://www.deltadentalky.com`; license identifier code `MD` → `SL`, system `dental-license` → `dental/license`; cross-claim reference `claim-emily-watkins` → `claim-emily-watkins-20260312` |
+| Emily encounter 2 (CDT) | **OHIA — modified** | Payer org identifier system changed (the OHIA source has the same change since December 2026) from `http://hl7.org/fhir/sid/us-npi` to `https://www.deltadentalky.com`; license identifier code `MD` → `SL`, system `dental-license` → `dental/license`; cross-claim reference `claim-emily-watkins` → `claim-emily-watkins-20260312` |
 | Jason encounter 1 (CDT) | **OHIA — identical** | No changes |
 | Laura bundles 1, 3, 4, 5, 6 (CPT) | **OHIA — recoded** | CDT procedure codes replaced with CPT equivalents, coding system URLs changed from `ada.org/cdt` to `ama-assn.org/cpt` |
 | Laura bundle 2 DTR | **OHIA — copied unchanged** | DTR resources (Questionnaire, QuestionnaireResponse, Condition, DocumentReference) contain no procedure codes; file is byte-identical to OHIA source |

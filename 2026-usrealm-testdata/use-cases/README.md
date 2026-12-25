@@ -678,12 +678,6 @@ The following identifiers are created solely for testing purposes and have no re
 ### Verification Links
 
 ```
-Harrodsburg Family Dentistry — Practice NPI 2900000250:
-  https://npiregistry.cms.hhs.gov/search?number=2900000250
-
-Dr. Nathan Ellery, DMD — Provider NPI 2100000282:
-  https://npiregistry.cms.hhs.gov/search?number=2100000282
-
 Onyx OnyxOS API Documentation:
   https://docs.safhir.io/onyxos_api_documentation.html
 
@@ -693,4 +687,4 @@ Onyx Developer Portal:
 
 ---
 
-*This document is prepared in support of the OHIA Connectathon and the January 2027 HL7 dental FHIR implementation guide ballot. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners.*
+*This document is prepared in support of the OHIA Connectathon and the January 2027 HL7 dental FHIR implementation guide ballot. All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context. OHIA Facilitator: Mark Marciante, Leavitt Partners.*

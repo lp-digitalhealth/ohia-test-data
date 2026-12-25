@@ -145,7 +145,7 @@ function checkFile(name, text, registry, seen = new Set()) {
         person = own;
         if (own && !(heading.includes(own.family) && heading.includes(own.given.slice(0, 3)))) problems.add(`${where}: ${cells[1]} belongs to ${own.given} ${own.family}, who is not in the heading "${heading.replace(/^#+ /, '')}"`);
       } else if (person && cells[0] === 'Full Name' && !(cells[1].startsWith(`${person.given} `) && cells[1].includes(person.family))) problems.add(`${where}: the full name "${cells[1]}" is not ${person.given} ${person.family}, who has the NPI in this table`);
-      else if (npiColumn < 0) npiColumn = cells.findIndex((c) => /\bNPI\b/.test(c) && !/\d/.test(c)); // a header row with an NPI column
+      else if (npiColumn < 0) npiColumn = cells.findIndex((c) => /\bNPI\b/.test(c) && !/\d{10}/.test(c)); // a header row with an NPI column
       else if (/^\d+$/.test(cells[npiColumn] || '')) {
         const p = number(cells[npiColumn], where); const own = personName(p);
         if (own && !line.includes(own.family)) problems.add(`${where}: ${p.npi} belongs to ${own.given} ${own.family}, who is not in this row`);
