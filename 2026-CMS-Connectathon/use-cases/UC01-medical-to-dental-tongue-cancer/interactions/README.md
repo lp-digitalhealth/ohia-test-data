@@ -1,8 +1,12 @@
-# UC01 Interaction-Level Materials
+# UC01 Interactions
 
-Clinician-readable writeups of UC01's key test interactions (not a 1:1 map to the 7 clinical encounters enumerated in the main use case document's Appendix Section 0 — that enumeration remains the clinical reference; test data is organized around integration-worthy interactions instead, since most of the clinical narrative, e.g. the tooth extractions, is "business as usual" and isn't separately modeled). See `CLAUDE.md` for the full reasoning.
+| Interaction | Dates | Exchange | FHIR files |
+|---|---|---|---|
+| [UC01-I1: Radiation Order, Coverage Requirements and Dental Referral](uc01-i1-radiation-order-and-dental-referral.md) | 2026-07-06 to 07-07 | Cancer center ↔ payer; cancer center → dental practice | built |
+| [UC01-I2: Oral Evaluation and Radiation Dose](uc01-i2-oral-evaluation-and-radiation-dose.md) | 2026-07-09 to 07-10 | Dental practice ↔ cancer center | built |
+| [UC01-I3: Extractions and Oral Evaluation Report](uc01-i3-extractions-and-oral-evaluation-report.md) | 2026-07-14 to 07-28 | Dental practice → cancer center | built |
+| [UC01-I4: Prior Authorization](uc01-i4-prior-authorization.md) | 2026-07-29 to 08-04 | Cancer center ↔ payer; payer → patient app | built |
 
-- **UC01-I1: Request for Radiation & Referral** (`uc01-i1-request-for-radiation-referral.md`) — built (corresponds to clinical Encounter #1)
-- **UC01-I2: Dental Exam & Open Questions** (`uc01-i2-dental-exam-open-questions.md`) — built (corresponds to clinical Encounter #2 + the later treatment-extension moment, ~early August — both are instances of the same informal note-based inter-provider request pattern, per the base COW IG's "Requesting additional information" mechanism; the extension request was originally scoped as a separate "Interaction 3" but folded into Interaction 2 since it uses the identical mechanism)
-- **UC01-I3: The Clearance** (`uc01-i3-the-clearance.md`) — built (corresponds to clinical Encounter #6, the dental clearance visit). Business-terms writeup only so far — FHIR resources not yet built. Scoped in detail before writing: core deliverable is `ClinicalImpression`; two distinct Task transitions close here (the 360X referral Task, already built, transitioning to completed; a CDex documentation Task, not yet built at all — a retroactive gap in Interaction 1, which should have opened this Task at DTR launch); transmission mechanism (bare ClinicalImpression vs. wrapped DocumentReference vs. purpose-built ODE resource) is an explicitly open design question in the source use case doc itself, not yet decided.
-- **UC01-I4: Ending the Prior Authorization** (`uc01-i4-ending-prior-authorization.md`) — built (PA submission/approval, 2026-08-01–08-03). Claim is for the IMRT/radiation service, not Dr. Bellweather's dental work — dental clearance is supporting evidence, not the subject of the request.
+The diagnosis, staging and tumor board are background data and are not tested. The planning CT (July 21) and the start of radiation (August 10) have no files.
+
+See also: [use case](../UC01-Medical-to-Dental-Tongue-Cancer.md), [companion guide](../../../companion-guides/UC01-companion-guide.md).

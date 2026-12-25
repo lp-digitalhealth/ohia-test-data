@@ -98,11 +98,11 @@ Steps I1 through I4 are interactions in scope for testing. Steps 5 and 6 are out
 | I1 | Penn Dental accepts and schedules | ODE | `Task` → `accepted` |
 | I1 | John's app is notified | Subscriptions Backport | Subscription on `Task` status |
 | I2 | Dr. Bellweather examines John and takes radiographs | ODE / US Core | `Encounter`, `Condition`, `DiagnosticReport` |
-| I2 | Dr. Bellweather asks for the expected dose at #30; Fox Chase returns it | US Core | Note on the referral; `Observation` |
+| I2 | Dr. Bellweather asks for the expected dose at #30; Fox Chase returns it | ODE | Note on the referral `Task`; `Observation` |
 | I3 | Dr. Bellweather extracts #4 and #30 | ODE / US Core | `Procedure`; `Task` → `in-progress` |
 | I3 | Dr. Bellweather sends the oral evaluation report | ODE | `DiagnosticReport` on `Task.output`; `Task` → `completed` |
 | I3 | Dr. Whitfield's office closes the referral | ODE | `ServiceRequest` → `completed` |
-| I4 | Dr. Whitfield's office completes the questionnaire and submits the prior authorization with the oral evaluation report | Da Vinci DTR / PAS / CDex | `QuestionnaireResponse`; `Claim` (PA); `$submit-attachment` |
+| I4 | Dr. Whitfield's office completes the questionnaire and submits the prior authorization with the oral evaluation report | Da Vinci DTR / PAS | `QuestionnaireResponse`; `Claim` (PA) with attachments |
 | I4 | IBX approves | Da Vinci PAS | `ClaimResponse` |
 | I4 | John sees the approval in his app | Da Vinci PDex | `ExplanationOfBenefit` (`use = preauthorization`) |
 | 5 | Penn Dental bills the medical plan | X12 | Out of scope |
@@ -117,7 +117,7 @@ Steps I1 through I4 are interactions in scope for testing. Steps 5 and 6 are out
 | Implementation Guide | Role |
 |---|---|
 | Da Vinci CRD / DTR / PAS | Coverage requirements, questionnaire and prior authorization for IMRT |
-| Da Vinci CDex | Sends the oral evaluation report to IBX as an attachment |
+| Da Vinci CDex | For a payer that takes attachments apart from the request (`$submit-attachment`) |
 | Da Vinci PDex | Shows John the prior authorization decision |
 | ODE (under development; HL7 PIE Work Group, PSS-2714) | Referral, Task, dental findings and procedures, oral evaluation report |
 | US Core | Patient, conditions, medicines, allergy, radiographs, coverage |
@@ -133,7 +133,9 @@ Steps I1 through I4 are interactions in scope for testing. Steps 5 and 6 are out
 | `Task` | `ODEReferralTask` | Tracks the referral and the open dental item through the oral evaluation report |
 | `Condition` | US Core | Cancer with stage, neck nodes, hypertension, hyperlipidemia, cancer pain |
 | `Condition` (dental) | US Core / ODE | Dental findings, as text |
-| `DocumentReference`, `DiagnosticReport` | US Core | Pathology, imaging and tumor board note |
+| `DocumentReference` | US Core | Pathology, imaging and tumor board note; the report as sent to IBX |
+| `Observation` | US Core | Stage |
+| `DiagnosticReport` (radiographs) | US Core | Periapical and panoramic radiographs |
 | `MedicationRequest`, `List` | US Core, `ODEMedicationList` | Medicines from John's app |
 | `AllergyIntolerance` | US Core | Penicillin |
 | `Observation` | None | Expected dose at #30. No LOINC code exists |
@@ -228,7 +230,7 @@ Six encounters, all ambulatory. The back story visits and the 2026-07-10 dose re
 | Date of birth | 1962-11-14 |
 | Sex | Male |
 | Chart number (Fox Chase) | `JS-2026-4582` |
-| Medicare Beneficiary Identifier | To be assigned ⚠️ |
+| Medicare Beneficiary Identifier | None in the data |
 | Phone | (215) 555-0147 |
 | Address | 1847 Spruce Street, Apt 3B, Philadelphia, PA 19103 |
 | Marital status / Language | Married / English |
@@ -306,8 +308,8 @@ Penicillin allergy: hives, moderate.
 | Renata Osei, MD, FACS | Surgical oncologist; tumor board | Fox Chase | 2100000027 | `2086X0206X` |
 | Priya Nandakumar, MS, FACMP | Medical physicist; returns the dose | Fox Chase | 2100000043 | None |
 | Andrew Bellweather, DMD, MMSc | Oral medicine; rendering | Penn Dental | 2100000035 | `125Q00000X` |
-| To be named ⚠️ | PCP; back story | To be named | To be assigned | |
-| To be named ⚠️ | Specialist who takes the biopsy; back story | To be named | To be assigned | |
+| Nora Feldstrand, MD ⚠️ | PCP; back story | Schuylkill Bend Family Medicine (synthetic) | 2100000266 | `207Q00000X` |
+| Idris Calloway, MD ⚠️ | Otolaryngologist who takes the biopsy; back story | Fox Chase | 2100000274 | `207Y00000X` |
 
 ### 5. Workflow Data
 
@@ -347,13 +349,14 @@ Penicillin allergy: hives, moderate.
 | Requester | Dr. Whitfield |
 | Performer | Dr. Bellweather |
 | Authored | 2026-07-06 |
+| To be seen by | 2026-07-27, two weeks before the planned start ⚠️ |
 | Sent with it | Diagnosis and stage, treatment area, planned start date, medicines, allergy |
 
 **Dose request (I2)**
 
 | Element | Value |
 |---|---|
-| Mechanism | Note on the open referral |
+| Mechanism | Note on the referral `Task` |
 | From / to | Dr. Bellweather / Dr. Nandakumar |
 | Requested | 2026-07-09 |
 | Answered | 2026-07-10 |
@@ -399,8 +402,8 @@ Universal tooth numbering.
 | Priority | Standard. Decision due in 7 calendar days, by 2026-08-05 |
 | Diagnosis | `C02.1`, stage IVA |
 | Service | `77301`, `77338` ⚠️ |
-| Attachments | Pathology, imaging, tumor board note, oral evaluation report |
-| Decision | Approved, 2026-08-04 |
+| Attachments | Oral evaluation report, completed questionnaire, pathology, imaging, tumor board note |
+| Decision | Approved, 2026-08-04. `IBX-PA-20260804-001`, valid through 2027-02-04 |
 
 ### 6. Timeline
 
@@ -452,8 +455,8 @@ Universal tooth numbering.
 - Whether the planning codes need approval before the planning CT on July 21. The request goes in on July 29
 - Whether the request must include treatment delivery, and its 2026 code
 - CPT cross-codes; claim type, KX modifier and diagnosis coding for the dental claim
-- Medicare Beneficiary Identifier. The present data repeats the member ID
-- PCP and biopsy specialist: names, organizations and test NPIs
+- PCP and biopsy specialist: invented names; the specialist is placed at Fox Chase
+- To be seen by July 27 on the referral: two weeks before the planned start
 
 ---
 

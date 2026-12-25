@@ -241,18 +241,6 @@
               }
             },
             {
-              "url": "transmissionMethod",
-              "valueCodeableConcept": {
-                "coding": [
-                  {
-                    "system": "https://codesystem.x12.org/005010/756",
-                    "code": "EL",
-                    "display": "Electronically Only"
-                  }
-                ]
-              }
-            },
-            {
               "url": "controlNumber",
               "valueString": "ATT-UC01-001"
             },
@@ -289,18 +277,6 @@
                     "system": "https://codesystem.x12.org/005010/755",
                     "code": "OZ",
                     "display": "Support Data for Claim"
-                  }
-                ]
-              }
-            },
-            {
-              "url": "transmissionMethod",
-              "valueCodeableConcept": {
-                "coding": [
-                  {
-                    "system": "https://codesystem.x12.org/005010/756",
-                    "code": "EL",
-                    "display": "Electronically Only"
                   }
                 ]
               }
@@ -347,18 +323,6 @@
               }
             },
             {
-              "url": "transmissionMethod",
-              "valueCodeableConcept": {
-                "coding": [
-                  {
-                    "system": "https://codesystem.x12.org/005010/756",
-                    "code": "EL",
-                    "display": "Electronically Only"
-                  }
-                ]
-              }
-            },
-            {
               "url": "controlNumber",
               "valueString": "ATT-UC01-003"
             },
@@ -400,18 +364,6 @@
               }
             },
             {
-              "url": "transmissionMethod",
-              "valueCodeableConcept": {
-                "coding": [
-                  {
-                    "system": "https://codesystem.x12.org/005010/756",
-                    "code": "EL",
-                    "display": "Electronically Only"
-                  }
-                ]
-              }
-            },
-            {
               "url": "controlNumber",
               "valueString": "ATT-UC01-004"
             },
@@ -448,18 +400,6 @@
                     "system": "https://codesystem.x12.org/005010/755",
                     "code": "PY",
                     "display": "Physician's Report"
-                  }
-                ]
-              }
-            },
-            {
-              "url": "transmissionMethod",
-              "valueCodeableConcept": {
-                "coding": [
-                  {
-                    "system": "https://codesystem.x12.org/005010/756",
-                    "code": "EL",
-                    "display": "Electronically Only"
                   }
                 ]
               }

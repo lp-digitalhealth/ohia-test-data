@@ -1,7 +1,7 @@
 # CLAUDE.md — OHIA CMS Connectathon Test Data
 
-**Document version:** 7.7  
-**Updated:** 2026-12-24 (HL7's validator runs in the build)  
+**Document version:** 7.8  
+**Updated:** 2026-12-25 (UC01 follows its new use case)  
 **Scope:** `2026-CMS-Connectathon/`
 
 This file is the working guide for AI-assisted contributions to the CMS Connectathon dataset. Read it before making changes. Update it only when project state, durable architecture, or a settled modeling decision changes.
@@ -24,11 +24,11 @@ The separate `2026-usrealm-testdata/` folder at the repository root is not part 
 
 ## 2. Current project state
 
-Counted on 2026-12-24. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
+Counted on 2026-12-25. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
 
 | Scenario | Folder under `fhir-resources/purpose-built/` | Interactions present | JSON files |
 |---|---|---:|---:|
-| UC01 | `uc01-medical-to-dental/` | 4 | 40 |
+| UC01 | `uc01-medical-to-dental/` | 4 | 62 |
 | UC02a | `uc02a-surgical-extraction/` | 5 | 35 |
 | UC02b | `uc02b-commercial-implant/` | 5 | 34 |
 | UC03 | `uc03-pediatric-referral/` | 5 | 65 |
@@ -38,7 +38,7 @@ Counted on 2026-12-24. Loadable purpose-built FHIR fixtures exist for eight scen
 | UC08A | `uc08-kidney/` | 5 (interactions 2 to 6) | 78 |
 | Patient charts | `g10-patient-api/` (Joe Castle, Sarah Okonkwo; US Core read-only) | n/a | 120 |
 
-The CMS folder contains 736 JSON files, 44 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
+The CMS folder contains 783 JSON files, 45 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
 
 **Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 7.
 
@@ -163,7 +163,7 @@ Profiles, the referral status code system and the subscription topic use the gui
 | A clinical finding | `ode-observation` |
 
 - They are listed beside the US Core profile, where a record already named one.
-- Not used on: the visit before a referral, tobacco status, the UC01 radiation dose and disposition (no established code), ARex manifest entries (they follow ARex) and `g10-patient-api/` (US Core only).
+- Not used on: the visit before a referral, tobacco status, the UC01 radiation dose (no established code), ARex manifest entries (they follow ARex) and `g10-patient-api/` (US Core only).
 - Insurance and a decided prior authorization go in `ServiceRequest.insurance`, not `supportingInfo`. Both are optional: UC01 has neither, on purpose.
 - `DocumentReference`, `Encounter`, `Coverage` and `Subscription` have no `note` in FHIR R4. Explanations go in `description` (documents) or the narrative `text`.
 - Where US Core needs a document type and no code is verified, use its `UNK` code with `type.text`.
@@ -289,7 +289,7 @@ Do not preserve stale status text in the main guidance. Historical details belon
 
 ### Writing style (owner, 2026-12-24)
 
-Write narratives the way a clinician writes a note. UC08A, UC07 and UC05 are the examples.
+Write narratives the way a clinician writes a note. UC08A, UC07, UC05 and UC01 are the examples.
 
 - State findings, decisions, treatment, dates and codes. Then stop.
 - Use clinical terms (hypertension, oxygen nadir, titration), not lay paraphrases.

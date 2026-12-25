@@ -26,7 +26,7 @@ Current scenarios:
 
 | Scenario | Description | Modeled interactions | Loadable fixtures |
 |---|---|---:|---|
-| UC01 | Medical-to-dental referral for head and neck cancer treatment | 4 | yes |
+| UC01 | Oral evaluation before radiation for tongue cancer, Medicare Advantage | 4 | yes |
 | UC02a | Dental referral for surgical extraction | 5 | yes |
 | UC02b | Commercial dental implant workflow | 5 | yes |
 | UC03 | Pediatric medical-to-dental referral | 5 | yes |

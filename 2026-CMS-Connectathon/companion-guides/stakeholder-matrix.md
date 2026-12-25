@@ -2,7 +2,7 @@
 
 This is the master cross-reference: for every encounter, in every use case, which Implementation Guides are **required (R)**, **not required (NR)**, or **unknown/not yet determined (U)** — and who's responsible for each.
 
-**Why by encounter, not just by use case:** a use case can span multiple IGs, but not every encounter within it exercises all of them. Encounter #1 fires CRD/DTR and the 360X referral; a later encounter might exercise Provider Access API instead. Testing at the Connectathon happens encounter-by-encounter, so conformance requirements need to be scoped that granularly to be actionable.
+**Why by encounter, not just by use case:** a use case can span multiple IGs, but not every encounter within it exercises all of them. In UC01, interaction 1 fires CRD, DTR and the referral; interaction 4 uses PAS. Testing at the Connectathon happens encounter-by-encounter, so conformance requirements need to be scoped that granularly to be actionable.
 
 **How to read a column:** the first header row is the IG. The second header row is the stakeholder type primarily responsible for implementing/exposing that IG's conformance (some IGs have a shared responsibility — noted in the Description column when relevant).
 
@@ -12,13 +12,10 @@ This is the master cross-reference: for every encounter, in every use case, whic
 
 | Use Case | Encounter | CRD<br>*(Payer)* | DTR<br>*(Payer + EHR)* | SMART App Launch<br>*(EHR)* | IHE 360X<br>*(EHR + Bridge)* | ODE<br>*(Dental Tech / Bridge)* | CARIN Blue Button<br>*(Payer)* | Provider Access API<br>*(Payer)* | Description |
 |---|---|---|---|---|---|---|---|---|---|
-| UC01 | 1 — IMRT order & referral | R | R | R | R | R | NR | NR | Order-sign fires CRD; DTR launched via SMART; referral sent via 360X (`OMG^O19`); bridge produces ODE-conformant FHIR bundle. CARIN BB / Provider Access API not exercised yet. |
-| UC01 | 2 — Dental exam & radiographs | U | U | U | U | U | U | U | Not yet designed. Likely involves a 360X interim-note transaction (PCC-59) and imaging push — not confirmed. |
-| UC01 | 3 — Extraction #4 | U | U | U | U | U | U | U | Not yet designed. |
-| UC01 | 4 — Extraction #17 | U | U | U | U | U | U | U | Not yet designed. |
-| UC01 | 5 — Extraction #30 + implant | U | U | U | U | U | U | U | Not yet designed. |
-| UC01 | 6 — Dental clearance visit | U | U | U | U | U | U | U | Not yet designed. Likely closes the 360X loop (PCC-57 outcome). Provider Access API may be exercised here (per user: "needed later in the use case, not Encounter #1") — not yet confirmed which encounter. |
-| UC01 | 7 — Revised IMRT start | U | U | U | U | U | U | U | Not yet designed. |
+| UC01 | I1 — Radiation Order, Coverage Requirements and Dental Referral | R | R | R | R | R | NR | NR | Radiation oncologist signs the IMRT order → **CRD** `order-sign`: prior authorization required → **DTR** (SMART-launched), saved with the dental item open. Medical-to-dental referral with its `Task`; the dental practice accepts. **360X:** the referral order exists as HL7 v2, for a bridge. A cancer center that sends FHIR does not need it. The acceptance fires through **FHIR Subscriptions**. |
+| UC01 | I2 — Oral Evaluation and Radiation Dose | NR | NR | NR | NR | R | NR | NR | Dental findings as text, two radiograph reports. The dental practice asks for the expected dose in a note on the `Task`; the cancer center returns an `Observation`. No notification. |
+| UC01 | I3 — Extractions and Oral Evaluation Report | NR | NR | R | NR | R | NR | NR | Two extractions, healing check, and the ODE oral evaluation report on `Task.output`. The dental practice completes the `Task`; the cancer center completes the `ServiceRequest`. SMART is for the patient app; one notification. |
+| UC01 | I4 — Prior Authorization | NR | R | R | NR | NR | NR | NR | The report completes the **DTR** questionnaire. **PAS** `Claim`/`ClaimResponse` for IMRT with five attachments, approved. The decision reaches the patient app through **PDex**. **CDex** `$submit-attachment` for a payer that takes attachments separately. |
 | UC02 | *(not yet designed)* | — | — | — | — | — | — | — | UC02 (tooth extraction) not yet reviewed for IG scope. Do not assume it mirrors UC01. |
 | UC03 | I1 — Exam, assessment & referral | NR | NR | R | NR | R | NR | NR | Referral created in Epic and routed via **Connie (statewide HIE hub)** to **BeneCare** (CTDHP ASO), whose **Plan-Net** directory query identifies Dr. Watson — **CDex push, HIE-mediated (not 360X, not point-to-point)**. Guardian-proxy **SMART App Launch** (minor patient) + **FHIR Subscriptions** for the "referral created" milestone. **No CRD/PA at referral** — covered evaluation; CRD/DTR/PAS (via Gainwell) apply at the treatment visit (I3), not here. No imaging/HL7v2. *(CDex / Connie routing / Plan-Net / Subscriptions are captured here in Description, not as separate columns.)* |
 | UC03 | I2 — Pre-encounter records via Connie | NR | NR | NR | NR | R | NR | NR | Pre-encounter medical records pushed **Epic → Connie → dental** via **CDex** as a discrete-FHIR `collection` bundle (**Epic Care Everywhere**); `Provenance`/`AuditEvent` chain-of-custody for the Connie routing hop. **Provider-to-provider — no patient-facing event.** No CRD/PA, no imaging/HL7v2. |
@@ -75,6 +72,3 @@ Which stakeholder type is primarily responsible for each IG's conformance, indep
 - UC05 I1: 360X or FHIR for the referral from the sleep practice is not decided.
 - UC07 I1–I5 rows were derived from the UC07 companion guide (§1) and interaction narratives; the UC07 fixture folder currently holds interactions 01, 02, 04 and 06 only, so the I3 and I5 rows describe the narrative, not loadable data.
 - UC07 I2: SMART App Launch is marked R because DTR is SMART-launched under this matrix's responsibility model; the UC07 companion guide does not list it explicitly for I2 — confirm.
-- Which encounter(s) in UC01 exercise Provider Access API — user has confirmed "not Encounter #1, needed later" but the specific encounter isn't pinned down yet. Likely candidate: Encounter #6 (clearance visit), where Dr. Bellweather might query IBX's claims history — **not confirmed, don't assume.**
-- Whether CARIN Blue Button is exercised anywhere in UC01 at all, or only relevant as an always-on payer capability that this specific use case's narrative never actually calls on.
-- Encounters #2–7 need actual design sessions before their rows can move from U to R/NR — see CLAUDE.md Section 3.

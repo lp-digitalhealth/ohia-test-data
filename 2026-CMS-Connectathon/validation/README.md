@@ -53,5 +53,6 @@ python3 validate.py --jar validator_cli.jar --guide ode-ig/fsh-generated/resourc
 |---|---|
 | `test_validate.py` | Tests the check itself, without the validator |
 | `test_dental_claims.py` | Fails if a dental claim, form or payer rule has an ICD code; if a dental diagnosis has one; if a medical diagnosis, whoever recorded it, has lost its code; or if a CDT code added to UC02 or UC04a is lost |
+| `test_uc01.py` | Fails if UC01's data or documents go back to the old story, if a step has the wrong status or date, if the report does not answer the open questionnaire item, or if a Bundle differs from the files |
 | `test_reported_medicines.py` | Fails if a medicine the patient shared from an app is missing from the referral, or is recorded as an order (UC01, UC03) |
 | `broken_on_purpose.py` | Breaks good files and expects the validator to notice each |
