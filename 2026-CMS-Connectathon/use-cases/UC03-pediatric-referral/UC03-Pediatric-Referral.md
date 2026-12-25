@@ -6,7 +6,7 @@ CMS Connectathon dental interoperability test dataset.
 - Contains CDT codes, used with ADA permission solely for OHIA Connectathon testing. Descriptions are shorthand, not ADA nomenclature.
 - The health plan's rule and questionnaire for scaling and root planing are test data.
 - ⚠️ marks an unverified item. All are listed in Appendix 7.
-- Clinical content needs clinician review before use.
+- A dentist has accepted the dental content. The medical content still needs review before use.
 
 ---
 
@@ -34,7 +34,7 @@ See also: [interactions](interactions/README.md), [companion guide](../../compan
 
 ### Back story
 
-Timothy Jones is a seven-year-old boy (DOB: 05/05/2019) ⚠️ with Type 1 diabetes (`ICD-10: E10.9`), diagnosed in an emergency department on February 28, 2025. He wears a continuous glucose monitor (CGM) and started an insulin pump, with insulin lispro, in early March 2026. His diabetes has been hard to manage since diagnosis; glucose has improved on the pump. An endocrinologist and a dietitian at the Yale Children's Diabetes Program follow him.
+Timothy Jones is a seven-year-old boy (DOB: 05/05/2019) with Type 1 diabetes (`ICD-10: E10.9`), diagnosed in an emergency department on February 28, 2025. He wears a continuous glucose monitor (CGM) and started an insulin pump, with insulin lispro, in early March 2026. His diabetes has been hard to manage since diagnosis; glucose has improved on the pump. An endocrinologist and a dietitian at the Yale Children's Diabetes Program follow him.
 
 He has HUSKY B, Connecticut's Children's Health Insurance Program (CHIP), for medical and dental care. He has never seen a dentist.
 
@@ -55,7 +55,7 @@ BeneCare, which runs the dental network for HUSKY, lists Dr. David Watson in its
 
 **First dental visit, August 13.** Dr. Watson does a comprehensive evaluation (`D0150`), a periodontal risk assessment and two bitewings (`D0272`).
 
-| Area | Finding ⚠️ | Plan |
+| Area | Finding | Plan |
 |---|---|---|
 | Lower right quadrant | 4–5 mm pockets with bleeding; early attachment loss; bone loss at the first primary molar | Scaling and root planing (`D4341`) |
 | Lower left quadrant | The same | Scaling and root planing (`D4341`) |
@@ -308,7 +308,7 @@ Northeast Medical Group is part of Yale New Haven Health. Connie, BeneCare, CTDH
 | Sent / received | 2026-08-06, 08:00 / 08:05 |
 | Content | Patient, three conditions, insulin, two devices, care team, oral health assessment, diabetes flag, well-child visit |
 
-**Dental findings (I3, 2026-08-13)** ⚠️
+**Dental findings (I3, 2026-08-13)**
 
 | Finding | Detail |
 |---|---|
@@ -368,15 +368,9 @@ The conditions, the diagnosis and the prior authorization come from a dentist's 
 
 **Clinical review: dentistry**
 
-- Timothy's age, and all dates
-- What the bitewings show, and whether other radiographs are needed
-- 4–5 mm pockets, and whether to probe at age seven, with both baby and adult teeth
-- `D4341` (four or more teeth in a quadrant) when bone loss shows at one tooth in each. `D4342` is for one to three teeth
-- Recall in six months, with active disease
-- "Aggressive" as the diagnosis word; the current classification uses a stage and grade
-- The wording of both reports
+Done. A dentist accepted the dental content as written, December 2026: Timothy's age, the findings, `D4341`, the bitewings, the six-month recall, the diagnosis wording and both reports.
 
-**Clinical review: medicine**
+**Clinical review: medicine (open)**
 
 - `E10.9` (without complications). ICD-10-CM also has `E10.65` (with hyperglycemia) and `E10.630` (with periodontal disease)
 - `K05.00` is acute gingivitis. Chronic is `K05.10`

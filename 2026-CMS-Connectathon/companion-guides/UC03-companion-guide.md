@@ -449,4 +449,4 @@ All entries use `PUT`. Load one use case per server or partition; some use cases
 
 ## 13. Clinical Review
 
-Clinical content needs review by a pediatric dentist and a pediatrician. Questions are listed under [Open Items](../use-cases/UC03-pediatric-referral/UC03-Pediatric-Referral.md#7-open-items) in the use case.
+A dentist has accepted the dental content. The medical content needs review by a pediatrician. Questions are listed under [Open Items](../use-cases/UC03-pediatric-referral/UC03-Pediatric-Referral.md#7-open-items) in the use case.

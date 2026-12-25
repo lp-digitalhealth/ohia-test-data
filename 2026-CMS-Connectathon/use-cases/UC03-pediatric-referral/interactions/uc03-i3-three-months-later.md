@@ -9,8 +9,8 @@
 **Visit, August 13.** Timothy comes with his grandparents. Dr. Watson has his records.
 
 - Comprehensive oral evaluation (`D0150`) and periodontal risk assessment
-- 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss ⚠️
-- Two bitewings (`D0272`): bone loss at the lower right and lower left first primary molars ⚠️
+- 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss
+- Two bitewings (`D0272`): bone loss at the lower right and lower left first primary molars
 - Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it
 - Plan: scaling and root planing, lower right and lower left quadrants (`D4341` × 2)
 - The hygienist teaches Timothy and his grandmother brushing and flossing (`D1330`)
