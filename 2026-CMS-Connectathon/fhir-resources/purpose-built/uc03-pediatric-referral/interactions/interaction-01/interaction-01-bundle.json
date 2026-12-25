@@ -1066,7 +1066,7 @@
         ],
         "identifier": [
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ]
@@ -1173,7 +1173,7 @@
         },
         "identifier": [
           {
-            "system": "https://yalenewhavenhealth.org/fhir/mrn",
+            "system": "https://nemg.example.org/fhir/mrn",
             "value": "YNHH-MRN-20190505-TJ"
           },
           {
@@ -1181,7 +1181,7 @@
             "value": "PDENT-CT-2026-0028"
           },
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ],
@@ -2017,13 +2017,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "72166-2",
-              "display": "Tobacco smoking status"
-            }
-          ],
           "text": "Household tobacco smoke exposure"
         },
         "subject": {
@@ -2042,11 +2035,11 @@
           }
         ],
         "valueCodeableConcept": {
-          "text": "Household includes tobacco smoke exposure (environmental risk factor; corresponds to Condition Z77.22)"
+          "text": "Someone in the household smokes tobacco"
         },
         "note": [
           {
-            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (7-year-old) patient's own smoking."
+            "text": "Exposure at home, not Timothy's own smoking. Paired with Condition/condition-z77-22-tobacco. The code is text."
           }
         ]
       },

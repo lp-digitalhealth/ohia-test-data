@@ -1066,7 +1066,7 @@
         ],
         "identifier": [
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ]
@@ -1173,7 +1173,7 @@
         },
         "identifier": [
           {
-            "system": "https://yalenewhavenhealth.org/fhir/mrn",
+            "system": "https://nemg.example.org/fhir/mrn",
             "value": "YNHH-MRN-20190505-TJ"
           },
           {
@@ -1181,7 +1181,7 @@
             "value": "PDENT-CT-2026-0028"
           },
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ],
@@ -2017,13 +2017,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "72166-2",
-              "display": "Tobacco smoking status"
-            }
-          ],
           "text": "Household tobacco smoke exposure"
         },
         "subject": {
@@ -2042,11 +2035,11 @@
           }
         ],
         "valueCodeableConcept": {
-          "text": "Household includes tobacco smoke exposure (environmental risk factor; corresponds to Condition Z77.22)"
+          "text": "Someone in the household smokes tobacco"
         },
         "note": [
           {
-            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (7-year-old) patient's own smoking."
+            "text": "Exposure at home, not Timothy's own smoking. Paired with Condition/condition-z77-22-tobacco. The code is text."
           }
         ]
       },
@@ -2268,13 +2261,13 @@
             "value": "REF-2026-UC03-001"
           }
         ],
-        "status": "requested",
+        "status": "accepted",
         "businessStatus": {
           "coding": [
             {
               "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-              "code": "referral-sent",
-              "display": "Referral sent"
+              "code": "appointment-booked",
+              "display": "Appointment Booked"
             }
           ]
         },
@@ -2301,6 +2294,7 @@
           "display": "Well-child visit, 2026-05-14"
         },
         "authoredOn": "2026-05-14T09:40:00-04:00",
+        "lastModified": "2026-05-19T10:00:00-04:00",
         "requester": {
           "reference": "Organization/org-nemg",
           "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
@@ -2336,7 +2330,22 @@
         ],
         "note": [
           {
-            "text": "Single referral-tracking Task (one Coordination Task per Request, per base COW guidance — no second Task). Unlike UC01/UC02 there is no IHE 360X bridge here: the referral is routed through Connie (Connecticut's statewide HIE) to BeneCare (the CTDHP ASO). businessStatus is 'referral-sent' at creation. Task.owner is intentionally NOT set yet — it should be populated with the accepting dental provider (PractitionerRole/role-watson or Organization/org-cornell-scott) once the practice accepts/confirms the appointment (an acceptance step not separately modeled in this I1/I2 build). Later status transitions (in-progress at the dental visit, completed when the encounter summary returns) are Interaction 3/4 work, not built here."
+            "text": "Version of 2026-05-19 of the referral Task (same id as the interaction 1 version): accepted, appointment booked, Dr. Watson set as owner."
+          }
+        ],
+        "owner": {
+          "reference": "PractitionerRole/role-watson",
+          "display": "Dr. David Watson, DDS — Cornell Scott-Hill Health Center"
+        },
+        "output": [
+          {
+            "type": {
+              "text": "Appointment"
+            },
+            "valueReference": {
+              "reference": "Appointment/appointment-dental",
+              "display": "2026-08-13, 09:00, Dr. Watson"
+            }
           }
         ]
       },
@@ -2595,7 +2604,7 @@
               },
               "identifier": [
                 {
-                  "system": "https://yalenewhavenhealth.org/fhir/mrn",
+                  "system": "https://nemg.example.org/fhir/mrn",
                   "value": "YNHH-MRN-20190505-TJ"
                 },
                 {
@@ -2603,7 +2612,7 @@
                   "value": "PDENT-CT-2026-0028"
                 },
                 {
-                  "system": "http://ct.medicaid.gov/beneficiary",
+                  "system": "https://ctdhp.example.org/fhir/member-id",
                   "value": "CT-MCD-HB-0082341"
                 }
               ],

@@ -56,7 +56,7 @@
   ],
   "identifier": [
     {
-      "system": "http://ct.medicaid.gov/beneficiary",
+      "system": "https://ctdhp.example.org/fhir/member-id",
       "value": "CT-MCD-HB-0082341"
     }
   ]

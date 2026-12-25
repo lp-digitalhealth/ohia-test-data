@@ -1,29 +1,38 @@
-# UC03-I5: Billing Timothy's Visit
+# UC03-I5: Claim Data
 
-**Corresponds to:** 2026-08-14, following Interaction 4 — the FHIR-native equivalent of what would otherwise become the 837D Dr. Watson's practice submits to Gainwell (CMAP) — the DSS fiscal agent that adjudicates and pays HUSKY dental claims.
+**Corresponds to:** 2026-08-14.
+
+**Setting:** Cornell Scott-Hill Health Center → Gainwell
 
 ## What happens
 
-Dr. Watson's practice needs to get paid for the evaluation, the bitewings and the hygiene instruction on 2026-08-13. In the real world, that's an 837D — routed through a structure worth naming precisely, because it is *not* an MCO chain: Connecticut DSS (the state Medicaid sponsor) contracts **Gainwell Technologies** as its fiscal agent, which runs the MMIS (CMAP) and is the entity that actually **adjudicates and pays** the 837D. The HUSKY dental benefit itself is branded as the **Connecticut Dental Health Partnership (CTDHP)**, which is **administered/facilitated by BeneCare (an ASO)** — BeneCare owns the network, the provider directory, referral coordination, and prior-authorization intake, but it does **not** adjudicate or pay claims. There is **no dental MCO** in this chain. BeneCare is the same party that found Dr. Watson for Timothy's family back in Interaction 1; its role here is network/PA-side, while the claim itself is adjudicated by Gainwell.
+Dr. Watson's practice prepares the claim data for the August 13 visit:
 
-What this interaction actually builds is the same claims-ready package this project has already designed: the procedures, CDT-coded, and the referring/rendering provider chain — assembled into one interoperable bundle, not a submitted claim.
+- `D0150` comprehensive oral evaluation
+- `D0272` two bitewings
+- `D1330` oral hygiene instructions
 
-**This bills the HUSKY dental benefit (CTDHP), adjudicated by Gainwell (CMAP) as the DSS fiscal agent — not a medical benefit.** CDT is what's actually required here, consistent with the correction already made for UC02: no CPT crosswalk reasoning applies.
+The dental benefit pays. Gainwell processes the claim for the state.
 
-## What Timothy's Guardians See (patient-facing)
+`D4341` is not on it. The treatment is ordered, not done, and the plan has not decided yet.
 
-📱 **Notification:** *(none — back-office billing event, not patient-facing)*
+## What Timothy's Parent Sees (patient-facing)
+
+Nothing.
 
 ## Key resources exchanged in this interaction
 
-The claims-ready bundle itself: `D0150`, `D0272`, `D1330`; the referring/rendering provider chain (Dr. Smith as originating referrer, Dr. Watson as rendering). Insurer is **Gainwell** (CMAP fiscal agent); billing provider is **Cornell Scott-Hill** (Dr. Watson's practice).
+| Resource | Content |
+|---|---|
+| `ExplanationOfBenefit` | Three services, with the rendering and referring providers |
 
 ## Why this matters for testing
 
-This is the third proof point for the claims-sharing profile generalizing across dental-payer contexts — after Medicaid (UC02a) and commercial (UC02b), now a **CHIP program on a fiscal-agent model** (DSS → Gainwell as fiscal agent/claims adjudicator; CTDHP dental plan facilitated by BeneCare as ASO; no MCO), a genuinely different administrative structure than either prior case.
-
-The scaling and root planing (`D4341`) is not on the claim. It is ordered, not done, and the plan has not decided yet.
+1. The claim data has only completed services.
+2. The services carry CDT codes and no diagnosis code.
+3. The insurer is Gainwell, not BeneCare or CTDHP.
 
 ## What's deliberately NOT part of this interaction
 
-The well-child visit's own medical billing (Dr. Smith's oral health assessment, billed under the medical benefit) — the source doc explicitly puts this out of scope for this dental Connectathon use case.
+- X12 837D and 835.
+- The well-child visit, billed to the medical benefit.

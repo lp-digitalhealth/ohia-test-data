@@ -1066,7 +1066,7 @@
         ],
         "identifier": [
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ]
@@ -1173,7 +1173,7 @@
         },
         "identifier": [
           {
-            "system": "https://yalenewhavenhealth.org/fhir/mrn",
+            "system": "https://nemg.example.org/fhir/mrn",
             "value": "YNHH-MRN-20190505-TJ"
           },
           {
@@ -1181,7 +1181,7 @@
             "value": "PDENT-CT-2026-0028"
           },
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ],
@@ -1534,7 +1534,7 @@
       "resource": {
         "resourceType": "Appointment",
         "id": "appointment-dental",
-        "status": "booked",
+        "status": "fulfilled",
         "serviceCategory": [
           {
             "coding": [
@@ -1557,7 +1557,7 @@
             "display": "Plaque-induced gingivitis"
           }
         ],
-        "description": "New-patient pediatric dental evaluation for Timothy Jones with Dr. Watson at Cornell Scott-Hill Health Center. Earliest available appointment is three months out.",
+        "description": "New-patient pediatric dental evaluation for Timothy Jones with Dr. Watson at Cornell Scott-Hill Health Center. Kept.",
         "supportingInformation": [
           {
             "reference": "ServiceRequest/servicerequest-referral",
@@ -2017,13 +2017,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "72166-2",
-              "display": "Tobacco smoking status"
-            }
-          ],
           "text": "Household tobacco smoke exposure"
         },
         "subject": {
@@ -2042,11 +2035,11 @@
           }
         ],
         "valueCodeableConcept": {
-          "text": "Household includes tobacco smoke exposure (environmental risk factor; corresponds to Condition Z77.22)"
+          "text": "Someone in the household smokes tobacco"
         },
         "note": [
           {
-            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (7-year-old) patient's own smoking."
+            "text": "Exposure at home, not Timothy's own smoking. Paired with Condition/condition-z77-22-tobacco. The code is text."
           }
         ]
       },
@@ -2339,9 +2332,20 @@
             }
           }
         ],
+        "output": [
+          {
+            "type": {
+              "text": "Appointment"
+            },
+            "valueReference": {
+              "reference": "Appointment/appointment-dental",
+              "display": "2026-08-13, 09:00, Dr. Watson"
+            }
+          }
+        ],
         "note": [
           {
-            "text": "STATUS SNAPSHOT NOTE: this is the Interaction 3 (2026-08-13) version of the referral-tracking Task (same id as the Interaction 1 version). status advances to in-progress and Task.owner is now set to the accepting dental provider (Dr. Watson / Cornell Scott-Hill) — owner was intentionally unset at Interaction 1. businessStatus advances to 'accepted'. The single referral Coordination Task is closed to outcome-final at Interaction 4 once the encounter summaries return. This referral Task is distinct from the SRP prior-authorization Task (task-srp-pa-tracking), which tracks a different Request."
+            "text": "Version of 2026-08-13 of the referral Task (same id as the earlier versions): in progress from the start of the dental visit. Dr. Watson is the owner since 2026-05-19. The Task closes in interaction 4. The prior authorization has its own Task (task-srp-pa-tracking)."
           }
         ]
       },
@@ -2600,7 +2604,7 @@
               },
               "identifier": [
                 {
-                  "system": "https://yalenewhavenhealth.org/fhir/mrn",
+                  "system": "https://nemg.example.org/fhir/mrn",
                   "value": "YNHH-MRN-20190505-TJ"
                 },
                 {
@@ -2608,7 +2612,7 @@
                   "value": "PDENT-CT-2026-0028"
                 },
                 {
-                  "system": "http://ct.medicaid.gov/beneficiary",
+                  "system": "https://ctdhp.example.org/fhir/member-id",
                   "value": "CT-MCD-HB-0082341"
                 }
               ],
@@ -3759,7 +3763,12 @@
         "serviceProvider": {
           "reference": "Organization/org-cornell-scott",
           "display": "Cornell Scott-Hill Health Center"
-        }
+        },
+        "appointment": [
+          {
+            "reference": "Appointment/appointment-dental"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -3885,7 +3894,7 @@
             "display": "Dr. David Watson, DDS"
           }
         ],
-        "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following early loss of two primary incisors; one permanent lower central incisor partially erupted. Restoration/monitoring of the partially erupted incisor deferred to recall.",
+        "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following loss of two primary incisors; one permanent lower central incisor partially erupted. Monitor the partially erupted incisor at recall.",
         "note": [
           {
             "text": "Timothy has a mix of primary and permanent teeth present at once — the source use case calls this out specifically as an ODE modeling consideration (a genuinely pediatric picture the profiles must represent). Captured text-only; no coded dentition value asserted."

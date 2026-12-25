@@ -1066,7 +1066,7 @@
         ],
         "identifier": [
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ]
@@ -1173,7 +1173,7 @@
         },
         "identifier": [
           {
-            "system": "https://yalenewhavenhealth.org/fhir/mrn",
+            "system": "https://nemg.example.org/fhir/mrn",
             "value": "YNHH-MRN-20190505-TJ"
           },
           {
@@ -1181,7 +1181,7 @@
             "value": "PDENT-CT-2026-0028"
           },
           {
-            "system": "http://ct.medicaid.gov/beneficiary",
+            "system": "https://ctdhp.example.org/fhir/member-id",
             "value": "CT-MCD-HB-0082341"
           }
         ],
@@ -1534,7 +1534,7 @@
       "resource": {
         "resourceType": "Appointment",
         "id": "appointment-dental",
-        "status": "booked",
+        "status": "fulfilled",
         "serviceCategory": [
           {
             "coding": [
@@ -1557,7 +1557,7 @@
             "display": "Plaque-induced gingivitis"
           }
         ],
-        "description": "New-patient pediatric dental evaluation for Timothy Jones with Dr. Watson at Cornell Scott-Hill Health Center. Earliest available appointment is three months out.",
+        "description": "New-patient pediatric dental evaluation for Timothy Jones with Dr. Watson at Cornell Scott-Hill Health Center. Kept.",
         "supportingInformation": [
           {
             "reference": "ServiceRequest/servicerequest-referral",
@@ -2017,13 +2017,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "72166-2",
-              "display": "Tobacco smoking status"
-            }
-          ],
           "text": "Household tobacco smoke exposure"
         },
         "subject": {
@@ -2042,11 +2035,11 @@
           }
         ],
         "valueCodeableConcept": {
-          "text": "Household includes tobacco smoke exposure (environmental risk factor; corresponds to Condition Z77.22)"
+          "text": "Someone in the household smokes tobacco"
         },
         "note": [
           {
-            "text": "Documents household tobacco smoke exposure noted at the well-child visit, paired with Condition/condition-z77-22-tobacco. LOINC 72166-2 (tobacco smoking status) is used per the source use-case doc's code mapping; here it captures environmental exposure rather than the (7-year-old) patient's own smoking."
+            "text": "Exposure at home, not Timothy's own smoking. Paired with Condition/condition-z77-22-tobacco. The code is text."
           }
         ]
       },
@@ -2333,6 +2326,15 @@
         "output": [
           {
             "type": {
+              "text": "Appointment"
+            },
+            "valueReference": {
+              "reference": "Appointment/appointment-dental",
+              "display": "2026-08-13, 09:00, Dr. Watson"
+            }
+          },
+          {
+            "type": {
               "text": "Referral outcome — encounter summary to pediatrician"
             },
             "valueReference": {
@@ -2366,7 +2368,7 @@
         ],
         "note": [
           {
-            "text": "Task snapshot as of Interaction 4 (2026-08-13, 11:07) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
+            "text": "Version of 2026-08-13, 11:07, of the referral Task (same id as the earlier versions): completed, after both summaries were delivered. Earlier versions: requested (2026-05-14), accepted (2026-05-19), in progress (2026-08-13, 09:05). The prior authorization has its own Task (task-srp-pa-tracking)."
           }
         ]
       },
@@ -2625,7 +2627,7 @@
               },
               "identifier": [
                 {
-                  "system": "https://yalenewhavenhealth.org/fhir/mrn",
+                  "system": "https://nemg.example.org/fhir/mrn",
                   "value": "YNHH-MRN-20190505-TJ"
                 },
                 {
@@ -2633,7 +2635,7 @@
                   "value": "PDENT-CT-2026-0028"
                 },
                 {
-                  "system": "http://ct.medicaid.gov/beneficiary",
+                  "system": "https://ctdhp.example.org/fhir/member-id",
                   "value": "CT-MCD-HB-0082341"
                 }
               ],
@@ -3784,7 +3786,12 @@
         "serviceProvider": {
           "reference": "Organization/org-cornell-scott",
           "display": "Cornell Scott-Hill Health Center"
-        }
+        },
+        "appointment": [
+          {
+            "reference": "Appointment/appointment-dental"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -3910,7 +3917,7 @@
             "display": "Dr. David Watson, DDS"
           }
         ],
-        "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following early loss of two primary incisors; one permanent lower central incisor partially erupted. Restoration/monitoring of the partially erupted incisor deferred to recall.",
+        "valueString": "Mixed dentition: primary and permanent teeth both present. One lower central incisor site remains edentulous following loss of two primary incisors; one permanent lower central incisor partially erupted. Monitor the partially erupted incisor at recall.",
         "note": [
           {
             "text": "Timothy has a mix of primary and permanent teeth present at once — the source use case calls this out specifically as an ODE modeling consideration (a genuinely pediatric picture the profiles must represent). Captured text-only; no coded dentition value asserted."
@@ -4817,7 +4824,7 @@
             }
           }
         ],
-        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. Please reinforce oral hygiene at medical visits.",
+        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Partially erupted lower central incisor to be monitored at recall. Please reinforce oral hygiene at medical visits.",
         "note": [
           {
             "text": "Structured encounter summary returned to the referring pediatrician (Dr. Smith, NEMG) via Connie — one of two simultaneous summaries at Interaction 4 (the other goes to the endocrinologist). This summary closes the referral loop (see the completed referral Task and ServiceRequest). Transmitted as discrete FHIR, not a PDF."

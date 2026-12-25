@@ -2,7 +2,9 @@
   "resourceType": "Task",
   "id": "task-referral-tracking",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"]
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
+    ]
   },
   "identifier": [
     {
@@ -54,30 +56,47 @@
   },
   "input": [
     {
-      "type": { "text": "Referral supporting resource — dental diagnosis" },
+      "type": {
+        "text": "Referral supporting resource — dental diagnosis"
+      },
       "valueReference": {
         "reference": "Condition/condition-k05-00-gingivitis",
         "display": "Plaque-induced gingivitis"
       }
     },
     {
-      "type": { "text": "Referral supporting resource — systemic risk flag" },
+      "type": {
+        "text": "Referral supporting resource — systemic risk flag"
+      },
       "valueReference": {
         "reference": "Flag/flag-diabetes-perio-risk",
         "display": "Type 1 diabetes — elevated periodontal/infection/healing risk"
       }
     },
     {
-      "type": { "text": "Referral supporting resource — oral health assessment" },
+      "type": {
+        "text": "Referral supporting resource — oral health assessment"
+      },
       "valueReference": {
         "reference": "DocumentReference/documentreference-oral-health-assessment",
         "display": "Oral health assessment findings"
       }
     }
   ],
+  "output": [
+    {
+      "type": {
+        "text": "Appointment"
+      },
+      "valueReference": {
+        "reference": "Appointment/appointment-dental",
+        "display": "2026-08-13, 09:00, Dr. Watson"
+      }
+    }
+  ],
   "note": [
     {
-      "text": "STATUS SNAPSHOT NOTE: this is the Interaction 3 (2026-08-13) version of the referral-tracking Task (same id as the Interaction 1 version). status advances to in-progress and Task.owner is now set to the accepting dental provider (Dr. Watson / Cornell Scott-Hill) — owner was intentionally unset at Interaction 1. businessStatus advances to 'accepted'. The single referral Coordination Task is closed to outcome-final at Interaction 4 once the encounter summaries return. This referral Task is distinct from the SRP prior-authorization Task (task-srp-pa-tracking), which tracks a different Request."
+      "text": "Version of 2026-08-13 of the referral Task (same id as the earlier versions): in progress from the start of the dental visit. Dr. Watson is the owner since 2026-05-19. The Task closes in interaction 4. The prior authorization has its own Task (task-srp-pa-tracking)."
     }
   ]
 }

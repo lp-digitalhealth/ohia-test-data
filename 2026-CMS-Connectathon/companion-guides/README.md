@@ -11,7 +11,7 @@ Each guide states what a system needs to be *capable of* and what data it will *
 | UC01 | [`UC01-companion-guide.md`](UC01-companion-guide.md) | [`UC01-readiness-checklist.md`](UC01-readiness-checklist.md) |
 | UC02a | [`UC02a-companion-guide.md`](UC02a-companion-guide.md) | none |
 | UC02b | [`UC02b-companion-guide.md`](UC02b-companion-guide.md) | none |
-| UC03 | [`UC03-companion-guide.md`](UC03-companion-guide.md) | none |
+| UC03 | [`UC03-companion-guide.md`](UC03-companion-guide.md) | [`UC03-readiness-checklist.md`](UC03-readiness-checklist.md) |
 | UC04a | [`UC04a-companion-guide.md`](UC04a-companion-guide.md) | none |
 | UC05 | [`UC05-companion-guide.md`](UC05-companion-guide.md) | [`UC05-readiness-checklist.md`](UC05-readiness-checklist.md) |
 | UC07 | [in its use-case folder](../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md) | none |
