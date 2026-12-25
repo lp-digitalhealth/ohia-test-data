@@ -1,6 +1,6 @@
 {"groups": [
-{"kind": "open",
- "reason": "HL7's PAS guide 2.2.1 leaves CDT codes out of its list of requested services, and says that it does not support the dental part of the X12 278 yet. The owner decides. Issue 93.",
+{"kind": "accepted",
+ "reason": "HL7's PAS guide 2.2.1 leaves CDT codes out of its list of requested services, and says that it does not support the dental part of the X12 278 yet. Dental plans need CDT, so the codes stay. The owner accepted this on 2026-12-25, until Da Vinci adds dental. Issue 93.",
  "errors": [
   {"file": "purpose-built/uc02a-surgical-extraction/interactions/interaction-01/claim-d7210-priorauth.json", "place": "Claim.item[0].productOrService", "id": "Terminology_TX_NoValid_1_CC", "about": "None of the codings provided are in the value set 'X12 278 Requested Service Type' (http://hl7.org/fhir/us/davinci-pas/ValueSet/X12278RequestedServiceType), and a coding from this value set is required) (codes = http://www.ada.org/cdt#D7210)", "count": 1},
   {"file": "purpose-built/uc02a-surgical-extraction/interactions/interaction-01/interaction-01-bundle.json", "place": "Claim/claim-d7210-priorauth.item[0].productOrService", "id": "Terminology_TX_NoValid_1_CC", "about": "None of the codings provided are in the value set 'X12 278 Requested Service Type' (http://hl7.org/fhir/us/davinci-pas/ValueSet/X12278RequestedServiceType), and a coding from this value set is required) (codes = http://www.ada.org/cdt#D7210)", "count": 1},
@@ -52,8 +52,8 @@
   {"file": "purpose-built/uc07-pediatric-rootcanal/interactions/interaction-06/interaction-06-bundle.json", "place": "Patient/patient-joe-castle-payer", "id": "Validation_VAL_Profile_Minimum_SLICE", "about": "Slice 'Patient.identifier:memberid': a matching slice is required, but not found (from http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-Patient). Note that other slices are allowed in addition to this required slice", "count": 1},
   {"file": "purpose-built/uc07-pediatric-rootcanal/interactions/interaction-06/patient-joe-castle-payer.json", "place": "Patient", "id": "Validation_VAL_Profile_Minimum_SLICE", "about": "Slice 'Patient.identifier:memberid': a matching slice is required, but not found (from http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-Patient). Note that other slices are allowed in addition to this required slice", "count": 1}
  ]},
-{"kind": "open",
- "reason": "UC07: a claim file on its own does not hold the practitioner it points to, so the validator cannot check the care team. The same claims pass in their Bundle.",
+{"kind": "accepted",
+ "reason": "UC07: a claim file on its own does not hold the practitioner it points to, so the validator cannot check the care team. The same claims pass in their Bundle. The owner accepted this on 2026-12-25.",
  "errors": [
   {"file": "purpose-built/uc07-pediatric-rootcanal/interactions/interaction-02/provider-access/eob-recall-visit-2025-07-c4bb-basis.json", "place": "ExplanationOfBenefit.careTeam[0]", "id": "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Oral-Basis#EOB-prof-careTeam-practitioner", "about": "Constraint failed: EOB-prof-careTeam-practitioner: 'Professional EOB:  Careteam roles refer to a practitioner' (defined in http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Oral-Basis)", "count": 1},
   {"file": "purpose-built/uc07-pediatric-rootcanal/interactions/interaction-02/provider-access/eob-recall-visit-2026-01-c4bb-basis.json", "place": "ExplanationOfBenefit.careTeam[0]", "id": "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Oral-Basis#EOB-prof-careTeam-practitioner", "about": "Constraint failed: EOB-prof-careTeam-practitioner: 'Professional EOB:  Careteam roles refer to a practitioner' (defined in http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Oral-Basis)", "count": 1},
