@@ -53,6 +53,12 @@
   },
   "careTeam": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-careTeamClaimScope",
+          "valueBoolean": true
+        }
+      ],
       "sequence": 1,
       "provider": {
         "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
@@ -63,6 +69,12 @@
       }
     },
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-careTeamClaimScope",
+          "valueBoolean": true
+        }
+      ],
       "sequence": 2,
       "provider": {
         "reference": "PractitionerRole/role-priya-nanduri-sleep"
@@ -72,6 +84,12 @@
       }
     },
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-careTeamClaimScope",
+          "valueBoolean": true
+        }
+      ],
       "sequence": 3,
       "provider": {
         "reference": "PractitionerRole/role-elena-ruiz-pcp"
@@ -95,7 +113,13 @@
       },
       "type": [
         {
-          "text": "Principal"
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/us/davinci-pas/CodeSystem/PASTempCodes",
+              "code": "principal",
+              "display": "Principal"
+            }
+          ]
         }
       ]
     }
@@ -158,6 +182,32 @@
   ],
   "item": [
     {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-serviceItemRequestType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1525",
+                "code": "HS",
+                "display": "Health Services Review"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-certificationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://codesystem.x12.org/005010/1322",
+                "code": "I",
+                "display": "Initial"
+              }
+            ]
+          }
+        }
+      ],
       "sequence": 1,
       "careTeamSequence": [
         1,
@@ -166,6 +216,15 @@
       "diagnosisSequence": [
         1
       ],
+      "category": {
+        "coding": [
+          {
+            "system": "https://codesystem.x12.org/005010/1365",
+            "code": "12",
+            "display": "Durable Medical Equipment Purchase"
+          }
+        ]
+      },
       "productOrService": {
         "coding": [
           {
@@ -180,8 +239,14 @@
         "start": "2026-03-20",
         "end": "2026-06-30"
       },
-      "locationReference": {
-        "reference": "Location/loc-first-coast-dental-sleep"
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
+            "code": "11",
+            "display": "Office"
+          }
+        ]
       },
       "quantity": {
         "value": 1

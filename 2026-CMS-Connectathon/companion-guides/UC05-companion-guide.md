@@ -408,7 +408,7 @@ The CDS Hooks file is not a FHIR resource and is not in a bundle.
 
 - **FHIR R4 server.** Load files with `PUT [base]/{type}/{id}` and bundles with `POST [base]`.
 - **CRD.** Any HTTP client can send the `order-sign` call.
-- **Validation.** HL7 FHIR Validator, using each file's `meta.profile`. Allow example web addresses (`-allow-example-urls true`). Only `claim-e0486-priorauth.json` has errors: it lacks the X12 codes that the Da Vinci profile requires ([issue 93](https://github.com/lp-digitalhealth/ohia-test-data/issues/93)).
+- **Validation.** HL7 FHIR Validator, using each file's `meta.profile`. Allow example web addresses (`-allow-example-urls true`). All files pass.
 - **Images and scans.** Links use `example.org` and do not resolve. Substitute your own image to test retrieval.
 - **SMART registration.** Register with each server before the event. Do not commit client secrets.
 
