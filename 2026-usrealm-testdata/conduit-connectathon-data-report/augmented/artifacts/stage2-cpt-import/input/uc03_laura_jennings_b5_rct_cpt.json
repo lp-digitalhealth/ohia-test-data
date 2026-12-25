@@ -119,7 +119,7 @@
         "careTeam": [
           {
             "sequence": 1,
-            "provider": { "reference": "urn:uuid:practitioner-barsotti", "display": "Dr. Philip Barsotti, DMD" },
+            "provider": { "reference": "urn:uuid:practitioner-ellery", "display": "Dr. Nathan Ellery, DMD" },
             "responsible": true,
             "role": { "coding": [{ "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBClaimCareTeamRole", "code": "rendering" }] },
             "qualification": { "coding": [{ "system": "http://nucc.org/provider-taxonomy", "code": "1223G0001X" }] }

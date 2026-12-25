@@ -34,8 +34,8 @@
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:practitioner-barsotti",
-              "display": "Dr. Philip Barsotti"
+              "reference": "urn:uuid:practitioner-ellery",
+              "display": "Dr. Nathan Ellery"
             }
           }
         ]
@@ -72,8 +72,8 @@
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:practitioner-barsotti",
-              "display": "Dr. Philip Barsotti"
+              "reference": "urn:uuid:practitioner-ellery",
+              "display": "Dr. Nathan Ellery"
             }
           }
         ]
@@ -110,8 +110,8 @@
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:practitioner-barsotti",
-              "display": "Dr. Philip Barsotti"
+              "reference": "urn:uuid:practitioner-ellery",
+              "display": "Dr. Nathan Ellery"
             }
           }
         ]
@@ -148,8 +148,8 @@
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:practitioner-barsotti",
-              "display": "Dr. Philip Barsotti"
+              "reference": "urn:uuid:practitioner-ellery",
+              "display": "Dr. Nathan Ellery"
             }
           }
         ]
@@ -252,8 +252,8 @@
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:practitioner-barsotti",
-              "display": "Dr. Philip Barsotti"
+              "reference": "urn:uuid:practitioner-ellery",
+              "display": "Dr. Nathan Ellery"
             }
           }
         ],
@@ -310,8 +310,8 @@
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:practitioner-barsotti",
-              "display": "Dr. Philip Barsotti"
+              "reference": "urn:uuid:practitioner-ellery",
+              "display": "Dr. Nathan Ellery"
             }
           }
         ],

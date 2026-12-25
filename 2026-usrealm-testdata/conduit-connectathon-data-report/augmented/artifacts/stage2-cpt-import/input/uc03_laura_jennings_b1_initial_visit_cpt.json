@@ -9,7 +9,7 @@
   },
   "type": "collection",
   "timestamp": "2026-06-18T00:00:00Z",
-  "_comment_scope": "Bundle 1 of 6 for Laura Jennings. Introduces new Patient, Coverage, and Anthem payer Organization. Practice Organization, Practitioner, and PractitionerRole are shared with prior bundles (NPI 1245734763 / 1568030203) — skip if already loaded.",
+  "_comment_scope": "Bundle 1 of 6 for Laura Jennings. Introduces new Patient, Coverage, and Anthem payer Organization. Practice Organization, Practitioner, and PractitionerRole are shared with prior bundles (NPI 2900000250 / 2100000282) — skip if already loaded.",
 
   "entry": [
 
@@ -128,12 +128,12 @@
               ]
             },
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1245734763"
+            "value": "2900000250"
           }
         ],
         "active": true,
         "name": "Harrodsburg Family Dentistry",
-        "telecom": [{ "system": "phone", "value": "(859) 734-7709", "use": "work" }],
+        "telecom": [{ "system": "phone", "value": "(859) 555-0186", "use": "work" }],
         "address": [
           {
             "use": "work",
@@ -148,10 +148,10 @@
     },
 
     {
-      "fullUrl": "urn:uuid:practitioner-barsotti",
+      "fullUrl": "urn:uuid:practitioner-ellery",
       "resource": {
         "resourceType": "Practitioner",
-        "id": "practitioner-barsotti",
+        "id": "practitioner-ellery",
         "_comment": "SHARED RESOURCE — skip if already loaded from prior bundles",
         "meta": {
           "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"]
@@ -163,20 +163,20 @@
               "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "NPI" }]
             },
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1568030203"
+            "value": "2100000282"
           },
           {
             "use": "secondary",
             "system": "https://ky.gov/dental-license",
-            "value": "10615"
+            "value": "KY-DMD-000121"
           }
         ],
         "active": true,
         "name": [
           {
             "use": "official",
-            "family": "Barsotti",
-            "given": ["Philip", "Burke"],
+            "family": "Ellery",
+            "given": ["Nathan", "Cole"],
             "suffix": ["DMD"]
           }
         ],
@@ -198,12 +198,12 @@
     },
 
     {
-      "fullUrl": "urn:uuid:practitioner-role-barsotti",
+      "fullUrl": "urn:uuid:practitioner-role-ellery",
       "resource": {
         "resourceType": "PractitionerRole",
-        "id": "practitioner-role-barsotti",
+        "id": "practitioner-role-ellery",
         "_comment": "SHARED RESOURCE — skip if already loaded from prior bundles",
-        "practitioner": { "reference": "urn:uuid:practitioner-barsotti", "display": "Dr. Philip Barsotti, DMD" },
+        "practitioner": { "reference": "urn:uuid:practitioner-ellery", "display": "Dr. Nathan Ellery, DMD" },
         "organization": { "reference": "urn:uuid:org-harrodsburg-family-dentistry", "display": "Harrodsburg Family Dentistry" },
         "code": [
           {
@@ -409,7 +409,7 @@
         "careTeam": [
           {
             "sequence": 1,
-            "provider": { "reference": "urn:uuid:practitioner-barsotti", "display": "Dr. Philip Barsotti, DMD" },
+            "provider": { "reference": "urn:uuid:practitioner-ellery", "display": "Dr. Nathan Ellery, DMD" },
             "responsible": true,
             "role": {
               "coding": [{ "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBClaimCareTeamRole", "code": "rendering" }]

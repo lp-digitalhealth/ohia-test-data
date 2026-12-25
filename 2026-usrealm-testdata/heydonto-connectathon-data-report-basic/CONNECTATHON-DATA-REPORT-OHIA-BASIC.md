@@ -1,5 +1,7 @@
 # OHIA Connectathon 2026 — Basic Data Transformation Report
 
+> **Changed December 2026:** the dentist's name and license, the NPIs, and the practice's phone, email and web address in this report and its files were replaced with fictional ones. Delta Dental's payer ID is no longer labeled as an NPI. The results are as first reported.
+
 **Date:** April 10, 2026
 **Platform:** HeyDonto Data Intelligence Network
 **Standard:** FHIR R4, X12 005010X224A2 (EDI 837D Dental Claims)
@@ -9,7 +11,7 @@
 
 ## Executive Summary
 
-This report documents the end-to-end transformation of the **OHIA 2026 US Realm test data** through the HeyDonto Data Intelligence Network. All 9 original OHIA FHIR bundles were used as input, with one correction: a broken cross-claim reference in Emily encounter 2 was fixed (see Data Quality Findings below). No files were added, no entities were fabricated, no coding systems were changed. All CDT codes and OHIA-verified provider/practice metadata are preserved as-is.
+This report documents the end-to-end transformation of the **OHIA 2026 US Realm test data** through the HeyDonto Data Intelligence Network. All 9 original OHIA FHIR bundles were used as input, with one correction: a broken cross-claim reference in Emily encounter 2 was fixed (see Data Quality Findings below). No files were added, no entities were fabricated, no coding systems were changed. All CDT codes and provider and practice details are preserved as-is.
 
 **Result:** 3 pipeline stages completed with 0 validation errors and 0 unresolved FHIR references. 34 input resources from 2 data feeds were harmonized into 30 unique resources (4 deduplicated, including a Tier 1 NPI-based Practitioner merge across feeds with different resource IDs). EDI export pending.
 
@@ -21,13 +23,13 @@ All 9 input files are the original OHIA 2026 US Realm FHIR bundles. No files wer
 
 **One correction was applied:** `uc01_emily_watkins_encounter2_fhir_bundle.json` contained a cross-claim reference (`urn:uuid:claim-emily-watkins`) pointing to a Claim ID that does not exist in any OHIA bundle. This was corrected to `urn:uuid:claim-emily-watkins-20260312` to match the actual UC01 encounter 1 Claim resource ID. The corrected file is included in `artifacts/ohia-input/`. This finding has been communicated to the OHIA team.
 
-### Provider and Practice Identifiers (OHIA-verified)
+### Provider and Practice Identifiers
 
 | Entity | Name | Identifier | Verified Against |
 |--------|------|------------|------------------|
-| Rendering provider | Philip Barsotti, DMD | NPI 1568030203 | NPPES Registry |
-| Practice organization | Harrodsburg Family Dentistry | NPI 1245734763 | NPPES Registry |
-| KY Dental License | Philip Barsotti, DMD | License 10615 | NPPES Registry |
+| Rendering provider | Nathan Ellery, DMD | NPI 2100000282 | Fictional |
+| Practice organization | Harrodsburg Family Dentistry | NPI 2900000250 | Fictional |
+| KY Dental License | Nathan Ellery, DMD | License KY-DMD-000121 | Fictional |
 | NUCC taxonomy | General Dentist | 1223G0001X | NUCC |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 | | NPPES Registry |
 
@@ -51,7 +53,7 @@ Stage 1                    Stage 2                    Stage 3                   
 CDT Import (Site A)        CDT Import (Site B)        Harmonization              EDI 837D Export
 3 OHIA bundles             6 OHIA bundles             2 site bundles merged      6 billable claims
 16 resources               18 resources               30 resources (4 deduped)   AD: CDT only
-Emily + Jason              Laura (full PAS lifecycle) Barsotti merged by NPI     0 unresolved refs
+Emily + Jason              Laura (full PAS lifecycle) Ellery merged by NPI     0 unresolved refs
 ```
 
 ---
@@ -82,7 +84,7 @@ Emily + Jason              Laura (full PAS lifecycle) Barsotti merged by NPI    
 | Claim | 3 |
 | ExplanationOfBenefit | 3 |
 
-**Note:** Site A contains two Practitioner records for Dr. Barsotti with different resource IDs (`practitioner-philip-barsotti` in Emily enc1, `practitioner-barsotti` in Emily enc2 and Jason). Both carry NPI 1568030203. This naming inconsistency in the OHIA data is resolved during harmonization via Tier 1 NPI-based identity resolution.
+**Note:** Site A contains two Practitioner records for Dr. Ellery with different resource IDs (`practitioner-nathan-ellery` in Emily enc1, `practitioner-ellery` in Emily enc2 and Jason). Both carry NPI 2100000282. This naming inconsistency in the OHIA data is resolved during harmonization via Tier 1 NPI-based identity resolution.
 
 **Artifact:** [`artifacts/stage1-site-a/output-bundle.json`](artifacts/stage1-site-a/output-bundle.json)
 
@@ -154,12 +156,12 @@ Emily + Jason              Laura (full PAS lifecycle) Barsotti merged by NPI    
 
 | Entity | Method | Detail |
 |--------|--------|--------|
-| Dr. Philip Barsotti | **NPI match (Tier 1)** | `practitioner-philip-barsotti` (Site A enc1) and `practitioner-barsotti` (Site A enc2, Site B) merged via NPI 1568030203 |
+| Dr. Nathan Ellery | **NPI match (Tier 1)** | `practitioner-nathan-ellery` (Site A enc1) and `practitioner-ellery` (Site A enc2, Site B) merged via NPI 2100000282 |
 | Harrodsburg Family Dentistry | Resource ID match | Same ID in both feeds |
-| Barsotti PractitionerRole | Resource ID match | Same ID in both feeds |
+| Ellery PractitionerRole | Resource ID match | Same ID in both feeds |
 | Emily Watkins (within-site) | Resource ID match | Appeared in both Emily enc1 and enc2 bundles within Site A |
 
-The Barsotti Practitioner merge is the key identity resolution result: the OHIA data uses two different resource IDs (`practitioner-philip-barsotti` and `practitioner-barsotti`) for the same provider. The harmonization layer's Tier 1 NPI-based canonical key computation recognized them as the same entity and merged to a single record.
+The Ellery Practitioner merge is the key identity resolution result: the OHIA data uses two different resource IDs (`practitioner-nathan-ellery` and `practitioner-ellery`) for the same provider. The harmonization layer's Tier 1 NPI-based canonical key computation recognized them as the same entity and merged to a single record.
 
 ### Harmonized Output: 30 Resources
 
@@ -207,7 +209,7 @@ After identity resolution and deduplication, all internal FHIR references were r
 **Profile:** `edi-837-dental-export`
 **Status:** Pending — awaiting EDI export trigger from DIN dashboard
 
-EDI export has not yet been run for this harmonization session. Once triggered, the expected output is: 6 billable claims (preauth excluded), all `AD:` CDT qualifier, Barsotti NPI 1568030203 on rendering provider, Harrodsburg Family Dentistry on billing provider.
+EDI export has not yet been run for this harmonization session. Once triggered, the expected output is: 6 billable claims (preauth excluded), all `AD:` CDT qualifier, Ellery NPI 2100000282 on rendering provider, Harrodsburg Family Dentistry on billing provider.
 
 This section and the `artifacts/stage4-edi-export/` directory will be updated with verified EDI output and segment-level comparison against the OHIA reference EDI files.
 
@@ -232,7 +234,7 @@ Full Da Vinci DTR/PAS workflow across 6 FHIR bundles: initial visit (D0140/D0220
 
 During processing, the harmonization pipeline identified two data quality issues in the OHIA test data:
 
-1. **Practitioner ID inconsistency:** `practitioner-philip-barsotti` (Emily enc1) vs `practitioner-barsotti` (all other bundles) for the same provider (NPI 1568030203). Resolved by Tier 1 NPI-based identity resolution.
+1. **Practitioner ID inconsistency:** `practitioner-nathan-ellery` (Emily enc1) vs `practitioner-ellery` (all other bundles) for the same provider (NPI 2100000282). Resolved by Tier 1 NPI-based identity resolution.
 
 2. **Broken cross-claim reference:** Emily enc2's Claim contained `related.claim.reference = "urn:uuid:claim-emily-watkins"` — a reference to a Claim ID that does not exist in any OHIA bundle. The actual Emily enc1 Claim ID is `claim-emily-watkins-20260312`. Corrected in our input copy.
 

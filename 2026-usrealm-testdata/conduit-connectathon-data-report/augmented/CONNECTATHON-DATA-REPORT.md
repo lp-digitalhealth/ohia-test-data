@@ -1,5 +1,7 @@
 # OHIA Connectathon 2026 — Augmented Multi-Site Data Transformation Report
 
+> **Changed December 2026:** the dentist's name and license, the NPIs, and the practice's phone, email and web address in this report and its files were replaced with fictional ones. Delta Dental's payer ID is no longer labeled as an NPI. The results are as first reported.
+
 **Date:** April 13, 2026
 **Platform:** Conduit Data Intelligence Network
 **Standard:** FHIR R4, X12 005010X224A2 (EDI 837D Dental Claims)
@@ -25,7 +27,7 @@ CDT Import (Site A)        CPT Import (Site B)        Harmonization             
 49 resources               49 resources               95 resources               6 claims
 Emily + Jason              Laura                      3 patients unified         X12 interchange
 12 input files             15 input files             2 site bundles merged      1 .edi file
-CDT codes (AD:)            CPT codes (HC:)            Barsotti merged by NPI     0 validation errors
+CDT codes (AD:)            CPT codes (HC:)            Ellery merged by NPI     0 validation errors
 ```
 
 ---
@@ -154,8 +156,8 @@ CDT codes (AD:)            CPT codes (HC:)            Barsotti merged by NPI    
 
 | Entity | Method | Detail |
 |--------|--------|--------|
-| Dr. Philip Barsotti | **NPI match (Tier 1)** | Practices at both sites, merged via NPI 1568030203 |
-| Barsotti PractitionerRole | Resource ID match (Tier 2) | Same role definition in both sites |
+| Dr. Nathan Ellery | **NPI match (Tier 1)** | Practices at both sites, merged via NPI 2100000282 |
+| Ellery PractitionerRole | Resource ID match (Tier 2) | Same role definition in both sites |
 | Harrodsburg Family Dentistry | Resource ID match (Tier 2) | Practice organization referenced by both sites |
 
 ### Harmonized Output: 95 Resources

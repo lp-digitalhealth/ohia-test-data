@@ -4,10 +4,6 @@
   "realOrganizationNames": "An entry with realOrganizationName has the name of a real organization and a test NPI that is not its own. No street address is given. Renaming them is a separate task.",
   "exceptions": [
     {
-      "path": "2026-usrealm-testdata/",
-      "reason": "a separate dataset that is not changed with this one; it still holds older numbers, some of them real"
-    },
-    {
       "path": "2026-CMS-Connectathon/npi/npi.test.js",
       "reason": "the unit tests hold wrong numbers on purpose"
     }
@@ -1288,9 +1284,157 @@
       "resources": [
         "Organization/org-schuylkill-bend-family-medicine"
       ]
+    },
+    {
+      "key": "nathan-ellery",
+      "npi": "2100000282",
+      "entityType": 1,
+      "name": "Nathan Cole Ellery, DMD",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "city": "Harrodsburg",
+        "state": "KY"
+      },
+      "useCases": [
+        "March 2026 dataset"
+      ],
+      "parentOrganization": "harrodsburg-family-dentistry",
+      "resources": [
+        "Practitioner/practitioner-ellery",
+        "Practitioner/practitioner-nathan-ellery",
+        "Practitioner/Practitioner-2100000282"
+      ],
+      "note": "The March 2026 data has two ids for this dentist on purpose: its reports show how they were merged."
+    },
+    {
+      "key": "sarah-chen",
+      "npi": "2100000290",
+      "entityType": 1,
+      "name": "Sarah Chen, DDS",
+      "role": "General dentist",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "city": "Lexington",
+        "state": "KY"
+      },
+      "useCases": [
+        "March 2026 dataset"
+      ],
+      "parentOrganization": "lexington-family-dental",
+      "resources": [
+        "Practitioner/practitioner-chen",
+        "Practitioner/Practitioner-2100000290"
+      ]
+    },
+    {
+      "key": "amir-patel",
+      "npi": "2100000308",
+      "entityType": 1,
+      "name": "Amir Patel, DDS",
+      "role": "Endodontist",
+      "taxonomy": {
+        "code": "1223E0200X",
+        "display": "Dentist, Endodontics",
+        "verified": true
+      },
+      "address": {
+        "city": "Harrodsburg",
+        "state": "KY"
+      },
+      "useCases": [
+        "March 2026 dataset"
+      ],
+      "parentOrganization": "harrodsburg-family-dentistry",
+      "resources": [
+        "Practitioner/practitioner-patel",
+        "Practitioner/Practitioner-2100000308"
+      ],
+      "note": "Taxonomy checked in NUCC version 26.1 on tx.fhir.org."
+    },
+    {
+      "key": "harrodsburg-family-dentistry",
+      "npi": "2900000250",
+      "entityType": 2,
+      "name": "Harrodsburg Family Dentistry",
+      "role": "Dental practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "city": "Harrodsburg",
+        "state": "KY"
+      },
+      "useCases": [
+        "March 2026 dataset"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-harrodsburg-family-dentistry",
+        "Organization/Organization-org-harrodsburg-family-dentistry"
+      ],
+      "realOrganizationName": true
+    },
+    {
+      "key": "lexington-family-dental",
+      "npi": "2900000268",
+      "entityType": 2,
+      "name": "Lexington Family Dental",
+      "role": "Dental practice",
+      "taxonomy": {
+        "code": "1223G0001X",
+        "display": "Dentist, General Practice",
+        "verified": true
+      },
+      "address": {
+        "city": "Lexington",
+        "state": "KY"
+      },
+      "useCases": [
+        "March 2026 dataset"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-lexington-family-dental",
+        "Organization/Organization-org-lexington-family-dental"
+      ]
     }
   ],
   "withoutNpi": [
+    {
+      "resource": "Organization/org-delta-dental-ky",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/Organization-org-delta-dental-ky",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-anthem-bcbs-ky",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/Organization-org-anthem-bcbs-ky",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/org-cigna-dental-ky",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
+    {
+      "resource": "Organization/Organization-org-cigna-dental-ky",
+      "reason": "Payer, or its administrator; payers have no NPI"
+    },
     {
       "resource": "Practitioner/pract-dietitian",
       "reason": "Care team member with no name; bills nothing"

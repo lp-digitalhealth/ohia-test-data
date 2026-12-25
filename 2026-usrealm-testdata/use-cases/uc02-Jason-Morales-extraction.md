@@ -6,7 +6,7 @@
 
 Jason Morales calls Harrodsburg Family Dentistry seeking an emergency appointment. He has been in severe pain for three days — lower right jaw, swelling, and difficulty chewing. The office schedules him same-day as a new patient.
 
-Dr. Philip Barsotti examines Jason, takes periapical X-rays of the affected area, and determines that tooth #30 — the lower right first molar — has a fracture extending below the gum line that cannot be repaired. The only treatment option is extraction. Jason agrees, the tooth is removed at the same appointment, and he leaves without pain.
+Dr. Nathan Ellery examines Jason, takes periapical X-rays of the affected area, and determines that tooth #30 — the lower right first molar — has a fracture extending below the gum line that cannot be repaired. The only treatment option is extraction. Jason agrees, the tooth is removed at the same appointment, and he leaves without pain.
 
 Jason is covered through a Cigna Dental PPO at his employer, Ohio River Manufacturing. His plan covers the exam, X-rays, and similar basic services at 80% after the deductible. Extractions, however, fall under the oral surgery benefit category, which is covered at 70%. This means two different rates apply to the same visit. Jason has not used any dental benefits this year, so his $50 annual deductible also applies at this visit. His total out-of-pocket for the day is $114.
 
@@ -59,8 +59,8 @@ Extraction performed under local anesthesia. Uncomplicated forceps removal of to
 | Group number | ORM-2026-001 |
 | Payer | Cigna Dental Health of Kentucky, Inc. |
 | EDI payer ID | 62308 |
-| Rendering provider | Philip Barsotti, DMD · NPI 1568030203 |
-| Billing organization | Harrodsburg Family Dentistry · NPI 1245734763 |
+| Rendering provider | Nathan Ellery, DMD · NPI 2100000282 |
+| Billing organization | Harrodsburg Family Dentistry · NPI 2900000250 |
 | Practice address | 517 Legion Dr, Harrodsburg, KY 40330 |
 | Date of service | April 8, 2026 |
 | Place of service | Office (11) |

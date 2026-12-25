@@ -26,15 +26,15 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:schedule-barsotti-lex",
+      "fullUrl": "urn:uuid:schedule-ellery-lex",
       "resource": {
         "resourceType": "Schedule",
-        "id": "schedule-barsotti-lex",
+        "id": "schedule-ellery-lex",
         "active": true,
         "actor": [
           {
-            "reference": "urn:uuid:practitioner-barsotti",
-            "display": "Dr. Philip Barsotti, DMD"
+            "reference": "urn:uuid:practitioner-ellery",
+            "display": "Dr. Nathan Ellery, DMD"
           },
           {
             "reference": "urn:uuid:location-lexington-main",

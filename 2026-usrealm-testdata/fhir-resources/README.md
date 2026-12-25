@@ -130,4 +130,4 @@ These FHIR bundles represent the same clinical and financial events as the X12 8
 
 *OHIA Connectathon Test Dataset · Version 1.0 · March 2026*  
 *Facilitator: Mark Marciante, Leavitt Partners (an HMA Company)*  
-*All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. Provider NPIs and payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context.*
+*All patient names, member IDs, employer groups, plan identifiers, and authorization numbers are synthetic test data with no real-world counterparts. The provider, license number and NPIs are fictional. Payer EDI IDs are real, publicly available identifiers used here solely in a synthetic test context.*

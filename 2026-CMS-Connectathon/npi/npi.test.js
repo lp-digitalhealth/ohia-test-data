@@ -164,3 +164,9 @@ test('two registry entries with one name must say that they are two providers', 
   assert.deepEqual(checkRegistry(r), []);
   r.providers[0].taxonomy.code = '1223'; one(checkRegistry(r), /not a taxonomy code/);
 });
+
+test('a row that mentions an NPI is not a heading: the counts below it are not NPIs', () => {
+  const table = ['| Type | Count |', '|---|---|', '| Practitioner | 1 (NPI:2100000019) |', '| Slot | 10 |'].join('\n');
+  assert.deepEqual(checkFile('a.md', table, people()), []);
+  assert.equal(checkFile('a.md', ['| Name | NPI |', '|---|---|', '| Slot | 10 |'].join('\n'), people()).length, 1);
+});

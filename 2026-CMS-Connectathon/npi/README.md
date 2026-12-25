@@ -32,4 +32,4 @@ It cannot see everything: it does not read images or PDF files, it does not know
 - **An incorporated solo dentist:** `mary-parker-general` and the practice `south-congress-dental` each have one.
 - **No NPI** (`withoutNpi` in the registry): payers, CVS Pharmacy, SunCoast Oral Appliance Lab, and the unnamed dietitian and dental hygienist of UC03.
 - **Taxonomy codes** were checked against NUCC version 25.0. `verified: false` means that no fitting code was found.
-- **Not covered:** `2026-usrealm-testdata/`, a separate dataset that still holds older numbers, some of them real.
+- **The March 2026 dataset** (`2026-usrealm-testdata/`) is checked too, since December 2026.

@@ -81,8 +81,8 @@
         "onsetDateTime": "2026-06-03",
         "recordedDate": "2026-06-03",
         "asserter": {
-          "reference": "urn:uuid:practitioner-barsotti",
-          "display": "Dr. Philip Barsotti, DMD"
+          "reference": "urn:uuid:practitioner-ellery",
+          "display": "Dr. Nathan Ellery, DMD"
         },
         "note": [
           {
@@ -130,8 +130,8 @@
         "date": "2026-06-03T09:30:00Z",
         "author": [
           {
-            "reference": "urn:uuid:practitioner-barsotti",
-            "display": "Dr. Philip Barsotti, DMD"
+            "reference": "urn:uuid:practitioner-ellery",
+            "display": "Dr. Nathan Ellery, DMD"
           }
         ],
         "custodian": {
@@ -268,8 +268,8 @@
         },
         "authored": "2026-06-03T17:00:00Z",
         "author": {
-          "reference": "urn:uuid:practitioner-barsotti",
-          "display": "Dr. Philip Barsotti, DMD"
+          "reference": "urn:uuid:practitioner-ellery",
+          "display": "Dr. Nathan Ellery, DMD"
         },
         "item": [
           {

@@ -69,12 +69,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-lex-1",
+      "fullUrl": "urn:uuid:slot-ellery-lex-1",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-lex-1",
+        "id": "slot-ellery-lex-1",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-lex"
+          "reference": "urn:uuid:schedule-ellery-lex"
         },
         "status": "free",
         "start": "2026-03-11T14:00:00-05:00",
@@ -82,12 +82,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-lex-2",
+      "fullUrl": "urn:uuid:slot-ellery-lex-2",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-lex-2",
+        "id": "slot-ellery-lex-2",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-lex"
+          "reference": "urn:uuid:schedule-ellery-lex"
         },
         "status": "free",
         "start": "2026-03-13T09:00:00-05:00",
@@ -95,12 +95,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-lex-3",
+      "fullUrl": "urn:uuid:slot-ellery-lex-3",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-lex-3",
+        "id": "slot-ellery-lex-3",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-lex"
+          "reference": "urn:uuid:schedule-ellery-lex"
         },
         "status": "free",
         "start": "2026-04-09T09:00:00-05:00",
@@ -108,12 +108,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-lex-4",
+      "fullUrl": "urn:uuid:slot-ellery-lex-4",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-lex-4",
+        "id": "slot-ellery-lex-4",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-lex"
+          "reference": "urn:uuid:schedule-ellery-lex"
         },
         "status": "free",
         "start": "2026-05-21T14:00:00-05:00",
@@ -121,12 +121,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:slot-barsotti-lex-5",
+      "fullUrl": "urn:uuid:slot-ellery-lex-5",
       "resource": {
         "resourceType": "Slot",
-        "id": "slot-barsotti-lex-5",
+        "id": "slot-ellery-lex-5",
         "schedule": {
-          "reference": "urn:uuid:schedule-barsotti-lex"
+          "reference": "urn:uuid:schedule-ellery-lex"
         },
         "status": "free",
         "start": "2026-05-23T09:00:00-05:00",

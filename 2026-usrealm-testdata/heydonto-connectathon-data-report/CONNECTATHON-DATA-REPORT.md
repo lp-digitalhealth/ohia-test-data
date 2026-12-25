@@ -1,5 +1,7 @@
 # OHIA Connectathon 2026 — Data Transformation Report
 
+> **Changed December 2026:** the dentist's name and license, the NPIs, and the practice's phone, email and web address in this report and its files were replaced with fictional ones. Delta Dental's payer ID is no longer labeled as an NPI. The results are as first reported.
+
 **Date:** April 9, 2026
 **Platform:** HeyDonto Data Intelligence Network
 **Standard:** FHIR R4, X12 005010X224A2 (EDI 837D Dental Claims)
@@ -65,7 +67,7 @@ Emily + Jason              Laura                      3 patients unified        
 | Resource Type | Count |
 |---------------|-------|
 | Patient | 2 (Emily Watkins, Jason Morales) |
-| Practitioner | 2 (Philip Barsotti NPI:1568030203, Sarah Chen NPI:1234567890) |
+| Practitioner | 2 (Nathan Ellery NPI:2100000282, Sarah Chen NPI:2100000290) |
 | Organization | 4 (Lexington Family Dental, Harrodsburg Family Dentistry, Delta Dental KY, Cigna Dental KY) |
 | PractitionerRole | 3 |
 | Coverage | 2 (WTK4592031 Delta Dental, MRL8421137 Cigna) |
@@ -115,7 +117,7 @@ Emily + Jason              Laura                      3 patients unified        
 | Resource Type | Count |
 |---------------|-------|
 | Patient | 1 (Laura Jennings) |
-| Practitioner | 2 (Philip Barsotti NPI:1568030203, Amir Patel NPI:9876543210) |
+| Practitioner | 2 (Nathan Ellery NPI:2100000282, Amir Patel NPI:2100000308) |
 | Organization | 2 (Harrodsburg Family Dentistry, Anthem BCBS KY) |
 | PractitionerRole | 3 |
 | Coverage | 1 (JNG5027741 Anthem) |
@@ -183,8 +185,8 @@ Emily + Jason              Laura                      3 patients unified        
 | **Actual output** | **95** |
 
 **Deduplicated resources (shared between sites):**
-- `Practitioner/practitioner-barsotti` — Dr. Philip Barsotti (NPI: 1568030203) practices at both sites
-- `PractitionerRole/practitioner-role-barsotti` — Barsotti's role definition
+- `Practitioner/practitioner-ellery` — Dr. Nathan Ellery (NPI: 2100000282) practices at both sites
+- `PractitionerRole/practitioner-role-ellery` — Ellery's role definition
 - `Organization/org-harrodsburg-family-dentistry` — Practice organization referenced by both
 
 ### Harmonized Output: 95 Resources
@@ -192,7 +194,7 @@ Emily + Jason              Laura                      3 patients unified        
 | Resource Type | Site A | Site B | Harmonized | Notes |
 |---------------|--------|--------|------------|-------|
 | Patient | 2 | 1 | **3** | Emily, Jason, Laura unified |
-| Practitioner | 2 | 2 | **3** | Barsotti deduplicated by NPI |
+| Practitioner | 2 | 2 | **3** | Ellery deduplicated by NPI |
 | Organization | 4 | 2 | **5** | 2 practices + 3 payers |
 | Coverage | 2 | 1 | **3** | 1 per patient, correct subscriber IDs |
 | Claim | 3 | 4 | **7** | 6 billable + 1 preauthorization |
@@ -255,7 +257,7 @@ DMG*D8*19940302*F~
 NM1*PR*2*DELTA DENTAL OF KENTUCKY*****PI*38217~
 CLM*claim-emily-watkins-20260312*220***11:B:1*Y*A*Y*I~
 DTP*472*D8*20260312~
-NM1*82*1*BARSOTTI*PHILIP****XX*1568030203~
+NM1*82*1*ELLERY*NATHAN****XX*2100000282~
 PRV*PE*PXC*1223G0001X~
 SV3*AD:D0120*55****1~     (Periodic oral eval)
 SV3*AD:D0274*70****1~     (Bitewing x-rays)
@@ -335,7 +337,7 @@ IEA*1*000000001~
 
 ## Note on Billing Provider
 
-All claims in the EDI output show **Harrodsburg Family Dentistry** (NPI: 1245734763) as the billing provider (NM1*85), including Emily's and Jason's claims which originate from Lexington Family Dental (Site A). This is faithful to the OHIA golden reference EDI files, which also list Harrodsburg as the billing provider for all three use cases. In the OHIA test data, Harrodsburg Family Dentistry is the billing entity for all claims — this is not cross-site data leakage, it reflects the OHIA scenario design where a single billing provider submits claims across encounters.
+All claims in the EDI output show **Harrodsburg Family Dentistry** (NPI: 2900000250) as the billing provider (NM1*85), including Emily's and Jason's claims which originate from Lexington Family Dental (Site A). This is faithful to the OHIA golden reference EDI files, which also list Harrodsburg as the billing provider for all three use cases. In the OHIA test data, Harrodsburg Family Dentistry is the billing entity for all claims — this is not cross-site data leakage, it reflects the OHIA scenario design where a single billing provider submits claims across encounters.
 
 ---
 
@@ -352,8 +354,8 @@ OHIA provides reference EDI files for Emily (2 encounters) and Jason (1 encounte
 | Jason CLM total | $335 | $335 | YES |
 | Jason codes | D0140, D0220, D0230, D7140 | D0140, D0220, D0230, D7140 | YES |
 | Jason tooth | 30 | 30 | YES |
-| Rendering provider NPI | 1568030203 (Barsotti) | 1568030203 | YES |
-| Billing provider NPI | 1245734763 (Harrodsburg) | 1245734763 | YES |
+| Rendering provider NPI | 2100000282 (Ellery) | 2100000282 | YES |
+| Billing provider NPI | 2900000250 (Harrodsburg) | 2900000250 | YES |
 | Emily member ID | WTK4592031 | WTK4592031 | YES |
 | Jason member ID | MRL8421137 | MRL8421137 | YES |
 | Emily payer | Delta Dental of Kentucky | Delta Dental of Kentucky | YES |

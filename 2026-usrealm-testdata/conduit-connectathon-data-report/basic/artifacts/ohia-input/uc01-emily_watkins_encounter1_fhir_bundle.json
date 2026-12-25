@@ -135,7 +135,7 @@
               ]
             },
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1245734763"
+            "value": "2900000250"
           }
         ],
         "active": true,
@@ -154,11 +154,11 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(859) 734-7709"
+            "value": "(859) 555-0186"
           },
           {
             "system": "email",
-            "value": "info@harrodsburgfamilydentistry.com"
+            "value": "info@harrodsburgfamilydentistry.example.org"
           }
         ],
         "address": [
@@ -175,10 +175,10 @@
     },
 
     {
-      "fullUrl": "urn:uuid:practitioner-philip-barsotti",
+      "fullUrl": "urn:uuid:practitioner-nathan-ellery",
       "resource": {
         "resourceType": "Practitioner",
-        "id": "practitioner-philip-barsotti",
+        "id": "practitioner-nathan-ellery",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
@@ -197,7 +197,7 @@
               ]
             },
             "system": "http://hl7.org/fhir/sid/us-npi",
-            "value": "1568030203"
+            "value": "2100000282"
           },
           {
             "use": "secondary",
@@ -211,15 +211,15 @@
               ]
             },
             "system": "https://ky.gov/dental/license",
-            "value": "10615"
+            "value": "KY-DMD-000121"
           }
         ],
         "active": true,
         "name": [
           {
             "use": "official",
-            "family": "Barsotti",
-            "given": ["Philip", "Burke"],
+            "family": "Ellery",
+            "given": ["Nathan", "Cole"],
             "suffix": ["DMD"]
           }
         ],
@@ -253,12 +253,12 @@
     },
 
     {
-      "fullUrl": "urn:uuid:practitioner-role-barsotti",
+      "fullUrl": "urn:uuid:practitioner-role-ellery",
       "resource": {
         "resourceType": "PractitionerRole",
-        "id": "practitioner-role-barsotti",
+        "id": "practitioner-role-ellery",
         "practitioner": {
-          "reference": "urn:uuid:practitioner-philip-barsotti"
+          "reference": "urn:uuid:practitioner-nathan-ellery"
         },
         "organization": {
           "reference": "urn:uuid:org-harrodsburg-family-dentistry"
@@ -404,7 +404,7 @@
           {
             "sequence": 1,
             "provider": {
-              "reference": "urn:uuid:practitioner-philip-barsotti"
+              "reference": "urn:uuid:practitioner-nathan-ellery"
             },
             "role": {
               "coding": [
@@ -561,7 +561,7 @@
           {
             "sequence": 1,
             "provider": {
-              "reference": "urn:uuid:practitioner-philip-barsotti"
+              "reference": "urn:uuid:practitioner-nathan-ellery"
             },
             "role": {
               "coding": [

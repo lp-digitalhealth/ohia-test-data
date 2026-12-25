@@ -4,10 +4,10 @@
   "type": "collection",
   "entry": [
     {
-      "fullUrl": "urn:uuid:practitionerrole-barsotti-hrb",
+      "fullUrl": "urn:uuid:practitionerrole-ellery-hrb",
       "resource": {
         "resourceType": "PractitionerRole",
-        "id": "practitionerrole-barsotti-hrb",
+        "id": "practitionerrole-ellery-hrb",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
@@ -15,8 +15,8 @@
         },
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:practitioner-barsotti",
-          "display": "Dr. Philip Barsotti"
+          "reference": "urn:uuid:practitioner-ellery",
+          "display": "Dr. Nathan Ellery"
         },
         "organization": {
           "reference": "urn:uuid:org-harrodsburg-family-dentistry",
