@@ -8,7 +8,7 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 
 | Folder | Resource type(s) | Count |
 |---|---|---|
-| `organizations/` | Organization | 32 |
+| `organizations/` | Organization | 31 |
 | `practitioners/` | Practitioner | 21 |
 | `locations/` | Location | 16 |
 | `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 29 |

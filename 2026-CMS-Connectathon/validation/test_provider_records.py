@@ -49,7 +49,24 @@ class ProviderRecords(unittest.TestCase):
                      and r.get("identifier") and all(given(i, "system") and given(i, "value") for i in r["identifier"]))
 
     def test_roles_have_contact_details_and_repeat_their_nucc_code_as_specialty(self):
-        self.failing("PractitionerRole", lambda r: (r.get("telecom") or r.get("endpoint")) and nucc(r, "code") == nucc(r, "specialty"))
+        self.failing("PractitionerRole", lambda r: (r.get("telecom") or r.get("endpoint")) and nucc(r, "code") == nucc(r, "specialty")
+                     and r.get("code") and r.get("specialty"))
+
+    def test_a_us_core_claim_is_the_one_for_its_type(self):
+        self.assertEqual([], sorted({f"{p}: {r['id']}" for p, r in ALL for c in r.get("meta", {}).get("profile", [])
+                                     if "/us/core/" in c and not c.split("|")[0].endswith("/us-core-" + r["resourceType"].lower())}))
+
+    def test_locations_are_named(self):
+        self.failing("Location", lambda r: r.get("name"))
+
+    def test_bundles_hold_the_same_record_as_its_own_file(self):
+        # The note for people (text) and the time of a response may differ.
+        def plain(r):
+            meta = {k: v for k, v in r.get("meta", {}).items() if k != "lastUpdated"}
+            return {**{k: v for k, v in r.items() if k != "text"}, "meta": meta}
+        own = {(r["resourceType"], r["id"]): plain(r) for p, r in ALL if Path(p).stem == r["id"]}
+        self.assertEqual([], sorted({f"{p}: {r['id']}" for p, r in ALL
+                                     if plain(r) != own.get((r["resourceType"], r["id"]), plain(r))}))
 
     def test_organizations_are_active_and_named(self):
         self.failing("Organization", lambda r: "active" in r and r.get("name"))
