@@ -52,7 +52,7 @@ class Reading(unittest.TestCase):
         found, _ = self.read(outcome(A[0], ("error", "e", "Claim.item[2]"), ("fatal", "f", "Claim"), ("warning", "w", "Claim")), files=[A[0]])
         self.assertEqual([("e", "Claim.item[2]", "t"), ("f", "Claim", "t")], found[A[0]])
     def test_profile_that_was_not_checked_is_reported(self):
-        for profile, count in (("http://hl7.org/fhir/us/core/StructureDefinition/no-such", 1), (v.CANNOT_BE_CHECKED + "x", 0)):
+        for profile, count in (("http://hl7.org/fhir/us/core/StructureDefinition/no-such", 1), ("http://fhir.onyxhealth.io/us/arex/StructureDefinition/no-such", 1)):
             entry = outcome(A[0], ("warning", "w", "Patient"))
             entry["resource"]["issue"][0]["details"]["text"] = f"Profile reference '{profile}' has not been checked because it could not be found"
             self.assertEqual(count, len(self.read(entry, files=[A[0]])[1]))
@@ -146,6 +146,19 @@ class UsCoreVersion(unittest.TestCase):
             with mock.patch.object(v.subprocess, "run", side_effect=java):
                 v.run("x.jar", guide, data, ["a.json"], report)
             self.assertTrue(all("|6.1.0" in s for s in seen) and len(seen) == 2)
+
+class ArexFiles(unittest.TestCase):
+    def test_each_names_its_profile(self):      # without one, the validator says nothing
+        seen = 0
+        for path in v.DATA.rglob("*.json"):
+            content = json.loads(path.read_text(encoding="utf-8"))
+            entries = [e.get("resource", {}) for e in content.get("entry", [])] if isinstance(content, dict) and content.get("resourceType") == "Bundle" else [content]
+            for r in entries:
+                if isinstance(r, dict) and str(r.get("id", "")).startswith("arex-"):
+                    seen += 1
+                    with self.subTest(file=path.name, id=r["id"]):
+                        self.assertTrue(any(p.startswith("http://fhir.onyxhealth.io/us/arex/") for p in r.get("meta", {}).get("profile", [])))
+        self.assertGreater(seen, 0)
 
 if __name__ == "__main__":
     unittest.main()

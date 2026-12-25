@@ -98,7 +98,7 @@ FHIR content is authored for **FHIR R4**. Scenario-specific resources may exerci
 
 Dental imaging is modeled two ways, depending on the scenario:
 
-- **ARex manifests (UC04a and UC07).** A referral or request carries an ARex manifest (a FHIR `List`) and one content-entry `DocumentReference` per file, each with a SHA-256 digest. The files themselves are in `arex-payloads/` next to the interaction, and the receiver pulls them with a short-lived token. ARex is a draft specification (v0.2.0). An `ImagingStudy` pointer references its manifest by business identifier. The UC07 radiographs are real, de-identified research radiographs marked "SAMPLE" (CC BY 4.0, attribution in `2026-CMS-Connectathon/fhir-resources/sample-images/ATTRIBUTION.md`); the UC04a photos are small placeholders.
+- **ARex manifests (UC04a and UC07).** A referral or request carries an ARex manifest (a FHIR `List`) and one content-entry `DocumentReference` per file, each with a SHA-256 digest. The files themselves are in `arex-payloads/` next to the interaction, and the receiver pulls them with a short-lived token. See [Why ARex](#why-arex). An `ImagingStudy` pointer references its manifest by business identifier. The UC07 radiographs are real, de-identified research radiographs marked "SAMPLE" (CC BY 4.0, attribution in `2026-CMS-Connectathon/fhir-resources/sample-images/ATTRIBUTION.md`); the UC04a photos are small placeholders.
 - **Layered CDex and DICOMweb (the other scenarios).**
 
 ```text
@@ -115,6 +115,18 @@ For the layered model, the transport pattern depends on the participants:
 
 - Medical-involved referrals use a separate attachment push when the medical endpoint does not support inbound pull.
 - Dental-to-dental referrals use a support-a-pull pattern in which the receiver retrieves the requested content.
+
+### Why ARex
+
+ARex is the Attachment Reference Exchange, written by Onyx Technology. ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. It sends a signed list of links to the files instead of the files themselves.
+
+We use it for:
+
+- an image a provider sends to a payer, such as the radiographs in UC07's prior authorization
+- any document that needs to be transferred, such as clinical notes
+- an image that is not DICOM, such as the phone photos in UC04a's teledentistry visit
+
+At this event UC07's radiographs between the two dentists also go by ARex, as PNG copies. Retrieving DICOM images through WADO-RS comes later. ARex is still a draft (v0.2.0) and may change on its way through HL7.
 
 ## Using the test data
 

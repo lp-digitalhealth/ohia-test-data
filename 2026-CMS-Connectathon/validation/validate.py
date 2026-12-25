@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "fhir-resources"
 PACKAGES = ["hl7.fhir.us.core#6.1.0", "hl7.fhir.uv.cow#1.0.0-ballot", "hl7.fhir.us.davinci-cdex#2.0.0",
             "hl7.fhir.us.davinci-pas#2.2.1", "hl7.fhir.us.davinci-pdex#2.2.0", "hl7.fhir.us.carin-bb#2.2.0"]
-CANNOT_BE_CHECKED = "http://fhir.onyxhealth.io/us/arex/"      # ARex is a draft without a published package
+AREX = HERE / "arex"       # ARex 0.2.0, a copy: Onyx's draft is in no package registry
 FILE = "http://hl7.org/fhir/StructureDefinition/operationoutcome-file"
 MESSAGE_ID = "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id"
 US_CORE = "6.1.0"     # PAS, PDex and CARIN also load 7.0.0, and the validator takes the newest unless a version is named
@@ -84,7 +84,8 @@ def run(jar, guide, data, files, report, attempts=3, wait=60):
     copies = Path(tempfile.mkdtemp())
     data = pinned_copy(data, copies / data.name, files)
     guide = pinned_copy(guide, copies / "guide", [f.name for f in guide.glob("*.json")])
-    command = ["java", "-Xmx6g", "-jar", str(jar), *(str(data / f) for f in files), "-version", "4.0.1", "-ig", str(guide)]
+    arex = pinned_copy(AREX, copies / "arex", [f.name for f in AREX.glob("*.json")])
+    command = ["java", "-Xmx6g", "-jar", str(jar), *(str(data / f) for f in files), "-version", "4.0.1", "-ig", str(guide), "-ig", str(arex)]
     for package in PACKAGES:
         command += ["-ig", package]
     command += ["-allow-example-urls", "true", "-output", str(report)]
@@ -129,10 +130,10 @@ def errors(report, data, files):
         for i in outcome.get("issue", []):      # only a warning for the validator, but the file was not checked against it
             text = (i.get("details") or {}).get("text") or ""
             skipped = re.search(r"Profile reference '([^']+)' has not been checked", text)
-            if skipped and not skipped[1].startswith(CANNOT_BE_CHECKED):
+            if skipped:
                 complaints.append(f"{name}: not checked against {skipped[1]}, which the validator cannot find")
             unknown = re.search(r"definition for (?:CodeSystem|the code system) '([^']+)'(?: version '([^']+)')? could not be found", text)
-            if unknown and unknown[1] not in NO_CODE_LIST and not (unknown[1] == RXNORM and unknown[2]) and not unknown[1].startswith(CANNOT_BE_CHECKED):
+            if unknown and unknown[1] not in NO_CODE_LIST and not (unknown[1] == RXNORM and unknown[2]):
                 complaints.append(f"{name}: no code list for {unknown[1]} {unknown[2] or ''}. If the address is right, add it to NO_CODE_LIST")
     return found, sorted(set(complaints)) + [f"{f}: the validator gave no result" for f in files if f not in found]
 

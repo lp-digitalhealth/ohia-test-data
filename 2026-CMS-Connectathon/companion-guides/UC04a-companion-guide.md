@@ -297,7 +297,7 @@ Only **Interaction 1 — Tuesday Night Pain** (teledentistry platform to PMS: th
 
 ### 8.6 Images and validation feedback
 
-- **Images (owner's decision):** the intraoral photos travel **by ARex reference** (a manifest of two image entries), not inline, in keeping with the decision that **ARex carries all attachments and imaging at this event** (§6b). The test server retrieving the entries from a participant's ARex content endpoint and checking each digest is **Planned, TBD**; the payload files in the repository are placeholders behind synthetic URLs.
+- **Images (owner's decision):** the intraoral photos travel **by ARex reference** (a manifest of two image entries), not inline, because they are not DICOM (§6b). ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. The test server retrieving the entries from a participant's ARex content endpoint and checking each digest is **Planned, TBD**; the payload files in the repository are placeholders behind synthetic URLs.
 - **Validation feedback.** For ODE referral content the test server **validates against the draft ODE profiles but always accepts and stores the submission, and returns the validation results in the response.** A validation error is a finding about the draft, not a rejection. The response format is **TBD**.
 
 ### 8.7 What you must prepare
