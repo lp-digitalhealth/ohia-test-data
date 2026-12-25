@@ -2,50 +2,57 @@
   "resourceType": "Procedure",
   "id": "procedure-extraction-tooth4",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
   },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-referral",
+      "display": "Oral evaluation before radiation to the head and neck"
+    }
+  ],
   "status": "completed",
   "code": {
     "coding": [
       {
         "system": "http://www.ada.org/cdt",
-        "code": "D7210",
-        "display": "Extraction, erupted tooth requiring removal of bone and/or sectioning of tooth"
+        "code": "D7210"
       }
     ],
-    "text": "Surgical extraction of tooth #4"
+    "text": "Surgical extraction, tooth #4"
   },
   "subject": {
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
   "encounter": {
-    "reference": "Encounter/encounter-02-dental-exam",
-    "display": "Dental exam & radiographs, 2026-07-23"
+    "reference": "Encounter/encounter-03-extractions"
   },
-  "performedDateTime": "2026-07-27",
+  "performedDateTime": "2026-07-14T10:00:00-04:00",
   "performer": [
     {
       "actor": {
-        "reference": "Practitioner/pract-bellweather",
-        "display": "Dr. Andrew Bellweather"
+        "reference": "PractitionerRole/role-bellweather",
+        "display": "Andrew Bellweather, DMD, MMSc"
       }
-    }
-  ],
-  "bodySite": [
-    {
-      "text": "Tooth #4"
     }
   ],
   "reasonReference": [
     {
-      "reference": "Condition/condition-john-smith-tongue-cancer",
-      "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+      "reference": "Condition/condition-tooth4-caries",
+      "display": "Deep caries with periapical infection, tooth #4"
     }
   ],
-  "note": [
+  "bodySite": [
     {
-      "text": "Pre-radiation extraction per dental clearance protocol; periapical pathology identified on 2026-07-23 exam."
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+          "code": "4"
+        }
+      ],
+      "text": "Tooth #4"
     }
   ]
 }

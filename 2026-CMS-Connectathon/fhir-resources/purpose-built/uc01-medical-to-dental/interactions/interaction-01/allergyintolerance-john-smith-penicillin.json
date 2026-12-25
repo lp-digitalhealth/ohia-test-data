@@ -2,7 +2,9 @@
   "resourceType": "AllergyIntolerance",
   "id": "allergyintolerance-john-smith-penicillin",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"
+    ]
   },
   "clinicalStatus": {
     "coding": [
@@ -22,22 +24,23 @@
       }
     ]
   },
-  "category": ["medication"],
-  "criticality": "high",
+  "category": [
+    "medication"
+  ],
   "code": {
     "coding": [
       {
-        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-        "code": "7980",
-        "display": "Penicillin G"
+        "system": "http://snomed.info/sct",
+        "code": "764146007",
+        "display": "Penicillin"
       }
-    ]
+    ],
+    "text": "Penicillin"
   },
   "patient": {
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "recordedDate": "2010-06-15",
   "reaction": [
     {
       "manifestation": [
@@ -50,13 +53,12 @@
             }
           ]
         }
-      ],
-      "severity": "moderate"
+      ]
     }
   ],
   "note": [
     {
-      "text": "Relevant to dental treatment planning: antibiotic prophylaxis/post-extraction infection management at Penn Dental should avoid penicillin-class antibiotics (e.g., amoxicillin)."
+      "text": "Hives. Avoid penicillin-class antibiotics, including amoxicillin."
     }
   ]
 }

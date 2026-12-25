@@ -8,7 +8,7 @@
   },
   "text": {
     "status": "additional",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>PA decision returned within CMS Medicare Advantage electronic prior authorization timeliness requirements. No financial/adjudication amounts included — this is a prior authorization decision, not a reimbursement remittance; pricing is out of scope for this iteration, consistent with the rest of this project's built resources.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Prior authorization decision for IMRT. No amounts.</p></div>"
   },
   "identifier": [
     {
@@ -31,7 +31,7 @@
     "reference": "Patient/patient-john-smith",
     "display": "John Smith"
   },
-  "created": "2026-08-03T13:00:00-04:00",
+  "created": "2026-08-04T13:00:00-04:00",
   "insurer": {
     "reference": "Organization/org-ibx",
     "display": "Independence Blue Cross, Inc"
@@ -45,10 +45,88 @@
     "display": "IMRT prior authorization request"
   },
   "outcome": "complete",
-  "disposition": "Approved. Dental clearance documentation reviewed and accepted as satisfying the prerequisite condition for pre-radiation dental risk mitigation.",
-  "preAuthRef": "IBX-PA-20260803-001",
+  "disposition": "Approved",
+  "preAuthRef": "IBX-PA-20260804-001",
   "preAuthPeriod": {
-    "start": "2026-08-03",
-    "end": "2027-02-03"
-  }
+    "start": "2026-08-04",
+    "end": "2027-02-04"
+  },
+  "item": [
+    {
+      "itemSequence": 1,
+      "adjudication": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-reviewAction",
+              "extension": [
+                {
+                  "url": "number",
+                  "valueString": "IBX-PA-20260804-001"
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-reviewActionCode",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://codesystem.x12.org/005010/306",
+                        "code": "A1",
+                        "display": "Certified in total"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                "code": "submitted"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "itemSequence": 2,
+      "adjudication": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-reviewAction",
+              "extension": [
+                {
+                  "url": "number",
+                  "valueString": "IBX-PA-20260804-001"
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/davinci-pas/StructureDefinition/extension-reviewActionCode",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://codesystem.x12.org/005010/306",
+                        "code": "A1",
+                        "display": "Certified in total"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "category": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                "code": "submitted"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
 }

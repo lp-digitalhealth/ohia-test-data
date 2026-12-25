@@ -14,7 +14,7 @@ The referral that opened back in Interaction 2 formally closes. Dr. Parker's pra
 
 ## Why this matters for testing
 
-This is structurally the same pattern already proven valuable in UC01's clearance interaction: the moment one real-world event (the summary being sent) closes out the loop on the receiving end. The test here is whether that same closed-loop pattern — proven once already in a medical-to-dental context — holds up cleanly in a pure dental-to-dental referral too, without needing to be redesigned for this direction.
+This is structurally the same pattern already proven valuable in UC01's oral evaluation report: the moment one real-world event (the summary being sent) closes out the loop on the receiving end. The test here is whether that same closed-loop pattern — proven once already in a medical-to-dental context — holds up cleanly in a pure dental-to-dental referral too, without needing to be redesigned for this direction.
 
 ## What's deliberately NOT part of this interaction
 

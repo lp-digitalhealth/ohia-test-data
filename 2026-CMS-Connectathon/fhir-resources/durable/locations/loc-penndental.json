@@ -18,8 +18,8 @@
     }
   ],
   "telecom": [
-    { "system": "phone", "value": "(215) 898-4615", "use": "work" },
-    { "system": "phone", "value": "(215) 898-8965", "use": "work", "rank": 2 }
+    { "system": "phone", "value": "(215) 555-0155", "use": "work" },
+    { "system": "phone", "value": "(215) 555-0156", "use": "work", "rank": 2 }
   ],
   "address": {
     "use": "work",

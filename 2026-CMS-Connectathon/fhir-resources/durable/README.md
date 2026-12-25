@@ -8,8 +8,8 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 
 | Folder | Resource type(s) | Count |
 |---|---|---|
-| `organizations/` | Organization | 30 |
-| `practitioners/` | Practitioner | 19 |
+| `organizations/` | Organization | 32 |
+| `practitioners/` | Practitioner | 21 |
 | `locations/` | Location | 16 |
 | `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 29 |
 | `healthcare-services/` | HealthcareService (Plan-Net directory entries) | 3 |
@@ -19,7 +19,9 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 | `payer-rules/questionnaires/` | Questionnaire (DTR templates) | 5 |
 | `cds-hooks/` | CDS Hooks discovery configs (NOT FHIR resources) | 5 |
 
-Counts are files on disk as of the UC08 I2 change (the earlier figures had fallen behind).
+Counts are files on disk as of the UC01 change of 2026-12-25 (the earlier figures had fallen behind).
+
+**UC01 (tongue cancer) added** `org-schuylkill-bend-family-medicine` (synthetic primary care practice), `pract-feldstrand` (primary care physician) and `pract-calloway` (otolaryngologist), for the diagnosis in the back story.
 
 **UC07 (Texas Medicaid pediatric root canal) added** three organizations, two locations, two practitioners and three endpoints (see [`../README.md`](../README.md)), and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule: `payer-rules/plan-definitions/plandef-dentaquest-d3320-d2950-d2740-pa-rule`, `payer-rules/libraries/lib-dentaquest-d3320-d2950-d2740-pa-logic` (a stub; the rule is in its description), `payer-rules/questionnaires/questionnaire-dentaquest-d3320-d2950-d2740-pa-dtr`, plus a second service in `cds-hooks/cds-hooks-discovery-dentaquest.json`. The rule is synthetic DentaQuest policy authored for the connectathon (owner-approved); the CDT codes themselves are real.
 

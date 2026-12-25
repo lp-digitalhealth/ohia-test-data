@@ -24,7 +24,7 @@
     }
   ],
   "payloadMimeType": ["application/fhir+json"],
-  "address": "https://fhir.foxchasecancercenter.org/r4",
+  "address": "https://fccc.example.org/fhir/r4",
   "header": [
     "Note: Hypothetical FHIR server for OHIA Connectathon test purposes"
   ]

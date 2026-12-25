@@ -32,7 +32,7 @@
         "payloadMimeType": [
           "application/fhir+json"
         ],
-        "address": "https://fhir.foxchasecancercenter.org/r4",
+        "address": "https://fccc.example.org/fhir/r4",
         "header": [
           "Note: Hypothetical FHIR server for OHIA Connectathon test purposes"
         ]
@@ -72,7 +72,7 @@
         "payloadMimeType": [
           "application/fhir+json"
         ],
-        "address": "https://fhir-interim.dental.upenn.edu/r4",
+        "address": "https://penndental.example.org/fhir/r4",
         "header": [
           "Note: Interim/bridge FHIR server standing in for Eaglesoft (Patterson Dental EHR), which has no native FHIR capability; test/interim server for OHIA Connectathon purposes"
         ]
@@ -112,7 +112,7 @@
         "payloadMimeType": [
           "application/fhir+json"
         ],
-        "address": "https://api.ibx.com/fhir/r4",
+        "address": "https://ibx.example.org/fhir/r4",
         "header": [
           "Note: Hypothetical payer API for OHIA Connectathon test purposes; supports Da Vinci PAS, PDex, and CARIN Blue Button use in this scenario"
         ]
@@ -162,17 +162,17 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
+            "value": "(215) 555-0150",
             "use": "work"
           },
           {
             "system": "fax",
-            "value": "(215) 728-1185",
+            "value": "(215) 555-0154",
             "use": "work"
           },
           {
             "system": "url",
-            "value": "https://fhir.foxchasecancercenter.org/r4",
+            "value": "https://fccc.example.org/fhir/r4",
             "use": "work"
           }
         ],
@@ -244,18 +244,18 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           },
           {
             "system": "phone",
-            "value": "(215) 898-8965",
+            "value": "(215) 555-0156",
             "use": "work",
             "rank": 2
           },
           {
             "system": "url",
-            "value": "https://fhir-interim.dental.upenn.edu/r4",
+            "value": "https://penndental.example.org/fhir/r4",
             "use": "work"
           }
         ],
@@ -336,12 +336,12 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "1-888-718-3333",
+            "value": "(215) 555-0157",
             "use": "work"
           },
           {
             "system": "url",
-            "value": "https://api.ibx.com/fhir/r4",
+            "value": "https://ibx.example.org/fhir/r4",
             "use": "work"
           }
         ],
@@ -381,6 +381,64 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:5c355d44-a14b-5d46-8c44-2195108421bc",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-schuylkill-bend-family-medicine",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2900000243"
+          },
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/organization",
+            "value": "UC01-ORG-PCP-001"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ]
+          }
+        ],
+        "name": "Schuylkill Bend Family Medicine (Synthetic)",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0162",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "1420 Bainbridge Street"
+            ],
+            "city": "Philadelphia",
+            "state": "PA",
+            "postalCode": "19147",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/org-schuylkill-bend-family-medicine"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:da6bf4be-d08e-57dc-b4ef-e7cff09f83af",
       "resource": {
         "resourceType": "Location",
@@ -406,7 +464,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900",
+            "value": "(215) 555-0150",
             "use": "work"
           }
         ],
@@ -465,12 +523,12 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           },
           {
             "system": "phone",
-            "value": "(215) 898-8965",
+            "value": "(215) 555-0156",
             "use": "work",
             "rank": 2
           }
@@ -559,7 +617,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2847",
+            "value": "(215) 555-0151",
             "use": "work"
           },
           {
@@ -649,7 +707,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2951",
+            "value": "(215) 555-0153",
             "use": "work"
           },
           {
@@ -739,7 +797,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 898-4615",
+            "value": "(215) 555-0155",
             "use": "work"
           },
           {
@@ -819,7 +877,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2865",
+            "value": "(215) 555-0152",
             "use": "work"
           },
           {
@@ -843,7 +901,7 @@
         "qualification": [
           {
             "code": {
-              "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP); role in this use case: Dosimetric Dental Contouring (DDC) data provider"
+              "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP)"
             }
           }
         ]
@@ -851,6 +909,172 @@
       "request": {
         "method": "PUT",
         "url": "Practitioner/pract-nandakumar"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3793d8d8-db79-521a-b98d-b0788d16ee7c",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pract-feldstrand",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2100000266"
+          },
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
+            "value": "UC01-PRACT-PCP-001"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Feldstrand",
+            "given": [
+              "Nora"
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0162",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "1420 Bainbridge Street"
+            ],
+            "city": "Philadelphia",
+            "state": "PA",
+            "postalCode": "19147",
+            "country": "US"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+                  "code": "MD",
+                  "display": "Doctor of Medicine"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "207Q00000X",
+                  "display": "Family Medicine Physician"
+                }
+              ],
+              "text": "Primary care physician"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/pract-feldstrand"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3957a346-17fe-5cea-8751-09525cc01ca4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pract-calloway",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2100000274"
+          },
+          {
+            "system": "https://github.com/lp-digitalhealth/ohia-test-data/identifier/practitioner",
+            "value": "UC01-PRACT-ENT-001"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Calloway",
+            "given": [
+              "Idris"
+            ],
+            "suffix": [
+              "MD"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0163",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "333 Cottman Avenue"
+            ],
+            "city": "Philadelphia",
+            "state": "PA",
+            "postalCode": "19111",
+            "country": "US"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+                  "code": "MD",
+                  "display": "Doctor of Medicine"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://nucc.org/provider-taxonomy",
+                  "code": "207Y00000X",
+                  "display": "Otolaryngology Physician"
+                }
+              ],
+              "text": "Otolaryngologist"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/pract-calloway"
       }
     },
     {
@@ -905,17 +1129,11 @@
                 "type": {
                   "text": "IMRT (Intensity-Modulated Radiation Therapy)"
                 },
-                "requirement": "Prior authorization required before service delivery"
+                "requirement": "Prior authorization required, with a dentist's consultation for radiation to the head and neck (test rule)"
               },
               {
                 "type": {
                   "text": "Surgical Extraction (CDT D7210)"
-                },
-                "requirement": "No PA required; covered as medically necessary at medical rate"
-              },
-              {
-                "type": {
-                  "text": "Implant Placement (CDT D6010)"
                 },
                 "requirement": "No PA required; covered as medically necessary at medical rate"
               },
@@ -1110,20 +1328,20 @@
             "value": "IBX-DTR-IMRT-001"
           }
         ],
-        "version": "1.0.0",
+        "version": "1.1.0",
         "name": "IBXImrtPriorAuthDTR",
         "title": "IBX IMRT Prior Authorization — Documentation Requirements",
         "status": "active",
         "experimental": false,
         "publisher": "Independence Blue Cross, Inc",
-        "description": "Da Vinci DTR questionnaire completed by the ordering provider (or auto-populated via CQL/SDC pre-population) to satisfy IBX's IMRT prior authorization documentation requirements. Referenced by PlanDefinition/plandef-ibx-imrt-pa-rule.",
+        "description": "Da Vinci DTR questionnaire for IBX's IMRT prior authorization. Completed by the ordering provider, from the record where possible. Referenced by PlanDefinition/plandef-ibx-imrt-pa-rule. The dentist's consultation (item 4) is a test rule, not a published Independence Blue Cross policy.",
         "subjectType": [
           "Patient"
         ],
         "item": [
           {
             "linkId": "1",
-            "text": "Diagnosis requiring IMRT",
+            "text": "Diagnosis and stage",
             "type": "string",
             "required": true
           },
@@ -1135,37 +1353,24 @@
           },
           {
             "linkId": "3",
-            "text": "Planned total dose (Gy) and fractionation schedule",
+            "text": "Planned total dose (Gy) and number of fractions",
             "type": "string",
             "required": true
           },
           {
             "linkId": "4",
-            "text": "Has a pre-treatment dental clearance been completed?",
-            "type": "boolean",
+            "text": "Dentist's consultation before radiation to the head and neck: oral evaluation report",
+            "type": "reference",
             "required": true
           },
           {
             "linkId": "5",
-            "text": "If dental clearance is pending, planned/actual radiation start date",
-            "type": "date",
-            "required": false,
-            "enableWhen": [
-              {
-                "question": "4",
-                "operator": "=",
-                "answerBoolean": false
-              }
-            ]
-          },
-          {
-            "linkId": "6",
             "text": "Rendering facility name and NPI",
             "type": "string",
             "required": true
           },
           {
-            "linkId": "7",
+            "linkId": "6",
             "text": "Ordering physician name and NPI",
             "type": "string",
             "required": true
@@ -1189,7 +1394,7 @@
             "value": "IBX-CRD-IMRT-001"
           }
         ],
-        "version": "1.0.0",
+        "version": "1.1.0",
         "name": "IBXImrtPriorAuthorizationRule",
         "title": "IBX Coverage Requirement: IMRT Prior Authorization",
         "type": {
@@ -1209,7 +1414,7 @@
         "action": [
           {
             "title": "IMRT requires prior authorization",
-            "description": "If the ordered service is IMRT (CPT 77301, 77338) and the member's plan is IBX Personal Choice 65 PPO (or another IBX Medicare Advantage product), prior authorization is required before the service may proceed.",
+            "description": "If the ordered service is IMRT (CPT 77301, 77338) and the member's plan is IBX Personal Choice 65 PPO (or another IBX Medicare Advantage product), prior authorization is required before the service may proceed. For radiation to the head and neck, the documentation includes a dentist's consultation (test rule, not a published policy).",
             "trigger": [
               {
                 "type": "named-event",
@@ -1239,10 +1444,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:4ad20605-8a44-520d-9001-6907b5aa35f4",
+      "fullUrl": "urn:uuid:10cd8b9d-5dba-563d-a89d-7f35faa5bc90",
       "resource": {
         "resourceType": "PractitionerRole",
-        "id": "role-whitfield",
+        "id": "role-bellweather",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
@@ -1250,8 +1455,62 @@
         },
         "active": true,
         "practitioner": {
-          "reference": "Practitioner/pract-whitfield",
-          "display": "Marcus Whitfield, MD"
+          "reference": "Practitioner/pract-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        },
+        "organization": {
+          "reference": "Organization/org-penndental",
+          "display": "Penn Dental Medicine"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "125Q00000X",
+                "display": "Oral Medicine Dentistry"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Oral medicine"
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/loc-penndental",
+            "display": "Penn Dental Family Practice"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0155",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/role-bellweather"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b783543b-9360-58c4-8de3-c37e3c2378d9",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "role-calloway",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/pract-calloway",
+          "display": "Idris Calloway, MD"
         },
         "organization": {
           "reference": "Organization/org-fccc",
@@ -1262,41 +1521,124 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "code": "2085R0001X",
-                "display": "Radiation Oncology Physician"
+                "code": "207Y00000X",
+                "display": "Otolaryngology Physician"
               }
             ]
           }
         ],
         "specialty": [
           {
-            "coding": [
-              {
-                "system": "http://snomed.info/sct",
-                "code": "419815003",
-                "display": "Radiation oncology"
-              }
-            ],
-            "text": "Service Chief, Head & Neck Radiation Oncology"
-          }
-        ],
-        "location": [
-          {
-            "reference": "Location/loc-fccc-radonc",
-            "display": "FCCC Head & Neck Radiation Oncology"
+            "text": "Otolaryngology"
           }
         ],
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2847",
+            "value": "(215) 555-0163",
             "use": "work"
           }
         ]
       },
       "request": {
         "method": "PUT",
-        "url": "PractitionerRole/role-whitfield"
+        "url": "PractitionerRole/role-calloway"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c4b8d129-c1dd-51b9-8cf5-684b16b0ada4",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "role-feldstrand",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/pract-feldstrand",
+          "display": "Nora Feldstrand, MD"
+        },
+        "organization": {
+          "reference": "Organization/org-schuylkill-bend-family-medicine",
+          "display": "Schuylkill Bend Family Medicine (Synthetic)"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "207Q00000X",
+                "display": "Family Medicine Physician"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Family medicine"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0162",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/role-feldstrand"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3800a8e2-2245-53ab-8568-29adb63fd8c3",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "role-nandakumar",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+          ]
+        },
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/pract-nandakumar",
+          "display": "Priya Nandakumar, MS, FACMP"
+        },
+        "organization": {
+          "reference": "Organization/org-fccc",
+          "display": "Fox Chase Cancer Center"
+        },
+        "code": [
+          {
+            "text": "Medical Physicist, Radiation Physics"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Medical physicist"
+          }
+        ],
+        "location": [
+          {
+            "reference": "Location/loc-fccc-radonc",
+            "display": "Fox Chase Cancer Center"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(215) 555-0152",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/role-nandakumar"
       }
     },
     {
@@ -1350,7 +1692,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2951",
+            "value": "(215) 555-0153",
             "use": "work"
           }
         ]
@@ -1361,10 +1703,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:10cd8b9d-5dba-563d-a89d-7f35faa5bc90",
+      "fullUrl": "urn:uuid:4ad20605-8a44-520d-9001-6907b5aa35f4",
       "resource": {
         "resourceType": "PractitionerRole",
-        "id": "role-bellweather",
+        "id": "role-whitfield",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
@@ -1372,62 +1714,8 @@
         },
         "active": true,
         "practitioner": {
-          "reference": "Practitioner/pract-bellweather",
-          "display": "Andrew Bellweather, DMD, MMSc"
-        },
-        "organization": {
-          "reference": "Organization/org-penndental",
-          "display": "Penn Dental Medicine"
-        },
-        "code": [
-          {
-            "coding": [
-              {
-                "system": "http://nucc.org/provider-taxonomy",
-                "code": "125Q00000X",
-                "display": "Oral Medicine Dentistry"
-              }
-            ]
-          }
-        ],
-        "specialty": [
-          {
-            "text": "Oral medicine — Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
-          }
-        ],
-        "location": [
-          {
-            "reference": "Location/loc-penndental",
-            "display": "Penn Dental Family Practice"
-          }
-        ],
-        "telecom": [
-          {
-            "system": "phone",
-            "value": "(215) 898-4615",
-            "use": "work"
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "PractitionerRole/role-bellweather"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:3800a8e2-2245-53ab-8568-29adb63fd8c3",
-      "resource": {
-        "resourceType": "PractitionerRole",
-        "id": "role-nandakumar",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
-          ]
-        },
-        "active": true,
-        "practitioner": {
-          "reference": "Practitioner/pract-nandakumar",
-          "display": "Priya Nandakumar, MS, FACMP"
+          "reference": "Practitioner/pract-whitfield",
+          "display": "Marcus Whitfield, MD"
         },
         "organization": {
           "reference": "Organization/org-fccc",
@@ -1435,31 +1723,44 @@
         },
         "code": [
           {
-            "text": "Medical Physicist, Radiation Physics"
+            "coding": [
+              {
+                "system": "http://nucc.org/provider-taxonomy",
+                "code": "2085R0001X",
+                "display": "Radiation Oncology Physician"
+              }
+            ]
           }
         ],
         "specialty": [
           {
-            "text": "Medical Physicist, Head & Neck Radiation Oncology; Dosimetric Dental Contouring (DDC) data provider [SNOMED code pending verification]"
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "419815003",
+                "display": "Radiation oncology"
+              }
+            ],
+            "text": "Service Chief, Head & Neck Radiation Oncology"
           }
         ],
         "location": [
           {
             "reference": "Location/loc-fccc-radonc",
-            "display": "Fox Chase Cancer Center"
+            "display": "FCCC Head & Neck Radiation Oncology"
           }
         ],
         "telecom": [
           {
             "system": "phone",
-            "value": "(215) 728-6900 x2865",
+            "value": "(215) 555-0151",
             "use": "work"
           }
         ]
       },
       "request": {
         "method": "PUT",
-        "url": "PractitionerRole/role-nandakumar"
+        "url": "PractitionerRole/role-whitfield"
       }
     },
     {
@@ -1505,19 +1806,6 @@
               ]
             },
             "value": "JS-2026-4582"
-          },
-          {
-            "system": "http://hl7.org/fhir/sid/us-mbi",
-            "type": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
-                  "code": "MB",
-                  "display": "Member Number"
-                }
-              ]
-            },
-            "value": "H1234567800"
           }
         ],
         "active": true,
@@ -1538,7 +1826,7 @@
           },
           {
             "system": "email",
-            "value": "john.smith.1962@email.com",
+            "value": "john.smith@example.com",
             "use": "home"
           }
         ],
@@ -1578,6 +1866,12 @@
               ]
             },
             "preferred": true
+          }
+        ],
+        "generalPractitioner": [
+          {
+            "reference": "PractitionerRole/role-feldstrand",
+            "display": "Nora Feldstrand, MD"
           }
         ]
       },
@@ -1709,7 +2003,7 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "dateTime": "2026-01-15",
+        "dateTime": "2026-07-06",
         "organization": [
           {
             "reference": "Organization/org-fccc",
@@ -1717,13 +2011,13 @@
           }
         ],
         "policyRule": {
-          "text": "Authorization for treatment, payment, and healthcare operations (TPO) data exchange under HIPAA; patient has authorized bidirectional clinical data sharing between Fox Chase Cancer Center, Penn Dental Medicine, and Independence Blue Cross specifically to coordinate pre-radiation dental clearance and support prior authorization for IMRT treatment"
+          "text": "Authorization to exchange data for treatment, payment and healthcare operations (HIPAA) between Fox Chase Cancer Center, Penn Dental Medicine and Independence Blue Cross, for the oral evaluation before radiation and the prior authorization for IMRT"
         },
         "provision": {
           "type": "permit",
           "period": {
-            "start": "2026-01-15",
-            "end": "2027-01-15"
+            "start": "2026-07-06",
+            "end": "2027-07-06"
           },
           "actor": [
             {
@@ -1765,20 +2059,6 @@
               "code": "HPAYMT",
               "display": "healthcare payment"
             }
-          ],
-          "class": [
-            {
-              "system": "http://hl7.org/fhir/resource-types",
-              "code": "DocumentReference"
-            },
-            {
-              "system": "http://hl7.org/fhir/resource-types",
-              "code": "ClinicalImpression"
-            },
-            {
-              "system": "http://hl7.org/fhir/resource-types",
-              "code": "Observation"
-            }
           ]
         }
       },
@@ -1799,7 +2079,7 @@
         },
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Per the HL7 FHIR Subscriptions R4 Backport IG: the SubscriptionTopic canonical URL is carried directly in Subscription.criteria (not via a separate topic-canonical extension, which is how some non-HL7 implementations, e.g. Carequality's, model it -- verified against the HL7 UV IG directly before building this resource). Notifications fire on changes to the referral Task (task-360x-dental-referral) -- see the use case's master 'Key FHIR Resources Exercised' table, which names Subscription/SubscriptionStatus as the mechanism for referral sent, appointment scheduled, DDC received, clearance transmitted, and PA approved milestones. This Subscription should have existed from Interaction 1 onward; it was not built until this gap was identified retroactively -- placed in base/ (not a specific interaction folder) since it's ongoing infrastructure spanning the whole use case, not tied to one moment.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Notifies John's app of changes to the referral Task (Task/task-360x-dental-referral). The topic URL is in Subscription.criteria, as the HL7 Subscriptions R4 Backport guide requires. The prior authorization decision comes from the payer, not from this subscription.</p></div>"
         },
         "status": "active",
         "contact": [
@@ -1809,7 +2089,7 @@
             "use": "mobile"
           }
         ],
-        "reason": "Notify John Smith's patient-facing app of status changes on his dental clearance referral (Task/task-360x-dental-referral), so the app can surface milestone updates (referral sent, accepted, appointment scheduled, DDC received, clearance transmitted, PA approved) without John needing to call either office.",
+        "reason": "Notify John Smith's app when the status of his dental referral changes",
         "criteria": "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status",
         "_criteria": {
           "extension": [
@@ -1839,6 +2119,700 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:f272c100-ce36-55bd-8656-563789645b50",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-john-smith-cancer-pain",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G89.3",
+              "display": "Neoplasm related pain (acute) (chronic)"
+            }
+          ],
+          "text": "Cancer pain"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "recordedDate": "2026-07-06",
+        "recorder": {
+          "reference": "PractitionerRole/role-whitfield",
+          "display": "Marcus Whitfield, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-john-smith-cancer-pain"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c8605f52-c0b9-588c-885c-238cc2fda9d6",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-john-smith-former-smoker",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "Z87.891",
+              "display": "Personal history of nicotine dependence"
+            }
+          ],
+          "text": "Former smoker"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-feldstrand",
+          "display": "Nora Feldstrand, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-john-smith-former-smoker"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d0ece68b-0bb6-5fa5-96b4-e0884af26124",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-john-smith-hyperlipidemia",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "E78.5",
+              "display": "Hyperlipidemia, unspecified"
+            }
+          ],
+          "text": "Hyperlipidemia"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-feldstrand",
+          "display": "Nora Feldstrand, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-john-smith-hyperlipidemia"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dface14d-5c6f-506f-abc3-a3779daed2ad",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-john-smith-hypertension",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "I10",
+              "display": "Essential (primary) hypertension"
+            }
+          ],
+          "text": "Hypertension"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "recorder": {
+          "reference": "PractitionerRole/role-feldstrand",
+          "display": "Nora Feldstrand, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-john-smith-hypertension"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e7d4d3f7-6eea-5e4a-9752-49d9e2abd478",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-john-smith-neck-nodes",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "C77.0",
+              "display": "Secondary and unspecified malignant neoplasm of lymph nodes of head, face and neck"
+            }
+          ],
+          "text": "Metastatic right neck nodes"
+        },
+        "bodySite": [
+          {
+            "text": "Right neck"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "recordedDate": "2026-06",
+        "recorder": {
+          "reference": "PractitionerRole/role-calloway",
+          "display": "Idris Calloway, MD"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-john-smith-neck-nodes"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f3c65ad5-5c5b-5c0b-9bff-23d8808640e4",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-john-smith-tongue-cancer",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "C02.1",
+              "display": "Malignant neoplasm of border of tongue"
+            }
+          ],
+          "text": "Squamous cell carcinoma, right lateral border of tongue, T3 N2b M0, stage IVA"
+        },
+        "bodySite": [
+          {
+            "text": "Right lateral border of tongue"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "recordedDate": "2026-06",
+        "recorder": {
+          "reference": "PractitionerRole/role-calloway",
+          "display": "Idris Calloway, MD"
+        },
+        "stage": [
+          {
+            "summary": {
+              "text": "Stage IVA (T3 N2b M0)"
+            },
+            "assessment": [
+              {
+                "reference": "Observation/observation-john-smith-cancer-stage"
+              }
+            ],
+            "type": {
+              "text": "Clinical stage"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-john-smith-tongue-cancer"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:240eca5c-c6d3-54f1-90c3-0fa0b25640d0",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-john-smith-cancer-stage",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21908-9",
+              "display": "Stage group.clinical Cancer"
+            }
+          ],
+          "text": "Clinical stage"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "effectiveDateTime": "2026-06",
+        "performer": [
+          {
+            "reference": "Organization/org-fccc",
+            "display": "Fox Chase Cancer Center"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "Stage IVA"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "21905-5",
+                  "display": "Primary tumor.clinical [Class] Cancer"
+                }
+              ],
+              "text": "Clinical T"
+            },
+            "valueCodeableConcept": {
+              "text": "T3"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "21906-3",
+                  "display": "Regional lymph nodes.clinical [Class] Cancer"
+                }
+              ],
+              "text": "Clinical N"
+            },
+            "valueCodeableConcept": {
+              "text": "N2b"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "21907-1",
+                  "display": "Distant metastases.clinical [Class] Cancer"
+                }
+              ],
+              "text": "Clinical M"
+            },
+            "valueCodeableConcept": {
+              "text": "M0"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-john-smith-cancer-stage"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:72923d49-8ab5-55fb-88ab-87958fde03e4",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "documentreference-imaging",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18748-4",
+              "display": "Diagnostic imaging study"
+            }
+          ],
+          "text": "Imaging report"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "custodian": {
+          "reference": "Organization/org-fccc",
+          "display": "Fox Chase Cancer Center"
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "SU1BR0lORyBSRVBPUlQKUGF0aWVudDogSm9obiBTbWl0aCwgRE9CIDE5NjItMTEtMTQKRGF0ZTogSnVuZSAyMDI2CgpUdW1vciBvZiB0aGUgcmlnaHQgbGF0ZXJhbCBib3JkZXIgb2YgdGhlIHRvbmd1ZS4KU2V2ZXJhbCBlbmxhcmdlZCByaWdodCBuZWNrIG5vZGVzLCBub25lIG92ZXIgNiBjbS4KTm8gZGlzdGFudCBtZXRhc3Rhc2lzLgpUMyBOMmIgTTAuCg==",
+              "title": "Imaging report"
+            }
+          }
+        ],
+        "context": {
+          "period": {
+            "start": "2026-06",
+            "end": "2026-06"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/documentreference-imaging"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:af88e4b8-babf-5f8d-8867-e5d338357a14",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "documentreference-pathology",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11526-1",
+              "display": "Pathology study"
+            }
+          ],
+          "text": "Pathology report"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "custodian": {
+          "reference": "Organization/org-fccc",
+          "display": "Fox Chase Cancer Center"
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "UEFUSE9MT0dZIFJFUE9SVApQYXRpZW50OiBKb2huIFNtaXRoLCBET0IgMTk2Mi0xMS0xNApEYXRlOiBKdW5lIDIwMjYKClNwZWNpbWVuOiBiaW9wc3ksIHJpZ2h0IGxhdGVyYWwgYm9yZGVyIG9mIHRvbmd1ZQpEaWFnbm9zaXM6IHNxdWFtb3VzIGNlbGwgY2FyY2lub21hCg==",
+              "title": "Pathology report"
+            }
+          }
+        ],
+        "context": {
+          "period": {
+            "start": "2026-06",
+            "end": "2026-06"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/documentreference-pathology"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1c387d3f-7a51-5ccd-ab1e-39f34bc805cf",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "documentreference-tumor-board",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+          ]
+        },
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85231-9",
+              "display": "Tumor Board Note"
+            }
+          ],
+          "text": "Tumor board note"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                "code": "clinical-note",
+                "display": "Clinical Note"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "author": [
+          {
+            "reference": "PractitionerRole/role-osei",
+            "display": "Renata Osei, MD, FACS"
+          }
+        ],
+        "custodian": {
+          "reference": "Organization/org-fccc",
+          "display": "Fox Chase Cancer Center"
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "VFVNT1IgQk9BUkQgTk9URQpQYXRpZW50OiBKb2huIFNtaXRoLCBET0IgMTk2Mi0xMS0xNApEYXRlOiBKdW5lIDIwMjYKClNxdWFtb3VzIGNlbGwgY2FyY2lub21hLCByaWdodCBsYXRlcmFsIGJvcmRlciBvZiB0b25ndWUsIFQzIE4yYiBNMCwgc3RhZ2UgSVZBLgpPZmZlcmVkOiBzdXJnZXJ5LCBvciByYWRpYXRpb24gd2l0aCBjaGVtb3RoZXJhcHkuCk1yLiBTbWl0aCBkZWNsaW5lcyBzdXJnZXJ5IHRvIHByZXNlcnZlIHNwZWVjaCBhbmQgc3dhbGxvd2luZy4gSGUgY2hvb3NlcyByYWRpYXRpb24gd2l0aCBjaGVtb3RoZXJhcHkuCg==",
+              "title": "Tumor board note"
+            }
+          }
+        ],
+        "context": {
+          "period": {
+            "start": "2026-06",
+            "end": "2026-06"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/documentreference-tumor-board"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:d243686a-cf56-59bd-a070-7293f5250fbd",
       "resource": {
         "resourceType": "Encounter",
@@ -1863,7 +2837,7 @@
                 "display": "Patient encounter procedure"
               }
             ],
-            "text": "Radiation oncology consultation and treatment order visit"
+            "text": "Radiation oncology visit"
           }
         ],
         "subject": {
@@ -1873,8 +2847,8 @@
         "participant": [
           {
             "individual": {
-              "reference": "Practitioner/pract-whitfield",
-              "display": "Dr. Marcus Whitfield"
+              "reference": "PractitionerRole/role-whitfield",
+              "display": "Marcus Whitfield, MD"
             }
           }
         ],
@@ -1884,14 +2858,14 @@
         },
         "reasonCode": [
           {
-            "text": "Radiation oncology treatment planning for Stage IV squamous cell carcinoma of the tongue; IMRT order entry"
+            "text": "Radiation with chemotherapy for squamous cell carcinoma of the tongue"
           }
         ],
         "diagnosis": [
           {
             "condition": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
-              "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
             },
             "use": {
               "coding": [
@@ -1920,86 +2894,6 @@
       "request": {
         "method": "PUT",
         "url": "Encounter/encounter-01-imrt-order"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:f3c65ad5-5c5b-5c0b-9bff-23d8808640e4",
-      "resource": {
-        "resourceType": "Condition",
-        "id": "condition-john-smith-tongue-cancer",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis"
-          ]
-        },
-        "clinicalStatus": {
-          "coding": [
-            {
-              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
-              "code": "active",
-              "display": "Active"
-            }
-          ]
-        },
-        "verificationStatus": {
-          "coding": [
-            {
-              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
-              "code": "confirmed",
-              "display": "Confirmed"
-            }
-          ]
-        },
-        "category": [
-          {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
-                "code": "encounter-diagnosis",
-                "display": "Encounter Diagnosis"
-              }
-            ]
-          }
-        ],
-        "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "C02.1",
-              "display": "Malignant neoplasm of border of tongue"
-            }
-          ],
-          "text": "Stage IV squamous cell carcinoma, lateral border of the tongue"
-        },
-        "bodySite": [
-          {
-            "text": "Lateral border of tongue"
-          }
-        ],
-        "subject": {
-          "reference": "Patient/patient-john-smith",
-          "display": "John Smith"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
-        },
-        "recordedDate": "2026-07-06",
-        "recorder": {
-          "reference": "Practitioner/pract-whitfield",
-          "display": "Dr. Marcus Whitfield"
-        },
-        "stage": [
-          {
-            "summary": {
-              "text": "Stage IV"
-            }
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Condition/condition-john-smith-tongue-cancer"
       }
     },
     {
@@ -2033,21 +2927,20 @@
         "category": [
           "medication"
         ],
-        "criticality": "high",
         "code": {
           "coding": [
             {
-              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-              "code": "7980",
-              "display": "Penicillin G"
+              "system": "http://snomed.info/sct",
+              "code": "764146007",
+              "display": "Penicillin"
             }
-          ]
+          ],
+          "text": "Penicillin"
         },
         "patient": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "recordedDate": "2010-06-15",
         "reaction": [
           {
             "manifestation": [
@@ -2060,13 +2953,12 @@
                   }
                 ]
               }
-            ],
-            "severity": "moderate"
+            ]
           }
         ],
         "note": [
           {
-            "text": "Relevant to dental treatment planning: antibiotic prophylaxis/post-extraction infection management at Penn Dental should avoid penicillin-class antibiotics (e.g., amoxicillin)."
+            "text": "Hives. Avoid penicillin-class antibiotics, including amoxicillin."
           }
         ]
       },
@@ -2101,7 +2993,6 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "authoredOn": "2024-03-12",
         "dosageInstruction": [
           {
             "text": "Take 1 tablet by mouth once daily for hypertension",
@@ -2160,7 +3051,6 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "authoredOn": "2024-03-12",
         "dosageInstruction": [
           {
             "text": "Take 1 tablet by mouth once daily for hyperlipidemia",
@@ -2219,11 +3109,10 @@
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "authoredOn": "2026-06-20",
         "reasonReference": [
           {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+            "reference": "Condition/condition-john-smith-cancer-pain",
+            "display": "Cancer pain"
           }
         ],
         "dosageInstruction": [
@@ -2243,7 +3132,7 @@
         ],
         "note": [
           {
-            "text": "From John's personal health record, in the app he chose. Prescribed by the referring oncology team as part of pain management for tongue cancer. This record does not name the prescriber."
+            "text": "From John's personal health record, in the app he chose. This record does not name the prescriber."
           }
         ]
       },
@@ -2332,50 +3221,267 @@
               "system": "http://www.ama-assn.org/go/cpt",
               "code": "77301",
               "display": "IMRT plan"
-            },
-            {
-              "system": "http://www.ama-assn.org/go/cpt",
-              "code": "77338",
-              "display": "IMRT device(s), design and construction"
             }
           ],
-          "text": "Intensity-Modulated Radiation Therapy (IMRT), head & neck"
+          "text": "Intensity-modulated radiation therapy (IMRT), head and neck"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
+          "reference": "Encounter/encounter-01-imrt-order"
         },
-        "occurrenceDateTime": "2026-08-10",
-        "authoredOn": "2026-07-06",
+        "authoredOn": "2026-07-06T09:40:00-04:00",
         "requester": {
           "reference": "PractitionerRole/role-whitfield",
-          "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
+          "display": "Marcus Whitfield, MD"
         },
         "reasonReference": [
           {
             "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+            "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
+          },
+          {
+            "reference": "Condition/condition-john-smith-neck-nodes",
+            "display": "Metastatic right neck nodes"
           }
         ],
         "insurance": [
           {
             "reference": "Coverage/coverage-john-smith",
-            "display": "John Smith's IBX Personal Choice 65 PPO coverage"
+            "display": "Personal Choice 65 PPO"
           }
         ],
         "note": [
           {
-            "text": "Originally planned start date 2026-08-10; subject to revision pending dental clearance per pre-radiation osteoradionecrosis-risk protocol. See ServiceRequest/servicerequest-dental-referral."
+            "text": "70 Gy in 35 fractions, five days a week, with concurrent cisplatin. Planned start 2026-08-10."
+          }
+        ],
+        "bodySite": [
+          {
+            "text": "Tongue and neck"
+          }
+        ],
+        "occurrencePeriod": {
+          "start": "2026-08-10",
+          "end": "2026-09-28"
+        },
+        "orderDetail": [
+          {
+            "coding": [
+              {
+                "system": "http://www.ama-assn.org/go/cpt",
+                "code": "77338",
+                "display": "IMRT device(s), design and construction"
+              }
+            ]
           }
         ]
       },
       "request": {
         "method": "PUT",
         "url": "ServiceRequest/servicerequest-imrt-order"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ad0b8c84-7123-5142-b214-f1350e2b8f2e",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "questionnaireresponse-imrt-pa-dtr",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-imrt-order",
+            "display": "IMRT order"
+          }
+        ],
+        "questionnaire": "http://ibx.com/fhir/Questionnaire/imrt-pa-dtr|1.1.0",
+        "status": "in-progress",
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-01-imrt-order"
+        },
+        "authored": "2026-07-06T09:50:00-04:00",
+        "author": {
+          "reference": "PractitionerRole/role-whitfield",
+          "display": "Marcus Whitfield, MD"
+        },
+        "item": [
+          {
+            "linkId": "1",
+            "text": "Diagnosis and stage",
+            "answer": [
+              {
+                "valueString": "Squamous cell carcinoma, right lateral border of tongue, T3 N2b M0, stage IVA"
+              }
+            ]
+          },
+          {
+            "linkId": "2",
+            "text": "Treatment site",
+            "answer": [
+              {
+                "valueString": "Tongue and neck"
+              }
+            ]
+          },
+          {
+            "linkId": "3",
+            "text": "Planned total dose (Gy) and number of fractions",
+            "answer": [
+              {
+                "valueString": "70 Gy in 35 fractions"
+              }
+            ]
+          },
+          {
+            "linkId": "4",
+            "text": "Dentist's consultation before radiation to the head and neck: oral evaluation report"
+          },
+          {
+            "linkId": "5",
+            "text": "Rendering facility name and NPI",
+            "answer": [
+              {
+                "valueString": "Fox Chase Cancer Center, NPI 2900000011"
+              }
+            ]
+          },
+          {
+            "linkId": "6",
+            "text": "Ordering physician name and NPI",
+            "answer": [
+              {
+                "valueString": "Marcus Whitfield, MD, NPI 2100000019"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/questionnaireresponse-imrt-pa-dtr"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1d34b762-56be-5034-b147-7d139c57baa5",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "servicerequest-dental-referral",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "urn:ohia:referral-id",
+            "value": "REF-2026-UC01-001"
+          }
+        ],
+        "status": "active",
+        "intent": "order",
+        "priority": "urgent",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "103696004",
+                "display": "Patient referral to specialist"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Oral evaluation before radiation to the head and neck"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "C02.1",
+                "display": "Malignant neoplasm of border of tongue"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "Z01.818",
+                "display": "Encounter for other preprocedural examination"
+              }
+            ]
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "Condition/condition-john-smith-tongue-cancer",
+            "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
+          },
+          {
+            "reference": "Condition/condition-john-smith-neck-nodes",
+            "display": "Metastatic right neck nodes"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-01-imrt-order"
+        },
+        "authoredOn": "2026-07-06T10:30:00-04:00",
+        "requester": {
+          "reference": "PractitionerRole/role-whitfield",
+          "display": "Marcus Whitfield, MD"
+        },
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
+          }
+        ],
+        "supportingInfo": [
+          {
+            "reference": "Observation/observation-john-smith-cancer-stage",
+            "display": "T3 N2b M0, stage IVA"
+          },
+          {
+            "reference": "ServiceRequest/servicerequest-imrt-order",
+            "display": "IMRT order"
+          },
+          {
+            "reference": "List/list-john-smith-medications",
+            "display": "Medicines, from the app John chose"
+          },
+          {
+            "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
+            "display": "Penicillin allergy"
+          }
+        ],
+        "note": [
+          {
+            "text": "Radiation with chemotherapy for cancer of the tongue. IMRT to the tongue and neck, 70 Gy in 35 fractions, planned start 2026-08-10. Extractions, if needed, at least two weeks before. The health plan requires a dentist's consultation before it approves the radiation. Please return a report."
+          }
+        ],
+        "occurrencePeriod": {
+          "end": "2026-07-27"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/servicerequest-dental-referral"
       }
     },
     {
@@ -2391,11 +3497,10 @@
         "target": [
           {
             "reference": "ServiceRequest/servicerequest-dental-referral",
-            "display": "Referral: Pre-radiation dental clearance evaluation"
+            "display": "Oral evaluation before radiation to the head and neck"
           },
           {
-            "reference": "Task/task-360x-dental-referral",
-            "display": "360X referral tracking Task"
+            "reference": "Task/task-360x-dental-referral"
           }
         ],
         "recorded": "2026-07-06T10:30:00-04:00",
@@ -2421,7 +3526,7 @@
             },
             "who": {
               "reference": "PractitionerRole/role-whitfield",
-              "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
+              "display": "Marcus Whitfield, MD"
             }
           },
           {
@@ -2437,14 +3542,6 @@
             "who": {
               "reference": "Organization/org-fccc",
               "display": "Fox Chase Cancer Center"
-            }
-          }
-        ],
-        "entity": [
-          {
-            "role": "source",
-            "what": {
-              "display": "OMG^O19 HL7 v2.5.1 message (PCC-55 Referral Request), translated by the ODE/360X bridge into this FHIR referral bundle. The medicines are patient-reported: John shared them with the cancer center from his personal health record app."
             }
           }
         ]
@@ -2480,7 +3577,7 @@
                 "display": "Patient encounter procedure"
               }
             ],
-            "text": "Comprehensive dental evaluation and radiographic examination — pre-radiation clearance"
+            "text": "Oral evaluation and radiographs"
           }
         ],
         "subject": {
@@ -2490,25 +3587,25 @@
         "participant": [
           {
             "individual": {
-              "reference": "Practitioner/pract-bellweather",
-              "display": "Dr. Andrew Bellweather"
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
             }
           }
         ],
         "period": {
-          "start": "2026-07-23T14:00:00-04:00",
-          "end": "2026-07-23T15:30:00-04:00"
+          "start": "2026-07-09T14:00:00-04:00",
+          "end": "2026-07-09T15:30:00-04:00"
         },
         "reasonCode": [
           {
-            "text": "Pre-radiation dental clearance evaluation per referral from Fox Chase Cancer Center"
+            "text": "Oral evaluation before radiation to the head and neck"
           }
         ],
         "diagnosis": [
           {
             "condition": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
-              "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
             },
             "use": {
               "coding": [
@@ -2524,7 +3621,7 @@
         "basedOn": [
           {
             "reference": "ServiceRequest/servicerequest-dental-referral",
-            "display": "Referral: Pre-radiation dental clearance evaluation"
+            "display": "Oral evaluation before radiation to the head and neck"
           }
         ],
         "serviceProvider": {
@@ -2543,6 +3640,219 @@
       "request": {
         "method": "PUT",
         "url": "Encounter/encounter-02-dental-exam"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ee9e1578-af26-595c-a13f-01786bfa28ce",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-tooth4-caries",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Deep caries with periapical infection, tooth #4, non-restorable"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "recordedDate": "2026-07-09",
+        "recorder": {
+          "reference": "PractitionerRole/role-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-tooth4-caries"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:66d5fd5d-9211-5caa-820c-a0b90bb967f5",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-tooth30-periodontitis",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Advanced periodontitis with bone loss, tooth #30, poor prognosis"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "30"
+              }
+            ],
+            "text": "Tooth #30"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "recordedDate": "2026-07-09",
+        "recorder": {
+          "reference": "PractitionerRole/role-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-tooth30-periodontitis"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2763f581-b6fc-563c-a9c7-5d77fe0c0bf3",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-tooth17-impaction",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Full bony impaction, tooth #17, no symptoms or pathology"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "17"
+              }
+            ],
+            "text": "Tooth #17"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "recordedDate": "2026-07-09",
+        "recorder": {
+          "reference": "PractitionerRole/role-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-tooth17-impaction"
       }
     },
     {
@@ -2571,8 +3881,7 @@
           "coding": [
             {
               "system": "http://www.ada.org/cdt",
-              "code": "D0220",
-              "display": "Intraoral - periapical first radiographic image"
+              "code": "D0220"
             },
             {
               "system": "http://loinc.org",
@@ -2580,25 +3889,30 @@
               "display": "Single view Teeth Document XR"
             }
           ],
-          "text": "Periapical radiograph"
+          "text": "Periapical radiographs, teeth #4 and #30"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-02-dental-exam"
         },
-        "effectiveDateTime": "2026-07-23",
-        "issued": "2026-07-23T15:00:00-04:00",
+        "effectiveDateTime": "2026-07-09",
+        "issued": "2026-07-09T15:15:00-04:00",
         "performer": [
           {
-            "reference": "Practitioner/pract-bellweather",
-            "display": "Dr. Andrew Bellweather"
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
           }
         ],
-        "conclusion": "Periapical views of teeth #4, #17, and #30 confirm findings consistent with the panoramic survey: tooth #4 shows a periapical lesion appropriate for standard extraction; tooth #17 is impacted; tooth #30 is structurally sound but sits within the planned high-dose radiation field."
+        "conclusion": "Tooth #4: deep caries, periapical radiolucency. Tooth #30: advanced bone loss.",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -2631,8 +3945,7 @@
           "coding": [
             {
               "system": "http://www.ada.org/cdt",
-              "code": "D0330",
-              "display": "Panoramic radiographic image"
+              "code": "D0330"
             },
             {
               "system": "http://loinc.org",
@@ -2647,18 +3960,23 @@
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-02-dental-exam"
         },
-        "effectiveDateTime": "2026-07-23",
-        "issued": "2026-07-23T15:00:00-04:00",
+        "effectiveDateTime": "2026-07-09",
+        "issued": "2026-07-09T15:15:00-04:00",
         "performer": [
           {
-            "reference": "Practitioner/pract-bellweather",
-            "display": "Dr. Andrew Bellweather"
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
           }
         ],
-        "conclusion": "Full-arch survey identifies three teeth requiring attention prior to head & neck IMRT: tooth #4 (periapical pathology, standard extraction indicated), tooth #17 (impacted, extraction indicated), tooth #30 (structurally sound but located within the planned high-dose radiation field — dose data requested from FCCC Medical Physics to determine extraction vs. preservation)."
+        "conclusion": "Tooth #4: periapical radiolucency. Tooth #30: advanced bone loss. Tooth #17: full bony impaction, no associated pathology.",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -2670,35 +3988,26 @@
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tooth30-radiation-dose",
-        "status": "final",
-        "category": [
+        "basedOn": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "code": "exam",
-                "display": "Exam"
-              }
-            ]
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
           }
         ],
+        "status": "preliminary",
         "code": {
-          "text": "Site-specific radiation dose at tooth #30 (dosimetric dental contouring / DDC) — NO ESTABLISHED LOINC CODE. This is a named ODE IG test objective/gap: radiation dose data transmitted from a radiation planning system to a dental EHR has no established LOINC code as of this writing."
+          "text": "Expected radiation dose at tooth #30"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
-        },
-        "effectiveDateTime": "2026-07-25",
-        "issued": "2026-07-25T11:00:00-04:00",
+        "effectiveDateTime": "2026-07-10T11:00:00-04:00",
+        "issued": "2026-07-10T11:00:00-04:00",
         "performer": [
           {
-            "reference": "Practitioner/pract-nandakumar",
-            "display": "Priya Nandakumar, MS, FACMP — Medical Physicist, FCCC"
+            "reference": "PractitionerRole/role-nandakumar",
+            "display": "Priya Nandakumar, MS, FACMP"
           }
         ],
         "valueQuantity": {
@@ -2708,22 +4017,113 @@
           "code": "Gy"
         },
         "bodySite": {
-          "text": "Tooth #30 (FDI/universal numbering per US dental convention)"
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "30"
+            }
+          ],
+          "text": "Tooth #30"
         },
-        "interpretation": [
-          {
-            "text": "Exceeds the 45 Gy safe healing threshold for pre-radiation dental extraction — informs Dr. Bellweather's decision to extract and immediately place an implant rather than delay extraction until after radiation."
-          }
-        ],
         "note": [
           {
-            "text": "This value was obtained via an informal inter-provider information request: Dr. Bellweather asked Dr. Priya Nandakumar (FCCC Medical Physics) on 2026-07-23 for site-specific dose data at tooth #30, extracted from the IMRT treatment plan already ordered in Interaction 1. Per project design decision, this request/response exchange is modeled as a note (this one), not as a formal ServiceRequest or CommunicationRequest/Communication — see fhir-resources/purpose-built/uc01-medical-to-dental/interactions/README.md for the full reasoning (a confirmed, legitimate instance of the base Clinical Order Workflows IG's 'Requesting additional information' pattern, which is not carried into the 360X-scoped crosswalk this project's referral pathway otherwise follows). Data transmitted 2026-07-25, two days after the request — this transmission date is not modeled as its own clinical encounter (see use case Appendix Section 0)."
+            "text": "Estimate before the planning CT."
           }
         ]
       },
       "request": {
         "method": "PUT",
         "url": "Observation/observation-tooth30-radiation-dose"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5e889188-aa32-5d5c-a839-dacdea3da5b7",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "encounter-03-extractions",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "308335008",
+                "display": "Patient encounter procedure"
+              }
+            ],
+            "text": "Extractions"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-14T10:00:00-04:00"
+        },
+        "reasonCode": [
+          {
+            "text": "Extraction of teeth #4 and #30 before radiation to the head and neck"
+          }
+        ],
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/condition-john-smith-tongue-cancer",
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "billing",
+                  "display": "Billing"
+                }
+              ]
+            }
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/org-penndental",
+          "display": "Penn Dental Medicine"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/loc-penndental",
+              "display": "Penn Dental Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/encounter-03-extractions"
       }
     },
     {
@@ -2736,48 +4136,53 @@
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
           ]
         },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
         "status": "completed",
         "code": {
           "coding": [
             {
               "system": "http://www.ada.org/cdt",
-              "code": "D7210",
-              "display": "Extraction, erupted tooth requiring removal of bone and/or sectioning of tooth"
+              "code": "D7210"
             }
           ],
-          "text": "Surgical extraction of tooth #4"
+          "text": "Surgical extraction, tooth #4"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-03-extractions"
         },
-        "performedDateTime": "2026-07-27",
+        "performedDateTime": "2026-07-14T10:00:00-04:00",
         "performer": [
           {
             "actor": {
-              "reference": "Practitioner/pract-bellweather",
-              "display": "Dr. Andrew Bellweather"
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
             }
-          }
-        ],
-        "bodySite": [
-          {
-            "text": "Tooth #4"
           }
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+            "reference": "Condition/condition-tooth4-caries",
+            "display": "Deep caries with periapical infection, tooth #4"
           }
         ],
-        "note": [
+        "bodySite": [
           {
-            "text": "Pre-radiation extraction per dental clearance protocol; periapical pathology identified on 2026-07-23 exam."
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4"
+              }
+            ],
+            "text": "Tooth #4"
           }
         ]
       },
@@ -2787,135 +4192,181 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ee5d35bc-fdda-54ae-bc2b-6529d5659647",
+      "fullUrl": "urn:uuid:0b7c72e2-1990-5df1-8ca1-cbd67510b6d3",
       "resource": {
         "resourceType": "Procedure",
-        "id": "procedure-extraction-tooth17",
+        "id": "procedure-extraction-tooth30",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
           ]
         },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
         "status": "completed",
         "code": {
           "coding": [
             {
               "system": "http://www.ada.org/cdt",
-              "code": "D7210",
-              "display": "Extraction, erupted tooth requiring removal of bone and/or sectioning of tooth"
+              "code": "D7210"
             }
           ],
-          "text": "Surgical extraction of tooth #17 (impacted)"
+          "text": "Surgical extraction, tooth #30"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-03-extractions"
         },
-        "performedDateTime": "2026-07-28",
+        "performedDateTime": "2026-07-14T10:00:00-04:00",
         "performer": [
           {
             "actor": {
-              "reference": "Practitioner/pract-bellweather",
-              "display": "Dr. Andrew Bellweather"
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
             }
-          }
-        ],
-        "bodySite": [
-          {
-            "text": "Tooth #17"
           }
         ],
         "reasonReference": [
           {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
-          }
-        ],
-        "note": [
-          {
-            "text": "Pre-radiation extraction per dental clearance protocol; impacted tooth identified on 2026-07-23 exam."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Procedure/procedure-extraction-tooth17"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:97a8e7e6-b2b3-5794-aec4-489e67435f12",
-      "resource": {
-        "resourceType": "Procedure",
-        "id": "procedure-extraction-implant-tooth30",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
-          ]
-        },
-        "status": "completed",
-        "code": {
-          "coding": [
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D7210",
-              "display": "Extraction, erupted tooth requiring removal of bone and/or sectioning of tooth"
-            },
-            {
-              "system": "http://www.ada.org/cdt",
-              "code": "D6010",
-              "display": "Surgical placement of implant body: endosteal implant"
-            }
-          ],
-          "text": "Surgical extraction of tooth #30 with immediate endosteal implant placement"
-        },
-        "subject": {
-          "reference": "Patient/patient-john-smith",
-          "display": "John Smith"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
-        },
-        "performedDateTime": "2026-07-29",
-        "performer": [
-          {
-            "actor": {
-              "reference": "Practitioner/pract-bellweather",
-              "display": "Dr. Andrew Bellweather"
-            }
-          }
-        ],
-        "bodySite": [
-          {
-            "text": "Tooth #30"
-          }
-        ],
-        "reasonReference": [
+            "reference": "Condition/condition-tooth30-periodontitis",
+            "display": "Advanced periodontitis, tooth #30"
+          },
           {
             "reference": "Observation/observation-tooth30-radiation-dose",
-            "display": "Site-specific radiation dose at tooth #30 (52 Gy, exceeds 45 Gy safe threshold)"
+            "display": "Expected radiation dose at tooth #30: 52 Gy"
           }
         ],
-        "note": [
+        "bodySite": [
           {
-            "text": "Extraction and immediate implant placement, rather than delayed placement post-radiation, driven directly by the DDC dose finding (52 Gy > 45 Gy safe threshold) obtained in Interaction 2. Immediate placement avoids placing an implant into a field that will have already received high-dose radiation."
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "30"
+              }
+            ],
+            "text": "Tooth #30"
           }
         ]
       },
       "request": {
         "method": "PUT",
-        "url": "Procedure/procedure-extraction-implant-tooth30"
+        "url": "Procedure/procedure-extraction-tooth30"
       }
     },
     {
-      "fullUrl": "urn:uuid:bd661340-29cd-5473-911d-46ec69774408",
+      "fullUrl": "urn:uuid:b187ae37-581d-5ea6-8d1c-988387e48731",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "encounter-05-healing-check",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-encounter"
+          ]
+        },
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "308335008",
+                "display": "Patient encounter procedure"
+              }
+            ],
+            "text": "Healing check"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-07-28T10:00:00-04:00"
+        },
+        "reasonCode": [
+          {
+            "text": "Healing check two weeks after extractions"
+          }
+        ],
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/condition-john-smith-tongue-cancer",
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "billing",
+                  "display": "Billing"
+                }
+              ]
+            }
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/org-penndental",
+          "display": "Penn Dental Medicine"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/loc-penndental",
+              "display": "Penn Dental Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/encounter-05-healing-check"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7e2e2ca9-a3f4-5453-80e6-55c2e135252b",
       "resource": {
         "resourceType": "Observation",
-        "id": "observation-dental-clearance-disposition",
+        "id": "observation-extraction-sites",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
         "status": "final",
         "category": [
           {
@@ -2929,296 +4380,275 @@
           }
         ],
         "code": {
-          "text": "Dental clearance disposition for pre-radiation therapy — NO VERIFIED CODE. The use case appendix's original code (SNOMED 146328D) is invalid (SNOMED CT identifiers are purely numeric). Attempts to independently verify a replacement precomposed SNOMED concept for 'dental clearance'/'fit for procedure' as a disposition finding were inconclusive (see companion guide troubleshooting notes) -- left as text-only pending a proper SNOMED terminology browser lookup."
+          "text": "Extraction sites, teeth #4 and #30"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-05-healing-check"
         },
-        "effectiveDateTime": "2026-07-31",
-        "issued": "2026-07-31T16:00:00-04:00",
-        "performer": [
-          {
-            "reference": "Practitioner/pract-bellweather",
-            "display": "Dr. Andrew Bellweather"
-          }
-        ],
-        "valueCodeableConcept": {
-          "text": "Cleared for head & neck IMRT — no contraindications"
-        },
-        "partOf": [
-          {
-            "reference": "Procedure/procedure-extraction-tooth4"
-          },
-          {
-            "reference": "Procedure/procedure-extraction-tooth17"
-          },
-          {
-            "reference": "Procedure/procedure-extraction-implant-tooth30"
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Observation/observation-dental-clearance-disposition"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:d7c36b20-873f-5882-8852-579499f5f664",
-      "resource": {
-        "resourceType": "ClinicalImpression",
-        "id": "clinicalimpression-dental-clearance",
-        "status": "completed",
-        "code": {
-          "text": "Dental clearance for head & neck IMRT — NO VERIFIED CODE (see observation-dental-clearance-disposition.json for terminology note)"
-        },
-        "subject": {
-          "reference": "Patient/patient-john-smith",
-          "display": "John Smith"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
-        },
-        "date": "2026-07-31T16:00:00-04:00",
-        "assessor": {
-          "reference": "Practitioner/pract-bellweather",
-          "display": "Dr. Andrew Bellweather, DMD, MMSc — Oral Medicine"
-        },
-        "problem": [
-          {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
-          }
-        ],
-        "investigation": [
-          {
-            "code": {
-              "text": "Pre-radiation dental risk assessment and treatment"
-            },
-            "item": [
-              {
-                "reference": "Observation/observation-tooth30-radiation-dose",
-                "display": "Site-specific radiation dose at tooth #30 (52 Gy)"
-              }
-            ]
-          }
-        ],
-        "supportingInfo": [
-          {
-            "reference": "Procedure/procedure-extraction-tooth4",
-            "display": "Extraction, tooth #4"
-          },
-          {
-            "reference": "Procedure/procedure-extraction-tooth17",
-            "display": "Extraction, tooth #17"
-          },
-          {
-            "reference": "Procedure/procedure-extraction-implant-tooth30",
-            "display": "Extraction + immediate implant, tooth #30"
-          }
-        ],
-        "finding": [
-          {
-            "itemReference": {
-              "reference": "Observation/observation-dental-clearance-disposition",
-              "display": "Cleared for head & neck IMRT — no contraindications"
-            }
-          }
-        ],
-        "summary": "DENTAL CLEARANCE APPROVED for head & neck IMRT. Patient evaluated and treated for pre-radiation dental risk. Three teeth (#4, #17, #30) extracted. Tooth #30: immediate implant placed due to DDC-identified high-dose site (52 Gy > 45 Gy threshold). Remaining dentition assessed as suitable for radiation support therapy. Patient counseled on osteoradionecrosis risk, hygiene protocols, and follow-up imaging. No contraindications to IMRT initiation.",
-        "protocol": [
-          "https://oralhealthalliance.net/fhir/protocol/pre-radiation-dental-clearance"
-        ],
-        "note": [
-          {
-            "text": "Recommendations: (1) Clearance transmitted to FCCC Radiation Oncology; (2) Recommend 14-day healing window for extractions; (3) Dental follow-up imaging at 6, 12, and 24 months post-IMRT."
-          }
-        ]
-      },
-      "request": {
-        "method": "PUT",
-        "url": "ClinicalImpression/clinicalimpression-dental-clearance"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:9f27d104-c374-5eaa-b0bd-ba4fc5f53796",
-      "resource": {
-        "resourceType": "DocumentReference",
-        "id": "documentreference-dental-clearance-note",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-documentreference"
-          ]
-        },
-        "status": "current",
-        "docStatus": "final",
-        "type": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "11488-4",
-              "display": "Consult Note"
-            }
-          ]
-        },
-        "category": [
-          {
-            "text": "Dental clearance transmission"
-          }
-        ],
-        "subject": {
-          "reference": "Patient/patient-john-smith",
-          "display": "John Smith"
-        },
-        "date": "2026-07-31T16:30:00-04:00",
-        "author": [
-          {
-            "reference": "Practitioner/pract-bellweather",
-            "display": "Dr. Andrew Bellweather"
-          }
-        ],
-        "custodian": {
-          "reference": "Organization/org-penndental",
-          "display": "Penn Dental Medicine"
-        },
-        "content": [
-          {
-            "attachment": {
-              "contentType": "application/hl7-v2",
-              "title": "PCC-57 Referral Outcome — OMG^O19 + C-CDA Consultation Note",
-              "url": "https://penndental.example.org/fhir/Binary/consultation-note-john-smith"
-            }
-          }
-        ],
-        "context": {
-          "related": [
-            {
-              "reference": "ClinicalImpression/clinicalimpression-dental-clearance",
-              "display": "Dental clearance attestation"
-            }
-          ]
-        },
-        "description": "Represents the C-CDA Consultation Note component of the PCC-57 (Referral Outcome) 360X transaction that transmits John's dental clearance from Penn Dental to FCCC. Per the ode-360x-adapter crosswalk, PCC-57 travels as OMG^O19 + an accompanying C-CDA document; this DocumentReference is the FHIR-side representation of that document, listed as part of Task.output alongside ClinicalImpression, Procedure, and the disposition Observation."
-      },
-      "request": {
-        "method": "PUT",
-        "url": "DocumentReference/documentreference-dental-clearance-note"
-      }
-    },
-    {
-      "fullUrl": "urn:uuid:1d34b762-56be-5034-b147-7d139c57baa5",
-      "resource": {
-        "resourceType": "ServiceRequest",
-        "id": "servicerequest-dental-referral",
-        "meta": {
-          "profile": [
-            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
-          ]
-        },
-        "identifier": [
-          {
-            "system": "urn:ohia:referral-id",
-            "value": "REF-2026-UC01-001"
-          }
-        ],
-        "status": "active",
-        "intent": "order",
-        "priority": "urgent",
-        "category": [
-          {
-            "coding": [
-              {
-                "system": "http://snomed.info/sct",
-                "code": "103696004",
-                "display": "Patient referral to specialist"
-              }
-            ]
-          }
-        ],
-        "code": {
-          "coding": [
-            {
-              "system": "http://www.ama-assn.org/go/cpt",
-              "code": "99242",
-              "display": "Office/outpatient consultation"
-            }
-          ],
-          "text": "Pre-radiation dental clearance evaluation"
-        },
-        "reasonCode": [
-          {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "C02.1",
-                "display": "Malignant neoplasm of border of tongue"
-              }
-            ]
-          },
-          {
-            "coding": [
-              {
-                "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                "code": "Z01.818",
-                "display": "Encounter for other preprocedural examination"
-              }
-            ]
-          }
-        ],
-        "reasonReference": [
-          {
-            "reference": "Condition/condition-john-smith-tongue-cancer",
-            "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
-          }
-        ],
-        "subject": {
-          "reference": "Patient/patient-john-smith",
-          "display": "John Smith"
-        },
-        "encounter": {
-          "reference": "Encounter/encounter-01-imrt-order",
-          "display": "Oncology visit — IMRT order & CRD trigger, 2026-07-06"
-        },
-        "occurrenceDateTime": "2026-07-23",
-        "authoredOn": "2026-07-06",
-        "requester": {
-          "reference": "PractitionerRole/role-whitfield",
-          "display": "Dr. Marcus Whitfield — Radiation Oncology, Fox Chase Cancer Center"
-        },
+        "effectiveDateTime": "2026-07-28T10:00:00-04:00",
         "performer": [
           {
             "reference": "PractitionerRole/role-bellweather",
-            "display": "Dr. Andrew Bellweather — Oral Medicine, Penn Dental Medicine"
+            "display": "Andrew Bellweather, DMD, MMSc"
           }
         ],
-        "supportingInfo": [
+        "valueString": "Closed"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-extraction-sites"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:061c94d6-6d07-5d46-a71d-460d9c124310",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-exposed-bone",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "basedOn": [
           {
-            "reference": "List/list-john-smith-medications",
-            "display": "John Smith's medication list (ODEMedicationList)"
-          },
-          {
-            "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
-            "display": "Penicillin allergy"
-          },
-          {
-            "reference": "ServiceRequest/servicerequest-imrt-order",
-            "display": "IMRT order requiring dental clearance"
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
           }
         ],
-        "note": [
+        "status": "final",
+        "category": [
           {
-            "text": "Comprehensive dental evaluation, imaging, and clearance assessment prior to head & neck IMRT. Provide site-specific dosimetric dental contouring (DDC) data for tooth #30 to determine extraction vs. preservation strategy. Clearance must be returned within 21 days of this referral (by 2026-07-27) per osteoradionecrosis risk mitigation protocol. Supporting imaging to follow via a separate DocumentReference/$submit-attachment push per ODE medical-to-dental convention (this direction does not support pull)."
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Exposed bone"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-05-healing-check"
+        },
+        "effectiveDateTime": "2026-07-28T10:00:00-04:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
+          }
+        ],
+        "valueBoolean": false
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-exposed-bone"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dc8204fc-31c7-5357-a9e8-e4e8aea61cc0",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "observation-active-oral-infection",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result",
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-observation"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "exam",
+                "display": "Exam"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Active oral infection"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-05-healing-check"
+        },
+        "effectiveDateTime": "2026-07-28T10:00:00-04:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
+          }
+        ],
+        "valueBoolean": false
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/observation-active-oral-infection"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cd317ab3-d89c-5eb9-b67f-5fc74ef7f5bc",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "diagnosticreport-oral-evaluation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/ode/StructureDefinition/ode-oral-evaluation-report"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "text": "Dental"
+          }
+        ],
+        "code": {
+          "text": "Oral evaluation report before head and neck radiation"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-05-healing-check"
+        },
+        "effectiveDateTime": "2026-07-28T10:00:00-04:00",
+        "issued": "2026-07-28T11:30:00-04:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
+          }
+        ],
+        "result": [
+          {
+            "reference": "Observation/observation-extraction-sites"
+          },
+          {
+            "reference": "Observation/observation-exposed-bone"
+          },
+          {
+            "reference": "Observation/observation-active-oral-infection"
+          },
+          {
+            "reference": "Observation/observation-tooth30-radiation-dose",
+            "display": "Expected radiation dose at tooth #30: 52 Gy"
+          }
+        ],
+        "conclusion": "Teeth #4 (deep caries, periapical infection) and #30 (advanced periodontitis, 52 Gy expected) extracted 2026-07-14. Both sites closed. No infection. No exposed bone. Tooth #17, asymptomatic full bony impaction, left in place. Dental visits during and after radiation. Avoid extractions in the high-dose area.",
+        "conclusionCode": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-oral-evaluation-outcome",
+                "code": "findings-treatment-complete",
+                "display": "Findings, treatment complete"
+              }
+            ]
+          }
+        ],
+        "presentedForm": [
+          {
+            "contentType": "text/plain; charset=utf-8",
+            "data": "T1JBTCBFVkFMVUFUSU9OIFJFUE9SVCBCRUZPUkUgSEVBRCBBTkQgTkVDSyBSQURJQVRJT04KUGF0aWVudDogSm9obiBTbWl0aCwgRE9CIDE5NjItMTEtMTQKUmVmZXJyYWw6IFJFRi0yMDI2LVVDMDEtMDAxCkRhdGU6IDIwMjYtMDctMjgKRnJvbTogQW5kcmV3IEJlbGx3ZWF0aGVyLCBETUQsIE1NU2MsIFBlbm4gRGVudGFsIE1lZGljaW5lClRvOiBNYXJjdXMgV2hpdGZpZWxkLCBNRCwgRm94IENoYXNlIENhbmNlciBDZW50ZXIKCkZpbmRpbmdzLCAyMDI2LTA3LTA5ClRvb3RoICM0OiBkZWVwIGNhcmllcywgcGVyaWFwaWNhbCBpbmZlY3Rpb247IG5vbi1yZXN0b3JhYmxlLgpUb290aCAjMzA6IGFkdmFuY2VkIHBlcmlvZG9udGl0aXMgd2l0aCBib25lIGxvc3M7IHBvb3IgcHJvZ25vc2lzLiBFeHBlY3RlZCBkb3NlIDUyIEd5IChlc3RpbWF0ZSwgRm94IENoYXNlLCAyMDI2LTA3LTEwKS4KVG9vdGggIzE3OiBmdWxsIGJvbnkgaW1wYWN0aW9uOyBubyBzeW1wdG9tcywgbm8gcGF0aG9sb2d5LgpObyBvdGhlciB0b290aCBuZWVkcyBleHRyYWN0aW9uIGJlZm9yZSByYWRpYXRpb24uCgpUcmVhdG1lbnQKMjAyNi0wNy0xNCAgVGVldGggIzQgYW5kICMzMCBleHRyYWN0ZWQuCgpIZWFsaW5nLCAyMDI2LTA3LTI4CkJvdGggc2l0ZXMgY2xvc2VkLiBObyBpbmZlY3Rpb24uIE5vIGV4cG9zZWQgYm9uZS4KCkxlZnQgaW4gcGxhY2UKVG9vdGggIzE3LgoKRm9sbG93LXVwCkRlbnRhbCB2aXNpdHMgZHVyaW5nIGFuZCBhZnRlciByYWRpYXRpb24uIEF2b2lkIGV4dHJhY3Rpb25zIGluIHRoZSBoaWdoLWRvc2UgYXJlYS4K",
+            "title": "Oral evaluation report"
           }
         ]
       },
       "request": {
         "method": "PUT",
-        "url": "ServiceRequest/servicerequest-dental-referral"
+        "url": "DiagnosticReport/diagnosticreport-oral-evaluation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f8776694-0c6c-591b-a589-78ef2060bb3d",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "provenance-oral-evaluation-report",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "target": [
+          {
+            "reference": "DiagnosticReport/diagnosticreport-oral-evaluation",
+            "display": "Oral evaluation report, 2026-07-28"
+          }
+        ],
+        "recorded": "2026-07-28T11:30:00-04:00",
+        "activity": {
+          "text": "Oral evaluation report sent to the referring practice"
+        },
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
+            },
+            "onBehalfOf": {
+              "reference": "Organization/org-penndental",
+              "display": "Penn Dental Medicine"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Organization/org-penndental",
+              "display": "Penn Dental Medicine"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/provenance-oral-evaluation-report"
       }
     },
     {
@@ -3253,54 +4683,82 @@
           "coding": [
             {
               "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill"
+              "code": "fulfill",
+              "display": "Fulfill the focal request"
             }
           ]
         },
         "focus": {
           "reference": "ServiceRequest/servicerequest-dental-referral",
-          "display": "Referral: Pre-radiation dental clearance evaluation"
+          "display": "Oral evaluation before radiation to the head and neck"
         },
         "for": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-01-imrt-order"
         },
         "authoredOn": "2026-07-06T10:30:00-04:00",
-        "lastModified": "2026-07-31T16:30:00-04:00",
+        "lastModified": "2026-07-28T11:30:00-04:00",
         "requester": {
           "reference": "Organization/org-fccc",
           "display": "Fox Chase Cancer Center"
         },
         "owner": {
           "reference": "PractitionerRole/role-bellweather",
-          "display": "Dr. Andrew Bellweather — Oral Medicine, Penn Dental Medicine"
+          "display": "Andrew Bellweather, DMD, MMSc"
         },
+        "note": [
+          {
+            "authorReference": {
+              "reference": "Practitioner/pract-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
+            },
+            "time": "2026-07-09T15:30:00-04:00",
+            "text": "Request to Fox Chase, medical physics: what is the expected dose at tooth #30? Advanced periodontitis, poor prognosis."
+          }
+        ],
         "input": [
           {
             "type": {
-              "text": "Referral supporting resource — diagnosis"
+              "text": "Diagnosis"
             },
             "valueReference": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
-              "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
             }
           },
           {
             "type": {
-              "text": "Referral supporting resource — medication list"
+              "text": "Stage"
+            },
+            "valueReference": {
+              "reference": "Observation/observation-john-smith-cancer-stage",
+              "display": "T3 N2b M0, stage IVA"
+            }
+          },
+          {
+            "type": {
+              "text": "Radiation order"
+            },
+            "valueReference": {
+              "reference": "ServiceRequest/servicerequest-imrt-order",
+              "display": "IMRT order"
+            }
+          },
+          {
+            "type": {
+              "text": "Medicines"
             },
             "valueReference": {
               "reference": "List/list-john-smith-medications",
-              "display": "John Smith's medication list"
+              "display": "Medicines, from the app John chose"
             }
           },
           {
             "type": {
-              "text": "Referral supporting resource — allergy"
+              "text": "Allergy"
             },
             "valueReference": {
               "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
@@ -3311,62 +4769,52 @@
         "output": [
           {
             "type": {
-              "text": "Referral outcome — dental clearance attestation"
+              "text": "Oral evaluation report"
             },
             "valueReference": {
-              "reference": "ClinicalImpression/clinicalimpression-dental-clearance",
-              "display": "Dental clearance for head & neck IMRT"
+              "reference": "DiagnosticReport/diagnosticreport-oral-evaluation",
+              "display": "Oral evaluation report, 2026-07-28"
             }
           },
           {
             "type": {
-              "text": "Referral outcome — procedure performed"
+              "text": "Dental finding"
             },
             "valueReference": {
-              "reference": "Procedure/procedure-extraction-tooth4",
-              "display": "Extraction, tooth #4"
+              "reference": "Condition/condition-tooth4-caries"
             }
           },
           {
             "type": {
-              "text": "Referral outcome — procedure performed"
+              "text": "Dental finding"
             },
             "valueReference": {
-              "reference": "Procedure/procedure-extraction-tooth17",
-              "display": "Extraction, tooth #17"
+              "reference": "Condition/condition-tooth30-periodontitis"
             }
           },
           {
             "type": {
-              "text": "Referral outcome — procedure performed"
+              "text": "Dental finding"
             },
             "valueReference": {
-              "reference": "Procedure/procedure-extraction-implant-tooth30",
-              "display": "Extraction + immediate implant, tooth #30"
+              "reference": "Condition/condition-tooth17-impaction"
             }
           },
           {
             "type": {
-              "text": "Referral outcome — coded disposition"
+              "text": "Treatment performed"
             },
             "valueReference": {
-              "reference": "Observation/observation-dental-clearance-disposition",
-              "display": "Cleared for head & neck IMRT"
+              "reference": "Procedure/procedure-extraction-tooth4"
             }
           },
           {
             "type": {
-              "text": "Referral outcome — transmitted document"
+              "text": "Treatment performed"
             },
             "valueReference": {
-              "reference": "DocumentReference/documentreference-dental-clearance-note",
-              "display": "PCC-57 C-CDA Consultation Note"
+              "reference": "Procedure/procedure-extraction-tooth30"
             }
-          }
-        ],
-        "note": [
-          {
-            "text": "Task snapshot as of Interaction 3 (2026-07-31, 16:30) — the PCC-57 Referral Outcome transaction. status=completed and businessStatus=outcome-final per the ode-360x-adapter crosswalk's transaction table. Task.owner is now set (Dr. Bellweather's PractitionerRole) — populated at PCC-56 accept (2026-07-07, not yet modeled as its own artifact) and carried forward here; see the Interaction 1 version of this Task for the intake-state snapshot where owner is correctly absent. Task.output populated per the crosswalk's PCC-57 row: ClinicalImpression, Procedure (x3), a coded disposition Observation, and DocumentReference. This Task, across its lifecycle, absorbs both the referral relationship AND the payer's dental-clearance documentation requirement -- confirmed as a single-Task design per base COW's own guidance (see Interaction 1's Task note for full reasoning)."
           }
         ]
       },

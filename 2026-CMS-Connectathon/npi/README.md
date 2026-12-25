@@ -1,6 +1,6 @@
 # Test NPIs
 
-`registry.json` is the one list of NPIs for this dataset: 25 people and 23 organizations. Each entry has its NPI, name, role, NUCC taxonomy code, address, use cases, parent organization, and the FHIR resources that carry the number.
+`registry.json` is the one list of NPIs for this dataset: 27 people and 24 organizations. Each entry has its NPI, name, role, NUCC taxonomy code, address, use cases, parent organization, and the FHIR resources that carry the number.
 
 | Number | Meaning |
 |---|---|

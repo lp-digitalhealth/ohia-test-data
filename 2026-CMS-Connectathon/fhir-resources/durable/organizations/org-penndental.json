@@ -32,9 +32,9 @@
     "display": "University of Pennsylvania Health System"
   },
   "telecom": [
-    { "system": "phone", "value": "(215) 898-4615", "use": "work" },
-    { "system": "phone", "value": "(215) 898-8965", "use": "work", "rank": 2 },
-    { "system": "url", "value": "https://fhir-interim.dental.upenn.edu/r4", "use": "work" }
+    { "system": "phone", "value": "(215) 555-0155", "use": "work" },
+    { "system": "phone", "value": "(215) 555-0156", "use": "work", "rank": 2 },
+    { "system": "url", "value": "https://penndental.example.org/fhir/r4", "use": "work" }
   ],
   "address": [
     {

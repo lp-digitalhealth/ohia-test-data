@@ -28,7 +28,7 @@
                 "display": "Patient encounter procedure"
               }
             ],
-            "text": "Comprehensive dental evaluation and radiographic examination \u2014 pre-radiation clearance"
+            "text": "Oral evaluation and radiographs"
           }
         ],
         "subject": {
@@ -38,25 +38,25 @@
         "participant": [
           {
             "individual": {
-              "reference": "Practitioner/pract-bellweather",
-              "display": "Dr. Andrew Bellweather"
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
             }
           }
         ],
         "period": {
-          "start": "2026-07-23T14:00:00-04:00",
-          "end": "2026-07-23T15:30:00-04:00"
+          "start": "2026-07-09T14:00:00-04:00",
+          "end": "2026-07-09T15:30:00-04:00"
         },
         "reasonCode": [
           {
-            "text": "Pre-radiation dental clearance evaluation per referral from Fox Chase Cancer Center"
+            "text": "Oral evaluation before radiation to the head and neck"
           }
         ],
         "diagnosis": [
           {
             "condition": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
-              "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
             },
             "use": {
               "coding": [
@@ -72,7 +72,7 @@
         "basedOn": [
           {
             "reference": "ServiceRequest/servicerequest-dental-referral",
-            "display": "Referral: Pre-radiation dental clearance evaluation"
+            "display": "Oral evaluation before radiation to the head and neck"
           }
         ],
         "serviceProvider": {
@@ -91,6 +91,219 @@
       "request": {
         "method": "PUT",
         "url": "Encounter/encounter-02-dental-exam"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ee9e1578-af26-595c-a13f-01786bfa28ce",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-tooth4-caries",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Deep caries with periapical infection, tooth #4, non-restorable"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "4"
+              }
+            ],
+            "text": "Tooth #4"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "recordedDate": "2026-07-09",
+        "recorder": {
+          "reference": "PractitionerRole/role-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-tooth4-caries"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:66d5fd5d-9211-5caa-820c-a0b90bb967f5",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-tooth30-periodontitis",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Advanced periodontitis with bone loss, tooth #30, poor prognosis"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "30"
+              }
+            ],
+            "text": "Tooth #30"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "recordedDate": "2026-07-09",
+        "recorder": {
+          "reference": "PractitionerRole/role-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-tooth30-periodontitis"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2763f581-b6fc-563c-a9c7-5d77fe0c0bf3",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-tooth17-impaction",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns"
+          ]
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "text": "Full bony impaction, tooth #17, no symptoms or pathology"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+                "code": "17"
+              }
+            ],
+            "text": "Tooth #17"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "recordedDate": "2026-07-09",
+        "recorder": {
+          "reference": "PractitionerRole/role-bellweather",
+          "display": "Andrew Bellweather, DMD, MMSc"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-tooth17-impaction"
       }
     },
     {
@@ -119,8 +332,7 @@
           "coding": [
             {
               "system": "http://www.ada.org/cdt",
-              "code": "D0220",
-              "display": "Intraoral - periapical first radiographic image"
+              "code": "D0220"
             },
             {
               "system": "http://loinc.org",
@@ -128,25 +340,30 @@
               "display": "Single view Teeth Document XR"
             }
           ],
-          "text": "Periapical radiograph"
+          "text": "Periapical radiographs, teeth #4 and #30"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-02-dental-exam"
         },
-        "effectiveDateTime": "2026-07-23",
-        "issued": "2026-07-23T15:00:00-04:00",
+        "effectiveDateTime": "2026-07-09",
+        "issued": "2026-07-09T15:15:00-04:00",
         "performer": [
           {
-            "reference": "Practitioner/pract-bellweather",
-            "display": "Dr. Andrew Bellweather"
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
           }
         ],
-        "conclusion": "Periapical views of teeth #4, #17, and #30 confirm findings consistent with the panoramic survey: tooth #4 shows a periapical lesion appropriate for standard extraction; tooth #17 is impacted; tooth #30 is structurally sound but sits within the planned high-dose radiation field."
+        "conclusion": "Tooth #4: deep caries, periapical radiolucency. Tooth #30: advanced bone loss.",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -179,8 +396,7 @@
           "coding": [
             {
               "system": "http://www.ada.org/cdt",
-              "code": "D0330",
-              "display": "Panoramic radiographic image"
+              "code": "D0330"
             },
             {
               "system": "http://loinc.org",
@@ -195,18 +411,23 @@
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-02-dental-exam"
         },
-        "effectiveDateTime": "2026-07-23",
-        "issued": "2026-07-23T15:00:00-04:00",
+        "effectiveDateTime": "2026-07-09",
+        "issued": "2026-07-09T15:15:00-04:00",
         "performer": [
           {
-            "reference": "Practitioner/pract-bellweather",
-            "display": "Dr. Andrew Bellweather"
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
           }
         ],
-        "conclusion": "Full-arch survey identifies three teeth requiring attention prior to head & neck IMRT: tooth #4 (periapical pathology, standard extraction indicated), tooth #17 (impacted, extraction indicated), tooth #30 (structurally sound but located within the planned high-dose radiation field \u2014 dose data requested from FCCC Medical Physics to determine extraction vs. preservation)."
+        "conclusion": "Tooth #4: periapical radiolucency. Tooth #30: advanced bone loss. Tooth #17: full bony impaction, no associated pathology.",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ]
       },
       "request": {
         "method": "PUT",
@@ -218,35 +439,26 @@
       "resource": {
         "resourceType": "Observation",
         "id": "observation-tooth30-radiation-dose",
-        "status": "final",
-        "category": [
+        "basedOn": [
           {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "code": "exam",
-                "display": "Exam"
-              }
-            ]
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
           }
         ],
+        "status": "preliminary",
         "code": {
-          "text": "Site-specific radiation dose at tooth #30 (dosimetric dental contouring / DDC) \u2014 NO ESTABLISHED LOINC CODE. This is a named ODE IG test objective/gap: radiation dose data transmitted from a radiation planning system to a dental EHR has no established LOINC code as of this writing."
+          "text": "Expected radiation dose at tooth #30"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
-        "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
-        },
-        "effectiveDateTime": "2026-07-25",
-        "issued": "2026-07-25T11:00:00-04:00",
+        "effectiveDateTime": "2026-07-10T11:00:00-04:00",
+        "issued": "2026-07-10T11:00:00-04:00",
         "performer": [
           {
-            "reference": "Practitioner/pract-nandakumar",
-            "display": "Priya Nandakumar, MS, FACMP \u2014 Medical Physicist, FCCC"
+            "reference": "PractitionerRole/role-nandakumar",
+            "display": "Priya Nandakumar, MS, FACMP"
           }
         ],
         "valueQuantity": {
@@ -256,16 +468,17 @@
           "code": "Gy"
         },
         "bodySite": {
-          "text": "Tooth #30 (FDI/universal numbering per US dental convention)"
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
+              "code": "30"
+            }
+          ],
+          "text": "Tooth #30"
         },
-        "interpretation": [
-          {
-            "text": "Exceeds the 45 Gy safe healing threshold for pre-radiation dental extraction \u2014 informs Dr. Bellweather's decision to extract and immediately place an implant rather than delay extraction until after radiation."
-          }
-        ],
         "note": [
           {
-            "text": "This value was obtained via an informal inter-provider information request: Dr. Bellweather asked Dr. Priya Nandakumar (FCCC Medical Physics) on 2026-07-23 for site-specific dose data at tooth #30, extracted from the IMRT treatment plan already ordered in Interaction 1. Per project design decision, this request/response exchange is modeled as a note (this one), not as a formal ServiceRequest or CommunicationRequest/Communication \u2014 see fhir-resources/purpose-built/uc01-medical-to-dental/interactions/README.md for the full reasoning (a confirmed, legitimate instance of the base Clinical Order Workflows IG's 'Requesting additional information' pattern, which is not carried into the 360X-scoped crosswalk this project's referral pathway otherwise follows). Data transmitted 2026-07-25, two days after the request \u2014 this transmission date is not modeled as its own clinical encounter (see use case Appendix Section 0)."
+            "text": "Estimate before the planning CT."
           }
         ]
       },
@@ -290,7 +503,7 @@
             "value": "REF-2026-UC01-001"
           }
         ],
-        "status": "in-progress",
+        "status": "accepted",
         "businessStatus": {
           "coding": [
             {
@@ -306,93 +519,87 @@
           "coding": [
             {
               "system": "http://hl7.org/fhir/CodeSystem/task-code",
-              "code": "fulfill"
+              "code": "fulfill",
+              "display": "Fulfill the focal request"
             }
           ]
         },
         "focus": {
           "reference": "ServiceRequest/servicerequest-dental-referral",
-          "display": "Referral: Pre-radiation dental clearance evaluation"
+          "display": "Oral evaluation before radiation to the head and neck"
         },
         "for": {
           "reference": "Patient/patient-john-smith",
           "display": "John Smith"
         },
         "encounter": {
-          "reference": "Encounter/encounter-02-dental-exam",
-          "display": "Dental exam & radiographs, 2026-07-23"
+          "reference": "Encounter/encounter-01-imrt-order"
         },
         "authoredOn": "2026-07-06T10:30:00-04:00",
-        "lastModified": "2026-07-23T15:30:00-04:00",
+        "lastModified": "2026-07-09T15:30:00-04:00",
         "requester": {
           "reference": "Organization/org-fccc",
           "display": "Fox Chase Cancer Center"
         },
         "owner": {
           "reference": "PractitionerRole/role-bellweather",
-          "display": "Dr. Andrew Bellweather \u2014 Oral Medicine, Penn Dental Medicine"
+          "display": "Andrew Bellweather, DMD, MMSc"
         },
+        "note": [
+          {
+            "authorReference": {
+              "reference": "Practitioner/pract-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
+            },
+            "time": "2026-07-09T15:30:00-04:00",
+            "text": "Request to Fox Chase, medical physics: what is the expected dose at tooth #30? Advanced periodontitis, poor prognosis."
+          }
+        ],
         "input": [
           {
             "type": {
-              "text": "Referral supporting resource \u2014 diagnosis"
+              "text": "Diagnosis"
             },
             "valueReference": {
               "reference": "Condition/condition-john-smith-tongue-cancer",
-              "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+              "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
             }
           },
           {
             "type": {
-              "text": "Referral supporting resource \u2014 medication list"
+              "text": "Stage"
+            },
+            "valueReference": {
+              "reference": "Observation/observation-john-smith-cancer-stage",
+              "display": "T3 N2b M0, stage IVA"
+            }
+          },
+          {
+            "type": {
+              "text": "Radiation order"
+            },
+            "valueReference": {
+              "reference": "ServiceRequest/servicerequest-imrt-order",
+              "display": "IMRT order"
+            }
+          },
+          {
+            "type": {
+              "text": "Medicines"
             },
             "valueReference": {
               "reference": "List/list-john-smith-medications",
-              "display": "John Smith's medication list"
+              "display": "Medicines, from the app John chose"
             }
           },
           {
             "type": {
-              "text": "Referral supporting resource \u2014 allergy"
+              "text": "Allergy"
             },
             "valueReference": {
               "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
               "display": "Penicillin allergy"
             }
-          }
-        ],
-        "output": [
-          {
-            "type": {
-              "text": "Exam encounter"
-            },
-            "valueReference": {
-              "reference": "Encounter/encounter-02-dental-exam",
-              "display": "Dental exam & radiographs, 2026-07-23"
-            }
-          },
-          {
-            "type": {
-              "text": "Exam finding \u2014 periapical radiograph"
-            },
-            "valueReference": {
-              "reference": "DiagnosticReport/diagnosticreport-periapical",
-              "display": "Periapical radiograph \u2014 teeth #4, #17, #30 (2026-07-23)"
-            }
-          },
-          {
-            "type": {
-              "text": "Exam finding \u2014 panoramic radiograph"
-            },
-            "valueReference": {
-              "reference": "DiagnosticReport/diagnosticreport-panoramic",
-              "display": "Panoramic radiograph \u2014 pre-radiation dental survey (2026-07-23)"
-            }
-          }
-        ],
-        "note": [
-          {
-            "text": "Task snapshot as of Interaction 2 (2026-07-23, dental exam). Reflects two combined transitions from the Interaction 1 intake state: (1) acceptance -- Penn Dental confirmed the referral on 2026-07-07 (not separately modeled as its own artifact), at which point Task.owner is correctly first populated (Dr. Bellweather's PractitionerRole), per the crosswalk's rule that ownership belongs to acceptance, not intake; (2) in-progress -- the exam itself, 2026-07-23. Task.output references the exam Encounter and both DiagnosticReports. IMPORTANT, corrected from an earlier draft of this file: this update does NOT correspond to a 360X PCC-59 (Interim Consultation Note) wire transaction. Per this project's design decision (see CLAUDE.md and the Interaction 2 use-case writeup), Interaction 2 has no 360X wire-level artifact at all -- it is pure FHIR-side Task/note activity. PCC-59 was considered and explicitly rejected for this interaction because it is the wrong direction (specialist reporting outward on an existing referral), not because it hasn't been built yet. The DDC dose inquiry and its answer (52 Gy, exceeding the 45 Gy osteoradionecrosis-risk threshold) are NOT included in Task.output -- that exchange is captured as an informal note on Observation/observation-tooth30-radiation-dose, per the base COW IG's 'Requesting additional information' pattern, not as a Task-tracked fulfillment artifact. Final clearance closes this Task as a PCC-57 transaction -- see Interaction 3's completed-state snapshot."
           }
         ]
       },

@@ -29,7 +29,7 @@
   "telecom": [
     {
       "system": "phone",
-      "value": "(215) 728-6900 x2865",
+      "value": "(215) 555-0152",
       "use": "work"
     },
     {
@@ -53,7 +53,7 @@
   "qualification": [
     {
       "code": {
-        "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP); role in this use case: Dosimetric Dental Contouring (DDC) data provider"
+        "text": "Medical Physicist, Head & Neck Radiation Oncology; Fellow, American College of Medical Physics (FACMP)"
       }
     }
   ]

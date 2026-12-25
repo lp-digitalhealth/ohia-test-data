@@ -2,7 +2,9 @@
   "resourceType": "DiagnosticReport",
   "id": "diagnosticreport-panoramic",
   "meta": {
-    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"]
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+    ]
   },
   "status": "final",
   "category": [
@@ -20,8 +22,7 @@
     "coding": [
       {
         "system": "http://www.ada.org/cdt",
-        "code": "D0330",
-        "display": "Panoramic radiographic image"
+        "code": "D0330"
       },
       {
         "system": "http://loinc.org",
@@ -36,16 +37,21 @@
     "display": "John Smith"
   },
   "encounter": {
-    "reference": "Encounter/encounter-02-dental-exam",
-    "display": "Dental exam & radiographs, 2026-07-23"
+    "reference": "Encounter/encounter-02-dental-exam"
   },
-  "effectiveDateTime": "2026-07-23",
-  "issued": "2026-07-23T15:00:00-04:00",
+  "effectiveDateTime": "2026-07-09",
+  "issued": "2026-07-09T15:15:00-04:00",
   "performer": [
     {
-      "reference": "Practitioner/pract-bellweather",
-      "display": "Dr. Andrew Bellweather"
+      "reference": "PractitionerRole/role-bellweather",
+      "display": "Andrew Bellweather, DMD, MMSc"
     }
   ],
-  "conclusion": "Full-arch survey identifies three teeth requiring attention prior to head & neck IMRT: tooth #4 (periapical pathology, standard extraction indicated), tooth #17 (impacted, extraction indicated), tooth #30 (structurally sound but located within the planned high-dose radiation field — dose data requested from FCCC Medical Physics to determine extraction vs. preservation)."
+  "conclusion": "Tooth #4: periapical radiolucency. Tooth #30: advanced bone loss. Tooth #17: full bony impaction, no associated pathology.",
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-referral",
+      "display": "Oral evaluation before radiation to the head and neck"
+    }
+  ]
 }

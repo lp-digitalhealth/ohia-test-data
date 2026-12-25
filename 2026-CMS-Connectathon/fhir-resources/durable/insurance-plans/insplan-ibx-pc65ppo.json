@@ -48,17 +48,11 @@
           "type": {
             "text": "IMRT (Intensity-Modulated Radiation Therapy)"
           },
-          "requirement": "Prior authorization required before service delivery"
+          "requirement": "Prior authorization required, with a dentist's consultation for radiation to the head and neck (test rule)"
         },
         {
           "type": {
             "text": "Surgical Extraction (CDT D7210)"
-          },
-          "requirement": "No PA required; covered as medically necessary at medical rate"
-        },
-        {
-          "type": {
-            "text": "Implant Placement (CDT D6010)"
           },
           "requirement": "No PA required; covered as medically necessary at medical rate"
         },

@@ -1,59 +1,100 @@
 # UC01 Readiness Checklist
 
-Organized encounter by encounter, since different systems carry different responsibilities at different points in the workflow — a single role-based list (e.g. "everything the EHR needs to support") blurs together things that only apply at specific moments. Encounter #1 is fully broken out below; Encounters #2–7 will follow the same pattern once built.
-
-This is a **separate, standalone checklist** from the companion guide (which will cover the clinical workflow narrative). This checklist is about technical conformance readiness — what each system needs to support to actually execute the encounter.
+See the [companion guide](UC01-companion-guide.md) for files and expected results. To test one interaction, complete "All participants" and that interaction.
 
 ---
 
-## Encounter #1: IMRT Order & Referral
+## All participants
 
-This encounter has **two distinct technical pathways that must not be conflated** — they use different protocols, run through different systems, and have no shared FHIR dependency between them at this encounter.
-
-### Pathway A — Request for Treatment (Coverage Check)
-
-**Payer (IBX) must support:**
-- [ ] **CRD** (Da Vinci Coverage Requirements Discovery) — a CDS Hooks service responding to the `order-sign` hook (not `order-select`), evaluating `PlanDefinition/plandef-ibx-imrt-pa-rule` against the incoming order + `Coverage`
-- [ ] **DTR** (Da Vinci Documentation Templates and Rules) — hosting/serving `Questionnaire/questionnaire-ibx-imrt-pa-dtr` for the ordering system to launch and complete
-
-**EHR (FCCC) must support:**
-- [ ] **CDS Hooks client** — firing the `order-sign` hook at the moment Dr. Whitfield signs the IMRT order, and rendering the returned card
-- [ ] **SMART App Launch** — launching the DTR SMART app in-context (patient, encounter, order) so the questionnaire can be completed/pre-populated without re-entering data
-
-This pathway is **entirely FHIR-based** on both ends. No 360X, no HL7v2, no C-CDA involved here.
-
-### Pathway B — Referral (FCCC → Penn Dental)
-
-**EHR (FCCC) must support:**
-- [ ] **IHE 360X only** — HL7 v2 (`OMG^O19` for the referral request, per the ODE crosswalk) and/or C-CDA (Referral Note), transported via Direct/XDM
-- [ ] **Explicitly does NOT need any FHIR capability for this pathway** — the directional `ServiceRequest`, `ODEReferralTask`, `ODEMedicationList`, etc. are outputs the *bridge* produces, not artifacts FCCC's system generates or consumes natively. This corrects our earlier draft of this checklist, which listed FHIR resource production as if it were FCCC's responsibility.
-
-**Dental interoperability bridge (the `ode-360x-adapter` or equivalent) must support:**
-- [ ] Ingesting the inbound 360X transaction (HL7v2/C-CDA) and translating it into an ODE-conformant FHIR transaction Bundle, per the COW (Clinical Order Workflows) pattern: directional `ServiceRequest` (profile `ode-medical-to-dental-referral`), `ODEReferralTask` (`businessStatus` from the ODE referral sub-status code system), `Condition`, `MedicationRequest`/`ODEMedicationList`, `AllergyIntolerance`, `Coverage`, `Provenance`
-- [ ] Correlating both the `ServiceRequest` and `Task` via a shared `urn:ohia:referral-id` identifier
-- [ ] Delivering the resulting Bundle to the PMS's FHIR endpoint
-
-**PMS (Penn Dental, via its interim FHIR server) must support:**
-- [ ] Receiving and storing the ODE-conformant FHIR Bundle delivered by the bridge
-- [ ] Reading `Task.input` for the referral package and `Task.businessStatus` to drive Dr. Bellweather's worklist
-- [ ] **Does NOT need to speak 360X/HL7v2/C-CDA directly** — that's the bridge's job; the PMS only ever sees FHIR
-
-This pathway has **no FHIR dependency on FCCC's side** and **no HL7v2/C-CDA dependency on Penn Dental's side** — the bridge is the only system that has to speak both.
-
-### Consumer/Patient App
-
-The patient app needs three distinct capabilities, each satisfying a different mandate/standard:
-
-- [ ] **CARIN Blue Button** (Consumer-Directed Payer Data Exchange) — for claims/EOB data from IBX, satisfying IBX's obligation under CMS-9115-F
-- [ ] **Patient Access API** (ONC/ASTP §170.315(g)(10): SMART App Launch + US Core) — for John's clinical data held at FCCC, satisfying FCCC's certified-EHR obligation
-- [ ] **An ODE-specific profile for referral/appointment status** — surfacing the referral's `Task.businessStatus` and any `Appointment` in patient-readable form. **Open question, not yet confirmed**: it's unclear whether ODE defines its own patient-facing profile for this, or whether this is expected to ride on top of the same Patient Access API surface as regular clinical data. Needs verification against the ODE IG before this line item can be checked off with confidence.
+- [ ] FHIR server is empty, or UC01 has its own partition
+- [ ] Starting bundle loads without errors
+- [ ] Referral is matched on `REF-2026-UC01-001`
+- [ ] One referral `Task` is updated through the workflow
 
 ---
 
-## Encounters #2–7
+## Interaction 1: Order, Coverage Requirements and Referral (2026-07-06 to 07-07)
 
-Not yet built.
+### Path A — Coverage requirements
 
-## Verification status
+**Payer**
+- [ ] Exposes the `order-sign` service ([`cds-hooks-discovery-ibx.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-ibx.json))
+- [ ] Returns prior authorization required for `77301` and `77338`
+- [ ] Serves [`questionnaire-ibx-imrt-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-ibx-imrt-pa-dtr.json)
 
-Pathway A and B breakdowns for Encounter #1 are built from `spec/mapping/360x-cow-crosswalk.md`, `ARCHITECTURE.md`, and `spec/api/ode-openapi.yaml` in `lp-digitalhealth/ode-360x-adapter`, plus this use case's own narrative (confirming `order-sign`, not `order-select`). The Patient Access API standards mapping (ONC g(10) vs. CMS-9115-F/CARIN) is general regulatory knowledge, not specific to the `ode-360x-adapter` repo. The ODE-specific patient-facing referral/appointment profile is flagged above as unconfirmed and should be checked against the ODE IG directly before relying on it.
+**Cancer center / EHR**
+- [ ] Calls the service at order signing and displays the response
+- [ ] Opens the questionnaire from the response (SMART App Launch)
+- [ ] Saves the questionnaire as `in-progress`, with item 4 unanswered
+
+### Path B — Referral
+
+**Cancer center / EHR**
+- [ ] Sends the referral, `Task` and referenced resources together, or sends the [HL7 v2 order](../hl7v2/README.md) to a bridge
+- [ ] Displays the acceptance and owner
+
+**Bridge (optional)**
+- [ ] Converts the HL7 v2 order to the ODE referral and `Task`
+
+**Dental practice / PMS**
+- [ ] Stores the referral, `Task` and clinical data
+- [ ] Displays the diagnosis, stage, radiation plan and penicillin allergy
+- [ ] Displays three medicines, with John as the source
+- [ ] Sets the `Task` to `accepted`, with an owner
+
+---
+
+## Interaction 2: Oral Evaluation and Dose (2026-07-09 to 07-10)
+
+**Dental practice / PMS**
+- [ ] Records the three dental findings as text, by tooth
+- [ ] Adds the dose request to `Task.note`
+- [ ] Displays the dose with its unit, and that it is an estimate
+
+**Cancer center / EHR**
+- [ ] Displays the request
+- [ ] Returns the dose as an `Observation` for tooth #30
+
+---
+
+## Interaction 3: Extractions and Report (2026-07-14 to 07-28)
+
+**Dental practice / PMS**
+- [ ] Sets the `Task` to `in-progress` at the extractions
+- [ ] Records each extraction by tooth
+- [ ] Sends [`diagnosticreport-oral-evaluation.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/diagnosticreport-oral-evaluation.json)
+- [ ] Sets the `Task` to `completed`, with the report as output
+
+**Cancer center / EHR**
+- [ ] Displays the report and its outcome
+- [ ] Sets the referral to `completed`
+
+---
+
+## Interaction 4: Prior Authorization (2026-07-29 to 08-04)
+
+**Cancer center / EHR**
+- [ ] Completes the saved questionnaire with the oral evaluation report
+- [ ] Submits the prior authorization (PAS) with five attachments
+- [ ] Stores the authorization number and validity period
+
+**Payer**
+- [ ] Accepts the request and resolves its references
+- [ ] Returns a decision for each service, with an authorization number
+- [ ] Makes the decision available to John's app (PDex)
+
+---
+
+## Patient App
+
+- [ ] Subscription is active before the acceptance
+- [ ] Displays three notifications: referral accepted, report sent, radiation approved
+- [ ] Displays nothing for the dose request or the start of dental treatment
+
+---
+
+## Status
+
+- Test data checked against this document.
+- Not yet run between live systems.
+- Clinical content needs clinician review.

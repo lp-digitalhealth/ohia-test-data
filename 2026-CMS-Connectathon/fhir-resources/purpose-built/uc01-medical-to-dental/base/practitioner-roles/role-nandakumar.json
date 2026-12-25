@@ -22,7 +22,7 @@
   ],
   "specialty": [
     {
-      "text": "Medical Physicist, Head & Neck Radiation Oncology; Dosimetric Dental Contouring (DDC) data provider [SNOMED code pending verification]"
+      "text": "Medical physicist"
     }
   ],
   "location": [
@@ -34,7 +34,7 @@
   "telecom": [
     {
       "system": "phone",
-      "value": "(215) 728-6900 x2865",
+      "value": "(215) 555-0152",
       "use": "work"
     }
   ]

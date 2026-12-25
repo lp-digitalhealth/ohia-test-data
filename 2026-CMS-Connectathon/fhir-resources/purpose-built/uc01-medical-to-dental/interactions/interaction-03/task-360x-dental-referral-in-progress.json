@@ -1,0 +1,114 @@
+{
+  "resourceType": "Task",
+  "id": "task-360x-dental-referral",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "urn:ohia:referral-id",
+      "value": "REF-2026-UC01-001"
+    }
+  ],
+  "status": "in-progress",
+  "businessStatus": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
+        "code": "accepted",
+        "display": "Accepted"
+      }
+    ]
+  },
+  "intent": "order",
+  "priority": "urgent",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill",
+        "display": "Fulfill the focal request"
+      }
+    ]
+  },
+  "focus": {
+    "reference": "ServiceRequest/servicerequest-dental-referral",
+    "display": "Oral evaluation before radiation to the head and neck"
+  },
+  "for": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-01-imrt-order"
+  },
+  "authoredOn": "2026-07-06T10:30:00-04:00",
+  "lastModified": "2026-07-14T10:00:00-04:00",
+  "requester": {
+    "reference": "Organization/org-fccc",
+    "display": "Fox Chase Cancer Center"
+  },
+  "owner": {
+    "reference": "PractitionerRole/role-bellweather",
+    "display": "Andrew Bellweather, DMD, MMSc"
+  },
+  "note": [
+    {
+      "authorReference": {
+        "reference": "Practitioner/pract-bellweather",
+        "display": "Andrew Bellweather, DMD, MMSc"
+      },
+      "time": "2026-07-09T15:30:00-04:00",
+      "text": "Request to Fox Chase, medical physics: what is the expected dose at tooth #30? Advanced periodontitis, poor prognosis."
+    }
+  ],
+  "input": [
+    {
+      "type": {
+        "text": "Diagnosis"
+      },
+      "valueReference": {
+        "reference": "Condition/condition-john-smith-tongue-cancer",
+        "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
+      }
+    },
+    {
+      "type": {
+        "text": "Stage"
+      },
+      "valueReference": {
+        "reference": "Observation/observation-john-smith-cancer-stage",
+        "display": "T3 N2b M0, stage IVA"
+      }
+    },
+    {
+      "type": {
+        "text": "Radiation order"
+      },
+      "valueReference": {
+        "reference": "ServiceRequest/servicerequest-imrt-order",
+        "display": "IMRT order"
+      }
+    },
+    {
+      "type": {
+        "text": "Medicines"
+      },
+      "valueReference": {
+        "reference": "List/list-john-smith-medications",
+        "display": "Medicines, from the app John chose"
+      }
+    },
+    {
+      "type": {
+        "text": "Allergy"
+      },
+      "valueReference": {
+        "reference": "AllergyIntolerance/allergyintolerance-john-smith-penicillin",
+        "display": "Penicillin allergy"
+      }
+    }
+  ]
+}

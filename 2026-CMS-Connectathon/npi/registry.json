@@ -627,6 +627,60 @@
       ]
     },
     {
+      "key": "nora-feldstrand",
+      "npi": "2100000266",
+      "entityType": 1,
+      "name": "Nora Feldstrand, MD",
+      "role": "Primary care physician",
+      "taxonomy": {
+        "code": "207Q00000X",
+        "display": "Family Medicine",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "1420 Bainbridge Street"
+        ],
+        "city": "Philadelphia",
+        "state": "PA",
+        "postalCode": "19147"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": "schuylkill-bend-family-medicine",
+      "resources": [
+        "Practitioner/pract-feldstrand"
+      ]
+    },
+    {
+      "key": "idris-calloway",
+      "npi": "2100000274",
+      "entityType": 1,
+      "name": "Idris Calloway, MD",
+      "role": "Otolaryngologist",
+      "taxonomy": {
+        "code": "207Y00000X",
+        "display": "Otolaryngology",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "333 Cottman Avenue"
+        ],
+        "city": "Philadelphia",
+        "state": "PA",
+        "postalCode": "19111"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": "fccc",
+      "resources": [
+        "Practitioner/pract-calloway"
+      ]
+    },
+    {
       "key": "fccc",
       "npi": "2900000011",
       "entityType": 2,
@@ -1207,6 +1261,33 @@
         "Organization/org-uc-health"
       ],
       "realOrganizationName": true
+    },
+    {
+      "key": "schuylkill-bend-family-medicine",
+      "npi": "2900000243",
+      "entityType": 2,
+      "name": "Schuylkill Bend Family Medicine (Synthetic)",
+      "role": "Primary care practice",
+      "taxonomy": {
+        "code": "261QP2300X",
+        "display": "Clinic/Center, Primary Care",
+        "verified": true
+      },
+      "address": {
+        "line": [
+          "1420 Bainbridge Street"
+        ],
+        "city": "Philadelphia",
+        "state": "PA",
+        "postalCode": "19147"
+      },
+      "useCases": [
+        "UC01"
+      ],
+      "parentOrganization": null,
+      "resources": [
+        "Organization/org-schuylkill-bend-family-medicine"
+      ]
     }
   ],
   "withoutNpi": [

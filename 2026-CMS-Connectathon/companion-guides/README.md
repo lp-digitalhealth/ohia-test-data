@@ -8,7 +8,7 @@ Each guide states what a system needs to be *capable of* and what data it will *
 
 | Use case | Companion guide | Readiness checklist |
 |---|---|---|
-| UC01 | [`UC01-companion-guide.md`](UC01-companion-guide.md) | [`UC01-readiness-checklist.md`](UC01-readiness-checklist.md), first encounter only |
+| UC01 | [`UC01-companion-guide.md`](UC01-companion-guide.md) | [`UC01-readiness-checklist.md`](UC01-readiness-checklist.md) |
 | UC02a | [`UC02a-companion-guide.md`](UC02a-companion-guide.md) | none |
 | UC02b | [`UC02b-companion-guide.md`](UC02b-companion-guide.md) | none |
 | UC03 | [`UC03-companion-guide.md`](UC03-companion-guide.md) | none |
@@ -17,10 +17,6 @@ Each guide states what a system needs to be *capable of* and what data it will *
 | UC07 | [in its use-case folder](../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md) | none |
 | UC08 | [`UC08-companion-guide.md`](UC08-companion-guide.md) | [`UC08-readiness-checklist.md`](UC08-readiness-checklist.md) |
 | UC04b, UC06 | none | none |
-
-## UC01 readiness checklist — separate document
-
-`UC01-readiness-checklist.md` — built, organized **encounter by encounter** rather than role by role, since responsibilities shift depending on where in the workflow you are. Encounter #1 is fully broken out into two distinct pathways (Request for Treatment / CRD+DTR, and Referral / 360X+bridge), correcting an earlier draft that incorrectly implied the EHR needed FHIR capability for the 360X referral pathway — it only needs HL7v2/C-CDA there; FHIR is entirely the bridge's and PMS's concern for that pathway. Encounters #2–7 not yet built.
 
 ## UC02 companion guides
 

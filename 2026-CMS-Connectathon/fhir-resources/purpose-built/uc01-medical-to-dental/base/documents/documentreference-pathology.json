@@ -1,0 +1,54 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "documentreference-pathology",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11526-1",
+        "display": "Pathology study"
+      }
+    ],
+    "text": "Pathology report"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "custodian": {
+    "reference": "Organization/org-fccc",
+    "display": "Fox Chase Cancer Center"
+  },
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain; charset=utf-8",
+        "data": "UEFUSE9MT0dZIFJFUE9SVApQYXRpZW50OiBKb2huIFNtaXRoLCBET0IgMTk2Mi0xMS0xNApEYXRlOiBKdW5lIDIwMjYKClNwZWNpbWVuOiBiaW9wc3ksIHJpZ2h0IGxhdGVyYWwgYm9yZGVyIG9mIHRvbmd1ZQpEaWFnbm9zaXM6IHNxdWFtb3VzIGNlbGwgY2FyY2lub21hCg==",
+        "title": "Pathology report"
+      }
+    }
+  ],
+  "context": {
+    "period": {
+      "start": "2026-06",
+      "end": "2026-06"
+    }
+  }
+}

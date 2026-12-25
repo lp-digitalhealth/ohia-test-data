@@ -20,13 +20,13 @@
   ],
   "specialty": [
     {
-      "text": "Oral medicine — Professor and Chair, Department of Oral Medicine; Oral Oncology Specialist [SNOMED code pending verification]"
+      "text": "Oral medicine"
     }
   ],
   "location": [
     { "reference": "Location/loc-penndental", "display": "Penn Dental Family Practice" }
   ],
   "telecom": [
-    { "system": "phone", "value": "(215) 898-4615", "use": "work" }
+    { "system": "phone", "value": "(215) 555-0155", "use": "work" }
   ]
 }

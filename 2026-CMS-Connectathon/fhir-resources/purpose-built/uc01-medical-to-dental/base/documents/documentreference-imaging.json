@@ -1,0 +1,54 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "documentreference-imaging",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "18748-4",
+        "display": "Diagnostic imaging study"
+      }
+    ],
+    "text": "Imaging report"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "custodian": {
+    "reference": "Organization/org-fccc",
+    "display": "Fox Chase Cancer Center"
+  },
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain; charset=utf-8",
+        "data": "SU1BR0lORyBSRVBPUlQKUGF0aWVudDogSm9obiBTbWl0aCwgRE9CIDE5NjItMTEtMTQKRGF0ZTogSnVuZSAyMDI2CgpUdW1vciBvZiB0aGUgcmlnaHQgbGF0ZXJhbCBib3JkZXIgb2YgdGhlIHRvbmd1ZS4KU2V2ZXJhbCBlbmxhcmdlZCByaWdodCBuZWNrIG5vZGVzLCBub25lIG92ZXIgNiBjbS4KTm8gZGlzdGFudCBtZXRhc3Rhc2lzLgpUMyBOMmIgTTAuCg==",
+        "title": "Imaging report"
+      }
+    }
+  ],
+  "context": {
+    "period": {
+      "start": "2026-06",
+      "end": "2026-06"
+    }
+  }
+}

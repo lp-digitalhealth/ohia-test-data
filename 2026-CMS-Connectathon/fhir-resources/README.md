@@ -47,6 +47,7 @@ Note: practitioner/role files are named for the fictional identity they contain 
 | `org-fccc.json` | Fox Chase Cancer Center (oncology) | UC01 |
 | `org-ibx.json` | Independence Blue Cross (medical payer) | UC01 |
 | `org-penndental.json` | Penn Dental Medicine | UC01 |
+| `org-schuylkill-bend-family-medicine.json` | Schuylkill Bend Family Medicine (synthetic) | UC01 |
 | `org-dentaquest.json` | DentaQuest (TX Medicaid dental payer) | UC02a |
 | `org-south-congress-dental.json` | South Congress Dental Care (general dentistry, fictional) | UC02a, UC02b |
 | `org-austin-oral-surgery.json` | Austin Oral Surgery (real USOSM partner) | UC02a, UC02b |
@@ -72,7 +73,9 @@ Note: practitioner/role files are named for the fictional identity they contain 
 | `pract-whitfield.json` | Dr. Marcus Whitfield, MD | Radiation Oncology | UC01 |
 | `pract-osei.json` | Dr. Renata Osei, MD, FACS | Surgical Oncology | UC01 |
 | `pract-bellweather.json` | Dr. Andrew Bellweather, DMD | Oral Medicine | UC01 |
-| `pract-nandakumar.json` | Priya Nandakumar, MS | Medical Physics (DDC data) | UC01 |
+| `pract-nandakumar.json` | Priya Nandakumar, MS | Medical Physics (radiation dose) | UC01 |
+| `pract-feldstrand.json` | Dr. Nora Feldstrand, MD | Family Medicine (back story) | UC01 |
+| `pract-calloway.json` | Dr. Idris Calloway, MD | Otolaryngology (back story) | UC01 |
 | `pract-parker.json` | Dr. Mary Parker, DDS | General Dentistry | UC02a, UC02b |
 | `pract-maxil.json` | Dr. Alex Maxil, DDS, MD | Oral & Maxillofacial Surgery | UC02a, UC02b |
 | `pract-smith.json` | Dr. Laura Smith, MD | Pediatrics (referring) | UC03 |
@@ -130,7 +133,7 @@ Not FHIR resources (flagged in-file). One `order-sign` service config per payer:
 
 | Use case | Folder | Story | Interactions built |
 |---|---|---|---|
-| **UC01** | [`purpose-built/uc01-medical-to-dental/`](purpose-built/uc01-medical-to-dental/) | Medical-to-dental referral, head & neck cancer (John Smith), with prior auth | I1-I4 |
+| **UC01** | [`purpose-built/uc01-medical-to-dental/`](purpose-built/uc01-medical-to-dental/) | Oral evaluation before radiation for tongue cancer (John Smith), Independence Blue Cross Medicare Advantage, with prior authorization for the radiation | I1-I4 |
 | **UC02a** | [`purpose-built/uc02a-surgical-extraction/`](purpose-built/uc02a-surgical-extraction/) | TX Medicaid surgical extraction (Frank Castle), **with** prior auth | I1-I5 |
 | **UC02b** | [`purpose-built/uc02b-commercial-implant/`](purpose-built/uc02b-commercial-implant/) | Commercial surgical extraction + immediate implant (Frank Castle), **no** prior auth | I1-I5 |
 | **UC03** | [`purpose-built/uc03-pediatric-referral/`](purpose-built/uc03-pediatric-referral/) | Pediatric dental referral, Type 1 diabetes (Timothy Jones), CT HUSKY B via **Connie HIE**; covered referral (no PA at referral) but **D4341 PA fires at treatment visit I3**, no imaging/HL7v2 | I1-I5 |

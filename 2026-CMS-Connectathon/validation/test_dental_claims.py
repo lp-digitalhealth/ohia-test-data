@@ -13,7 +13,7 @@ GINGIVITIS = {"condition-k05-00-gingivitis", "servicerequest-referral"}     # UC
 CDT = "http://www.ada.org/cdt"
 ICD = re.compile(r"(?i:icd-?10|\bICD\b)|2\.16\.840\.1\.113883\.6\.90|\b[A-TV-Z]\d[0-9AB]\.\d")
 TOOTH_ICD = re.compile(r"\b(K(0\d|1[0-4])(\.\d+|\d+)|S02\.?5|S03\.?2|M2[67]\.?\d|Z01\.?2|R68\.?84)", re.I)      # the ICD-10 codes for teeth, gums and jaws, with or without the dot
-DENTAL_DIAGNOSIS = re.compile("caries|pulpitis|abscess|non-restorable|periodontitis|gingivitis|retained roots", re.I)
+DENTAL_DIAGNOSIS = re.compile("caries|pulpitis|abscess|non-restorable|periodontitis|gingivitis|retained roots|impaction", re.I)
 
 def objects(x):
     """Every object in it, at any depth."""

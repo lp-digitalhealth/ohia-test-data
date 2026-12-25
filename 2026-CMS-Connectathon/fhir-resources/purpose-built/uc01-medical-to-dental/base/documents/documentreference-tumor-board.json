@@ -1,0 +1,60 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "documentreference-tumor-board",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference"
+    ]
+  },
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "85231-9",
+        "display": "Tumor Board Note"
+      }
+    ],
+    "text": "Tumor board note"
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+          "code": "clinical-note",
+          "display": "Clinical Note"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "author": [
+    {
+      "reference": "PractitionerRole/role-osei",
+      "display": "Renata Osei, MD, FACS"
+    }
+  ],
+  "custodian": {
+    "reference": "Organization/org-fccc",
+    "display": "Fox Chase Cancer Center"
+  },
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain; charset=utf-8",
+        "data": "VFVNT1IgQk9BUkQgTk9URQpQYXRpZW50OiBKb2huIFNtaXRoLCBET0IgMTk2Mi0xMS0xNApEYXRlOiBKdW5lIDIwMjYKClNxdWFtb3VzIGNlbGwgY2FyY2lub21hLCByaWdodCBsYXRlcmFsIGJvcmRlciBvZiB0b25ndWUsIFQzIE4yYiBNMCwgc3RhZ2UgSVZBLgpPZmZlcmVkOiBzdXJnZXJ5LCBvciByYWRpYXRpb24gd2l0aCBjaGVtb3RoZXJhcHkuCk1yLiBTbWl0aCBkZWNsaW5lcyBzdXJnZXJ5IHRvIHByZXNlcnZlIHNwZWVjaCBhbmQgc3dhbGxvd2luZy4gSGUgY2hvb3NlcyByYWRpYXRpb24gd2l0aCBjaGVtb3RoZXJhcHkuCg==",
+        "title": "Tumor board note"
+      }
+    }
+  ],
+  "context": {
+    "period": {
+      "start": "2026-06",
+      "end": "2026-06"
+    }
+  }
+}

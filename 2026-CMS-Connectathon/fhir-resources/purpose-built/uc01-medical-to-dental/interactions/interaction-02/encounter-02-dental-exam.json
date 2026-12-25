@@ -22,7 +22,7 @@
           "display": "Patient encounter procedure"
         }
       ],
-      "text": "Comprehensive dental evaluation and radiographic examination — pre-radiation clearance"
+      "text": "Oral evaluation and radiographs"
     }
   ],
   "subject": {
@@ -32,25 +32,25 @@
   "participant": [
     {
       "individual": {
-        "reference": "Practitioner/pract-bellweather",
-        "display": "Dr. Andrew Bellweather"
+        "reference": "PractitionerRole/role-bellweather",
+        "display": "Andrew Bellweather, DMD, MMSc"
       }
     }
   ],
   "period": {
-    "start": "2026-07-23T14:00:00-04:00",
-    "end": "2026-07-23T15:30:00-04:00"
+    "start": "2026-07-09T14:00:00-04:00",
+    "end": "2026-07-09T15:30:00-04:00"
   },
   "reasonCode": [
     {
-      "text": "Pre-radiation dental clearance evaluation per referral from Fox Chase Cancer Center"
+      "text": "Oral evaluation before radiation to the head and neck"
     }
   ],
   "diagnosis": [
     {
       "condition": {
         "reference": "Condition/condition-john-smith-tongue-cancer",
-        "display": "Stage IV squamous cell carcinoma, lateral border of tongue"
+        "display": "Squamous cell carcinoma, right lateral border of tongue, stage IVA"
       },
       "use": {
         "coding": [
@@ -66,7 +66,7 @@
   "basedOn": [
     {
       "reference": "ServiceRequest/servicerequest-dental-referral",
-      "display": "Referral: Pre-radiation dental clearance evaluation"
+      "display": "Oral evaluation before radiation to the head and neck"
     }
   ],
   "serviceProvider": {
