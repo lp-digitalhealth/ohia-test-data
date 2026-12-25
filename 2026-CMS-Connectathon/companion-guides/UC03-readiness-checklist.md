@@ -64,8 +64,8 @@ See the [companion guide](UC03-companion-guide.md) for files and expected result
 - [ ] Exposes the `order-sign` service ([`cds-hooks-discovery-ctdhp.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-ctdhp.json))
 - [ ] Returns prior authorization required for `D4341`
 - [ ] Accepts the request with a CDT code
-- [ ] Retrieves both images and checks their digests
-- [ ] Returns a decision for each quadrant, with an authorization number
+- [ ] Gets an access token, retrieves both images and checks their digests
+- [ ] Returns a decision for both quadrants, with an authorization number
 
 **HIE**
 - [ ] Routes the request and the answer

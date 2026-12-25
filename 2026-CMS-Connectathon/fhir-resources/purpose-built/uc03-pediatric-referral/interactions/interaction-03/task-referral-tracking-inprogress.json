@@ -17,8 +17,8 @@
     "coding": [
       {
         "system": "http://hl7.org/fhir/us/ode/CodeSystem/ode-referral-sub-status",
-        "code": "accepted",
-        "display": "Accepted"
+        "code": "appointment-booked",
+        "display": "Appointment Booked"
       }
     ]
   },

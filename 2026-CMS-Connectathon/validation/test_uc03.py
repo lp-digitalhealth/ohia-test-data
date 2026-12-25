@@ -145,6 +145,32 @@ class Story(unittest.TestCase):
         booked = bundle(2)["Appointment/appointment-dental"]
         self.assertEqual(("booked", versions[1]["lastModified"][:10]), (booked["status"], booked["created"][:10]))
 
+    def test_the_referral_task_moves_forward_and_keeps_its_input(self):
+        versions = [interaction(n, name) for n, name in ((1, "task-referral-tracking"), (1, "task-referral-tracking-accepted"),
+                    (3, "task-referral-tracking-inprogress"), (4, "task-referral-tracking-completed"))]
+        self.assertEqual(["referral-sent", "appointment-booked", "appointment-booked", "outcome-final"],
+                         [v["businessStatus"]["coding"][0]["code"] for v in versions])
+        for version in versions:
+            self.assertEqual(versions[0]["input"], version["input"])
+
+    def test_the_referral_as_sent_does_not_know_the_appointment(self):
+        for number, name in ((1, "servicerequest-referral"), (4, "servicerequest-referral-completed")):
+            referral = interaction(number, name)
+            self.assertNotIn("occurrenceDateTime", referral)
+        self.assertNotIn(VISIT, json.dumps(interaction(1, "servicerequest-referral")))
+
+    def test_the_documents_give_the_numbers_in_the_data(self):
+        use_case = (ROOT / "use-cases" / "UC03-pediatric-referral" / "UC03-Pediatric-Referral.md").read_text(encoding="utf-8")
+        for resource in bundle(5).values():
+            if resource["resourceType"] in ("Practitioner", "Organization"):
+                for identifier in resource.get("identifier", []):
+                    if identifier.get("system", "").endswith("us-npi"):
+                        with self.subTest(resource=key(resource)):
+                            self.assertIn(identifier["value"], use_case)
+        answer = interaction(3, "claimresponse-d4341-priorauth")
+        self.assertEqual({answer["preAuthRef"]}, set(re.findall(r"CT-HUSKYB-PA-[\d-]*\d", "".join(d.read_text(encoding="utf-8") for d in DOCUMENTS))))
+        self.assertIn(answer["preAuthPeriod"]["end"], use_case)
+
     def test_the_appointment_is_kept(self):
         self.assertEqual("fulfilled", bundle(3)["Appointment/appointment-dental"]["status"])
         self.assertIn("Appointment/appointment-dental", list(references(bundle(3)["Encounter/encounter-03-dental-eval"]["appointment"])))
@@ -176,7 +202,7 @@ class Story(unittest.TestCase):
         self.assertTrue(request["careTeam"][0]["extension"][0]["valueBoolean"])
         for item in request["item"]:
             self.assertEqual("24", item["category"]["coding"][0]["code"])
-            self.assertEqual("11", item["locationCodeableConcept"]["coding"][0]["code"])
+            self.assertEqual("50", item["locationCodeableConcept"]["coding"][0]["code"])
             self.assertEqual(["HS", "I"], [e["valueCodeableConcept"]["coding"][0]["code"] for e in item["extension"]])
 
     def test_the_plan_can_get_the_radiographs_in_time(self):
@@ -232,9 +258,13 @@ class Bundles(unittest.TestCase):
         for path in UC03.rglob("*.json"):
             self.assertIn(f"`{path.name}`]", guide)
         for path in DOCUMENTS:
-            for link in re.findall(r"\]\(([^)#\s]+)", path.read_text(encoding="utf-8")):
+            for link, anchor in re.findall(r"\]\(([^)#\s]*)#?([^)\s]*)\)", path.read_text(encoding="utf-8")):
+                target = path.parent / link if link else path
                 if not link.startswith("http"):
-                    self.assertTrue((path.parent / link).exists(), f"{path.name}: {link}")
+                    self.assertTrue(target.exists(), f"{path.name}: {link}")
+                    if anchor:
+                        headings = re.findall(r"(?m)^#+ (.+)$", target.read_text(encoding="utf-8"))
+                        self.assertIn(anchor, [re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings], path.name)
 
     def test_a_finding_is_not_derived_from_a_report(self):
         """R4 does not allow it, and HAPI refuses the Bundle. HL7's validator does not report it."""

@@ -17,7 +17,7 @@ Dr. Smith's oral health assessment:
 
 No probing and no radiographs. She does not recognize how severe the disease is.
 
-She flags the diabetes as a risk for periodontal disease and refers Timothy for a dental evaluation, routine priority. The referral goes through Connie to BeneCare, whose directory finds Dr. Watson: HUSKY B, accepting new patients, within 20 miles.
+She flags the diabetes as a risk for periodontal disease and refers Timothy for a dental evaluation, routine priority. BeneCare's directory lists Dr. Watson: HUSKY B, accepting new patients, within 20 miles. The referral goes to his practice through Connie.
 
 On May 19 Dr. Watson's practice accepts and books the first open appointment, August 13.
 
@@ -34,7 +34,7 @@ On May 19 Dr. Watson's practice accepts and books the first open appointment, Au
 | `ServiceRequest` | The referral: `K05.00`, `E10.9` |
 | `Task` | `requested`, then `accepted` with Dr. Watson as owner |
 | `Flag` | Diabetes raises periodontal, infection and healing risk |
-| `Condition` | Gingivitis, tobacco smoke exposure; diabetes from the existing record |
+| `Condition` | Gingivitis; diabetes from the existing record. Tobacco smoke exposure is recorded, and sent in Interaction 2 |
 | `MedicationRequest`, `Device` × 2 | Insulin lispro from the family's app; CGM; pump |
 | `Observation`, `DocumentReference` | The oral health assessment |
 | `HealthcareService`, `PractitionerRole` | BeneCare's directory entry for Dr. Watson |
@@ -49,6 +49,6 @@ On May 19 Dr. Watson's practice accepts and books the first open appointment, Au
 
 ## What's deliberately NOT part of this interaction
 
-- Prior authorization. The evaluation is a covered service.
+- Prior authorization. The evaluation is a covered service ⚠️.
 - The full medical record. It is sent in Interaction 2.
 - Radiographs. None were taken.

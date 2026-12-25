@@ -13,7 +13,7 @@
       "display": "create"
     }
   ],
-  "action": "R",
+  "action": "C",
   "recorded": "2026-08-13T11:06:00-04:00",
   "outcome": "0",
   "outcomeDesc": "Success — dental encounter summary and periodontal->glycemic risk Flag routed via Connie and received at the endocrinologist's endpoint.",

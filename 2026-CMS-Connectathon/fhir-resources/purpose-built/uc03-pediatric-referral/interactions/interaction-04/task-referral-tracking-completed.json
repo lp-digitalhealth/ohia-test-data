@@ -72,6 +72,15 @@
         "reference": "Flag/flag-diabetes-perio-risk",
         "display": "Type 1 diabetes — elevated periodontal/infection/healing risk"
       }
+    },
+    {
+      "type": {
+        "text": "Referral supporting resource — oral health assessment"
+      },
+      "valueReference": {
+        "reference": "DocumentReference/documentreference-oral-health-assessment",
+        "display": "Oral health assessment findings"
+      }
     }
   ],
   "output": [

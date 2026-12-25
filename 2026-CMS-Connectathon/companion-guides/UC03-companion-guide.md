@@ -41,7 +41,7 @@ See also: [use case](../use-cases/UC03-pediatric-referral/UC03-Pediatric-Referra
 | Claim data | [Interaction 5](#11-interaction-5-claim-data) | [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-04/interaction-04-bundle.json) |
 | Notifications to a parent | [Patient-facing app](#6-patient-facing-app) | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-01/interaction-01-bundle.json) |
 
-Each bundle includes all earlier interactions. To test an interaction, load the bundle before it, create the new resources, and compare with the bundle for that interaction.
+Each bundle includes all earlier interactions. The plan's rule files are first in the Interaction 3 bundle; for CRD and DTR, load them as well ([section 12](#12-resource-index)). To test an interaction, load the bundle before it, create the new resources, and compare with the bundle for that interaction.
 
 ---
 
@@ -49,11 +49,13 @@ Each bundle includes all earlier interactions. To test an interaction, load the 
 
 | Interaction | Standards |
 |---|---|
-| **I1** | ODE; HL7 Clinical Order Workflows (COW); US Core; Da Vinci PDex Plan-Net; Subscriptions Backport |
+| **I1** | ODE; HL7 Clinical Order Workflows (COW); US Core; Da Vinci PDex Plan-Net; Subscriptions Backport; SMART App Launch |
 | **I2** | Da Vinci CDex 2.0.0; US Core |
 | **I3** | Da Vinci CRD, DTR, PAS 2.2.1; ARex 0.2.0; SMART App Launch; ODE; COW; US Core |
-| **I4** | Da Vinci CDex 2.0.0; ODE; COW; US Core; Subscriptions Backport |
+| **I4** | Da Vinci CDex 2.0.0; ODE; COW; Subscriptions Backport; SMART App Launch |
 | **I5** | FHIR R4 `ExplanationOfBenefit`, no profile |
+
+CDex: the records and reports are sent without a request. The `Task`s declare no CDex profile.
 
 Out of scope: X12 270/271, 278, 837D, 835.
 
@@ -67,7 +69,7 @@ The `ServiceRequest` is the referral and is updated only by the pediatric practi
 |---|---|---|---|
 | 05-14 | `requested`, `referral-sent` | `active` | [`task-referral-tracking.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-01/task-referral-tracking.json) |
 | 05-19 | `accepted`, `appointment-booked`, owner Dr. Watson | `active` | [`task-referral-tracking-accepted.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-01/task-referral-tracking-accepted.json) |
-| 08-13, 09:05 | `in-progress` | `active` | [`task-referral-tracking-inprogress.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/task-referral-tracking-inprogress.json) |
+| 08-13, 09:05 | `in-progress`, `appointment-booked` | `active` | [`task-referral-tracking-inprogress.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/task-referral-tracking-inprogress.json) |
 | 08-13, 11:07 | `completed`, `outcome-final` | `active` | [`task-referral-tracking-completed.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-04/task-referral-tracking-completed.json) |
 | After that | `completed` | `completed` | [`servicerequest-referral-completed.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-04/servicerequest-referral-completed.json) |
 
@@ -165,7 +167,7 @@ Display nothing for the records (I2), the start of the visit, the prior authoriz
 
 ### Part A — Full sequence
 
-1. Load durable and base files in one transaction; organizations and endpoints reference each other ([section 12](#12-resource-index)).
+1. Load durable and base files in one transaction. `cds-hooks-discovery-ctdhp.json` is not a FHIR resource; leave it out ([section 12](#12-resource-index)).
 2. Record the visit, the findings and the flag.
 3. Search BeneCare's directory for a pediatric dentist who takes HUSKY B and accepts new patients.
 4. Send the referral, `Task` and `Provenance` through Connie.
@@ -256,14 +258,14 @@ Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc03-pediatr
 
 ### Part B — Starting here
 
-Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-02/interaction-02-bundle.json). Payer only: also load [`claim-d4341-priorauth.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/claim-d4341-priorauth.json) and its referenced resources from [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/interaction-03-bundle.json).
+Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-02/interaction-02-bundle.json) and the plan's [questionnaire](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-ctdhp-d4341-pa-dtr.json), [rule](../fhir-resources/durable/payer-rules/plan-definitions/plandef-ctdhp-d4341-pa-rule.json) and [library](../fhir-resources/durable/payer-rules/libraries/lib-ctdhp-d4341-pa-logic.json). Payer only: also load [`claim-d4341-priorauth.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/claim-d4341-priorauth.json) and its referenced resources from [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/interaction-03-bundle.json).
 
 ### Expected results
 
 - [ ] The CRD response is displayed at order signing.
 - [ ] The diagnosis is text, with no code.
 - [ ] The payer opens the risk assessment, the questionnaire, the radiograph report and both images.
-- [ ] Both quadrants are approved. The authorization number, `CT-HUSKYB-PA-2026-00318`, is stored.
+- [ ] One approval covers both quadrants, named in `disposition`. The authorization number, `CT-HUSKYB-PA-2026-00318`, is stored.
 - [ ] The order is still `active`. There is no `Procedure` for `D4341`.
 - [ ] The parent is not notified.
 
@@ -271,8 +273,9 @@ Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc03-pediatr
 
 - No PAS Bundle is provided. [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/interaction-03-bundle.json) loads a test server; it is not the request.
 - HL7's validator reports `D4341` on the request as an error. The PAS value set leaves out CDT codes; the code stays.
-- X12 codes on the request: `HS` (health services review), `I` (initial), `24` (periodontics). Place of service `11`, office.
+- X12 codes on the request: `HS` (health services review), `I` (initial), `24` (periodontics). Place of service `50`, Federally Qualified Health Center.
 - Both ARex entries use one sample image, [`radiograph-pa-bitewing.png`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/arex-payloads/radiograph-pa-bitewing.png). It is not Timothy's, and it does not show the findings. See [`ATTRIBUTION.md`](../fhir-resources/sample-images/ATTRIBUTION.md). Serve it at the addresses in the entries.
+- The manifest requires an access token for the images.
 - The ARex signature is a placeholder.
 
 ### Resource Index — [`interaction-03/`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/)
@@ -281,7 +284,7 @@ Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc03-pediatr
 |---|---|---|
 | [`task-referral-tracking-inprogress.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/task-referral-tracking-inprogress.json) | Task | Referral `Task`, version 3: `in-progress` |
 | [`appointment-dental-fulfilled.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/appointment-dental-fulfilled.json) | Appointment | The appointment, `fulfilled`. Same resource as in Interaction 1 |
-| [`encounter-03-dental-eval.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/encounter-03-dental-eval.json) | Encounter | First dental visit, August 13 |
+| [`encounter-03-dental-eval.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/encounter-03-dental-eval.json) | Encounter | First dental visit, August 13. The number in the name is the interaction |
 | [`observation-periodontal-findings.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/observation-periodontal-findings.json) | Observation | Pockets, bleeding, attachment loss, bone loss |
 | [`observation-tooth-development.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/observation-tooth-development.json) | Observation | Baby and adult teeth present |
 | [`condition-periodontitis.json`](../fhir-resources/purpose-built/uc03-pediatric-referral/interactions/interaction-03/condition-periodontitis.json) | Condition | Aggressive periodontitis, localized, slight; text, no code |
@@ -383,7 +386,7 @@ Load [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc03-pediatr
 
 ## 12. Resource Index
 
-Load order: durable and base in one transaction, then interactions in sequence. Or load one bundle, which includes everything up to that interaction.
+Load order: durable and base in one transaction, then interactions in sequence. Or load one bundle, which includes everything up to that interaction. The plan's questionnaire, rule and library are in the bundles from Interaction 3 on.
 
 | Bundle | Resources | New |
 |---|---:|---:|
@@ -419,7 +422,7 @@ All entries use `PUT`. Load one use case per server or partition; some use cases
 | [`hs-cornell-scott-pediatric-dental.json`](../fhir-resources/durable/healthcare-services/hs-cornell-scott-pediatric-dental.json) | HealthcareService | Directory entry that BeneCare returns |
 | [`insplan-ctdhp-huskyb.json`](../fhir-resources/durable/insurance-plans/insplan-ctdhp-huskyb.json) | InsurancePlan | HUSKY B dental benefit |
 | [`plandef-ctdhp-d4341-pa-rule.json`](../fhir-resources/durable/payer-rules/plan-definitions/plandef-ctdhp-d4341-pa-rule.json) | PlanDefinition | Prior authorization rule for `D4341` |
-| [`lib-ctdhp-d4341-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-ctdhp-d4341-pa-logic.json) | Library | Rule logic |
+| [`lib-ctdhp-d4341-pa-logic.json`](../fhir-resources/durable/payer-rules/libraries/lib-ctdhp-d4341-pa-logic.json) | Library | Placeholder. No executable logic |
 | [`questionnaire-ctdhp-d4341-pa-dtr.json`](../fhir-resources/durable/payer-rules/questionnaires/questionnaire-ctdhp-d4341-pa-dtr.json) | Questionnaire | Questionnaire, six items |
 | [`cds-hooks-discovery-ctdhp.json`](../fhir-resources/durable/cds-hooks/cds-hooks-discovery-ctdhp.json) | CDS Hooks service description | `order-sign` service description |
 

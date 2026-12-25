@@ -140,8 +140,8 @@
         "coding": [
           {
             "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
-            "code": "11",
-            "display": "Office"
+            "code": "50",
+            "display": "Federally Qualified Health Center"
           }
         ]
       },
@@ -205,8 +205,8 @@
         "coding": [
           {
             "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
-            "code": "11",
-            "display": "Office"
+            "code": "50",
+            "display": "Federally Qualified Health Center"
           }
         ]
       },

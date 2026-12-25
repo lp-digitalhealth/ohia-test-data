@@ -888,7 +888,7 @@
         "recordedDate": "2025-02-28",
         "note": [
           {
-            "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an ED visit, one year before the well-child exam. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
+            "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an emergency department visit. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
           }
         ]
       },
@@ -947,7 +947,7 @@
           "type": "permit",
           "period": {
             "start": "2026-05-14",
-            "end": "2027-02-28"
+            "end": "2027-05-13"
           },
           "actor": [
             {
@@ -1091,7 +1091,7 @@
         },
         "note": [
           {
-            "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Transmitted to the dental practice in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+            "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
           }
         ]
       },
@@ -1115,7 +1115,7 @@
         },
         "note": [
           {
-            "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+            "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
           }
         ]
       },
@@ -2194,7 +2194,6 @@
           "reference": "Encounter/encounter-01-well-child",
           "display": "Well-child visit, 2026-05-14"
         },
-        "occurrenceDateTime": "2026-08-13",
         "authoredOn": "2026-05-14",
         "requester": {
           "reference": "PractitionerRole/role-smith",
@@ -2236,7 +2235,7 @@
         ],
         "note": [
           {
-            "text": "STATUS SNAPSHOT NOTE: this is the Interaction 4 (2026-08-13) version of the referral ServiceRequest (same id as the Interaction 1 version), status updated to completed once the encounter summaries close the referral loop. See the Interaction 1 version for the original active status when the referral was first sent."
+            "text": "Later version of the referral, same id: set to completed by Dr. Smith's practice after the dental report arrived on 2026-08-13. The version sent on 2026-05-14 is in interaction 1. This version is in the interaction 5 Bundle."
           }
         ]
       },
@@ -2321,6 +2320,15 @@
               "reference": "Flag/flag-diabetes-perio-risk",
               "display": "Type 1 diabetes — elevated periodontal/infection/healing risk"
             }
+          },
+          {
+            "type": {
+              "text": "Referral supporting resource — oral health assessment"
+            },
+            "valueReference": {
+              "reference": "DocumentReference/documentreference-oral-health-assessment",
+              "display": "Oral health assessment findings"
+            }
           }
         ],
         "output": [
@@ -2394,7 +2402,7 @@
             "display": "create"
           }
         ],
-        "action": "R",
+        "action": "C",
         "recorded": "2026-08-06T08:05:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — pre-encounter records routed via Connie and received at the dental practice.",
@@ -2744,7 +2752,7 @@
               "recordedDate": "2025-02-28",
               "note": [
                 {
-                  "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an ED visit, one year before the well-child exam. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
+                  "text": "Pre-existing systemic condition — diagnosed 2025-02-28 during an emergency department visit. NOT newly asserted at Interaction 1; it already exists and is referenced (by the risk Flag and the referral) and later transmitted in the pre-encounter records bundle (Interaction 2). It is the driver of Timothy's elevated periodontal risk. Managed with an insulin pump and CGM; prescribed insulin lispro."
                 }
               ]
             }
@@ -2931,7 +2939,7 @@
               },
               "note": [
                 {
-                  "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Transmitted to the dental practice in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+                  "text": "Patient-worn continuous glucose monitor, part of Timothy's diabetes management. Sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle to contextualize glycemic control for treatment planning (healing/infection/anesthetic considerations). Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
                 }
               ]
             }
@@ -2951,7 +2959,7 @@
               },
               "note": [
                 {
-                  "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; transmitted to the dental practice in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
+                  "text": "Patient-worn insulin pump, started ~2026-03-02, delivering insulin lispro. Part of Timothy's diabetes management; sent to the dental practice with the referral and in the Interaction 2 pre-encounter records bundle. Device.type is text-only (no verified SNOMED code asserted per project verification discipline); R4 Device has no bodySite. Synthetic — no manufacturer/model/UDI asserted."
                 }
               ]
             }
@@ -3357,8 +3365,8 @@
               "coding": [
                 {
                   "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
-                  "code": "11",
-                  "display": "Office"
+                  "code": "50",
+                  "display": "Federally Qualified Health Center"
                 }
               ]
             },
@@ -3422,8 +3430,8 @@
               "coding": [
                 {
                   "system": "https://www.cms.gov/Medicare/Coding/place-of-service-codes/Place_of_Service_Code_Set",
-                  "code": "11",
-                  "display": "Office"
+                  "code": "50",
+                  "display": "Federally Qualified Health Center"
                 }
               ]
             },
@@ -4457,7 +4465,7 @@
             "display": "create"
           }
         ],
-        "action": "R",
+        "action": "C",
         "recorded": "2026-08-13T11:06:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — dental encounter summary and periodontal->glycemic risk Flag routed via Connie and received at the endocrinologist's endpoint.",
@@ -4567,7 +4575,7 @@
             "display": "create"
           }
         ],
-        "action": "R",
+        "action": "C",
         "recorded": "2026-08-13T11:06:00-04:00",
         "outcome": "0",
         "outcomeDesc": "Success — dental encounter summary routed via Connie and received at the pediatrician's Epic endpoint.",
@@ -5196,7 +5204,7 @@
         "id": "eob-timothy-dental-claims-sharing",
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>UC03's claims-sharing proof point: the third payer context for the ODEDentalClaim profile after Medicaid (UC02a) and commercial (UC02b) — now a CHIP program on a fiscal-agent model (Connecticut DSS sponsor -&gt; Gainwell fiscal agent adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Insurer is Gainwell; billing provider is Cornell Scott-Hill. Three line items, all on 2026-08-13: D0150, D0272 and D1330. CDT alone is required; no CPT crosswalk applies (dental-payer direction).</p><p>The scaling and root planing (D4341) is ordered but not done, so it is not on this claim, and neither is its prior authorization number.</p><p>Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication. Also out of scope: Dr. Smith's well-child medical claim (billed under the medical benefit), which is a separate billing event not part of this dental claims-sharing package.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Claim data for a CHIP program on a fiscal-agent model (Connecticut DSS sponsor -&gt; Gainwell fiscal agent adjudicates/pays; CTDHP dental plan facilitated by BeneCare as ASO; no MCO). Insurer is Gainwell; billing provider is Cornell Scott-Hill. Three line items, all on 2026-08-13: D0150, D0272 and D1330. CDT alone is required; no CPT crosswalk applies (dental-payer direction).</p><p>The scaling and root planing (D4341) is ordered but not done, so it is not on this claim, and neither is its prior authorization number.</p><p>Deliberately excluded, because claims sharing is non-financial: unitPrice, net, total, adjudication. Also out of scope: Dr. Smith's well-child medical claim (billed under the medical benefit), which is a separate billing event not part of this dental claims-sharing package.</p></div>"
         },
         "identifier": [
           {

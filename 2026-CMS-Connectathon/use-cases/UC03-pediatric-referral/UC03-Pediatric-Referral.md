@@ -49,7 +49,7 @@ He has HUSKY B, Connecticut's Children's Health Insurance Program (CHIP), for me
 
 She does not probe the gums or take radiographs, and does not recognize how severe the disease is. She flags the diabetes as a risk for periodontal disease and refers Timothy for a dental evaluation, routine priority. The insulin, from the personal health record app his family chose, travels with the referral.
 
-The referral goes through Connie, the state health information exchange (HIE), to BeneCare, which runs the dental network for HUSKY. BeneCare's directory finds Dr. David Watson, pediatric dentist at Cornell Scott-Hill Health Center. The first open appointment is three months away.
+BeneCare, which runs the dental network for HUSKY, lists Dr. David Watson in its directory: pediatric dentist, Cornell Scott-Hill Health Center. The referral goes to his practice through Connie, the state health information exchange (HIE). The first open appointment is three months away.
 
 **Records, August 6.** Timothy's grandparents will bring him, and they know little of his history. A week before the visit, Dr. Smith's practice sends his records to Dr. Watson through Connie: diagnoses, insulin, devices, care team, and the May findings.
 
@@ -88,7 +88,7 @@ The practice bills the three completed services on August 14. The plan approves 
 | Organization | Role |
 |---|---|
 | Connecticut Department of Social Services (DSS) | Sponsors the program |
-| Gainwell Technologies | Fiscal agent. Checks eligibility, decides prior authorizations, pays claims |
+| Gainwell Technologies | Fiscal agent. Checks eligibility, decides prior authorizations ⚠️, pays claims |
 | Connecticut Dental Health Partnership (CTDHP) | The dental plan |
 | BeneCare | Runs CTDHP for DSS: network, provider directory, referrals, prior authorization intake. Does not pay claims |
 | Connie | State HIE. Routes the referral, records, prior authorization and reports |
@@ -103,8 +103,8 @@ Steps I1 through I5 are interactions in scope for testing.
 |---|---|---|---|
 | | Dr. Smith's office checks eligibility | X12 | 270 / 271. Out of scope |
 | I1 | Dr. Smith records the findings and flags the diabetes | US Core | `Encounter`, `Observation`, `Condition`, `Flag` |
-| I1 | Dr. Smith refers Timothy; Connie routes the referral | ODE / US Core | Transaction `Bundle`: `ODEMedicalToDentalReferral`, `ODEReferralTask`, clinical context |
 | I1 | BeneCare's directory finds Dr. Watson | Da Vinci PDex Plan-Net | `HealthcareService`, `PractitionerRole` |
+| I1 | Dr. Smith refers Timothy; Connie routes the referral | ODE / US Core | Transaction `Bundle`: `ODEMedicalToDentalReferral`, `ODEReferralTask`, clinical context |
 | I1 | Dr. Watson's practice accepts and books | ODE | `Task` → `accepted`; `Appointment` |
 | I1 | The family's app is notified | Subscriptions Backport | Subscription on `Task` status |
 | I2 | Dr. Smith's practice sends the records through Connie | Da Vinci CDex / US Core | Collection `Bundle`; `Task`, `Provenance`, `AuditEvent` |
@@ -112,7 +112,7 @@ Steps I1 through I5 are interactions in scope for testing.
 | I3 | Dr. Watson signs the order; the plan returns that prior authorization is required | Da Vinci CRD | CDS Hook (`order-sign`) |
 | I3 | The questionnaire is completed from the record | Da Vinci DTR | `Questionnaire`, `QuestionnaireResponse` |
 | I3 | The request goes to Gainwell; Gainwell retrieves the images; Gainwell approves | Da Vinci PAS / ARex | `Claim` (PA), ARex manifest, `ClaimResponse` |
-| I4 | Dr. Watson reports to the pediatrician and the endocrinologist | Da Vinci CDex / US Core | `ClinicalImpression` × 2, `Flag`, `CarePlan` |
+| I4 | Dr. Watson reports to the pediatrician and the endocrinologist | Da Vinci CDex | `ClinicalImpression` × 2, `Flag`, `CarePlan` |
 | I4 | The referral closes | ODE | `Task` → `completed`; then `ServiceRequest` → `completed` |
 | I5 | Dr. Watson's practice prepares the claim data | FHIR | `ExplanationOfBenefit`, no profile |
 | | Dr. Watson's practice bills Gainwell | X12 | 837D / 835. Out of scope |
@@ -125,9 +125,9 @@ Steps I1 through I5 are interactions in scope for testing.
 
 | Implementation Guide | Role |
 |---|---|
-| ODE (under development; HL7 PIE Work Group, PSS-2714) | Referral, `Task`, dental findings and procedures |
-| US Core | Patient, conditions, medicine, encounters, coverage |
-| Da Vinci CDex | Records and reports between providers |
+| ODE (under development; HL7 PIE Work Group, PSS-2714) | Referral, `Task`, dental visit, documents and findings |
+| US Core | Patient, conditions, medicine, encounters, procedures, coverage |
+| Da Vinci CDex | Records and reports between providers, sent without a request. The `Task`s declare no CDex profile |
 | Da Vinci PDex Plan-Net | Provider directory |
 | Da Vinci CRD / DTR / PAS | Coverage requirements, questionnaire and prior authorization for scaling and root planing |
 | Attachment Reference Exchange (ARex) | The two bitewings, from the dental practice to Gainwell |
@@ -152,9 +152,15 @@ Steps I1 through I5 are interactions in scope for testing.
 | `ServiceRequest` (treatment) | US Core | Order for scaling and root planing |
 | `Questionnaire`, `QuestionnaireResponse` | None | The plan's documentation requirements |
 | `Claim`, `ClaimResponse` | Da Vinci PAS | Prior authorization |
-| `List`, `DocumentReference` | ARex | Manifest and image references |
+| `List`, `DocumentReference` (images) | ARex | Manifest and image references |
+| `DocumentReference` (assessment) | US Core / `ODEReferralDocumentReference` | The May oral health assessment |
+| `Encounter` | US Core; the dental visit also `ODEEncounter` | Well-child visit; dental visit |
+| `Procedure` | US Core | The three completed services |
+| `CareTeam` | US Core | Pediatrician, endocrinologist, dietitian |
+| `Subscription` | Subscriptions Backport | Notifications to the parent |
+| `Appointment`, `HealthcareService`, `Communication` | None | The visit; the directory entry; hygiene instruction |
 | `ClinicalImpression`, `CarePlan` | None | The two reports and the plan |
-| `Provenance`, `AuditEvent` | None | Author, and routing by Connie |
+| `Provenance`, `AuditEvent` | None; `Provenance` for the images: ARex | Author, and routing by Connie |
 | `ExplanationOfBenefit` | None | Claim data for the completed services |
 
 ### Test Objectives
@@ -174,7 +180,7 @@ Each interaction has its own write-up in [`interactions/`](interactions/README.m
 
 - No LOINC code describes a periodontal risk assessment score.
 - The PAS value set for a requested service leaves out CDT codes. HL7's validator reports an error for each `D4341` line.
-- No code is used for the oral health assessment, the insulin or the two devices. They are text.
+- Kept as text by choice: the oral health assessment, the tobacco smoke observation, the insulin and the two devices.
 
 ---
 
@@ -229,8 +235,8 @@ The well-child visit is billed to the medical benefit and is out of scope.
 
 | Condition | Code | Recorded by |
 |---|---|---|
-| Type 1 diabetes, 2025-02-28 | `E10.9` ⚠️ | Emergency department |
-| Gingivitis, plaque-induced, 2026-05-14 | `K05.00` | Dr. Smith |
+| Type 1 diabetes, 2025-02-28 | `E10.9` ⚠️ | Diagnosed in an emergency department |
+| Gingivitis, acute, plaque-induced, 2026-05-14 | `K05.00` ⚠️ | Dr. Smith |
 | Tobacco smoke exposure at home, 2026-05-14 | `Z77.22` | Dr. Smith |
 | Aggressive periodontitis, localized, slight, 2026-08-13 | Text | Dr. Watson |
 
@@ -267,6 +273,8 @@ Northeast Medical Group is part of Yale New Haven Health. Connie, BeneCare, CTDH
 | Northeast Medical Group | `https://nemg.example.org/fhir/r4` |
 | Cornell Scott-Hill | `https://cornellscott.example.org/fhir/r4` |
 | BeneCare | `https://benecare.example.org/fhir/r4` |
+| Gainwell | `https://gainwell.example.org/fhir/r4`. No `Endpoint` file |
+| Yale Children's Diabetes Program | `https://pedendo.example.org/fhir/r4`. No `Endpoint` file |
 
 ### 4. Practitioners (fictional)
 
@@ -344,7 +352,7 @@ Northeast Medical Group is part of Yale New Haven Health. Connie, BeneCare, CTDH
 | 2026-05-14 | Thu | 09:40 | Referral sent through Connie | I1 | Transaction `Bundle` |
 | 2026-05-19 | Tue | 10:00 | Dr. Watson's practice accepts and books | I1 | `Task` → `accepted`; `Appointment` |
 | 2026-08-06 | Thu | 08:00 | Records sent through Connie | I2 | Collection `Bundle` |
-| 2026-08-13 | Thu | 09:00 | First dental visit | I3 | `Task` → `in-progress` |
+| 2026-08-13 | Thu | 09:00 | First dental visit | I3 | `Task` → `in-progress` (09:05) |
 | 2026-08-13 | Thu | 09:20 | Bitewings | I3 | `DiagnosticReport` |
 | 2026-08-13 | Thu | 09:30 | Scaling and root planing ordered; coverage requirements returned | I3 | CRD |
 | 2026-08-13 | Thu | 09:50 | Questionnaire completed | I3 | DTR |
@@ -362,7 +370,7 @@ The conditions, the diagnosis and the prior authorization come from a dentist's 
 
 - Timothy's age, and all dates
 - What the bitewings show, and whether other radiographs are needed
-- 4–5 mm pockets
+- 4–5 mm pockets, and whether to probe at age seven, with both baby and adult teeth
 - `D4341` (four or more teeth in a quadrant) when bone loss shows at one tooth in each. `D4342` is for one to three teeth
 - Recall in six months, with active disease
 - "Aggressive" as the diagnosis word; the current classification uses a stage and grade
@@ -371,6 +379,7 @@ The conditions, the diagnosis and the prior authorization come from a dentist's 
 **Clinical review: medicine**
 
 - `E10.9` (without complications). ICD-10-CM also has `E10.65` (with hyperglycemia) and `E10.630` (with periodontal disease)
+- `K05.00` is acute gingivitis. Chronic is `K05.10`
 - Routine priority for the referral
 - What the endocrinologist needs from the report
 
@@ -378,6 +387,8 @@ The conditions, the diagnosis and the prior authorization come from a dentist's 
 
 - Each source in [Basis](#basis) against its full text
 - HUSKY B coverage of `D0150`, `D0272` and `D1330`
+- Gainwell, not BeneCare, decides dental prior authorizations. An earlier version cited the CTDHP provider manual and the HUSKY Health provider guide, without links
+- Place of service `50` (Federally Qualified Health Center) for Cornell Scott-Hill
 - How long HUSKY dental takes to review a prior authorization
 - Booking date, May 19, and the wording of the three notifications
 
