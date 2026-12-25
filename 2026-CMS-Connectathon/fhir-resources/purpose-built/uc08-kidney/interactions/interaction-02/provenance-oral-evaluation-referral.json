@@ -1,6 +1,6 @@
 {
   "resourceType": "Provenance",
-  "id": "provenance-dental-clearance-referral",
+  "id": "provenance-oral-evaluation-referral",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
@@ -8,10 +8,10 @@
   },
   "target": [
     {
-      "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+      "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
     },
     {
-      "reference": "Task/task-dental-clearance-referral"
+      "reference": "Task/task-oral-evaluation-referral"
     },
     {
       "reference": "DocumentReference/documentreference-referral-note"

@@ -1,6 +1,6 @@
 {
   "resourceType": "ServiceRequest",
-  "id": "servicerequest-dental-clearance-referral",
+  "id": "servicerequest-oral-evaluation-referral",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
@@ -12,7 +12,7 @@
       "value": "REF-2027-008"
     }
   ],
-  "status": "completed",
+  "status": "active",
   "intent": "order",
   "priority": "urgent",
   "category": [

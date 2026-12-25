@@ -9,7 +9,7 @@
 | Receiving | Dr. Samuel Okafor, Northside Health Center |
 | Payer | Humana Medicare Advantage (synthetic coverage rules and history) |
 
-See also: use cases [UC08A](../use-cases/UC08-Kidney-dialysis-clearance/UC08A-Kidney-Transplant-Dental-Clearance.md) and [UC08B](../use-cases/UC08-Kidney-dialysis-clearance/UC08B-Kidney-Transplant-Dental-Clearance-original-medicare.md), [interactions](../use-cases/UC08-Kidney-dialysis-clearance/interactions/README.md), [readiness checklist](UC08-readiness-checklist.md), [stakeholder matrix](stakeholder-matrix.md).
+See also: use cases [UC08A](../use-cases/UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md) and [UC08B](../use-cases/UC08-kidney-oral-evaluation/UC08B-Kidney-Transplant-Oral-Evaluation-original-medicare.md), [interactions](../use-cases/UC08-kidney-oral-evaluation/interactions/README.md), [readiness checklist](UC08-readiness-checklist.md), [stakeholder matrix](stakeholder-matrix.md).
 
 ---
 
@@ -63,13 +63,13 @@ The `ServiceRequest` is the referral and is updated only by the nephrology pract
 
 | Date | `Task` | `ServiceRequest` | File |
 |---|---|---|---|
-| 02-02, 11:00 | `requested`, `referral-sent` | `active` | [`task-dental-clearance-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-dental-clearance-referral.json) |
-| 02-02, 11:30 | `accepted`, `scheduled`, owner Northside | `active` | [`task-dental-clearance-referral-accepted.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-dental-clearance-referral-accepted.json) |
-| 02-11 | `in-progress` | `active` | [`task-dental-clearance-referral-in-progress.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-dental-clearance-referral-in-progress.json) |
-| 03-16, 11:30 | `completed`, `outcome-final` | `active` | [`task-dental-clearance-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-dental-clearance-referral-completed.json) |
-| 03-16, 11:35 | `completed` | `completed` | [`servicerequest-dental-clearance-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/servicerequest-dental-clearance-referral-completed.json) |
+| 02-02, 11:00 | `requested`, `referral-sent` | `active` | [`task-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral.json) |
+| 02-02, 11:30 | `accepted`, `scheduled`, owner Northside | `active` | [`task-oral-evaluation-referral-accepted.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral-accepted.json) |
+| 02-11 | `in-progress` | `active` | [`task-oral-evaluation-referral-in-progress.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-oral-evaluation-referral-in-progress.json) |
+| 03-16, 11:30 | `completed`, `outcome-final` | `active` | [`task-oral-evaluation-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-oral-evaluation-referral-completed.json) |
+| 03-16, 11:35 | `completed` | `completed` | [`servicerequest-oral-evaluation-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/servicerequest-oral-evaluation-referral-completed.json) |
 
-- The four `Task` files are versions of one resource, `Task/task-dental-clearance-referral`. Load in order with `PUT`.
+- The four `Task` files are versions of one resource, `Task/task-oral-evaluation-referral`. Load in order with `PUT`.
 - The information request in I5 is a separate `Task`, `Task/task-clinical-information-request`. `partOf` points to the referral `Task`.
 - The I2 bundle has the `requested` version. The I3 to I5 bundles have `accepted`. The I6 bundle has `completed`. The `in-progress` version and the completed `ServiceRequest` are in no bundle; load them separately.
 - COW version: 1.0.0-ballot.
@@ -81,7 +81,7 @@ The `ServiceRequest` is the referral and is updated only by the nephrology pract
 ### 4a. Nephrology practice / EHR (I2, I5, I6)
 
 1. Load [`patient-angela-brooks.json`](../fhir-resources/purpose-built/uc08-kidney/base/patients/patient-angela-brooks.json), both coverages and the five conditions.
-2. **I2:** Send [`servicerequest-dental-clearance-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/servicerequest-dental-clearance-referral.json) and [`task-dental-clearance-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-dental-clearance-referral.json) with the referenced resources. A practice without FHIR sends the [360X messages](../360x/README.md).
+2. **I2:** Send [`servicerequest-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/servicerequest-oral-evaluation-referral.json) and [`task-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral.json) with the referenced resources. A practice without FHIR sends the [360X messages](../360x/README.md).
 3. **I3:** Serve Angela's records to her app (§170.315(g)(10)).
 4. **I5:** Receive the information request. Return the labs and guidance. Set the request to `completed`.
 5. **I6:** Receive the oral evaluation report. Set the referral to `completed`.
@@ -135,7 +135,7 @@ See [section 6](#6-patient-facing-app).
 
 ## 7. Interaction 1: Coverage Requirements
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i1-coverage-requirements.md) · 2027-02-02
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i1-coverage-requirements.md) · 2027-02-02
 
 Not built. Humana's requirement is not confirmed. To test the dental work, start at Interaction 2.
 
@@ -143,7 +143,7 @@ Not built. Humana's requirement is not confirmed. To test the dental work, start
 
 ## 8. Interaction 2: Oral Evaluation Referral
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i2-oral-evaluation-referral.md) · 2027-02-02
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i2-oral-evaluation-referral.md) · 2027-02-02
 
 ### Part A — Full sequence
 
@@ -167,16 +167,16 @@ Receiving system only: load [`interaction-02-bundle.json`](../fhir-resources/pur
 |---|---|---|
 | [`encounter-nephrology-visit.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/encounter-nephrology-visit.json) | Encounter | Nephrology visit |
 | [`documentreference-referral-note.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/documentreference-referral-note.json) | DocumentReference | Referral note, with medications as text |
-| [`servicerequest-dental-clearance-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/servicerequest-dental-clearance-referral.json) | ServiceRequest | Referral, `active` |
-| [`task-dental-clearance-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-dental-clearance-referral.json) | Task | Referral `Task`, `requested` |
-| [`task-dental-clearance-referral-accepted.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-dental-clearance-referral-accepted.json) | Task | Referral `Task`, `accepted`, owner Northside |
-| [`provenance-dental-clearance-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/provenance-dental-clearance-referral.json) | Provenance | Referral author and sender |
+| [`servicerequest-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/servicerequest-oral-evaluation-referral.json) | ServiceRequest | Referral, `active` |
+| [`task-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral.json) | Task | Referral `Task`, `requested` |
+| [`task-oral-evaluation-referral-accepted.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral-accepted.json) | Task | Referral `Task`, `accepted`, owner Northside |
+| [`provenance-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/provenance-oral-evaluation-referral.json) | Provenance | Referral author and sender |
 
 ---
 
 ## 9. Interaction 3: Patient-Supplied Medications
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i3-patient-supplied-medications.md) · 2027-02-04
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i3-patient-supplied-medications.md) · 2027-02-04
 
 ### Part A — Continuing from Interaction 2
 
@@ -211,7 +211,7 @@ Load [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 
 ## 10. Interaction 4: Provider Access
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i4-provider-access.md) · 2027-02-04
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i4-provider-access.md) · 2027-02-04
 
 ### Part A — Continuing from Interaction 3
 
@@ -245,7 +245,7 @@ Load [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 
 ## 11. Interaction 5: Clinical Information Request
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i5-clinical-information-request.md) · 2027-02-04 to 02-05
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i5-clinical-information-request.md) · 2027-02-04 to 02-05
 
 ### Part A — Continuing from Interaction 4
 
@@ -290,7 +290,7 @@ Load [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 
 ## 12. Interaction 6: Oral Evaluation Report
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i6-oral-evaluation-report.md) · 2027-02-11 to 03-16
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i6-oral-evaluation-report.md) · 2027-02-11 to 03-16
 
 ### Part A — Continuing from Interaction 5
 
@@ -315,7 +315,7 @@ Load [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 
 | File | Type | Purpose |
 |---|---|---|
-| [`task-dental-clearance-referral-in-progress.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-dental-clearance-referral-in-progress.json) | Task | Referral `Task`, `in-progress` |
+| [`task-oral-evaluation-referral-in-progress.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-oral-evaluation-referral-in-progress.json) | Task | Referral `Task`, `in-progress` |
 | [`encounter-extractions.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/encounter-extractions.json) | Encounter | Extraction visit |
 | [`procedure-extraction-tooth19.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-extraction-tooth19.json) | Procedure | Extraction, tooth #19, `D7140` |
 | [`procedure-root-removal-tooth3.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/procedure-root-removal-tooth3.json) | Procedure | Retained roots, tooth #3, `D7140` |
@@ -331,14 +331,14 @@ Load [`interaction-05-bundle.json`](../fhir-resources/purpose-built/uc08-kidney/
 | [`observation-extraction-sites.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/observation-extraction-sites.json) | Observation | Extraction sites healed |
 | [`diagnosticreport-oral-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/diagnosticreport-oral-evaluation.json) | DiagnosticReport | Oral evaluation report |
 | [`provenance-oral-evaluation-report.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/provenance-oral-evaluation-report.json) | Provenance | Report author and sender |
-| [`task-dental-clearance-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-dental-clearance-referral-completed.json) | Task | Referral `Task`, `completed`, with the report |
-| [`servicerequest-dental-clearance-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/servicerequest-dental-clearance-referral-completed.json) | ServiceRequest | Referral, `completed`, by Dr. Voss's office |
+| [`task-oral-evaluation-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/task-oral-evaluation-referral-completed.json) | Task | Referral `Task`, `completed`, with the report |
+| [`servicerequest-oral-evaluation-referral-completed.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/servicerequest-oral-evaluation-referral-completed.json) | ServiceRequest | Referral, `completed`, by Dr. Voss's office |
 
 ---
 
 ## 13. Interaction 7: Prior Authorization
 
-[Interaction summary](../use-cases/UC08-Kidney-dialysis-clearance/interactions/uc08-i7-prior-authorization.md) · 2027-03-17 to 03-19
+[Interaction summary](../use-cases/UC08-kidney-oral-evaluation/interactions/uc08-i7-prior-authorization.md) · 2027-03-17 to 03-19
 
 Not built. The attachment is [`diagnosticreport-oral-evaluation.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-06/diagnosticreport-oral-evaluation.json).
 
@@ -430,6 +430,5 @@ To test UC08B with the UC08A files, replace the two `Coverage` resources and the
 | Antibiotic prophylaxis | Not in the guidance; needs the nephrologist |
 | Radiographs | Recorded as procedures. No images |
 | Referral is `active` in the I6 bundle | Load the completed referral separately |
-| Resource ids | Older ids contain "clearance". Kept, because other systems use them |
 
 Report anything else as an issue in this repository.

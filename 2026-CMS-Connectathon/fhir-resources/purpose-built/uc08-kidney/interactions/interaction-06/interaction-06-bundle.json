@@ -1724,7 +1724,7 @@
       "fullUrl": "urn:uuid:dc87d069-45fc-5b40-a3b6-94d9456c189b",
       "resource": {
         "resourceType": "ServiceRequest",
-        "id": "servicerequest-dental-clearance-referral",
+        "id": "servicerequest-oral-evaluation-referral",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/ode/StructureDefinition/ode-medical-to-dental-referral"
@@ -1839,14 +1839,14 @@
       },
       "request": {
         "method": "PUT",
-        "url": "ServiceRequest/servicerequest-dental-clearance-referral"
+        "url": "ServiceRequest/servicerequest-oral-evaluation-referral"
       }
     },
     {
       "fullUrl": "urn:uuid:56f0c9b9-347f-5405-85d4-be9c5247ce15",
       "resource": {
         "resourceType": "Task",
-        "id": "task-dental-clearance-referral",
+        "id": "task-oral-evaluation-referral",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/ode/StructureDefinition/ode-referral-task"
@@ -1880,7 +1880,7 @@
           ]
         },
         "focus": {
-          "reference": "ServiceRequest/servicerequest-dental-clearance-referral",
+          "reference": "ServiceRequest/servicerequest-oral-evaluation-referral",
           "display": "Referral: pre-transplant oral evaluation and treatment"
         },
         "for": {
@@ -1971,14 +1971,14 @@
       },
       "request": {
         "method": "PUT",
-        "url": "Task/task-dental-clearance-referral"
+        "url": "Task/task-oral-evaluation-referral"
       }
     },
     {
       "fullUrl": "urn:uuid:0e58bf68-d0fe-50ae-9234-0b893b0361ea",
       "resource": {
         "resourceType": "Provenance",
-        "id": "provenance-dental-clearance-referral",
+        "id": "provenance-oral-evaluation-referral",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
@@ -1986,10 +1986,10 @@
         },
         "target": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           },
           {
-            "reference": "Task/task-dental-clearance-referral"
+            "reference": "Task/task-oral-evaluation-referral"
           },
           {
             "reference": "DocumentReference/documentreference-referral-note"
@@ -2032,7 +2032,7 @@
       },
       "request": {
         "method": "PUT",
-        "url": "Provenance/provenance-dental-clearance-referral"
+        "url": "Provenance/provenance-oral-evaluation-referral"
       }
     },
     {
@@ -2838,7 +2838,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "reasonCode": [
@@ -3171,7 +3171,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -3218,7 +3218,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -3265,7 +3265,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -3597,7 +3597,7 @@
         "context": {
           "related": [
             {
-              "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+              "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
             }
           ]
         }
@@ -3619,7 +3619,7 @@
         },
         "partOf": [
           {
-            "reference": "Task/task-dental-clearance-referral"
+            "reference": "Task/task-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -3861,7 +3861,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "reasonCode": [
@@ -3925,7 +3925,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "reasonCode": [
@@ -3989,7 +3989,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "reasonCode": [
@@ -4053,7 +4053,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "reasonCode": [
@@ -4090,7 +4090,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4153,7 +4153,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4216,7 +4216,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4273,7 +4273,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4330,7 +4330,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4387,7 +4387,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4444,7 +4444,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "completed",
@@ -4585,7 +4585,7 @@
         },
         "basedOn": [
           {
-            "reference": "ServiceRequest/servicerequest-dental-clearance-referral"
+            "reference": "ServiceRequest/servicerequest-oral-evaluation-referral"
           }
         ],
         "status": "final",

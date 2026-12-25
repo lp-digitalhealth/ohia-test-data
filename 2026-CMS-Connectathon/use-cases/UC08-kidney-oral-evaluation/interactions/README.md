@@ -12,4 +12,4 @@
 
 FHIR files are for UC08A (Humana Medicare Advantage). UC08B (Original Medicare and Ohio Medicaid) has no files; I1 and I7 do not apply to it.
 
-See also: [UC08A](../UC08A-Kidney-Transplant-Dental-Clearance.md), [UC08B](../UC08B-Kidney-Transplant-Dental-Clearance-original-medicare.md), [companion guide](../../../companion-guides/UC08-companion-guide.md).
+See also: [UC08A](../UC08A-Kidney-Transplant-Oral-Evaluation.md), [UC08B](../UC08B-Kidney-Transplant-Oral-Evaluation-original-medicare.md), [companion guide](../../../companion-guides/UC08-companion-guide.md).
