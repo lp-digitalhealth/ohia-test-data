@@ -2301,7 +2301,7 @@
           "display": "Dental evaluation, 2026-08-13"
         },
         "authoredOn": "2026-05-14T09:40:00-04:00",
-        "lastModified": "2026-08-13T11:05:00-04:00",
+        "lastModified": "2026-08-13T11:07:00-04:00",
         "requester": {
           "reference": "Organization/org-nemg",
           "display": "Northeast Medical Group — Pediatrics (Yale New Haven Health)"
@@ -2366,7 +2366,7 @@
         ],
         "note": [
           {
-            "text": "Task snapshot as of Interaction 4 (2026-08-13, 11:05) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
+            "text": "Task snapshot as of Interaction 4 (2026-08-13, 11:07) — the referral outcome closes here. status: completed, businessStatus: outcome-final. Single referral Coordination Task carried through from Interaction 1 (referral-sent) -> Interaction 3 (in-progress, owner set) -> here (outcome-final), per base COW's one-Task-per-Request guidance; Task.output absorbs the full fulfillment history. Distinct from the SRP prior-authorization Task (task-srp-pa-tracking). See the I1 and I3 versions of this same Task (same id) for the earlier snapshots."
           }
         ]
       },
@@ -4176,7 +4176,7 @@
         ],
         "note": [
           {
-            "text": "The signed SRP order that triggers coverage-requirements discovery (CRD) at the first dental visit. D4341 requires prior authorization under HUSKY B, so the order-sign CRD check (PlanDefinition/plandef-ctdhp-d4341-pa-rule) surfaces the PA requirement; DTR completes QuestionnaireResponse/questionnaireresponse-srp-pa-dtr and PAS submits Claim/claim-d4341-priorauth, approved via ClaimResponse/claimresponse-d4341-priorauth. Routed through Connie; PA intake at BeneCare (CTDHP ASO); DTR/PAS run and adjudicated by Gainwell (DSS fiscal agent). Approved 2026-09-02. The treatment itself is not part of UC03."
+            "text": "The signed SRP order that triggers coverage-requirements discovery (CRD) at the first dental visit. D4341 requires prior authorization under HUSKY B, so the order-sign CRD check (PlanDefinition/plandef-ctdhp-d4341-pa-rule) surfaces the PA requirement; DTR completes QuestionnaireResponse/questionnaireresponse-srp-pa-dtr and PAS submits Claim/claim-d4341-priorauth. Routed through Connie; PA intake at BeneCare (CTDHP ASO); DTR/PAS run and adjudicated by Gainwell (DSS fiscal agent). The treatment itself is not part of UC03."
           }
         ]
       },
@@ -4753,7 +4753,7 @@
             }
           }
         ],
-        "summary": "Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Planned: scaling and root planing, two quadrants (D4341 x2); prior authorization requested. Most recent HbA1c requested from chart if available - not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
+        "summary": "Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Planned: scaling and root planing, two quadrants (D4341 x2); prior authorization requested. Most recent HbA1c requested from chart if available - not available in records received. Recommend HbA1c and glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
         "note": [
           {
             "text": "Structured summary to the pediatric endocrinologist (Yale Children's Diabetes Program) via Connie — the second of the two simultaneous Interaction 4 summaries. Its clinical point is the bidirectional oral-systemic relationship: it carries the NEW periodontal->glycemic risk Flag (flag-perio-glycemic-risk), which points in the OPPOSITE direction from the Interaction 1 diabetes->periodontal Flag. The two Flags must not be conflated."
@@ -4817,7 +4817,7 @@
             }
           }
         ],
-        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall.",
+        "summary": "Timothy Jones, 7, seen 2026-08-13 per referral from Northeast Medical Group. Comprehensive oral evaluation, periodontal risk assessment and two bitewings. Aggressive periodontitis, localized, slight, with bone loss at the lower right and lower left first primary molars. The gingivitis recorded on 2026-05-14 was the visible part of it. Oral hygiene education provided to patient and grandmother (D1330); toothbrush, toothpaste, and floss dispensed. Planned: scaling and root planing, lower right and lower left quadrants (D4341 x2); prior authorization requested. Six-month recall recommended. Permanent restoration of partially erupted lower central incisor to be monitored at recall. Please reinforce oral hygiene at medical visits.",
         "note": [
           {
             "text": "Structured encounter summary returned to the referring pediatrician (Dr. Smith, NEMG) via Connie — one of two simultaneous summaries at Interaction 4 (the other goes to the endocrinologist). This summary closes the referral loop (see the completed referral Task and ServiceRequest). Transmitted as discrete FHIR, not a PDF."

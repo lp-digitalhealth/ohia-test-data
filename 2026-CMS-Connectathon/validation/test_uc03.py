@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,8 +69,8 @@ class Story(unittest.TestCase):
     def test_one_dental_visit_and_the_scaling_is_ordered_not_done(self):
         """The use case ends after the first dental visit. The treatment is assumed to continue."""
         records = bundle(5)
-        visits = [r for r in records.values() if r["resourceType"] == "Encounter" and "dental" in r["id"]]
-        self.assertEqual([VISIT], [v["period"]["start"][:10] for v in visits])
+        visits = {k: r["period"]["start"][:10] for k, r in records.items() if r["resourceType"] == "Encounter"}
+        self.assertEqual({"Encounter/encounter-01-well-child": "2026-05-14", "Encounter/encounter-03-dental-eval": VISIT}, visits)
         done = [r for r in records.values() if r["resourceType"] == "Procedure"]
         self.assertEqual([("D0150", VISIT), ("D0272", VISIT), ("D1330", VISIT)], sorted((cdt(p["code"]), p["performedDateTime"][:10]) for p in done))
         order = records["ServiceRequest/servicerequest-srp-order"]
@@ -107,7 +107,30 @@ class Story(unittest.TestCase):
         for name in ("clinicalimpression-summary-pediatrician", "clinicalimpression-summary-endocrinologist"):
             summary = interaction(4, name)
             self.assertEqual(VISIT, summary["date"][:10])
-            self.assertIn("Planned: scaling and root planing", summary["summary"])
+            self.assertRegex(summary["summary"], r"Planned: scaling and root planing.*prior authorization requested\.")
+            self.assertNotRegex(summary["summary"], r"(?i)approved|(scaling|scaled|quadrants?)[^.]*(done|completed|performed|today)")
+
+    def test_the_steps_are_in_order(self):
+        def at(name, *path):
+            value = bundle(5)[name]
+            for step in path:
+                value = value[step]
+            return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        steps = [
+            at("Encounter/encounter-03-dental-eval", "period", "start"),
+            at("DiagnosticReport/diagnosticreport-bitewings", "effectiveDateTime"),
+            at("ServiceRequest/servicerequest-srp-order", "authoredOn"),
+            at("Encounter/encounter-03-dental-eval", "period", "end"),
+            at("QuestionnaireResponse/questionnaireresponse-srp-pa-dtr", "authored"),
+            at("List/arex-manifest-pa-radiographs", "date"),
+            at("Claim/claim-d4341-priorauth", "created"),
+            at("ClinicalImpression/clinicalimpression-summary-pediatrician", "date"),
+            at("Task/task-summary-delivery-pediatrician", "lastModified"),
+            at("Task/task-referral-tracking", "lastModified"),
+            at("ClaimResponse/claimresponse-d4341-priorauth", "created")]
+        self.assertEqual(sorted(steps), steps)
+        self.assertEqual(at("ClinicalImpression/clinicalimpression-summary-pediatrician", "date"),
+                         at("ClinicalImpression/clinicalimpression-summary-endocrinologist", "date"))
 
     def test_the_claim_has_only_what_was_done(self):
         claim = interaction(5, "eob-timothy-dental-claims-sharing")

@@ -34,7 +34,7 @@
       }
     }
   ],
-  "summary": "Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Planned: scaling and root planing, two quadrants (D4341 x2); prior authorization requested. Most recent HbA1c requested from chart if available - not available in records received. Recommend glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
+  "summary": "Timothy Jones, seven-year-old male with Type 1 diabetes (E10.9). Dental evaluation 2026-08-13: aggressive periodontitis, localized, slight, with bone loss on bitewings. Poor glycemic control raises the risk and speed of periodontal disease; periodontitis also exacerbates glycemic dysregulation and may complicate insulin management. Planned: scaling and root planing, two quadrants (D4341 x2); prior authorization requested. Most recent HbA1c requested from chart if available - not available in records received. Recommend HbA1c and glycemic review given periodontal disease burden in the context of ongoing diabetes management.",
   "note": [
     {
       "text": "Structured summary to the pediatric endocrinologist (Yale Children's Diabetes Program) via Connie — the second of the two simultaneous Interaction 4 summaries. Its clinical point is the bidirectional oral-systemic relationship: it carries the NEW periodontal->glycemic risk Flag (flag-perio-glycemic-risk), which points in the OPPOSITE direction from the Interaction 1 diabetes->periodontal Flag. The two Flags must not be conflated."
