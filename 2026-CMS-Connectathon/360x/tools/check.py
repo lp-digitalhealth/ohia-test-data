@@ -140,7 +140,7 @@ def check_message(folder, raw):
             want(field(s, "OBR", 2) == REFERRAL and field(s, "OBR", 16) == provider, "OBR-2 and OBR-16 must equal ORC-2 and ORC-12"),
             want(field(s, "OBR", 4).startswith("57133-1^"), "OBR-4 must be 57133-1"),
             want(field(s, "OBR", 31) == "^" + facts.REQUEST, "OBR-31 must hold the reason for referral"),
-            want(re.fullmatch(r"\d{8}", field(s, "TQ1", 8)), "TQ1-8 must be the date to be seen by"),
+            want(field(s, "TQ1", 8) == facts.SEEN_BY and not field(s, "TQ1", 9), "TQ1-8 must be the date to be seen by, without a priority flag"),
             want([f[36] for f in s.get("IN1", []) if len(f) > 36] == [facts.MEMBER_ID] * 2, "both insurance plans must carry the member id"),
         ]
     yield from filter(None, out)
@@ -178,6 +178,8 @@ def check_facts(folder, text):
         yield "a CDT code is present"
     if "clearance" in text.lower():
         yield 'the word "clearance" is present'
+    if re.search(r"\b(urgent|asap|stat)\b", text, re.I):
+        yield "a priority word is present: a referral states a date"
 
 def check_document(folder, tree, rules):
     template = f"2.16.840.1.113883.10.20.22.1.{DOCUMENT[folder]}"
@@ -196,12 +198,18 @@ def check_document(folder, tree, rules):
         conditions = [json.loads(p.read_text()) for p in (FIXTURES / "purpose-built/uc08-kidney/base/conditions").glob("*.json")]
         if codes(build.ICD10) != sorted(c["code"]["coding"][0]["code"] for c in conditions):
             yield "the diagnosis codes differ from the FHIR fixtures"
+        for r in (FIXTURES / "purpose-built/uc08-kidney/interactions").glob("*/servicerequest-oral-evaluation-referral*.json"):
+            request = json.loads(r.read_text())
+            if request.get("occurrencePeriod", {}).get("end", "").replace("-", "") != facts.SEEN_BY or "priority" in request:
+                yield f"{r.name} must state the date to be seen by, and no priority"
         if len([x for x in tree.xpath("//c:manufacturedMaterial/c:code/@code", namespaces=NS)]) != len(facts.MEDICATIONS):
             yield "every medication must be coded"
     elif codes(build.ICD10):
         yield "only the coded request may carry ICD-10-CM codes"
     if folder == "02-request-semi-structured" and entries != 1:
         yield "the semi-structured note may hold one entry only, the referral id"
+    if tree.xpath("//c:priorityCode", namespaces=NS):
+        yield "a priorityCode is present: a referral states a date"
     yield from check_facts(folder, document_text(tree))
     yield from rules.errors(tree) if rules else ["C-CDA rules not available: run get_rules.sh and pass --rules"]
 

@@ -67,7 +67,7 @@ What the checks do not show: that a real product accepts these messages. No outs
 
 | Item | What was assumed |
 |---|---|
-| Date to be seen by | 2027-02-16. The story says "urgent"; 360X requires a date |
+| Date to be seen by | 2027-02-16, two weeks after the referral. For the nephrologist to confirm |
 | Medication strength and dose | Not stated, because the story gives none. The codes name the drug and form only, for example "clopidogrel Oral Product" |
 | Diagnosis `I12.0` | Sent with its ICD-10-CM code only. No exact SNOMED CT code was found |
 | Organization and patient number authorities | Numbers under `2.999`, the range reserved for examples |

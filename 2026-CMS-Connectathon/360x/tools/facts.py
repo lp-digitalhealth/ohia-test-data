@@ -66,7 +66,7 @@ COVERAGE = [("Humana", "Humana Medicare Advantage", "Medical", ("HUMANA", "XX"))
             ("Humana Dental", "Supplemental dental benefit", "Dental", ("73288", "NIIP"))]
 PAYER_NUMBER_OID = OID + ".3"
 COVERED_FROM, COVERED_TO = "20270101", "20271231"
-SEEN_BY = "20270216"  # assumption: "urgent" in the narrative, stated as a date because 360X requires one
+SEEN_BY = "20270216"  # assumption: two weeks after the referral. 360X states urgency as a date, never as a word
 
 FINDINGS = [
     "Generalized periodontitis, Stage II, Grade B. Probing depths 4 to 5 mm, generalized bleeding, horizontal bone loss.",

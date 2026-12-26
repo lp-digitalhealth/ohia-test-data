@@ -35,7 +35,7 @@ Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal dise
 
 Her nephrologist, Dr. Helen Voss of The Kidney and Hypertension Center, plans to refer her for a kidney transplant. Dr. Voss's office checks Angela's coverage. Humana requires a prior authorization for the transplant, and a dentist's oral evaluation report is part of the documentation. ⚠️
 
-Angela has not had dental care in more than three years. Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center. The referral arrives with her diagnoses, medications and allergies. In addition, Angela has those records and her medications in her app.
+Angela has not had dental care in more than three years. Dr. Voss refers her to Cincinnati Health Department dental at Northside Health Center and asks that she be seen by February 16. ⚠️ The referral arrives with her diagnoses, medications and allergies. In addition, Angela has those records and her medications in her app.
 
 Dr. Samuel Okafor, a general dentist, examines her two days later (`D0150`) and takes radiographs (`D0210`, `D0330`). He finds stage II, grade B periodontitis, an abscess on tooth #19 that is non-restorable, and retained roots at tooth #3.
 
@@ -286,7 +286,8 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 | Element | Value |
 |---|---|
 | Identifier | `urn:ohia:referral-id` \| `REF-2027-008` |
-| Status / intent / priority | active / order / urgent |
+| Status / intent | active / order |
+| To be seen by | 2027-02-16 ⚠️ |
 | Code | Text: "Pre-transplant oral evaluation and treatment" |
 | Reason codes | `Z01.818`, `N18.6`, `Z99.2` |
 | Requester | Dr. Voss |
@@ -395,6 +396,7 @@ Universal tooth numbering.
 
 **Clinical review**
 
+- The date Angela should be seen by, and what it depends on
 - Treatment sequence and visit spacing
 - `D7140` for both teeth; `D0170` for the re-evaluation visit
 - `D0210` and `D0330` on the same date
