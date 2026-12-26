@@ -111,6 +111,25 @@ def stated_once():
             yield title, [name for name, words, text in (*texts, ("records", in_records, rows))
                           if words and (words[0] in text or words[1] not in text)]
 
+def in_note(old, new):
+    """The note's text is encoded, so a plain search does not find it."""
+    encoded = lambda text: check.base64.b64encode(text.encode()).decode()
+    def change(path):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        text = check.base64.b64decode(data["content"][0]["attachment"]["data"]).decode()
+        assert old in text
+        data["content"][0]["attachment"]["data"] = encoded(text.replace(old, new))
+        path.write_text(json.dumps(data), encoding="utf-8")
+    return change
+
+I2 = "interactions/interaction-02/"
+FHIR = [  # what is broken, file, how, words the complaint must contain
+    ("a priority in the FHIR referral", I2 + "servicerequest-oral-evaluation-referral.json", replace(b'"intent": "order",', b'"intent": "order", "priority": "urgent",'), "no priority"),
+    ("no date in the FHIR task", I2 + "task-oral-evaluation-referral.json", replace(b'"restriction"', b'"_restriction"'), "must state the date"),
+    ("another date inside a bundle", "interactions/interaction-05/interaction-05-bundle.json", replace(b'"end": "2027-02-16"', b'"end": "2027-02-17"'), "must state the date"),
+    ("the word urgent in the FHIR note", I2 + "documentreference-referral-note.json", in_note("TREATMENT", "TREATMENT - URGENT"), "has a priority word"),
+]
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)
     rules, missed = check.Rules(a.parse_args().rules), []
@@ -135,8 +154,16 @@ if __name__ == "__main__":
             shutil.copytree(good, copy)
             change(copy / name)
             report(title, words, [text for _, text in check.check_records(copy)])
+    fhir = check.FIXTURES / "purpose-built/uc08-kidney"
+    assert not list(check.check_fhir(fhir)), "the good FHIR files must pass before they are broken"
+    for title, name, change, words in FHIR:
+        with tempfile.TemporaryDirectory() as t:
+            copy = Path(t) / "fhir"
+            shutil.copytree(fhir, copy)
+            change(copy / name)
+            report(title, words, [text for _, text in check.check_fhir(copy)])
     for title, behind in stated_once():
         report(f"{title} changed in facts.py", "all follow", [f"not changed: {behind}"] if behind else ["all follow"])
-    total = len(CASES) + len(RECORDS) + len(PAYER_FACTS)
+    total = len(CASES) + len(RECORDS) + len(FHIR) + len(PAYER_FACTS)
     print(f"{total - len(missed)} of {total} deliberate mistakes caught")
     sys.exit(bool(missed))

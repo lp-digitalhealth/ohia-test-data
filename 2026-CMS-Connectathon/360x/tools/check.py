@@ -170,6 +170,37 @@ def request_facts():
         yield payer
         yield plan
 
+PRIORITY_WORD = re.compile(r"\b(urgent|asap|stat)\b", re.I)
+
+def resources(node):
+    """Every resource in a file, also inside a bundle."""
+    if isinstance(node, dict):
+        if "resourceType" in node:
+            yield node
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            yield from resources(child)
+
+def check_fhir(place=FIXTURES / "purpose-built/uc08-kidney"):
+    """The FHIR form of the same referral states the same date, and no priority, in every file."""
+    dates = {"ServiceRequest": lambda r: r.get("occurrencePeriod"), "Task": lambda r: r.get("restriction", {}).get("period")}
+    found = 0
+    for path in sorted(place.rglob("*.json")):
+        for r in resources(json.loads(path.read_text(encoding="utf-8"))):
+            named = facts.REFERRAL_ID in [i.get("value") for i in r.get("identifier", []) if isinstance(i, dict)]
+            if named and r["resourceType"] in dates and "referral" in r.get("id", ""):
+                found += 1
+                if ((dates[r["resourceType"]](r) or {}).get("end") or "").replace("-", "") != facts.SEEN_BY or "priority" in r:
+                    yield path.name, f"{r['resourceType']} {r['id']} must state the date to be seen by, and no priority"
+            if r["resourceType"] == "DocumentReference":
+                for content in r.get("content", []):
+                    attachment = content.get("attachment", {})
+                    if attachment.get("contentType", "").startswith("text/") and PRIORITY_WORD.search(base64.b64decode(attachment.get("data", "")).decode()):
+                        yield path.name, f"the text of {r['id']} has a priority word: a referral states a date"
+    if not found:
+        yield "uc08-kidney", "no FHIR referral was found to compare with"
+
 def check_facts(folder, text):
     wanted = request_facts() if folder in REQUEST else facts.FINDINGS + [facts.ALLERGY] + (
         facts.OUTCOME + [t for _, t in facts.TREATMENT] if folder == "07-outcome" else facts.PLAN + facts.QUESTIONS + [facts.EXAM])
@@ -178,7 +209,7 @@ def check_facts(folder, text):
         yield "a CDT code is present"
     if "clearance" in text.lower():
         yield 'the word "clearance" is present'
-    if re.search(r"\b(urgent|asap|stat)\b", text, re.I):
+    if PRIORITY_WORD.search(text):
         yield "a priority word is present: a referral states a date"
 
 def check_document(folder, tree, rules):
@@ -198,10 +229,6 @@ def check_document(folder, tree, rules):
         conditions = [json.loads(p.read_text()) for p in (FIXTURES / "purpose-built/uc08-kidney/base/conditions").glob("*.json")]
         if codes(build.ICD10) != sorted(c["code"]["coding"][0]["code"] for c in conditions):
             yield "the diagnosis codes differ from the FHIR fixtures"
-        for r in (FIXTURES / "purpose-built/uc08-kidney/interactions").glob("*/servicerequest-oral-evaluation-referral*.json"):
-            request = json.loads(r.read_text())
-            if request.get("occurrencePeriod", {}).get("end", "").replace("-", "") != facts.SEEN_BY or "priority" in request:
-                yield f"{r.name} must state the date to be seen by, and no priority"
         if len([x for x in tree.xpath("//c:manufacturedMaterial/c:code/@code", namespaces=NS)]) != len(facts.MEDICATIONS):
             yield "every medication must be coded"
     elif codes(build.ICD10):
@@ -349,7 +376,7 @@ if __name__ == "__main__":
     a.add_argument("folder", nargs="?", type=Path, default=HERE.parent / "uc08-kidney")
     a.add_argument("--rules", type=Path)
     a = a.parse_args()
-    problems = [*check_all(a.folder, Rules(a.rules) if a.rules else None), *check_reproducible(a.folder), *check_uc01(),
+    problems = [*check_all(a.folder, Rules(a.rules) if a.rules else None), *check_reproducible(a.folder), *check_uc01(), *check_fhir(),
                 *check_records(HERE.parent / "uc08-kidney-records")]
     for where, text in problems:
         print(f"{where}: {text}")
