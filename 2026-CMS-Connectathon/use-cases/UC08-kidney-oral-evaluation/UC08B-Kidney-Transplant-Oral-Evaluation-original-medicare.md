@@ -385,6 +385,7 @@ No intraoperative or post-operative complications recorded. Extraction sites wer
 - The date Angela should be seen by, and what it depends on
 - Treatment sequence and visit spacing
 - `D7140` for both teeth; `D0170` for the re-evaluation visit
+- The roots at #3 are taken to be exposed to the mouth, not below the gingiva. Older studies link exposed roots with a radiolucency, and removal without cutting suits a patient on aspirin and dialysis. If the dentist has to cut soft tissue or bone, `D7140` is the wrong code
 - `D0210` and `D0330` on the same date
 - Stage II, Grade B staging with an HbA1c of 7.4%
 - Clopidogrel indication, and who advises the hold
