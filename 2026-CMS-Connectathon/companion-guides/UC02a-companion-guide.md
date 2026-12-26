@@ -20,7 +20,7 @@ See [`../use-cases/UC02-tooth-extraction/interactions/`](../use-cases/UC02-tooth
 |---|---|
 | **I1 — The Prior Authorization Wait** | Da Vinci CRD (fires at order entry, flags PA requirement), Da Vinci DTR (retrieves and pre-populates the PA questionnaire, tracks it as a `Task`), Da Vinci PAS (submits the PA request, receives the `ClaimResponse`) |
 | **I2 — The Handoff to Oral Surgery** | Da Vinci CDex (referral push, dental-to-dental — **support-a-pull** for imaging, not the separate-push pattern UC01 used, since neither side here is a medical EHR), Da Vinci PDex/Plan-Net (oral surgeon Medicaid network participation, confirmed before referral target is selected — already done narratively in this use case, not re-modeled as its own resource), US Core (all clinical content), FHIR Subscriptions Backport IG (patient notifications) |
-| **I3 — The Extraction** | US Core (Procedure, Encounter, MedicationStatement) — no new IGs; this is the core clinical event, not an interoperability-standard test in itself |
+| **I3 — The Extraction** | US Core (Procedure, Encounter), FHIR R4 `MedicationStatement` — no new IGs; this is the core clinical event, not an interoperability-standard test in itself |
 | **I4 — Closing the Loop** | Da Vinci CDex (post-operative summary push, same mechanism as I2's referral push, reversed direction), FHIR Subscriptions Backport IG |
 | **I5 — Billing the Extraction** | The project's own draft claims-sharing profile (`ODEDentalClaim`, derived from CARIN Blue Button Professional/NonClinician Basis) — this use case's key driver, proving the profile's dental-payer direction |
 

@@ -80,7 +80,7 @@ Dr. Garcia completes the root canal therapy, core build-up, and crown placement.
 | **Prior authorization approved:** DentaQuest returns PA approval with a PA number. | Da Vinci PAS | `ClaimResponse` returned; PA number included; approved service details confirmed; `Task` (DTR documentation requirement) closed. |
 | **Guardian/patient notified — PA approved:** Linda Castle's proxy application receives notification of PA approval on Joe's behalf. | FHIR Subscriptions Backport IG / SMART App Launch (represented-patient/proxy access) | Subscription event on `ClaimResponse` receipt; PA status surfaced in guardian-facing application. |
 | **Consultation:** Dr. Garcia reviews records, confirms diagnosis, reviews medical history and medications for anesthesia/sedation risk, confirms active coverage. | US Core / ODE (Under Development) | `Encounter` (consultation, POS 11); eligibility re-verified via 270/271; `MedicationStatement`; `Condition` confirmed. |
-| **Guardian consent obtained:** Linda Castle discusses risks and benefits with Dr. Garcia and consents to treatment on Joe's behalf. | US Core (RelatedPerson / Consent) | `RelatedPerson` (Linda Castle, relationship: mother/guardian); `Consent` referencing the proposed `Procedure`s. |
+| **Guardian consent obtained:** Linda Castle discusses risks and benefits with Dr. Garcia and consents to treatment on Joe's behalf. | US Core (RelatedPerson) / FHIR R4 (Consent) | `RelatedPerson` (Linda Castle, relationship: mother/guardian); `Consent` referencing the proposed `Procedure`s. |
 | **Treatment completed:** Dr. Garcia performs root canal therapy, core build-up, and crown placement. | US Core / ODE (Under Development) | `Procedure` (D3320, D2950, D2740; tooth #4, FDI 15); `Encounter` (restorative, POS 11). |
 | **Post-treatment summary returned:** Dr. Garcia transmits a structured summary, post-op radiograph, and a separate thank-you note to Dr. Parker. | Da Vinci CDex / ODE (Under Development) | `ClinicalImpression` (post-treatment summary); `ImagingStudy` (post-op radiograph); `Communication` (referral acknowledgment/thank-you); CDex provider-to-provider push to Dr. Parker's FHIR endpoint. |
 | **Referral closed:** Dr. Parker's practice reviews the summary; referral marked complete. | US Core / CDex | `ServiceRequest` status updated to `completed`; `Task` closed. |
@@ -120,7 +120,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 |---|---|---|
 | `Patient` | US Core | Joe Castle's identity across the pediatric practice, restorative practice interim FHIR server, and DentaQuest |
 | `RelatedPerson` | US Core | Linda Castle, mother/guardian, exercised for represented-patient consent and proxy notification |
-| `Consent` | US Core | Guardian consent for root canal therapy, core build-up, and crown placement, referencing the proposed `Procedure`s |
+| `Consent` | FHIR R4 (US Core 6.1.0 has no profile for it) | Guardian consent for root canal therapy, core build-up, and crown placement, referencing the proposed `Procedure`s |
 | `Coverage` | US Core / PDex | Texas Medicaid pediatric dental benefit administered by DentaQuest — Medicaid ID, plan details, benefit limitations |
 | `InsurancePlan` | Da Vinci PDex | DentaQuest pediatric dental benefit structure; covered services, exclusions, and prior authorization requirements |
 | `Practitioner` | US Core | Pediatric dental provider (Dr. Parker); restorative/endodontic provider (Dr. Garcia) |
@@ -131,7 +131,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `Observation` | US Core / ODE | Periapical radiolucency finding; MOB decay finding; tooth #4 clinical findings |
 | `DiagnosticReport` | US Core / ODE | Periapical and bitewing radiograph reports |
 | `ImagingStudy` | US Core | Periapical and bitewing images (referral); post-operative radiograph (summary) — retrieved via DICOMweb per IHE 360X |
-| `MedicationStatement` | US Core | Patient-reported medications reviewed by Dr. Garcia for anesthesia/sedation risk assessment |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Patient-reported medications reviewed by Dr. Garcia for anesthesia/sedation risk assessment |
 | `ServiceRequest` | US Core / ODE | Structured dental-to-dental referral for root canal therapy and restorative treatment; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Clinical notes and proposed treatment plan transmitted as supporting documentation in the referral package |
 | `Communication` | US Core / CDex | Payer awareness notification to DentaQuest; separate thank-you note returned from Dr. Garcia to Dr. Parker |

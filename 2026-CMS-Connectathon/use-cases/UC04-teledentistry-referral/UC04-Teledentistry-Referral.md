@@ -98,7 +98,7 @@ This use case exercises a **virtual-to-in-office provider referral** spanning a 
 | `Encounter` | US Core | Virtual encounter (teledentistry provider, POS 02); in-office encounter (dental practice, POS 11) |
 | `Condition` | US Core / ODE | Presenting condition (irreversible pulpitis) documented in virtual encounter; confirmed diagnoses (irreversible pulpitis, periapical abscess) updated by in-office provider |
 | `Observation` | US Core / ODE | Symptom findings from virtual encounter (pain on biting, thermal sensitivity, duration); periapical findings from in-office imaging |
-| `MedicationStatement` | US Core | Patient-reported medications captured during virtual assessment; transmitted with referral |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Patient-reported medications captured during virtual assessment; transmitted with referral |
 | `AllergyIntolerance` | US Core | Allergies captured during virtual assessment; transmitted with referral |
 | `ServiceRequest` | US Core / ODE | Structured referral from teledentistry provider to in-office dental provider; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Two uses: (1) a clinical-note wrapper for the virtual encounter's structured findings; (2) the patient-submitted **intraoral photos** (`image/jpeg`, `author` = Patient, non-radiographic), delivered **by reference through an ARex manifest** and not inline, correlated to tooth #9 via the symptom `Observation.derivedFrom` since R4 `DocumentReference` has no body-site element. Both transmitted as supporting documentation with the referral |
@@ -522,8 +522,8 @@ This use case exercises a **virtual-to-in-office provider referral in a Medicaid
 | `Location` | US Core / Plan-Net | Teledentistry virtual location (POS 02); in-office practice physical location (San Antonio, TX; POS 11) |
 | `Encounter` | US Core | Virtual encounter (POS 02); in-office encounter (POS 11) |
 | `Condition` | US Core / ODE | Irreversible pulpitis and caries documented in virtual encounter; confirmed and expanded by in-office provider; E11.9 referenced as comorbidity |
-| `Flag` | US Core | Diabetes comorbidity alert — elevated infection and healing risk — created by teledentistry provider; transmitted with referral to alert in-office care team |
-| `MedicationStatement` | US Core | Metformin captured in virtual assessment; transmitted with referral |
+| `Flag` | FHIR R4 (US Core 6.1.0 has no profile for it) | Diabetes comorbidity alert — elevated infection and healing risk — created by teledentistry provider; transmitted with referral to alert in-office care team |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Metformin captured in virtual assessment; transmitted with referral |
 | `Observation` | US Core / ODE | Symptom findings from virtual encounter; periapical and bitewing findings from in-office imaging |
 | `ServiceRequest` | US Core / ODE | Structured referral; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Two uses: (1) a clinical-note wrapper for the virtual encounter's structured findings; (2) the patient-submitted **intraoral photos** (`image/jpeg`, `author` = Patient, non-radiographic), delivered **by reference through an ARex manifest** and not inline, correlated to tooth #3 via the symptom `Observation.derivedFrom` since R4 `DocumentReference` has no body-site element |

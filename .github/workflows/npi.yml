@@ -23,3 +23,5 @@ jobs:
         run: node npi/validate.js
       - name: The clinicians' descriptions are still in the use cases
         run: python3 validation/test_clinicians_words.py
+      - name: No document gives US Core a profile it does not have
+        run: python3 validation/test_us_core_names.py
