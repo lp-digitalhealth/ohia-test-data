@@ -31,7 +31,7 @@ See also: [interactions](interactions/README.md), [companion guide](../../compan
 
 ## Section I: Business Overview
 
-Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal disease (`ICD-10: N18.6`) from type 2 diabetes. She has been on hemodialysis every Monday, Wednesday, and Friday for 14 months. She has a Humana Medicare Advantage plan with a supplemental dental benefit.
+Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal disease (`ICD-10: N18.6`) from type 2 diabetes. She has been on in-center hemodialysis every Monday, Wednesday, and Friday for 14 months. She has a Humana Medicare Advantage plan with a supplemental dental benefit.
 
 Her nephrologist, Dr. Helen Voss of The Kidney and Hypertension Center, plans to refer her for a kidney transplant. Dr. Voss's office checks Angela's coverage. Humana requires a prior authorization for the transplant, and a dentist's oral evaluation report is part of the documentation. ⚠️
 
@@ -224,7 +224,7 @@ Dialysis access: left forearm arteriovenous fistula. No blood pressure cuff or I
 | Atorvastatin | Lipids | |
 | Sevelamer carbonate | Phosphate binder | |
 | Cinacalcet | Secondary hyperparathyroidism | |
-| Heparin | Given during dialysis sessions only | Reason invasive care is scheduled on non-dialysis days |
+| Heparin, unfractionated | Given during dialysis sessions only | Reason invasive care is scheduled on non-dialysis days |
 | Epoetin alfa | Anemia; given at dialysis | |
 
 No oral anticoagulant. No bisphosphonate or denosumab.
@@ -314,6 +314,8 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 | Potassium | `2823-3` | 4.9 mmol/L | 2027-02-03 |
 | Hemoglobin A1c | `4548-4` | 7.4 % | 2027-01-13 |
 
+Platelet count and INR are within normal limits.
+
 **Guidance returned** ⚠️
 
 - Dialysis Monday, Wednesday, Friday mornings. Schedule invasive care on other days, preferably the day after a session.
@@ -341,15 +343,15 @@ Universal tooth numbering.
 |---|---|---|---|
 | 2027-02-11 | `D7140` | Extraction | Tooth 19 |
 | 2027-02-11 | `D7140` | Extraction of retained roots | Tooth 3 |
-| 2027-02-16 | `D4341` | Scaling and root planing | Upper right quadrant (10) |
-| 2027-02-16 | `D4341` | Scaling and root planing | Lower right quadrant (40) |
-| 2027-02-18 | `D4341` | Scaling and root planing | Upper left quadrant (20) |
-| 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30) |
+| 2027-02-16 | `D4341` | Scaling and root planing | Upper right quadrant (10): teeth 2, 4–8 |
+| 2027-02-16 | `D4341` | Scaling and root planing | Lower right quadrant (40): teeth 25–31 |
+| 2027-02-18 | `D4341` | Scaling and root planing | Upper left quadrant (20): teeth 9–15 |
+| 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30): teeth 18, 20–24 |
 | 2027-06-15 | `D4910` | Periodontal maintenance | Full mouth |
 
 No intraoperative or post-operative complications recorded. Extraction sites were healing normally at the 2027-02-16 check.
 
-**Re-evaluation (2027-03-16)**
+**Re-evaluation (2027-03-16)**, about four weeks after scaling and root planing, to allow tissue response before assessing
 
 - Extraction sites are healed
 - No swelling, drainage, or symptomatic tooth
@@ -415,7 +417,8 @@ No intraoperative or post-operative complications recorded. Extraction sites wer
 - Clopidogrel indication, and who advises the hold
 - Antibiotic prophylaxis and medication guidance
 - Lab values
-- Descriptions restored from the December 15 version: findings at #19 and #3, heavy calculus, dry mouth, the healing check, the re-evaluation, why each medicine matters, and care the day after dialysis
+- Descriptions restored from the December 15 version: findings at #19 and #3, heavy calculus, dry mouth, the healing check, the re-evaluation, why each medicine matters, care the day after dialysis, medicines after the session, the left arm, and the teeth in each quadrant
+- The re-evaluation is "clinical and radiographic", but no radiograph is listed on 2027-03-16
 - Report wording
 
 **Verify**

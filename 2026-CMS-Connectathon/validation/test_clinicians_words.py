@@ -16,7 +16,8 @@ UC08 = ("UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md"
         "UC08-kidney-oral-evaluation/UC08B-Kidney-Transplant-Oral-Evaluation-original-medicare.md")
 UC08_I = "UC08-kidney-oral-evaluation/interactions/"
 UC08_PERIO = "Probing depths 4–5 mm, generalized bleeding on probing, radiographic horizontal bone loss, heavy calculus"
-UC08_HEALED = "No swelling, drainage, or symptomatic tooth"
+UC08_HEALED = ("No swelling, drainage, or symptomatic tooth", "Bleeding on probing is markedly reduced",
+               "No active oral infection identified on clinical and radiographic examination")
 OLDER = "UC-Pediatric-RootCanal-Restorative.md"
 TEACHING = ("proper brushing technique, floss instruction, and age-appropriate toothpaste guidance",
             "sent home with a toothbrush, toothpaste, and floss")
@@ -76,12 +77,19 @@ WORDS = {
             "| Calcium channel blockers are associated with gingival enlargement |",
             "| Confirm meal and insulin taken before morning visits |",
             "preferably the day after a session", "on dialysis days, give after the session",
-            UC08_HEALED,
-            "Extraction sites healed. No active oral infection.") for case in UC08} | {
+            "Left arm: no blood pressure cuff, no venous access",
+            "third molars (#1, #16, #17, #32) previously removed", "| Phosphate binder |", "| Secondary hyperparathyroidism |",
+            "in-center hemodialysis", "Platelet count and INR are within normal limits",
+            "teeth 2, 4–8 |", "teeth 25–31 |", "teeth 9–15 |", "teeth 18, 20–24 |",
+            "to allow tissue response before assessing",
+            "No intraoperative or post-operative complications") + UC08_HEALED + (
+            "Extraction sites healed. No active oral infection.",) for case in UC08} | {
     UC08_I + "uc08-i5-clinical-information-request.md": (
         UC08_PERIO, "with periapical radiolucency and localized swelling; gross caries; non-restorable",
-        "retained roots; periapical radiolucency", "Dry mouth reported"),
-    UC08_I + "uc08-i6-oral-evaluation-report.md": (UC08_HEALED,)}
+        "retained roots; periapical radiolucency", "Dry mouth reported",
+        "preferably the day after a session", "Left arm: no blood pressure cuff, no venous access",
+        "on dialysis days, give after the session"),
+    UC08_I + "uc08-i6-oral-evaluation-report.md": UC08_HEALED + ("No intraoperative or post-operative complications",)}
 
 
 # Said once in each half of UC02 (UC02a and UC02b).

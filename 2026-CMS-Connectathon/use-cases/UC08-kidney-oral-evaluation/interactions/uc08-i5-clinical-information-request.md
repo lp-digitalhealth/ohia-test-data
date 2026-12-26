@@ -67,3 +67,4 @@ Nothing.
 
 - Who advises the clopidogrel hold.
 - Antibiotic prophylaxis. The guidance in the FHIR file does not mention it.
+- The guidance letter in the test data is shorter. It does not say "preferably the day after a session", "on dialysis days, give after the session", or the left-arm precaution, which came with the referral.
