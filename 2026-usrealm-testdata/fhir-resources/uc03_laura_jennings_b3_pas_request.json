@@ -131,7 +131,7 @@
             },
             "valueReference": {
               "reference": "urn:uuid:condition-irreversible-pulpitis",
-              "display": "Diagnosis: Irreversible pulpitis K04.01 — Tooth #3"
+              "display": "Diagnosis: Irreversible pulpitis — Tooth #3"
             }
           }
         ],
@@ -139,13 +139,7 @@
           {
             "sequence": 1,
             "diagnosisCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
-                  "code": "K04.01",
-                  "display": "Irreversible pulpitis"
-                }
-              ]
+              "text": "Irreversible pulpitis"
             },
             "type": [
               {
@@ -385,7 +379,6 @@
         "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }] },
         "verificationStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "confirmed" }] },
         "code": {
-          "coding": [{ "system": "http://hl7.org/fhir/sid/icd-10-cm", "code": "K04.01", "display": "Irreversible pulpitis" }],
           "text": "Irreversible pulpitis — Tooth #3 (Upper Right First Molar)"
         },
         "bodySite": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/ex-tooth", "code": "3" }] }],
@@ -438,7 +431,7 @@
             { "linkId": "member-id", "answer": [{ "valueString": "JNG5027741" }] }
           ]},
           { "linkId": "diagnosis", "item": [
-            { "linkId": "icd10-code", "answer": [{ "valueString": "K04.01" }] },
+            { "linkId": "diagnosis-text", "answer": [{ "valueString": "Irreversible pulpitis" }] },
             { "linkId": "tooth-number", "answer": [{ "valueInteger": 3 }] },
             { "linkId": "clinical-narrative", "answer": [{ "valueString": "Irreversible pulpitis confirmed Tooth #3. Periapical changes on radiograph. D9110 palliative treatment provided 2026-06-03. RCT (D3330) clinically necessary. Crown (D2740) required post-RCT. Core buildup (D2393) conditionally required pending crown prep assessment." }] },
             { "linkId": "pulp-vitality", "answer": [{ "valueCoding": { "code": "irreversible-pulpitis", "display": "Irreversible pulpitis" } }] }

@@ -402,7 +402,7 @@ Laura's total out-of-pocket cost for the year across all three dental visits is 
 
 **Clinical Findings:** Patient presented with a one-week history of increasing spontaneous pain in the upper right quadrant with lingering cold sensitivity and percussion sensitivity on tooth #3. New patient to this practice. Periapical radiographs taken of tooth #3 (upper right first molar) from multiple angles.
 
-Radiographic and clinical findings: Existing composite restoration on tooth #3, mesio-occlusal-distal extent. Significant carious lesion involving mesial and occlusal surfaces beneath existing restoration. Periapical radiolucency at root apex consistent with early pulpal necrosis. Tooth #3 non-responsive to cold reversal following prolonged cold testing. Diagnosis: irreversible pulpitis with early periapical periodontitis (ICD-10-CM: K04.01). Root canal therapy indicated. Full-coverage crown required post-endodontic treatment to protect remaining tooth structure and restore occlusal function.
+Radiographic and clinical findings: Existing composite restoration on tooth #3, mesio-occlusal-distal extent. Significant carious lesion involving mesial and occlusal surfaces beneath existing restoration. Periapical radiolucency at root apex consistent with early pulpal necrosis. Tooth #3 non-responsive to cold reversal following prolonged cold testing. Diagnosis: irreversible pulpitis with early periapical periodontitis. Root canal therapy indicated. Full-coverage crown required post-endodontic treatment to protect remaining tooth structure and restore occlusal function.
 
 Palliative emergency treatment provided to relieve acute pain and stabilize the tooth. predetermination for D3330 (molar root canal therapy), D2740 (porcelain/ceramic crown), and D2393 (core buildup, conditional) to be submitted to Anthem BCBS Kentucky.
 
@@ -416,7 +416,7 @@ Palliative emergency treatment provided to relieve acute pain and stabilize the 
 **Authorization Number:** ANT-PREAUTH-2026-JNG001
 **Valid Through:** December 31, 2026
 
-Supporting documentation submitted: periapical radiographs from June 3 visit (D0220 and D0230), completed clinical narrative, ICD-10-CM diagnosis K04.01 (irreversible pulpitis), tooth #3.
+Supporting documentation submitted: periapical radiographs from June 3 visit (D0220 and D0230), completed clinical narrative, diagnosis of irreversible pulpitis, tooth #3.
 
 **Authorization Decisions:**
 
@@ -629,7 +629,7 @@ Conditional authorization requirement satisfied: clinical narrative documenting 
 | emily_watkins_encounter2_fhir_bundle.json | Emily Watkins | CARIN BB Oral | Encounter 2 claim and EOB — composite restoration |
 | jason_morales_encounter1_fhir_bundle.json | Jason Morales | CARIN BB Oral | Encounter 1 claim and EOB — emergency exam and extraction |
 | laura_jennings_b1_initial_visit.json | Laura Jennings | CARIN BB Oral | Encounter 1 claim and EOB — emergency exam |
-| laura_jennings_b2_dtr.json | Laura Jennings | Da Vinci DTR | Questionnaire, QuestionnaireResponse, Condition K04.01, DocumentReference |
+| laura_jennings_b2_dtr.json | Laura Jennings | Da Vinci DTR | Questionnaire, QuestionnaireResponse, Condition, DocumentReference |
 | laura_jennings_b3_pas_request.json | Laura Jennings | Da Vinci PAS | predetermination Claim (use: preauthorization) |
 | laura_jennings_b4_pas_response.json | Laura Jennings | Da Vinci PAS | ClaimResponse with preAuthRef ANT-PREAUTH-2026-JNG001 |
 | laura_jennings_b5_rct.json | Laura Jennings | CARIN BB Oral | Encounter 2 claim and EOB — root canal therapy |

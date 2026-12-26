@@ -43,7 +43,7 @@ Laura's total out-of-pocket cost for the year across all three dental visits is 
 
 **Clinical Findings:** Patient presented with a one-week history of increasing spontaneous pain in the upper right quadrant with lingering cold sensitivity and percussion sensitivity on tooth #3. New patient to this practice. Periapical radiographs taken of tooth #3 (upper right first molar) from multiple angles.
 
-Radiographic and clinical findings: Existing composite restoration on tooth #3, mesio-occlusal-distal extent. Significant carious lesion involving mesial and occlusal surfaces beneath existing restoration. Periapical radiolucency at root apex consistent with early pulpal necrosis. Tooth #3 non-responsive to cold reversal following prolonged cold testing. Diagnosis: irreversible pulpitis with early periapical periodontitis (ICD-10-CM: K04.01). Root canal therapy indicated. Full-coverage crown required post-endodontic treatment to protect remaining tooth structure and restore occlusal function.
+Radiographic and clinical findings: Existing composite restoration on tooth #3, mesio-occlusal-distal extent. Significant carious lesion involving mesial and occlusal surfaces beneath existing restoration. Periapical radiolucency at root apex consistent with early pulpal necrosis. Tooth #3 non-responsive to cold reversal following prolonged cold testing. Diagnosis: irreversible pulpitis with early periapical periodontitis. Root canal therapy indicated. Full-coverage crown required post-endodontic treatment to protect remaining tooth structure and restore occlusal function.
 
 Palliative emergency treatment provided to relieve acute pain and stabilize the tooth. predetermination for D3330 (molar root canal therapy), D2740 (porcelain/ceramic crown), and D2393 (core buildup, conditional) to be submitted to Anthem BCBS Kentucky.
 
@@ -57,7 +57,7 @@ Palliative emergency treatment provided to relieve acute pain and stabilize the 
 **Authorization Number:** ANT-PREAUTH-2026-JNG001
 **Valid Through:** December 31, 2026
 
-Supporting documentation submitted: periapical radiographs from June 3 visit (D0220 and D0230), completed clinical narrative, ICD-10-CM diagnosis K04.01 (irreversible pulpitis), tooth #3.
+Supporting documentation submitted: periapical radiographs from June 3 visit (D0220 and D0230), completed clinical narrative, diagnosis of irreversible pulpitis, tooth #3.
 
 **Authorization Decisions:**
 
