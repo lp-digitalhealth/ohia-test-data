@@ -66,8 +66,8 @@ WORDS = {
     UC05_I4: ("improved sleep and reduced daytime sleepiness",),
     UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4"),
     OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4"),
-} | {case: ("Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss",
-            "Periapical abscess; non-restorable", "Retained roots",
+} | {case: ("| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss |",
+            "| Tooth #19 | Periapical abscess; non-restorable |", "| Tooth #3 | Retained roots |",
             "28 teeth present; third molars previously removed",
             "Extraction sites healed. No active oral infection.") for case in UC08}
 
@@ -84,13 +84,20 @@ class CliniciansWords(unittest.TestCase):
         for case in UC08:
             with self.subTest(file=case):
                 text = (CASES / case).read_text(encoding="utf-8")
-                self.assertEqual([], re.findall(r"\bK\d\d(?:\.\d+)?\b", text))
+                self.assertEqual([], re.findall(r"\bK\d\d\.?\d*\b", text))
                 for code in ("N18.6", "Z99.2", "E11.22", "I12.0", "Z79.4"):
                     self.assertIn(f"| `{code}` |", text)
+                self.assertIn("end-stage renal disease (`ICD-10: N18.6`)", text)
+                self.assertIn("| Reason codes | `Z01.818`, `N18.6`, `Z99.2` |", text)
 
     def test_a_physician_keeps_the_icd_code(self):
         text = (CASES / UC03).read_text(encoding="utf-8")
-        self.assertIn("Dr. Smith documents acute gingivitis, plaque-induced (`K05.00`)", text)
+        for words in ("Dr. Smith documents acute gingivitis, plaque-induced (`K05.00`)",
+                      "| Gingivitis, acute, plaque-induced, 2026-05-14 | `K05.00`",
+                      "| Reason codes | `K05.00`, `E10.9` |",
+                      "Type 1 diabetes (E10.9)"):
+            with self.subTest(words=words):
+                self.assertIn(words, text)
 
     def test_the_original_words_are_there(self):
         for name, phrases in WORDS.items():
