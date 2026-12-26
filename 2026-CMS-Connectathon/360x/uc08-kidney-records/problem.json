@@ -5,8 +5,8 @@
     "position": 1,
     "name": "End-stage renal disease",
     "icd10": "N18.6",
-    "snomed": "46177005",
-    "snomed_name": "End-stage renal disease",
+    "snomed": "433146000",
+    "snomed_name": "Chronic kidney disease stage 5",
     "onset": null
   },
   {
