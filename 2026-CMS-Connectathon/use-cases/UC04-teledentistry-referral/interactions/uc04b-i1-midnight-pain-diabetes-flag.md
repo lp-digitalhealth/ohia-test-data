@@ -21,7 +21,7 @@ Dr. Torres assesses him virtually: throbbing pain, upper right, sensitive to swe
 - `Observation` — symptom findings
 - `MedicationStatement` — metformin
 - `Flag` — Type 2 diabetes, elevated infection/healing risk, newly created and travels with the referral
-- `ServiceRequest` (urgent) + `DocumentReference` — transmitted via CDex push
+- `ServiceRequest` (to be seen by 2026-07-23) + `DocumentReference` — transmitted via CDex push
 
 Same as UC04a: **no imaging exists yet to exchange.** The radiograph doesn't happen until Interaction 3.
 

@@ -23,7 +23,7 @@ Dr. Webb runs a structured virtual assessment: how long has the pain been buildi
 - `AllergyIntolerance` — patient-reported allergies
 - `DocumentReference` (intraoral photos) — 1–2 patient-submitted phone photos of the tooth #9 region, non-radiographic, correlated to the tooth via `Observation.derivedFrom`, delivered by ARex reference
 - ARex manifest (`List`), its `DocumentReference` content entries and a `Provenance` — the photos by reference instead of inline
-- `ServiceRequest` (the referral, priority `urgent`) and a second `DocumentReference` wrapping the structured findings bundle — transmitted via CDex provider-to-provider push
+- `ServiceRequest` (the referral, to be seen by 2026-07-15) and a second `DocumentReference` wrapping the structured findings bundle — transmitted via CDex provider-to-provider push
 
 **No *radiograph* is exchanged here — but patient photos are.** The originating provider is virtual, so Dr. Webb can't take a radiograph; the diagnostic radiograph (DICOM/PACS) doesn't exist until Interaction 3. What Sarah *can* contribute are intraoral photos snapped on her phone through the app, and those travel with the referral as a US Core `DocumentReference` delivered **by ARex reference** (a manifest of one or two `image/jpeg` content entries, `author` = Patient; nothing inline). Because R4 `DocumentReference` has no body-site element, the affected tooth (#9) is carried on the symptom `Observation` (`bodySite`), which points at the photos via `derivedFrom` — so the receiving practice re-associates the images to the right tooth. This is deliberately distinguished from the DICOM radiograph/`ImagingStudy` layer, which is still a UC01/UC02-style artifact that only appears in-office at Interaction 3.
 
