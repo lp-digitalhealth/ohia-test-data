@@ -1434,7 +1434,6 @@
             "text": "Consultation / Referral"
           }
         ],
-        "priority": "urgent",
         "code": {
           "coding": [
             {
@@ -1513,10 +1512,12 @@
           }
         ],
         "authoredOn": "2026-07-14T19:56:00-05:00",
-        "occurrenceDateTime": "2026-07-15",
+        "occurrencePeriod": {
+          "end": "2026-07-15"
+        },
         "note": [
           {
-            "text": "Dental-to-dental referral (virtual general dentist -> in-office general dentist), pushed via Da Vinci CDex provider-to-provider to Barton Springs Dental Group's interim FHIR server. Priority urgent — acute pain, next-day appointment indicated. Commercial dental PPO with NO prior authorization required (D9995 virtual consult, D0220 radiograph, D3310 root canal and D2330 composite restoration all covered without PA) — so, unlike UC02a's Medicaid PA, there is no PA number and no Claim/ClaimResponse here. Benefits were verified in real time at the start of the virtual encounter. Supporting info includes the patient-submitted intraoral photos (the ARex manifest arex-manifest-intraoral-photos): unlike UC02's dental-to-dental support-a-pull for DICOM radiographs, these non-radiographic photos travel BY ARex REFERENCE (the referral points at the manifest; Barton Springs retrieves the two image entries; nothing is inline), and the affected tooth is correlated via Observation/observation-symptoms (bodySite #9, derivedFrom -> the photos). The diagnostic radiograph does not exist yet — it is taken in-office at Interaction 3."
+            "text": "Dental-to-dental referral (virtual general dentist -> in-office general dentist), pushed via Da Vinci CDex provider-to-provider to Barton Springs Dental Group's interim FHIR server. Acute pain; to be seen by 2026-07-15. Commercial dental PPO with NO prior authorization required (D9995 virtual consult, D0220 radiograph, D3310 root canal and D2330 composite restoration all covered without PA) — so, unlike UC02a's Medicaid PA, there is no PA number and no Claim/ClaimResponse here. Benefits were verified in real time at the start of the virtual encounter. Supporting info includes the patient-submitted intraoral photos (the ARex manifest arex-manifest-intraoral-photos): unlike UC02's dental-to-dental support-a-pull for DICOM radiographs, these non-radiographic photos travel BY ARex REFERENCE (the referral points at the manifest; Barton Springs retrieves the two image entries; nothing is inline), and the affected tooth is correlated via Observation/observation-symptoms (bodySite #9, derivedFrom -> the photos). The diagnostic radiograph does not exist yet — it is taken in-office at Interaction 3."
           }
         ]
       },
@@ -1552,7 +1553,6 @@
           ]
         },
         "intent": "order",
-        "priority": "urgent",
         "code": {
           "coding": [
             {

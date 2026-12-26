@@ -343,7 +343,7 @@ Penicillin allergy: hives, moderate.
 | Element | Value |
 |---|---|
 | Identifier | `urn:ohia:referral-id` \| `REF-2026-UC01-001` |
-| Status / intent / priority | active / order / urgent |
+| Status / intent | active / order |
 | Code | Text: "Oral evaluation before radiation to the head and neck" |
 | Reason codes | `C02.1`, `Z01.818` |
 | Requester | Dr. Whitfield |

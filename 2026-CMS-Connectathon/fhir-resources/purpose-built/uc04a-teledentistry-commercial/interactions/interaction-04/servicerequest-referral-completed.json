@@ -26,7 +26,6 @@
       "text": "Consultation / Referral"
     }
   ],
-  "priority": "urgent",
   "code": {
     "coding": [
       {
@@ -105,7 +104,9 @@
     }
   ],
   "authoredOn": "2026-07-14T19:56:00-05:00",
-  "occurrenceDateTime": "2026-07-15",
+  "occurrencePeriod": {
+    "end": "2026-07-15"
+  },
   "note": [
     {
       "text": "STATUS SNAPSHOT NOTE: this is the Interaction 4 (2026-07-15) version of the referral ServiceRequest (same id as the Interaction 1 version), status advanced to completed once Dr. Nair's encounter summary closed the referral loop. See the Interaction 1 version for the original active status when the referral was first sent."

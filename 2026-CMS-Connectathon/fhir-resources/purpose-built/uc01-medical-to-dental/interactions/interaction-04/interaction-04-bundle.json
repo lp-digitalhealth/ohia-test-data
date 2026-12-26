@@ -4509,7 +4509,6 @@
           ]
         },
         "intent": "order",
-        "priority": "urgent",
         "code": {
           "coding": [
             {
@@ -4672,7 +4671,6 @@
         ],
         "status": "completed",
         "intent": "order",
-        "priority": "urgent",
         "category": [
           {
             "coding": [

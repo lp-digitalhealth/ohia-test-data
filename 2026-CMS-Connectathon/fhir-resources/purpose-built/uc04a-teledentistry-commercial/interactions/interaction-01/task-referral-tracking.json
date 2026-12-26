@@ -21,7 +21,6 @@
     ]
   },
   "intent": "order",
-  "priority": "urgent",
   "code": {
     "coding": [
       {

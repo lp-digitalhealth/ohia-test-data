@@ -3420,7 +3420,6 @@
         ],
         "status": "active",
         "intent": "order",
-        "priority": "urgent",
         "category": [
           {
             "coding": [
@@ -4709,7 +4708,6 @@
           ]
         },
         "intent": "order",
-        "priority": "urgent",
         "code": {
           "coding": [
             {

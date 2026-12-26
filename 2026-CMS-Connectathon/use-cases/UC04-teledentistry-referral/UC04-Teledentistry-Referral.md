@@ -50,7 +50,7 @@ The in-office practice submits an 837D to Aetna Dental for the in-office service
 | **Verify Coverage:** The patient application verifies Aetna Dental eligibility and benefit status at session initiation. | US Core / Da Vinci PDex | `Coverage` resource queried against payer FHIR API; `InsurancePlan` returned with benefit details including teledentistry and endodontic coverage. |
 | **Virtual Assessment:** Dr. Webb conducts a structured synchronous virtual evaluation (POS 02), documents clinical findings as discrete FHIR resources, and reviews patient-submitted intraoral photos. | US Core / ODE (Under Development) | `Encounter` (virtual, POS 02); `Condition` (irreversible pulpitis, provisional: suspected); `Observation` (symptom findings, tooth-level, `derivedFrom` → the photos); `Observation` (dental history: no dental home); `MedicationStatement` (patient-reported medications); `AllergyIntolerance` (allergies); `DocumentReference` (patient-submitted intraoral photos, `image/jpeg`, non-radiographic, delivered by ARex reference). |
 | **Patient Notification — Referral Sent:** Patient is notified in-application that the referral has been transmitted. | FHIR Subscriptions Backport IG | Subscription event triggered on `ServiceRequest` creation. |
-| **Structured Referral Transmitted:** Dr. Webb transmits a structured referral with clinical context — including the intraoral photos — to the in-office dental provider. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral, priority: urgent); `DocumentReference` wrapping structured findings bundle; `AllergyIntolerance`; `DocumentReference` carrying the patient-submitted intraoral photos **by reference** (an ARex manifest of one or two `image/jpeg` entries; not inline); transmitted via CDex provider-to-provider push to in-office practice interim FHIR server. |
+| **Structured Referral Transmitted:** Dr. Webb transmits a structured referral with clinical context — including the intraoral photos — to the in-office dental provider. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (referral, to be seen by 2026-07-15); `DocumentReference` wrapping structured findings bundle; `AllergyIntolerance`; `DocumentReference` carrying the patient-submitted intraoral photos **by reference** (an ARex manifest of one or two `image/jpeg` entries; not inline); transmitted via CDex provider-to-provider push to in-office practice interim FHIR server. |
 | **Referral Received at In-Office Practice:** In-office practice receives referral and clinical context; schedules the patient. | US Core / ODE (Under Development) | `ServiceRequest` received and acknowledged; `Appointment` created and linked to referral; `AppointmentResponse` returned to teledentistry provider. |
 | **Patient Notification — Appointment Confirmed:** Patient receives in-application confirmation of appointment time and location. | FHIR Subscriptions Backport IG | Subscription event triggered on `AppointmentResponse`. |
 | **In-Office Evaluation & Imaging:** Dr. Nair takes a periapical radiograph and confirms diagnosis. | US Core / ODE (Under Development) | `DiagnosticReport` (LOINC 62443-7); `Condition` updated with confirmed diagnoses (irreversible pulpitis, periapical abscess); `Observation` (periapical findings). |
@@ -293,14 +293,13 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Status** | Completed | Referral fulfilled |
 | **Intent** | Order | Clinical order |
 | **Category** | Consultation / Referral | Type |
-| **Priority** | Urgent | Acute pain; next-day appointment indicated |
 | **Code** | In-office dental evaluation and endodontic treatment — irreversible pulpitis, tooth #9 | Referral reason |
 | **Subject** | Sarah Okonkwo | Patient reference |
 | **Requester** | Dr. Marcus Webb, DDS | Teledentistry provider |
 | **Performer** | Dr. Priya Nair, DDS | In-office dental provider |
 | **Reason Code** | Irreversible pulpitis | Presenting diagnosis (text only) |
 | **Ordered Date** | 2026-07-14 | Virtual encounter date |
-| **Occurrence DateTime** | 2026-07-15 | Target in-office appointment |
+| **Occurrence Period, end** | 2026-07-15 | To be seen by |
 | **Description** | Patient presents via synchronous teledentistry encounter with acute pain on biting, thermal sensitivity, and three-day symptom duration, upper front teeth. Clinical presentation suggests irreversible pulpitis, tooth #9. Periapical involvement possible. Radiographic evaluation and endodontic assessment indicated. Patient has no dental home. Patient-submitted intraoral photos of the tooth #9 region provided by reference (ARex manifest; non-radiographic). Patient medication list and allergy list attached. No known drug allergies reported. | Referral payload |
 
 #### Encounter (Virtual — Teledentistry Provider, POS 02)
@@ -473,8 +472,8 @@ The in-office practice submits an 837D to the DBM for in-office services. The te
 | **Provider Directory Check:** Teledentistry provider system queries DBM provider directory to identify a Medicaid-participating in-office dental practice accepting new patients in San Antonio. | Da Vinci PDex / Plan-Net IG | `PractitionerRole` and `HealthcareService` queried from DBM Plan-Net FHIR API; confirms network participation and open panel status before referral is created. |
 | **Virtual Assessment:** Dr. Torres conducts a structured synchronous evaluation (POS 02); documents clinical findings, reviews patient-submitted intraoral photos, and flags diabetes comorbidity. | US Core / ODE (Under Development) | `Encounter` (POS 02); `Condition` (irreversible pulpitis, caries); `Observation` (symptom findings, tooth-level, `derivedFrom` → the photos); `MedicationStatement` (metformin); `DocumentReference` (patient-submitted intraoral photos, `image/jpeg`, non-radiographic); `Flag` (diabetes — elevated infection and healing risk). |
 | **Patient Notification — Referral Sent:** Patient notified in-application that referral has been transmitted. | FHIR Subscriptions Backport IG | Subscription event on `ServiceRequest` creation. |
-| **Structured Referral Transmitted:** Dr. Torres transmits structured referral with clinical context, intraoral photos, and diabetes flag to in-office dental practice. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (urgent); `DocumentReference` (findings bundle); `DocumentReference` carrying the patient-submitted intraoral photos **by reference** (an ARex manifest of one or two `image/jpeg` entries; not inline); `Flag` (diabetes); `MedicationStatement`; CDex provider-to-provider push to in-office practice interim FHIR server. |
-| **Referral Received at In-Office Practice:** In-office practice receives referral via interim FHIR server; contacts patient for urgent appointment. | US Core / ODE (Under Development) | `ServiceRequest` received; `Appointment` created; `AppointmentResponse` returned. |
+| **Structured Referral Transmitted:** Dr. Torres transmits structured referral with clinical context, intraoral photos, and diabetes flag to in-office dental practice. | US Core / ODE (Under Development) / CDex | `ServiceRequest` (to be seen by 2026-07-23); `DocumentReference` (findings bundle); `DocumentReference` carrying the patient-submitted intraoral photos **by reference** (an ARex manifest of one or two `image/jpeg` entries; not inline); `Flag` (diabetes); `MedicationStatement`; CDex provider-to-provider push to in-office practice interim FHIR server. |
+| **Referral Received at In-Office Practice:** In-office practice receives referral via interim FHIR server; contacts patient for an appointment. | US Core / ODE (Under Development) | `ServiceRequest` received; `Appointment` created; `AppointmentResponse` returned. |
 | **Patient Notification — Appointment Confirmed:** Patient receives in-application confirmation of appointment. | FHIR Subscriptions Backport IG | Subscription event on `AppointmentResponse`. |
 | **In-Office Evaluation & Imaging:** Dr. Okafor takes periapical and bitewing radiographs; confirms diagnoses. | US Core / ODE (Under Development) | `DiagnosticReport` (LOINC 62443-7, 46386-9); `Condition` updated with confirmed diagnoses; additional caries conditions documented. |
 | **Treatment Performed:** Dr. Okafor extracts tooth #3 and places interim restorations on two additional teeth. | US Core / ODE (Under Development) | `Procedure` (D7210, tooth #3, FDI 16); `Procedure` (D2940 ×2); `Encounter` (POS 11). |
@@ -722,7 +721,6 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 | **Status** | Completed | Referral fulfilled |
 | **Intent** | Order | Clinical order |
 | **Category** | Consultation / Referral | Type |
-| **Priority** | Urgent | Within-48-hour appointment target per Texas Medicaid access standards |
 | **Code** | In-office dental evaluation and treatment — irreversible pulpitis with secondary caries, tooth #3; diabetes comorbidity | Referral reason |
 | **Subject** | Darius Reyes | Patient reference |
 | **Requester** | Dr. Angela Torres, DDS | Teledentistry provider |
@@ -730,7 +728,7 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 | **Reason Code** | Irreversible pulpitis; caries | Presenting diagnoses (text only) |
 | **Supporting Info** | `Flag`: E11.9 (Type 2 diabetes — elevated infection and healing risk); `MedicationStatement`: Metformin 500mg daily | Comorbidity and medication context |
 | **Ordered Date** | 2026-07-21 | Virtual encounter date |
-| **Occurrence DateTime** | 2026-07-23 | Target in-office appointment (within 48 hours) |
+| **Occurrence Period, end** | 2026-07-23 | To be seen by (within 48 hours, per Texas Medicaid access standards) |
 | **Description** | Patient presents via synchronous teledentistry encounter at 11:45 PM with acute throbbing pain, upper right, sweet sensitivity, sleep disruption. Clinical presentation consistent with irreversible pulpitis, tooth #3, with probable secondary caries. Patient-submitted intraoral photos of the tooth #3 region attached (non-radiographic). Patient has Type 2 diabetes (E11.9) — elevated infection and healing risk; on metformin 500mg daily. No known drug allergies. Last dental visit > 3 years. Radiographic evaluation and in-office assessment indicated. Network verification confirmed — in-office practice active in DBM Medicaid network, accepting new patients. | Referral payload |
 
 #### Flag (Diabetes Comorbidity Alert)

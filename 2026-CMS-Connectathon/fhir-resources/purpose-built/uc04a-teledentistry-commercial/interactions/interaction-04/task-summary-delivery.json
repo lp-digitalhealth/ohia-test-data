@@ -12,7 +12,6 @@
     "text": "Encounter summary delivered to referring teledentistry provider via CDex"
   },
   "intent": "order",
-  "priority": "urgent",
   "code": {
     "coding": [
       {

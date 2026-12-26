@@ -29,7 +29,7 @@ Penn Dental accepts on July 7 and schedules John for July 9.
 |---|---|
 | `ServiceRequest` (IMRT) | The order that triggers the coverage check |
 | `Questionnaire`, `QuestionnaireResponse` | IBX's form; `in-progress`, item 4 unanswered |
-| `ServiceRequest` (referral) | `REF-2026-UC01-001`, urgent, code as text |
+| `ServiceRequest` (referral) | `REF-2026-UC01-001`, to be seen by 2026-07-27, code as text |
 | `Task` | `requested`; then `accepted`, owner Dr. Bellweather |
 | `Condition`, `Observation` | Diagnosis, neck nodes, stage |
 | `List`, `MedicationRequest`, `AllergyIntolerance` | Medicines John reported, penicillin allergy |

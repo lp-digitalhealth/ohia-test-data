@@ -16,7 +16,7 @@ Transactional resources specific to each interaction live here; base/registry re
 
 ## Interaction 1 — Tuesday Night Pain (built) — 2026-07-14 virtual encounter (19:32–19:58)
 
-After-hours virtual visit: coverage verified active, Dr. Webb documents symptoms + reviews patient photos, and creates a `priority: urgent` dental-to-dental referral pushed via CDex to Barton Springs.
+After-hours virtual visit: coverage verified active, Dr. Webb documents symptoms + reviews patient photos, and creates a dental-to-dental referral, to be seen by 2026-07-15, pushed via CDex to Barton Springs.
 
 - `encounter-01-virtual.json` — Encounter (`class: VR`, POS 02; Dr. Webb, Meridian)
 - `condition-k04-01-pulpitis.json` — Condition (irreversible pulpitis, text only, tooth #9 Universal — **no FDI**; **provisional** (suspected) — radiographic confirmation deferred to I3)
@@ -29,7 +29,7 @@ After-hours virtual visit: coverage verified active, Dr. Webb documents symptoms
 - `arex-entry-photo-1.json`, `arex-entry-photo-2.json` — DocumentReference (ARex content entries; `image/jpeg`; real SHA-256 over `arex-payloads/intraoral-photo-*.jpg`, which are 8x8 **placeholder** JPEGs; `author` = Patient; **not DICOM**)
 - `arex-provenance-intraoral-photos.json` — Provenance (signs the manifest; **placeholder** signature, regenerate the detached JWS at test time)
 - **Not yet authored:** the referral's `AllergyIntolerance`. The narrative says the referral carries allergies but names none; it waits for the owner's allergy.
-- `servicerequest-referral.json` — ServiceRequest, `ode-dental-to-dental-referral`: `urn:ohia:referral-id` `REF-2026-UC04A-001`, `priority: urgent`, `reasonCode` irreversible pulpitis (text only) + `reasonReference` → Condition, `bodySite` tooth #9, `supportingInfo` → 3 Observations (symptoms, tobacco, dental home) / MedicationStatement / the findings DocumentReference / the ARex manifest, `insurance` → Coverage, `occurrenceDateTime` 2026-07-15. **No PA; photos travel by ARex reference.**
+- `servicerequest-referral.json` — ServiceRequest, `ode-dental-to-dental-referral`: `urn:ohia:referral-id` `REF-2026-UC04A-001`, `occurrencePeriod.end` 2026-07-15, `reasonCode` irreversible pulpitis (text only) + `reasonReference` → Condition, `bodySite` tooth #9, `supportingInfo` → 3 Observations (symptoms, tobacco, dental home) / MedicationStatement / the findings DocumentReference / the ARex manifest, `insurance` → Coverage, `occurrenceDateTime` 2026-07-15. **No PA; photos travel by ARex reference.**
 - `task-referral-tracking.json` — Task, `ode-referral-task`: task-code `fulfill`, `businessStatus: referral-sent`, `focus` → referral, no `owner` yet. Note reflects **CDex provider-to-provider push, no HIE/360X**
 - `provenance-referral.json` — Provenance (author Dr. Webb/Meridian; transmitter Meridian, CDex push)
 - `interaction-01-bundle.json` — self-contained transaction bundle: registry + base + I1 (**30 entries**)
