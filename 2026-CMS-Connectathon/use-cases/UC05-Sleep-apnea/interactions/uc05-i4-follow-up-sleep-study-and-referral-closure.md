@@ -6,7 +6,7 @@
 
 ## What happens
 
-On May 18, after the third titration visit, Maya reports improved sleep and less daytime sleepiness. Titration is stable at 6.5 mm. Dr. Mercer sends Dr. Nanduri a treatment update stating that Maya is ready for follow-up HSAT, and completes the dental `Task`.
+On May 18, after the third titration visit, Maya reports improved sleep and reduced daytime sleepiness. Titration is stable at 6.5 mm. Dr. Mercer sends Dr. Nanduri a treatment update stating that Maya is ready for follow-up HSAT, and completes the dental `Task`.
 
 Dr. Nanduri orders a repeat HSAT with the appliance in place, performed the night of May 23.
 

@@ -35,7 +35,7 @@ See also: [interactions](interactions/README.md), [companion guide](../../compan
 
 Maya Torres is a 44-year-old woman (DOB: 09/18/1981) in Jacksonville, Florida, with hypertension (`ICD-10: I10`) and obesity (`E66.9`, BMI 36). She reports loud snoring, morning headaches and daytime sleepiness. Apneas have been witnessed during sleep. She has a 2026 Florida Blue myBlue HMO individual Marketplace plan.
 
-Her PCP, Dr. Elena Ruiz, documents a STOP-Bang score of 5 (high risk) and refers her to Dr. Priya Nanduri at River City Sleep Medicine. Dr. Nanduri orders a home sleep apnea test (HSAT):
+Her PCP, Dr. Elena Ruiz, documents a STOP-Bang score of 5 (high risk) and refers her to Dr. Priya Nanduri at River City Sleep Medicine. Dr. Nanduri orders an unattended home sleep apnea test (HSAT):
 
 | Finding | Value |
 |---|---|
@@ -50,7 +50,9 @@ Dr. Nanduri orders a custom titratable mandibular advancement device (`E0486`). 
 
 Dr. Nanduri refers Maya to Dr. Daniel Mercer at First Coast Dental Sleep Center. The sleep study, PAP adherence report, appliance order and coverage are sent with the referral. The practice accepts it on March 16.
 
-On March 18 Dr. Mercer evaluates dentition, periodontal status, TMJ, mandibular range of motion and appliance retention, and takes a panoramic radiograph (`D0330`) and digital intraoral scans. The assessment:
+The dentist does not diagnose OSA. The dentist determines whether Maya is a safe oral-appliance candidate.
+
+On March 18 Dr. Mercer reviews dentition, periodontal status, TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device. He takes a panoramic radiograph (`D0330`) and digital intraoral scans. The assessment:
 
 > Patient is dentally appropriate for a custom titratable mandibular advancement device. No active periodontal infection. No unstable dentition. No TMJ contraindication. Adequate protrusive range for titration. Proceed with custom appliance pending medical/DME authorization.
 
@@ -58,7 +60,7 @@ Dr. Mercer's practice submits the prior authorization with documentation from bo
 
 Dr. Mercer delivers the appliance on April 6 (`D9947`) and titrates it at three visits (`D9948`), from 4.0 mm to 6.5 mm of protrusion. The practice bills the appliance to Maya's medical plan as `E0486`.
 
-On May 18 Maya reports improved sleep and less daytime sleepiness, and titration is stable. Dr. Mercer sends a treatment update to Dr. Nanduri, who orders a repeat HSAT with the appliance in place:
+On May 18 Maya reports improved sleep and reduced daytime sleepiness, and titration is stable. Dr. Mercer sends a treatment update to Dr. Nanduri, who orders a repeat HSAT with the appliance in place:
 
 | | February 14 | May 23 |
 |---|---|---|

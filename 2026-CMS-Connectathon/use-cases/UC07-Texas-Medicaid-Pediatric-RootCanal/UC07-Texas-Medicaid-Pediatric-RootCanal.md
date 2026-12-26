@@ -425,6 +425,9 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 
 #### Diagnoses
 
+- MOB decay extending to the pulp, tooth #4
+- Periapical abscess without sinus: periapical infection, tooth #4
+
 Medical diagnoses have a code: Joe's asthma is J45.909. The dental findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope

@@ -420,6 +420,9 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 
 #### Diagnoses
 
+- Presenting diagnosis — decay to pulp, tooth #4
+- Periapical abscess without sinus: periapical infection associated with tooth #4
+
 Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope

@@ -359,6 +359,9 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 
 #### Diagnoses
 
+- Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively
+- Non-restorable tooth — vertical root fracture below CEJ
+
 Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
 #### CDT Codes in Scope
@@ -703,6 +706,9 @@ Frank's dental benefit is a **commercial dental PPO**. All services are billed v
 ### 6. Clinical Codes & Mappings
 
 #### Diagnoses
+
+- Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively
+- Non-restorable — vertical root fracture confirmed
 
 Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
