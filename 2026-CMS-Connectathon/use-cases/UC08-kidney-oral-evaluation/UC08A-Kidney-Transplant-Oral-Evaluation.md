@@ -31,7 +31,7 @@ See also: [interactions](interactions/README.md), [companion guide](../../compan
 
 ## Section I: Business Overview
 
-Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal disease (`ICD-10: N18.6`) from type 2 diabetes. She has been on hemodialysis every Monday, Wednesday, and Friday for 14 months. She has a Humana Medicare Advantage plan with a supplemental dental benefit.
+Angela Brooks is a 58-year-old woman (DOB: 09/12/1968) with end-stage renal disease (`ICD-10: N18.6`) from type 2 diabetes. She has been on in-center hemodialysis every Monday, Wednesday, and Friday for 14 months. She has a Humana Medicare Advantage plan with a supplemental dental benefit.
 
 Her nephrologist, Dr. Helen Voss of The Kidney and Hypertension Center, plans to refer her for a kidney transplant. Dr. Voss's office checks Angela's coverage. Humana requires a prior authorization for the transplant, and a dentist's oral evaluation report is part of the documentation. ⚠️
 
@@ -210,22 +210,22 @@ Seven encounters, all ambulatory, all on non-dialysis days. Dialysis sessions an
 | Hypertensive chronic kidney disease, stage 5 or ESRD | `I12.0` |
 | Long-term insulin use | `Z79.4` |
 
-Dialysis access: left forearm fistula. No blood pressure cuff or IV on the left arm. No known drug allergies.
+Dialysis access: left forearm arteriovenous fistula. No blood pressure cuff or IV on the left arm. No known drug allergies.
 
 **Medications** (RxNorm ⚠️; doses omitted)
 
-| Medication | Note |
-|---|---|
-| Insulin glargine | |
-| Amlodipine | |
-| Carvedilol | |
-| Aspirin, low dose | Over the counter. Continued through dental surgery |
-| Clopidogrel (Plavix) | Held five days before the extractions (2027-02-06 to 2027-02-10) |
-| Atorvastatin | |
-| Sevelamer carbonate | |
-| Cinacalcet | |
-| Heparin | During dialysis only |
-| Epoetin alfa | At dialysis |
+| Medication | Purpose | Relevance to dental care |
+|---|---|---|
+| Insulin glargine | Diabetes | Confirm meal and insulin taken before morning visits |
+| Amlodipine | Hypertension | Calcium channel blockers are associated with gingival enlargement |
+| Carvedilol | Hypertension | |
+| Aspirin, low dose, daily | Cardiovascular prevention | Antiplatelet. Over the counter. Continued through dental surgery |
+| Clopidogrel (Plavix) | ⚠️ See Appendix 7 | Held five days before the extractions (2027-02-06 to 2027-02-10) |
+| Atorvastatin | Lipids | |
+| Sevelamer carbonate | Phosphate binder | |
+| Cinacalcet | Secondary hyperparathyroidism | |
+| Heparin, unfractionated | Given during dialysis sessions only | Reason invasive care is scheduled on non-dialysis days |
+| Epoetin alfa | Anemia; given at dialysis | |
 
 No oral anticoagulant. No bisphosphonate or denosumab.
 
@@ -314,22 +314,26 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 | Potassium | `2823-3` | 4.9 mmol/L | 2027-02-03 |
 | Hemoglobin A1c | `4548-4` | 7.4 % | 2027-01-13 |
 
+Platelet count and INR are within normal limits.
+
 **Guidance returned** ⚠️
 
-- Dialysis Monday, Wednesday, Friday mornings. Schedule invasive care on other days.
+- Dialysis Monday, Wednesday, Friday mornings. Schedule invasive care on other days, preferably the day after a session.
 - Heparin during dialysis only. Continue aspirin.
 - Hold clopidogrel five days before the extractions (expert opinion).
-- Avoid NSAIDs. Dose antibiotics and analgesics for ESRD.
+- Left arm: no blood pressure cuff, no venous access.
+- Avoid NSAIDs. Select and dose any antibiotic or analgesic for ESRD; on dialysis days, give after the session.
 - Antibiotic prophylaxis: per the nephrologist.
 
 **Dental findings (2027-02-04)**
 
 | Finding | Detail |
 |---|---|
-| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss |
-| Tooth #19 | Periapical abscess; non-restorable |
-| Tooth #3 | Retained roots |
-| Dentition | 28 teeth present; third molars previously removed |
+| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding on probing, radiographic horizontal bone loss, heavy calculus |
+| Tooth #19 | Periapical abscess: periapical radiolucency with localized swelling; gross caries; non-restorable |
+| Tooth #3 | Retained roots; periapical radiolucency |
+| Dentition | 28 teeth present, counting #3 as retained roots; third molars (#1, #16, #17, #32) previously removed |
+| Other | Dry mouth reported |
 
 Universal tooth numbering.
 
@@ -339,11 +343,20 @@ Universal tooth numbering.
 |---|---|---|---|
 | 2027-02-11 | `D7140` | Extraction | Tooth 19 |
 | 2027-02-11 | `D7140` | Extraction of retained roots | Tooth 3 |
-| 2027-02-16 | `D4341` | Scaling and root planing | Upper right quadrant (10) |
-| 2027-02-16 | `D4341` | Scaling and root planing | Lower right quadrant (40) |
-| 2027-02-18 | `D4341` | Scaling and root planing | Upper left quadrant (20) |
-| 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30) |
+| 2027-02-16 | `D4341` | Scaling and root planing | Upper right quadrant (10): teeth 2, 4–8 |
+| 2027-02-16 | `D4341` | Scaling and root planing | Lower right quadrant (40): teeth 25–31 |
+| 2027-02-18 | `D4341` | Scaling and root planing | Upper left quadrant (20): teeth 9–15 |
+| 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30): teeth 18, 20–24 |
 | 2027-06-15 | `D4910` | Periodontal maintenance | Full mouth |
+
+No intraoperative or post-operative complications recorded. Extraction sites were healing normally at the 2027-02-16 check.
+
+**Re-evaluation (2027-03-16)**, about four weeks after scaling and root planing, to allow tissue response before assessing
+
+- Extraction sites are healed
+- No swelling, drainage, or symptomatic tooth
+- Bleeding on probing is markedly reduced
+- No active oral infection identified on clinical and radiographic examination
 
 **Oral evaluation report (I6, `DiagnosticReport`)**
 
@@ -399,11 +412,14 @@ Universal tooth numbering.
 - The date Angela should be seen by, and what it depends on
 - Treatment sequence and visit spacing
 - `D7140` for both teeth; `D0170` for the re-evaluation visit
+- The roots at #3 are taken to be exposed to the mouth, not below the gingiva. The December 15 version said "retained roots below the gingiva" and used a surgical code. An older Finnish clinical study, cited in a [2022 review of retained roots](https://pmc.ncbi.nlm.nih.gov/articles/PMC9324791/), found a radiolucency at 81% of exposed roots ⚠️. Removal without cutting suits a patient on aspirin and dialysis. If the dentist has to cut soft tissue or bone, `D7140` is the wrong code
 - `D0210` and `D0330` on the same date
 - Stage II, Grade B staging with an HbA1c of 7.4%
 - Clopidogrel indication, and who advises the hold
 - Antibiotic prophylaxis and medication guidance
 - Lab values
+- Descriptions restored from the December 15 version: findings at #19 and #3, heavy calculus, dry mouth, the healing check, the re-evaluation, why each medicine matters, care the day after dialysis, medicines after the session, the left arm, the teeth in each quadrant, in-center dialysis, unfractionated heparin, and normal platelet count and INR
+- The re-evaluation is "clinical and radiographic", but no radiograph is listed on 2027-03-16
 - Report wording
 
 **Verify**
