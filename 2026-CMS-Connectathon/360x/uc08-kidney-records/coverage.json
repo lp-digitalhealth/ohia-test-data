@@ -12,7 +12,12 @@
     "payer_number_type": "XX",
     "payer_number_oid": "2.999.360.8.3",
     "valid_from": "2027-01-01",
-    "valid_to": "2027-12-31"
+    "valid_to": "2027-12-31",
+    "group_number": null,
+    "plan_number": null,
+    "insured_given_name": null,
+    "insured_family_name": null,
+    "insured_birth_date": null
   },
   {
     "id": "coverage-2",
@@ -27,6 +32,11 @@
     "payer_number_type": "NIIP",
     "payer_number_oid": "2.999.360.8.3",
     "valid_from": "2027-01-01",
-    "valid_to": "2027-12-31"
+    "valid_to": "2027-12-31",
+    "group_number": null,
+    "plan_number": null,
+    "insured_given_name": null,
+    "insured_family_name": null,
+    "insured_birth_date": null
   }
 ]

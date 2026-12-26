@@ -7,7 +7,9 @@
     "icd10": "N18.6",
     "snomed": "433146000",
     "snomed_name": "Chronic kidney disease stage 5",
-    "onset": null
+    "onset": null,
+    "status": "active",
+    "ended": null
   },
   {
     "id": "problem-2",
@@ -17,7 +19,9 @@
     "icd10": "Z99.2",
     "snomed": "105502003",
     "snomed_name": "Dependence on renal dialysis",
-    "onset": "2025-12"
+    "onset": "2025-12",
+    "status": "active",
+    "ended": null
   },
   {
     "id": "problem-3",
@@ -27,7 +31,9 @@
     "icd10": "E11.22",
     "snomed": "771000119108",
     "snomed_name": "Chronic kidney disease due to type 2 diabetes mellitus",
-    "onset": null
+    "onset": null,
+    "status": "active",
+    "ended": null
   },
   {
     "id": "problem-4",
@@ -37,7 +43,9 @@
     "icd10": "I12.0",
     "snomed": null,
     "snomed_name": null,
-    "onset": null
+    "onset": null,
+    "status": "active",
+    "ended": null
   },
   {
     "id": "problem-5",
@@ -47,6 +55,8 @@
     "icd10": "Z79.4",
     "snomed": "710815001",
     "snomed_name": "Long-term current use of insulin",
-    "onset": null
+    "onset": null,
+    "status": "active",
+    "ended": null
   }
 ]

@@ -219,6 +219,13 @@ def check_document(folder, tree, rules):
     ids = tree.xpath("c:recordTarget/c:patientRole/c:id[@root=$r]/@extension", r=facts.KIDNEY_MRN_OID, namespaces=NS)
     if ids != [facts.PATIENT["kidney_mrn"]]:
         yield "the patient number is wrong"
+    writer = facts.DENTAL if DOCUMENT[folder] == "4" else facts.KIDNEY
+    numbers = tree.xpath("c:author/c:assignedAuthor/c:representedOrganization/c:id[@root=$r]/@extension", r=build.NPI, namespaces=NS)
+    if numbers != [writer["npi"]]:
+        yield "the practice's own NPI is wrong or missing"
+    asked = tree.xpath("//c:raceCode/@nullFlavor | //c:ethnicGroupCode/@nullFlavor", namespaces=NS)
+    if asked != ["NI" if writer is facts.DENTAL else facts.BACKGROUND] * 2:
+        yield "race and ethnicity must say that the patient was asked and declined"
     if DOCUMENT[folder] != "10":
         where = "c:inFulfillmentOf/c:order" if DOCUMENT[folder] == "4" else ".//c:act[c:templateId/@root='2.16.840.1.113883.10.20.22.4.140']"
         if tree.xpath(f"{where}/c:id[@root=$r]/@extension", r=facts.REFERRAL_OID, namespaces=NS) != [facts.REFERRAL_ID]:
@@ -364,7 +371,7 @@ def check_records(folder):
     for name, rows in tables.items():
         for row in rows:
             for column, value in row.items():
-                if column.endswith("_id") and column != "member_id" and value not in ids:
+                if column.endswith("_id") and column != "member_id" and value is not None and value not in ids:
                     yield folder.name, f"{name}.{column} names a row that is not there: {value}"
     wanted = [facts.REQUEST, facts.HISTORY, facts.ALLERGY, facts.MEMBER_ID, facts.REFERRAL_ID, facts.VOSS["npi"],
               facts.PATIENT["kidney_mrn"], *facts.PRECAUTIONS, *(p[0] for p in facts.PROBLEMS), *(p[2] for p in facts.PROBLEMS),
