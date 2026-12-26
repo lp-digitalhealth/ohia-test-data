@@ -63,7 +63,7 @@ Full scenario: [uc03-Laura-Jennings-predetermination.md](../use-cases/uc03-Laura
 | File | Standard | Contents |
 |------|----------|----------|
 | `laura_jennings_b1_initial_visit.json` | CARIN BB Oral | Encounter 1 — Claim and EOB, emergency exam and palliative treatment (Jun 3, 2026): D0140, D0220, D0230, D9110, tooth #3 |
-| `laura_jennings_b2_dtr.json` | Da Vinci DTR | Predetermination clinical documentation: Questionnaire, QuestionnaireResponse, Condition (K04.01 irreversible pulpitis), DocumentReference |
+| `laura_jennings_b2_dtr.json` | Da Vinci DTR | Predetermination clinical documentation: Questionnaire, QuestionnaireResponse, Condition (irreversible pulpitis), DocumentReference |
 | `laura_jennings_b3_pas_request.json` | Da Vinci PAS | Predetermination Claim (`use: preauthorization`) submitted Jun 4, 2026 for D3330, D2740, D2393 |
 | `laura_jennings_b4_pas_response.json` | Da Vinci PAS | ClaimResponse with `preAuthRef ANT-PREAUTH-2026-JNG001`; includes conditional authorization on D2393 |
 | `laura_jennings_b5_rct.json` | CARIN BB Oral | Encounter 2 — Claim and EOB, root canal therapy (Jun 17, 2026): D3330, tooth #3 |

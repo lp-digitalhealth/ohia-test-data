@@ -54,13 +54,6 @@
           }
         ],
         "code": {
-          "coding": [
-            {
-              "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "K04.01",
-              "display": "Irreversible pulpitis"
-            }
-          ],
           "text": "Irreversible pulpitis — Tooth #3 (Upper Right First Molar)"
         },
         "bodySite": [
@@ -214,7 +207,7 @@
             "text": "Clinical Diagnosis",
             "type": "group",
             "item": [
-              { "linkId": "icd10-code", "text": "Primary ICD-10-CM diagnosis code", "type": "string", "required": true },
+              { "linkId": "diagnosis-text", "text": "Diagnosis, in the dentist's words", "type": "string", "required": true },
               { "linkId": "tooth-number", "text": "Tooth number (ADA Universal Numbering System)", "type": "integer", "required": true },
               { "linkId": "clinical-narrative", "text": "Clinical narrative supporting medical necessity", "type": "text", "required": true },
               { "linkId": "pulp-vitality", "text": "Pulp vitality test result", "type": "choice", "required": true,
@@ -283,7 +276,7 @@
           {
             "linkId": "diagnosis",
             "item": [
-              { "linkId": "icd10-code", "answer": [{ "valueString": "K04.01" }] },
+              { "linkId": "diagnosis-text", "answer": [{ "valueString": "Irreversible pulpitis" }] },
               { "linkId": "tooth-number", "answer": [{ "valueInteger": 3 }] },
               {
                 "linkId": "clinical-narrative",
