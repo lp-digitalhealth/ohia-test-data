@@ -360,6 +360,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **L
 | **Priority** | Normal | Routine PA |
 | **Procedure Codes** | D3320; D2950; D2740 | Bundled treatment plan |
 | **Tooth** | Tooth #4 (FDI 15) | Maxillary right second premolar |
+| **Diagnosis** | Dental caries on pit and fissure surface penetrating into the pulp; periapical abscess without sinus | Supporting diagnoses, in the dentist's words. They go with the CDT codes D3320, D2950 and D2740; no ICD code |
 | **Supporting Info** | Reference to ARex Manifest (below) | Clinical notes documenting medical necessity and images; not inlined |
 | **Submitted Date** | 2026-07-10 | PA submission date |
 
