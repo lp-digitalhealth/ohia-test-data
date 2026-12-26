@@ -131,7 +131,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `Observation` | US Core / ODE | Periapical radiolucency finding; MOB decay finding; tooth #4 clinical findings |
 | `DiagnosticReport` | US Core / ODE | Periapical and bitewing radiograph reports |
 | `ImagingStudy` | US Core | Periapical and bitewing images (referral); post-operative radiograph (summary) — retrieved via DICOMweb per IHE 360X |
-| `MedicationStatement` | US Core | Patient-reported medications reviewed by Dr. Garcia for anesthesia/sedation risk assessment |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Patient-reported medications reviewed by Dr. Garcia for anesthesia/sedation risk assessment |
 | `ServiceRequest` | US Core / ODE | Structured dental-to-dental referral for root canal therapy and restorative treatment; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Clinical notes and proposed treatment plan transmitted as supporting documentation in the referral package |
 | `Communication` | US Core / CDex | Payer awareness notification to DentaQuest; separate thank-you note returned from Dr. Garcia to Dr. Parker |

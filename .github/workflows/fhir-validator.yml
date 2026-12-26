@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 env:
-  GUIDE: d89739716aeb30b8b94d14b3d597f6f95abf9892   # ode-ig
+  GUIDE: a1f81c482786e543a19f05776d02afadbd42842a   # ode-ig
   SUSHI: "3.21.1"
   VALIDATOR: "7.0.10"
   VALIDATOR_SHA256: ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37

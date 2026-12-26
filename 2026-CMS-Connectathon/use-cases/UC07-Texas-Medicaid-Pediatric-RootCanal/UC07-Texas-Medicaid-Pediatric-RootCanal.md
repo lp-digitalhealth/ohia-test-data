@@ -130,7 +130,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 | `DiagnosticReport` | US Core / ODE | Periapical and bitewing reports, coded with CDT |
 | `ImagingStudy` | US Core / SMART Imaging Access | Periapical, bitewing, and post-op radiographs retrieved via WADO-RS |
 | `DocumentReference` | US Core | Clinical notes, proposed treatment plan, post-treatment clinical note |
-| `MedicationStatement` | US Core | Current medications sent with the referral and reviewed for surgical risk: fluticasone, montelukast, albuterol (rescue inhaler) |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Current medications sent with the referral and reviewed for surgical risk: fluticasone, montelukast, albuterol (rescue inhaler) |
 | `Condition` (medical history) | US Core | Asthma (J45.909), sent with the referral |
 | `ServiceRequest` | US Core / ODE | Dental-to-dental referral; lifecycle `active` → `completed` |
 | `Communication` | US Core / CDex | Payer awareness notification; thank-you note to the referring dentist |

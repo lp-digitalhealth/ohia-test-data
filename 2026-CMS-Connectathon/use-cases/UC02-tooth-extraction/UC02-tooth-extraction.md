@@ -105,7 +105,7 @@ This is the first OHIA Connectathon use case to exercise **Da Vinci CRD, DTR, an
 | `Observation` | US Core / ODE | Periapical radiolucency finding; vertical root fracture finding; tooth #30 clinical findings |
 | `DiagnosticReport` | US Core / ODE | Periapical radiograph report (LOINC 62443-7); periodontal charting report |
 | `ImagingStudy` | US Core | Periapical radiographic image — transmitted with referral package |
-| `MedicationStatement` | US Core | Patient-reported medications reviewed by Dr. Maxil for surgical risk assessment |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Patient-reported medications reviewed by Dr. Maxil for surgical risk assessment |
 | `ServiceRequest` | US Core / ODE | Structured dental-to-dental referral from general dental practice to oral surgery practice; includes PA number; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Radiographs, periodontal charting, and intraoral images transmitted as supporting documentation in referral package |
 | `Questionnaire` / `QuestionnaireResponse` | Da Vinci DTR | Texas Medicaid PA documentation requirements; pre-populated from EHR data at DTR launch |
@@ -498,7 +498,7 @@ The key interoperability problem this use case addresses: the oral surgeon place
 | `Observation` | US Core / ODE | Periapical radiolucency; vertical root fracture; failing endodontic treatment |
 | `DiagnosticReport` | US Core / ODE | Periapical radiograph (LOINC 62443-7); periodontal charting |
 | `ImagingStudy` | US Core | Periapical radiographic image |
-| `MedicationStatement` | US Core | Patient-reported medications reviewed for surgical risk |
+| `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Patient-reported medications reviewed for surgical risk |
 | `ServiceRequest` | US Core / ODE | Dental-to-dental referral; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | Radiographs, periodontal charting, intraoral images in referral package |
 | `Procedure` | US Core / ODE | D7210 (surgical extraction, tooth #30); D6010 (immediate endosteal implant placement, tooth #30 site) |
