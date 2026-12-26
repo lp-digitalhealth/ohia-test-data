@@ -4,6 +4,13 @@
     "patient_id": "angela-brooks",
     "position": 1,
     "name": "No known drug allergies",
-    "none_known": true
+    "none_known": true,
+    "code": null,
+    "code_system": null,
+    "code_name": null,
+    "reaction": null,
+    "reaction_snomed": null,
+    "reaction_snomed_name": null,
+    "status": "active"
   }
 ]

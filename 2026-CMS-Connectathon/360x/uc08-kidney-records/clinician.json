@@ -8,7 +8,8 @@
     "family_name": "Voss",
     "suffix": "MD",
     "specialty_nucc": "207RN0300X",
-    "specialty": "Nephrology"
+    "specialty": "Nephrology",
+    "phone": null
   },
   {
     "id": "okafor",
@@ -19,6 +20,7 @@
     "family_name": "Okafor",
     "suffix": "DDS",
     "specialty_nucc": "1223G0001X",
-    "specialty": "General Practice Dentistry"
+    "specialty": "General Practice Dentistry",
+    "phone": null
   }
 ]

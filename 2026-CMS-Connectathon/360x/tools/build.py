@@ -104,7 +104,7 @@ phone = lambda o, use="WP": f'<telecom use="{use}" value="tel:+1-{o["phone"]}"/>
 person = lambda p: f"<name><given>{p['given']}</given><family>{p['family']}</family><suffix>{p['suffix']}</suffix></name>"
 
 def organization(o, tag):
-    return f'<{tag}><id root="{o["oid"]}"/><name>{escape(o["name"])}</name>{phone(o)}{address(o)}</{tag}>'
+    return f'<{tag}><id root="{o["oid"]}"/><id root="{NPI}" extension="{o["npi"]}"/><name>{escape(o["name"])}</name>{phone(o)}{address(o)}</{tag}>'
 
 def author(p, day):
     return (f'<author>{template("2.16.840.1.113883.10.20.22.4.119")}<time value="{day}"/><assignedAuthor>'
@@ -114,6 +114,7 @@ def author(p, day):
 def document(name, when, writer, reader, templates, kind, title, body, encounter=None, answers=False):
     """The document header, which every C-CDA here shares, around a body."""
     o, day = writer["org"], when.strftime("%Y%m%d")
+    asked = BACKGROUND if o is KIDNEY else "NI"
     ids = f'<id root="{KIDNEY_MRN_OID}" extension="{PATIENT["kidney_mrn"]}"/>'
     if o is DENTAL:
         ids += f'<id root="{DENTAL_MRN_OID}" extension="{PATIENT["dental_mrn"]}"/>'
@@ -128,7 +129,7 @@ def document(name, when, writer, reader, templates, kind, title, body, encounter
            f'<recordTarget><patientRole>{ids}{address(PATIENT, "HP")}{phone(PATIENT, "HP")}'
            f'<patient><name use="L"><given>{PATIENT["given"]}</given><family>{PATIENT["family"]}</family></name>'
            f'{code("F", "2.16.840.1.113883.5.1", "Female", "administrativeGenderCode")}<birthTime value="{PATIENT["birth"]}"/>'
-           '<raceCode nullFlavor="NI"/><ethnicGroupCode nullFlavor="NI"/>'
+           f'<raceCode nullFlavor="{asked}"/><ethnicGroupCode nullFlavor="{asked}"/>'
            '<languageCommunication><languageCode code="en"/><preferenceInd value="true"/></languageCommunication>'
            f'</patient>{organization(o, "providerOrganization")}</patientRole></recordTarget>',
            f'<author><time value="{cda_time(when)}"/><assignedAuthor><id root="{NPI}" extension="{writer["npi"]}"/>'

@@ -43,6 +43,27 @@ Not built: appointment messages for the later visits, and the secure email aroun
 
 Use them to test a system that must *build* message 01 from its own data.
 
+**Columns for US Core.** Most are empty (`null`), because Angela's story does not say. An empty column adds nothing to a message.
+
+| File | Column | Filled with |
+|---|---|---|
+| `practice` | `npi` | The practice's own test NPI |
+| `clinician` | `phone` | The clinician's own number, if not the practice's |
+| `patient` | `race_code`, `ethnicity_code` | A category of US Core, by its CDC code, or `ASKU` (asked, and not answered) or `UNK` |
+| | `race`, `ethnicity` | The words for it |
+| | `birth_sex` | `F`, `M` or `UNK` |
+| `coverage` | `group_number`, `plan_number` | As on the insurance card |
+| | `relationship` | Who the patient is to the insured person: `self`, `spouse` or `child` |
+| | `insured_given_name`, `insured_family_name`, `insured_birth_date` | The insured person, if that is not the patient |
+| `problem` | `status`, `ended` | `active`, `inactive` or `resolved`; the last day |
+| `medication` | `status` | `active`, `on-hold`, `stopped` or `completed` |
+| | `dose`, `dose_unit`, `directions` | The amount for one time, its UCUM unit, and the words on the label |
+| | `started`, `ended` | The first and the last day |
+| | `prescriber_id`, `prescribed_on` | Only if the practice knows who prescribed it. Who wrote the list is not enough |
+| `allergy` | `code`, `code_system`, `code_name` | The substance, in `RxNorm` or `SNOMED CT` |
+| | `reaction`, `reaction_snomed`, `reaction_snomed_name` | What happened |
+| | `status` | `active`, `inactive` or `resolved` |
+
 ## Check the messages
 
 Everything is written from one list of facts, `tools/facts.py`: the messages by `tools/build.py`, the records by `tools/records.py`. Change the facts, not the files.

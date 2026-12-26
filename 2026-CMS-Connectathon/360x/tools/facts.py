@@ -5,13 +5,13 @@ All people are synthetic. Object identifiers under 2.999 are the registered exam
 """
 OID = "2.999.360.8"
 KIDNEY = {
-    "name": "The Kidney and Hypertension Center", "oid": OID + ".1",
+    "name": "The Kidney and Hypertension Center", "oid": OID + ".1", "npi": "2900000219",
     "street": "4805 Montgomery Road #156", "city": "Cincinnati", "state": "OH", "zip": "45212",
     "phone": "513-555-0140", "direct": "referrals@direct.khc.example.org",
     "practice": ("394589003", "Nephrology"),
 }
 DENTAL = {
-    "name": "Northside Health Center", "oid": OID + ".2",
+    "name": "Northside Health Center", "oid": OID + ".2", "npi": "2900000227",
     "street": "3917 Spring Grove Avenue", "city": "Cincinnati", "state": "OH", "zip": "45223",
     "phone": "513-555-0150", "direct": "referrals@direct.northside-health.example.org",
     "practice": ("394812008", "Dental medicine specialties"),
@@ -26,6 +26,8 @@ OKAFOR = {"npi": "2100000258", "given": "Samuel", "family": "Okafor", "suffix": 
 PATIENT = {"given": "Angela", "family": "Brooks", "birth": "19680912", "sex": "F",
            "street": "2714 Hackberry Street", "city": "Cincinnati", "state": "OH", "zip": "45206",
            "phone": "513-555-0142", "kidney_mrn": "KHC-0061142", "dental_mrn": "NS-0048821"}
+# Race and ethnicity: asked, declined to answer. HL7's word for that is ASKU. Only the kidney practice asked.
+BACKGROUND = "ASKU"
 MEMBER_ID = "H12345678"
 
 REQUEST = ("Oral evaluation before kidney transplant. Please examine, treat any oral infection, "

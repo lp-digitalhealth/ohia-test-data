@@ -12,6 +12,11 @@
     "state": "OH",
     "zip": "45206",
     "phone": "513-555-0142",
-    "language": "en"
+    "language": "en",
+    "race_code": "ASKU",
+    "race": null,
+    "ethnicity_code": "ASKU",
+    "ethnicity": null,
+    "birth_sex": null
   }
 ]

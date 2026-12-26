@@ -54,6 +54,8 @@ CASES = [  # what is broken, folder, file, how, words the complaint must contain
     ("code outside HL7's value set", "01-request-coded", D, replace(b'<code code="57133-1" codeSystem="2.16.840.1.113883.6.1" displayName="Referral note"/>', b'<code code="99999-9" codeSystem="2.16.840.1.113883.6.1" displayName="Referral note"/>'), "99999-9 is not on HL7's list"),
     ("a medication coded by ingredient only", "01-request-coded", D, replace(b'code="1163766"', b'code="32968"'), "32968 is not on HL7's list"),
     ("element out of place", "07-outcome", D, replace(b'<realmCode code="US"/>', b'<wrong/>'), "schema:"),
+    ("a practice without its NPI", "01-request-coded", D, replace(b'<id root="2.16.840.1.113883.4.6" extension="2900000219"/>', b""), "own NPI"),
+    ("race and ethnicity as if nobody had asked", "01-request-coded", D, replace(b'"ASKU"', b'"NI"'), "asked and declined"),
     ("text note called a Referral Note", "02-request-semi-structured", D, replace(b"10.20.22.1.9", b"10.20.22.1.14"), "entries required"),
     ("a priority code in the note", "01-request-coded", D, replace(b'<statusCode code="active"/><effectiveTime value="20270202"/><author>', b'<statusCode code="active"/><effectiveTime value="20270202"/><priorityCode code="UR" codeSystem="2.16.840.1.113883.5.7"/><author>'), "a priorityCode is present"),
     ("the word urgent in a letter", "03c-request-plain-letter", "letter.txt", replace(b"Please see by 2027-02-16", b"URGENT"), "a priority word is present"),
@@ -73,6 +75,7 @@ CASES = [  # what is broken, folder, file, how, words the complaint must contain
 RECORDS = [  # the practice's own records: file, how, words the complaint must contain
     ("a medication lost from the records", "medication.json", replace(b'"Clopidogrel"', b'"X"'), "fact missing: Clopidogrel"),
     ("a referral for a patient who is not there", "referral_order.json", replace(b'"angela-brooks"', b'"nobody"'), "not there: nobody"),
+    ("a prescriber who is not there", "medication.json", replace(b'"prescriber_id": null', b'"prescriber_id": "nobody"'), "not there: nobody"),
     ("a table that is not JSON", "patient.json", lambda p: p.write_bytes(b"{"), "cannot be read"),
     ("a table that is missing", "allergy.json", lambda p: p.unlink(), "missing or unexpected"),
 ]
