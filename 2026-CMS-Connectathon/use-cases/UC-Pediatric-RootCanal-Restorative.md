@@ -367,7 +367,7 @@ Joe's dental benefit is administered by **DentaQuest** under **Texas Medicaid**.
 | **Priority** | Normal | Routine PA |
 | **Procedure Codes** | D3320 (endodontic therapy, bicuspid); D2950 (core build-up); D2740 (crown — porcelain/ceramic) | Bundled treatment plan |
 | **Tooth** | Tooth #4 (FDI: 15) | Maxillary right first premolar |
-| **Diagnosis** | Dental caries on pit and fissure surface penetrating into the pulp; periapical abscess without sinus | Supporting diagnoses, in the dentist's words. They go with the CDT codes D3320, D2950 and D2740; no ICD code |
+| **Diagnosis** | Caries penetrating into pulp; periapical abscess without sinus | Supporting diagnoses, in the dentist's words, in the completed questionnaire that goes with the request and its CDT codes D3320, D2950 and D2740. No ICD code |
 | **Supporting Info** | Periapical radiograph (LOINC 62443-7); bitewing radiograph (LOINC 62441-1); clinical narrative documenting medical necessity | Required per DTR/DentaQuest documentation rules |
 | **Submitted Date** | 2026-07-11 | PA submission date |
 

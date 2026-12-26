@@ -41,6 +41,8 @@ HEALING = "improved glycemic control supports periodontal healing"
 
 WORDS = {
     UC02: ("| **Diagnosis** | Periapical abscess without sinus; non-restorable tooth — vertical root fracture |",
+           "includes the diagnosis in the dentist's words",
+           "and dental diagnosis in the dentist's words, in a format",
            "Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively",
            "- Non-restorable tooth — vertical root fracture below CEJ",
            "- Non-restorable — vertical root fracture confirmed"),
@@ -72,8 +74,9 @@ WORDS = {
            "TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device",
            "improved sleep and reduced daytime sleepiness"),
     UC05_I4: ("improved sleep and reduced daytime sleepiness",),
-    UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4", PA_CARIES),
-    OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4", PA_CARIES),
+    UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4", PA_CARIES, "with CDT codes, tooth number, and diagnoses in words"),
+    OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4",
+            "| **Diagnosis** | Caries penetrating into pulp; periapical abscess without sinus |", "includes the diagnosis in the dentist's words"),
 } | {case: ("| Periodontitis | Generalized, Stage II, Grade B. " + UC08_PERIO + " |",
             "| Tooth #19 | Periapical abscess: periapical radiolucency with localized swelling; gross caries; non-restorable |",
             "| Tooth #3 | Retained roots; periapical radiolucency |",

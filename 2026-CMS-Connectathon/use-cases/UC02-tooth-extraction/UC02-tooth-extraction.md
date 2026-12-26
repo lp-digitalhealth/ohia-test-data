@@ -129,7 +129,7 @@ This is the first OHIA Connectathon use case to exercise **Da Vinci CRD, DTR, an
 
 2. **DTR pre-population from a dental EHR** — DTR questionnaire pre-population is tested against a dental practice management system's FHIR endpoint rather than a medical EHR. The test validates whether dental EHR data — tooth number, CDT code, periapical radiographic findings, diagnosis — can pre-populate a payer PA questionnaire via DTR without manual data entry.
 
-3. **PAS for a CDT-coded dental procedure** — Da Vinci PAS is tested with CDT procedure codes (D7210) and dental benefit plan prior authorization rules. This is the first OHIA Connectathon use of PAS in a dental-only benefit context. The test validates whether the `Claim` (PA) resource can correctly carry a CDT code, tooth number (ADA Universal Tooth Designation System — confirmed directly with the ADA that FDI notation is not used for US dental data) in a format that a dental benefit payer can adjudicate.
+3. **PAS for a CDT-coded dental procedure** — Da Vinci PAS is tested with CDT procedure codes (D7210) and dental benefit plan prior authorization rules. This is the first OHIA Connectathon use of PAS in a dental-only benefit context. The test validates whether the `Claim` (PA) resource can correctly carry a CDT code, tooth number (ADA Universal Tooth Designation System — confirmed directly with the ADA that FDI notation is not used for US dental data), and dental diagnosis in the dentist's words, in a format that a dental benefit payer can adjudicate.
 
 4. **PA number carried through referral and claim** — The PA number returned in the `ClaimResponse` must be carried forward into the `ServiceRequest` (referral) and the 837D claim. The test validates this chain of custody: PA approved → PA number in referral → PA number on 837D → claim adjudicated with PA reference.
 
@@ -296,7 +296,7 @@ Frank's dental benefit is administered through **Texas Medicaid**. All dental se
 | **Priority** | Normal | Routine PA |
 | **Procedure Code** | D7210 — Surgical extraction, erupted tooth | CDT code |
 | **Tooth** | Tooth #30 (ADA Universal Tooth Designation System) | Lower right first molar |
-| **Diagnosis** | Periapical abscess without sinus; non-restorable tooth — vertical root fracture | Supporting diagnoses, in the dentist's words. They go with the CDT code D7210; no ICD code |
+| **Diagnosis** | Periapical abscess without sinus; non-restorable tooth — vertical root fracture | Supporting diagnoses, in the dentist's words, in the completed questionnaire that goes with the request and its CDT code D7210. No ICD code |
 | **Supporting Info** | Periapical radiograph (LOINC 62443-7); clinical narrative (vertical root fracture, periapical radiolucency, failed endodontic treatment); prior endodontic history | Clinical justification |
 | **Submitted Date** | 2026-07-10 | PA submission date |
 
