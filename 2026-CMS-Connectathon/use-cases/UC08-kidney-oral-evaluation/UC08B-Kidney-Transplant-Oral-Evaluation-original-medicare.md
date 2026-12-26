@@ -308,12 +308,12 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 
 **Dental findings (2027-02-04)**
 
-| Finding | Detail | ICD-10-CM |
-|---|---|---|
-| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss | `K05.322` ⚠️ |
-| Tooth #19 | Periapical abscess; non-restorable | `K04.7` |
-| Tooth #3 | Retained roots | `K08.3` |
-| Dentition | 28 teeth present; third molars previously removed | |
+| Finding | Detail |
+|---|---|
+| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss |
+| Tooth #19 | Periapical abscess; non-restorable |
+| Tooth #3 | Retained roots |
+| Dentition | 28 teeth present; third molars previously removed |
 
 Universal tooth numbering.
 
@@ -373,7 +373,7 @@ Universal tooth numbering.
 - Treatment sequence and visit spacing
 - `D7140` for both teeth; `D0170` for the re-evaluation visit
 - `D0210` and `D0330` on the same date
-- Stage II, Grade B staging with an HbA1c of 7.4%; `K05.322`
+- Stage II, Grade B staging with an HbA1c of 7.4%
 - Clopidogrel indication, and who advises the hold
 - Antibiotic prophylaxis and medication guidance
 - Lab values

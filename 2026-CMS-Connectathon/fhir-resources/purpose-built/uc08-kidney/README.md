@@ -27,7 +27,7 @@ Each bundle is cumulative and loads by itself. All entries are `PUT` by id, so l
 - **Medications in the referral** are in the note, as text, without doses (product owner, 2026-12-23).
 - **Three medication sources stay apart:** the note (I2), Angela's list (I3), Humana's history (I4).
 - **Information request (I5)** is a Da Vinci CDex data request, `partOf` the referral `Task`.
-- **Dental findings are text.** Dentists do not code diagnoses. `K05.322`, `K04.7` and `K08.3` in the story are for the claim only.
+- **Dental findings are text.** Dentists do not code diagnoses.
 - **The report (I6)** is a `DiagnosticReport` on `ode-oral-evaluation-report`, with the outcome "Findings, treatment complete".
 - **CDT codes:** `D0150`, `D0170`, `D0210`, `D0330`, `D4341`, `D7140`.
 - **Subscriptions** match every `Task` for Angela, including the information request.
