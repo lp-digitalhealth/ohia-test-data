@@ -8,10 +8,11 @@
 
 At 10:00 on February 4 Dr. Okafor examines Angela (`D0150`) and takes a full-mouth series and a panoramic radiograph (`D0210`, `D0330`). Findings:
 
-- Generalized periodontitis, stage II, grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss
-- Tooth #19: periapical abscess, non-restorable
-- Tooth #3: retained roots
-- 28 teeth present; third molars previously removed
+- Generalized periodontitis, stage II, grade B. Probing depths 4–5 mm, generalized bleeding on probing, radiographic horizontal bone loss, heavy calculus
+- Tooth #19: periapical abscess, with periapical radiolucency and localized swelling; gross caries; non-restorable
+- Tooth #3: retained roots; periapical radiolucency
+- 28 teeth present, counting #3 as retained roots; third molars (#1, #16, #17, #32) previously removed
+- Dry mouth reported
 
 At 11:15 he asks Dr. Voss's office for her dialysis schedule, recent labs, and guidance on blood thinners.
 
@@ -27,10 +28,11 @@ The office answers at 14:00 the next day.
 
 Guidance:
 
-- Dialysis Monday, Wednesday and Friday mornings. Invasive care on other days
+- Dialysis Monday, Wednesday and Friday mornings. Invasive care on other days, preferably the day after a session
 - Heparin at dialysis only
 - Continue aspirin. Hold clopidogrel five days before the extractions
-- Avoid NSAIDs. Dose antibiotics and analgesics for ESRD
+- Left arm: no blood pressure cuff, no venous access
+- Avoid NSAIDs. Select and dose any antibiotic or analgesic for ESRD; on dialysis days, give after the session
 
 Dr. Okafor schedules the extractions for Thursday, February 11. Angela stops clopidogrel on February 6.
 

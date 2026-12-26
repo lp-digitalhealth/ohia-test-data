@@ -204,22 +204,22 @@ Seven encounters, all ambulatory, all on non-dialysis days. Dialysis sessions an
 | Hypertensive chronic kidney disease, stage 5 or ESRD | `I12.0` |
 | Long-term insulin use | `Z79.4` |
 
-Dialysis access: left forearm fistula. No blood pressure cuff or IV on the left arm. No known drug allergies.
+Dialysis access: left forearm arteriovenous fistula. No blood pressure cuff or IV on the left arm. No known drug allergies.
 
 **Medications** (RxNorm ⚠️; doses omitted)
 
-| Medication | Note |
-|---|---|
-| Insulin glargine | |
-| Amlodipine | |
-| Carvedilol | |
-| Aspirin, low dose | Over the counter. Continued through dental surgery |
-| Clopidogrel (Plavix) | Held five days before the extractions (2027-02-06 to 2027-02-10) |
-| Atorvastatin | |
-| Sevelamer carbonate | |
-| Cinacalcet | |
-| Heparin | During dialysis only |
-| Epoetin alfa | At dialysis |
+| Medication | Purpose | Relevance to dental care |
+|---|---|---|
+| Insulin glargine | Diabetes | Confirm meal and insulin taken before morning visits |
+| Amlodipine | Hypertension | Calcium channel blockers are associated with gingival enlargement |
+| Carvedilol | Hypertension | |
+| Aspirin, low dose, daily | Cardiovascular prevention | Antiplatelet. Over the counter. Continued through dental surgery |
+| Clopidogrel (Plavix) | ⚠️ See Appendix 7 | Held five days before the extractions (2027-02-06 to 2027-02-10) |
+| Atorvastatin | Lipids | |
+| Sevelamer carbonate | Phosphate binder | |
+| Cinacalcet | Secondary hyperparathyroidism | |
+| Heparin | Given during dialysis sessions only | Reason invasive care is scheduled on non-dialysis days |
+| Epoetin alfa | Anemia; given at dialysis | |
 
 No oral anticoagulant. No bisphosphonate or denosumab.
 
@@ -300,20 +300,22 @@ No oral anticoagulant. No bisphosphonate or denosumab.
 
 **Guidance returned** ⚠️
 
-- Dialysis Monday, Wednesday, Friday mornings. Schedule invasive care on other days.
+- Dialysis Monday, Wednesday, Friday mornings. Schedule invasive care on other days, preferably the day after a session.
 - Heparin during dialysis only. Continue aspirin.
 - Hold clopidogrel five days before the extractions (expert opinion).
-- Avoid NSAIDs. Dose antibiotics and analgesics for ESRD.
+- Left arm: no blood pressure cuff, no venous access.
+- Avoid NSAIDs. Select and dose any antibiotic or analgesic for ESRD; on dialysis days, give after the session.
 - Antibiotic prophylaxis: per the nephrologist.
 
 **Dental findings (2027-02-04)**
 
 | Finding | Detail |
 |---|---|
-| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss |
-| Tooth #19 | Periapical abscess; non-restorable |
-| Tooth #3 | Retained roots |
-| Dentition | 28 teeth present; third molars previously removed |
+| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding on probing, radiographic horizontal bone loss, heavy calculus |
+| Tooth #19 | Periapical abscess: periapical radiolucency with localized swelling; gross caries; non-restorable |
+| Tooth #3 | Retained roots; periapical radiolucency |
+| Dentition | 28 teeth present, counting #3 as retained roots; third molars (#1, #16, #17, #32) previously removed |
+| Other | Dry mouth reported |
 
 Universal tooth numbering.
 
@@ -328,6 +330,15 @@ Universal tooth numbering.
 | 2027-02-18 | `D4341` | Scaling and root planing | Upper left quadrant (20) |
 | 2027-02-18 | `D4341` | Scaling and root planing | Lower left quadrant (30) |
 | 2027-06-15 | `D4910` | Periodontal maintenance | Full mouth |
+
+No intraoperative or post-operative complications recorded. Extraction sites were healing normally at the 2027-02-16 check.
+
+**Re-evaluation (2027-03-16)**
+
+- Extraction sites are healed
+- No swelling, drainage, or symptomatic tooth
+- Bleeding on probing is markedly reduced
+- No active oral infection identified on clinical and radiographic examination
 
 **Oral evaluation report (I6, `DiagnosticReport`)**
 
@@ -377,6 +388,7 @@ Universal tooth numbering.
 - Clopidogrel indication, and who advises the hold
 - Antibiotic prophylaxis and medication guidance
 - Lab values
+- Descriptions restored from the December 15 version: findings at #19 and #3, heavy calculus, dry mouth, the healing check, the re-evaluation, why each medicine matters, and care the day after dialysis
 - Report wording
 
 **Verify**

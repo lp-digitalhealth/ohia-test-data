@@ -14,6 +14,9 @@ UC05_I4 = "UC05-Sleep-apnea/interactions/uc05-i4-follow-up-sleep-study-and-refer
 UC07 = "UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md"
 UC08 = ("UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md",
         "UC08-kidney-oral-evaluation/UC08B-Kidney-Transplant-Oral-Evaluation-original-medicare.md")
+UC08_I = "UC08-kidney-oral-evaluation/interactions/"
+UC08_PERIO = "Probing depths 4–5 mm, generalized bleeding on probing, radiographic horizontal bone loss, heavy calculus"
+UC08_HEALED = "No swelling, drainage, or symptomatic tooth"
 OLDER = "UC-Pediatric-RootCanal-Restorative.md"
 TEACHING = ("proper brushing technique, floss instruction, and age-appropriate toothpaste guidance",
             "sent home with a toothbrush, toothpaste, and floss")
@@ -66,10 +69,19 @@ WORDS = {
     UC05_I4: ("improved sleep and reduced daytime sleepiness",),
     UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4"),
     OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4"),
-} | {case: ("| Periodontitis | Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss |",
-            "| Tooth #19 | Periapical abscess; non-restorable |", "| Tooth #3 | Retained roots |",
-            "28 teeth present; third molars previously removed",
-            "Extraction sites healed. No active oral infection.") for case in UC08}
+} | {case: ("| Periodontitis | Generalized, Stage II, Grade B. " + UC08_PERIO + " |",
+            "| Tooth #19 | Periapical abscess: periapical radiolucency with localized swelling; gross caries; non-restorable |",
+            "| Tooth #3 | Retained roots; periapical radiolucency |",
+            "| Other | Dry mouth reported |",
+            "| Calcium channel blockers are associated with gingival enlargement |",
+            "| Confirm meal and insulin taken before morning visits |",
+            "preferably the day after a session", "on dialysis days, give after the session",
+            UC08_HEALED,
+            "Extraction sites healed. No active oral infection.") for case in UC08} | {
+    UC08_I + "uc08-i5-clinical-information-request.md": (
+        UC08_PERIO, "with periapical radiolucency and localized swelling; gross caries; non-restorable",
+        "retained roots; periapical radiolucency", "Dry mouth reported"),
+    UC08_I + "uc08-i6-oral-evaluation-report.md": (UC08_HEALED,)}
 
 
 # Said once in each half of UC02 (UC02a and UC02b).

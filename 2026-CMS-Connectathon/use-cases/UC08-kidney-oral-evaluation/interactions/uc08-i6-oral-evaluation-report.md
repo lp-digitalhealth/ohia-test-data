@@ -14,7 +14,14 @@ Dr. Okafor treats Angela on non-dialysis days.
 | Tue, February 16 | Scaling and root planing, upper right and lower right (`D4341` × 2) |
 | Thu, February 18 | Scaling and root planing, upper left and lower left (`D4341` × 2) |
 
-On March 16 he re-evaluates her (`D0170`). Extraction sites are healed. No active oral infection.
+No intraoperative or post-operative complications are recorded. The extraction sites are healing normally at the February 16 check.
+
+On March 16 he re-evaluates her (`D0170`):
+
+- Extraction sites are healed
+- No swelling, drainage, or symptomatic tooth
+- Bleeding on probing is markedly reduced
+- No active oral infection identified on clinical and radiographic examination
 
 At 11:30 he sends the oral evaluation report to Dr. Voss:
 
