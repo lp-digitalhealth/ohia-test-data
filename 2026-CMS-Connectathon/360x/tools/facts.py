@@ -32,7 +32,7 @@ REQUEST = ("Oral evaluation before kidney transplant. Please examine, treat any 
            "and report your findings and treatment through this referral.")
 # name, SNOMED CT code and display (None where no exact code was verified), ICD-10-CM, onset
 PROBLEMS = [
-    ("End-stage renal disease", ("46177005", "End-stage renal disease"), "N18.6", None),
+    ("End-stage renal disease", ("433146000", "Chronic kidney disease stage 5"), "N18.6", None),
     ("Dependence on renal dialysis", ("105502003", "Dependence on renal dialysis"), "Z99.2", "202512"),
     ("Type 2 diabetes with diabetic chronic kidney disease",
      ("771000119108", "Chronic kidney disease due to type 2 diabetes mellitus"), "E11.22", None),
