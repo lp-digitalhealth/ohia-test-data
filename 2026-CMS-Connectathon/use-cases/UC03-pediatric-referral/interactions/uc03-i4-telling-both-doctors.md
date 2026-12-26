@@ -8,7 +8,7 @@
 
 Dr. Watson sends two reports at the same time.
 
-**To Dr. Smith:** aggressive periodontitis, localized, slight; scaling and root planing planned, authorization requested; oral hygiene taught; recall in six months ⚠️. He asks her to reinforce oral hygiene at medical visits.
+**To Dr. Smith:** aggressive periodontitis, localized, slight; scaling and root planing planned, authorization requested; oral hygiene taught; recall in six months. He asks her to reinforce oral hygiene at medical visits.
 
 **To the endocrinologist:** the diagnosis and planned treatment. Periodontitis and poor glycemic control make each other worse. No HbA1c was in the records received. He recommends a review of HbA1c and glycemic control.
 

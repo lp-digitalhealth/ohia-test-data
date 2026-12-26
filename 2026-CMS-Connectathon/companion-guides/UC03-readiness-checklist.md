@@ -115,4 +115,4 @@ See the [companion guide](UC03-companion-guide.md) for files and expected result
 
 - Test data checked against this document.
 - Not yet run between live systems.
-- Clinical content needs clinician review.
+- Dental content accepted by a dentist. Medical content needs review.
