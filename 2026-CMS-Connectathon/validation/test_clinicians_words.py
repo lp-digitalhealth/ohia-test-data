@@ -79,7 +79,7 @@ WORDS = {
             "preferably the day after a session", "on dialysis days, give after the session",
             "Left arm: no blood pressure cuff, no venous access",
             "third molars (#1, #16, #17, #32) previously removed", "| Phosphate binder |", "| Secondary hyperparathyroidism |",
-            "in-center hemodialysis", "Platelet count and INR are within normal limits",
+            "in-center hemodialysis", "| Heparin, unfractionated |", "Platelet count and INR are within normal limits",
             "teeth 2, 4–8 |", "teeth 25–31 |", "teeth 9–15 |", "teeth 18, 20–24 |",
             "to allow tissue response before assessing",
             "No intraoperative or post-operative complications") + UC08_HEALED + (
@@ -87,8 +87,8 @@ WORDS = {
     UC08_I + "uc08-i5-clinical-information-request.md": (
         UC08_PERIO, "with periapical radiolucency and localized swelling; gross caries; non-restorable",
         "retained roots; periapical radiolucency", "Dry mouth reported",
-        "preferably the day after a session", "Left arm: no blood pressure cuff, no venous access",
-        "on dialysis days, give after the session"),
+        "Invasive care on other days, preferably the day after a session", "Left arm: no blood pressure cuff, no venous access",
+        "for ESRD; on dialysis days, give after the session"),
     UC08_I + "uc08-i6-oral-evaluation-report.md": UC08_HEALED + ("No intraoperative or post-operative complications",)}
 
 

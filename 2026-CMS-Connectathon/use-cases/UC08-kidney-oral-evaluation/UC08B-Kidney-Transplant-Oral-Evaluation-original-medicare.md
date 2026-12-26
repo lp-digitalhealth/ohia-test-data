@@ -385,13 +385,13 @@ No intraoperative or post-operative complications recorded. Extraction sites wer
 - The date Angela should be seen by, and what it depends on
 - Treatment sequence and visit spacing
 - `D7140` for both teeth; `D0170` for the re-evaluation visit
-- The roots at #3 are taken to be exposed to the mouth, not below the gingiva. Older studies link exposed roots with a radiolucency, and removal without cutting suits a patient on aspirin and dialysis. If the dentist has to cut soft tissue or bone, `D7140` is the wrong code
+- The roots at #3 are taken to be exposed to the mouth, not below the gingiva. The December 15 version said "retained roots below the gingiva" and used a surgical code. An older Finnish clinical study, cited in a [2022 review of retained roots](https://pmc.ncbi.nlm.nih.gov/articles/PMC9324791/), found a radiolucency at 81% of exposed roots ⚠️. Removal without cutting suits a patient on aspirin and dialysis. If the dentist has to cut soft tissue or bone, `D7140` is the wrong code
 - `D0210` and `D0330` on the same date
 - Stage II, Grade B staging with an HbA1c of 7.4%
 - Clopidogrel indication, and who advises the hold
 - Antibiotic prophylaxis and medication guidance
 - Lab values
-- Descriptions restored from the December 15 version: findings at #19 and #3, heavy calculus, dry mouth, the healing check, the re-evaluation, why each medicine matters, care the day after dialysis, medicines after the session, the left arm, and the teeth in each quadrant
+- Descriptions restored from the December 15 version: findings at #19 and #3, heavy calculus, dry mouth, the healing check, the re-evaluation, why each medicine matters, care the day after dialysis, medicines after the session, the left arm, the teeth in each quadrant, in-center dialysis, unfractionated heparin, and normal platelet count and INR
 - The re-evaluation is "clinical and radiographic", but no radiograph is listed on 2027-03-16
 - Report wording
 
