@@ -120,7 +120,7 @@ This use case exercises a **dental-to-dental referral with prior authorization, 
 |---|---|---|
 | `Patient` | US Core | Joe Castle's identity across the pediatric practice, restorative practice interim FHIR server, and DentaQuest |
 | `RelatedPerson` | US Core | Linda Castle, mother/guardian, exercised for represented-patient consent and proxy notification |
-| `Consent` | US Core | Guardian consent for root canal therapy, core build-up, and crown placement, referencing the proposed `Procedure`s |
+| `Consent` | FHIR R4 (US Core 6.1.0 has no profile for it) | Guardian consent for root canal therapy, core build-up, and crown placement, referencing the proposed `Procedure`s |
 | `Coverage` | US Core / PDex | Texas Medicaid pediatric dental benefit administered by DentaQuest — Medicaid ID, plan details, benefit limitations |
 | `InsurancePlan` | Da Vinci PDex | DentaQuest pediatric dental benefit structure; covered services, exclusions, and prior authorization requirements |
 | `Practitioner` | US Core | Pediatric dental provider (Dr. Parker); restorative/endodontic provider (Dr. Garcia) |

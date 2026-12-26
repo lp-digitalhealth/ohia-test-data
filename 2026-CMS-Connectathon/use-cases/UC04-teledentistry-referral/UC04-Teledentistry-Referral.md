@@ -522,7 +522,7 @@ This use case exercises a **virtual-to-in-office provider referral in a Medicaid
 | `Location` | US Core / Plan-Net | Teledentistry virtual location (POS 02); in-office practice physical location (San Antonio, TX; POS 11) |
 | `Encounter` | US Core | Virtual encounter (POS 02); in-office encounter (POS 11) |
 | `Condition` | US Core / ODE | Irreversible pulpitis and caries documented in virtual encounter; confirmed and expanded by in-office provider; E11.9 referenced as comorbidity |
-| `Flag` | US Core | Diabetes comorbidity alert — elevated infection and healing risk — created by teledentistry provider; transmitted with referral to alert in-office care team |
+| `Flag` | FHIR R4 (US Core 6.1.0 has no profile for it) | Diabetes comorbidity alert — elevated infection and healing risk — created by teledentistry provider; transmitted with referral to alert in-office care team |
 | `MedicationStatement` | FHIR R4 (US Core 6.1.0 has no profile for it) | Metformin captured in virtual assessment; transmitted with referral |
 | `Observation` | US Core / ODE | Symptom findings from virtual encounter; periapical and bitewing findings from in-office imaging |
 | `ServiceRequest` | US Core / ODE | Structured referral; status lifecycle `active` → `completed` |

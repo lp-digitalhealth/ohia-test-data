@@ -129,7 +129,7 @@ This use case exercises a **dental-to-medical referral originating from an AI-as
 | `Observation` | US Core / ODE | Epworth Sleepiness Scale score; reported symptoms (snoring duration, daytime fatigue); HST results (AHI, oxygen desaturation nadir, RDI); appliance fit monitoring findings at follow-up visits |
 | `Questionnaire` / `QuestionnaireResponse` | US Core | Epworth Sleepiness Scale administered via the AI screening platform at dental visit; completed by patient; transmitted with referral |
 | `Condition` | US Core / ODE | Provisional screening finding (R06.83 — snoring; Z13.89 — encounter for screening); confirmed diagnosis (G47.33 — obstructive sleep apnea, adult, moderate) after HST |
-| `Flag` | US Core | High OSA risk flag created by Dr. Lee at dental visit; transmitted with referral and secondary notification to primary care |
+| `Flag` | FHIR R4 (US Core 6.1.0 has no profile for it) | High OSA risk flag created by Dr. Lee at dental visit; transmitted with referral and secondary notification to primary care |
 | `DiagnosticReport` | US Core | Home sleep test report — AHI, oxygen desaturation, RDI, sleep staging; confirms OSA diagnosis; transmitted to dental practice in post-fitting summary |
 | `ServiceRequest` | US Core | Dental-to-medical referral from Dr. Lee to Dr. Webb (sleep medicine); home sleep test order from Dr. Webb; status lifecycle `active` → `completed` |
 | `DocumentReference` | US Core | AI screening report; clinical note from Dr. Lee; physician written order (Dr. Webb) for oral appliance; letter of medical necessity |
