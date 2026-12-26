@@ -1,4 +1,5 @@
 """The clinicians' own descriptions stay in the use cases. A code or a shorter text never replaces them."""
+import re
 import unittest
 from pathlib import Path
 
@@ -11,6 +12,8 @@ UC04_I1 = "UC04-teledentistry-referral/interactions/uc04a-i1-tuesday-night-pain.
 UC05 = "UC05-Sleep-apnea/UC05-Medical-to-Dental-Sleep-Apnea.md"
 UC05_I4 = "UC05-Sleep-apnea/interactions/uc05-i4-follow-up-sleep-study-and-referral-closure.md"
 UC07 = "UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md"
+UC08 = ("UC08-kidney-oral-evaluation/UC08A-Kidney-Transplant-Oral-Evaluation.md",
+        "UC08-kidney-oral-evaluation/UC08B-Kidney-Transplant-Oral-Evaluation-original-medicare.md")
 OLDER = "UC-Pediatric-RootCanal-Restorative.md"
 TEACHING = ("proper brushing technique, floss instruction, and age-appropriate toothpaste guidance",
             "sent home with a toothbrush, toothpaste, and floss")
@@ -63,7 +66,10 @@ WORDS = {
     UC05_I4: ("improved sleep and reduced daytime sleepiness",),
     UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4"),
     OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4"),
-}
+} | {case: ("Generalized, Stage II, Grade B. Probing depths 4–5 mm, generalized bleeding, horizontal bone loss",
+            "Periapical abscess; non-restorable", "Retained roots",
+            "28 teeth present; third molars previously removed",
+            "Extraction sites healed. No active oral infection.") for case in UC08}
 
 
 # Said once in each half of UC02 (UC02a and UC02b).
@@ -73,6 +79,18 @@ TWICE = "Periapical abscess without sinus: presenting diagnosis; confirmed intra
 class CliniciansWords(unittest.TestCase):
     def test_both_halves_of_uc02_have_the_findings(self):
         self.assertEqual(2, (CASES / UC02).read_text(encoding="utf-8").count(TWICE))
+
+    def test_uc08_dentist_has_words_and_the_medical_conditions_have_codes(self):
+        for case in UC08:
+            with self.subTest(file=case):
+                text = (CASES / case).read_text(encoding="utf-8")
+                self.assertEqual([], re.findall(r"\bK\d\d(?:\.\d+)?\b", text))
+                for code in ("N18.6", "Z99.2", "E11.22", "I12.0", "Z79.4"):
+                    self.assertIn(f"| `{code}` |", text)
+
+    def test_a_physician_keeps_the_icd_code(self):
+        text = (CASES / UC03).read_text(encoding="utf-8")
+        self.assertIn("Dr. Smith documents acute gingivitis, plaque-induced (`K05.00`)", text)
 
     def test_the_original_words_are_there(self):
         for name, phrases in WORDS.items():
