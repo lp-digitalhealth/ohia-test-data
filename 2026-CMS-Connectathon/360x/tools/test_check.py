@@ -55,6 +55,9 @@ CASES = [  # what is broken, folder, file, how, words the complaint must contain
     ("a medication coded by ingredient only", "01-request-coded", D, replace(b'code="1163766"', b'code="32968"'), "32968 is not on HL7's list"),
     ("element out of place", "07-outcome", D, replace(b'<realmCode code="US"/>', b'<wrong/>'), "schema:"),
     ("text note called a Referral Note", "02-request-semi-structured", D, replace(b"10.20.22.1.9", b"10.20.22.1.14"), "entries required"),
+    ("a priority code in the note", "01-request-coded", D, replace(b'<statusCode code="active"/><effectiveTime value="20270202"/><author>', b'<statusCode code="active"/><effectiveTime value="20270202"/><priorityCode code="UR" codeSystem="2.16.840.1.113883.5.7"/><author>'), "a priorityCode is present"),
+    ("the word urgent in a letter", "03c-request-plain-letter", "letter.txt", replace(b"Please see by 2027-02-16", b"URGENT"), "a priority word is present"),
+    ("another date in the order", "01-request-coded", M, replace(b"|20270216", b"|20270217"), "TQ1-8"),
     ("a medication lost", "02-request-semi-structured", D, replace(b"Clopidogrel (Plavix)", b""), "fact missing: Clopidogrel"),
     ("a diagnosis code changed", "01-request-coded", D, replace(b"N18.6", b"N18.5"), "FHIR fixtures"),
     ("a dentist's diagnosis code", "06-interim-result", D, replace(b'nullFlavor="OTH"', b'code="K04.7" codeSystem="2.16.840.1.113883.6.90"'), "ICD-10-CM"),
@@ -108,6 +111,25 @@ def stated_once():
             yield title, [name for name, words, text in (*texts, ("records", in_records, rows))
                           if words and (words[0] in text or words[1] not in text)]
 
+def in_note(old, new):
+    """The note's text is encoded, so a plain search does not find it."""
+    encoded = lambda text: check.base64.b64encode(text.encode()).decode()
+    def change(path):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        text = check.base64.b64decode(data["content"][0]["attachment"]["data"]).decode()
+        assert old in text
+        data["content"][0]["attachment"]["data"] = encoded(text.replace(old, new))
+        path.write_text(json.dumps(data), encoding="utf-8")
+    return change
+
+I2 = "interactions/interaction-02/"
+FHIR = [  # what is broken, file, how, words the complaint must contain
+    ("a priority in the FHIR referral", I2 + "servicerequest-oral-evaluation-referral.json", replace(b'"intent": "order",', b'"intent": "order", "priority": "urgent",'), "no priority"),
+    ("no date in the FHIR task", I2 + "task-oral-evaluation-referral.json", replace(b'"restriction"', b'"_restriction"'), "must state the date"),
+    ("another date inside a bundle", "interactions/interaction-05/interaction-05-bundle.json", replace(b'"end": "2027-02-16"', b'"end": "2027-02-17"'), "must state the date"),
+    ("the word urgent in the FHIR note", I2 + "documentreference-referral-note.json", in_note("TREATMENT", "TREATMENT - URGENT"), "has a priority word"),
+]
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--rules", type=Path, required=True)
     rules, missed = check.Rules(a.parse_args().rules), []
@@ -132,8 +154,16 @@ if __name__ == "__main__":
             shutil.copytree(good, copy)
             change(copy / name)
             report(title, words, [text for _, text in check.check_records(copy)])
+    fhir = check.FIXTURES / "purpose-built/uc08-kidney"
+    assert not list(check.check_fhir(fhir)), "the good FHIR files must pass before they are broken"
+    for title, name, change, words in FHIR:
+        with tempfile.TemporaryDirectory() as t:
+            copy = Path(t) / "fhir"
+            shutil.copytree(fhir, copy)
+            change(copy / name)
+            report(title, words, [text for _, text in check.check_fhir(copy)])
     for title, behind in stated_once():
         report(f"{title} changed in facts.py", "all follow", [f"not changed: {behind}"] if behind else ["all follow"])
-    total = len(CASES) + len(RECORDS) + len(PAYER_FACTS)
+    total = len(CASES) + len(RECORDS) + len(FHIR) + len(PAYER_FACTS)
     print(f"{total - len(missed)} of {total} deliberate mistakes caught")
     sys.exit(bool(missed))

@@ -14,7 +14,6 @@
   ],
   "status": "completed",
   "intent": "order",
-  "priority": "urgent",
   "category": [
     {
       "coding": [
@@ -35,6 +34,9 @@
   },
   "encounter": {
     "reference": "Encounter/encounter-nephrology-visit"
+  },
+  "occurrencePeriod": {
+    "end": "2027-02-16"
   },
   "authoredOn": "2027-02-02T11:00:00-05:00",
   "requester": {

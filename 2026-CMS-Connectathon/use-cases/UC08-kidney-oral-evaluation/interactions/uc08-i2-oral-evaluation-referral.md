@@ -6,7 +6,7 @@
 
 ## What happens
 
-Angela has had no dental care in more than three years. At 11:00 Dr. Voss refers her to Northside for an oral evaluation and treatment before transplant. Priority is urgent.
+Angela has had no dental care in more than three years. At 11:00 Dr. Voss refers her to Northside for an oral evaluation and treatment before transplant. She asks that Angela be seen by February 16.
 
 The referral includes:
 
@@ -26,7 +26,7 @@ At 11:30 Northside accepts and schedules Angela for February 4 at 10:00.
 
 | Resource | Content |
 |---|---|
-| `ServiceRequest` | Referral `REF-2027-008`, `active`, urgent |
+| `ServiceRequest` | Referral `REF-2027-008`, `active`, to be seen by February 16 (`occurrencePeriod.end`) |
 | `Task` | `requested`, `referral-sent`; then `accepted`, `scheduled`, owner Northside |
 | `DocumentReference` | Referral note |
 | `Condition` (five), `AllergyIntolerance`, `Coverage` (two) | Sent with the referral |

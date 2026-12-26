@@ -23,7 +23,6 @@
     ]
   },
   "intent": "order",
-  "priority": "urgent",
   "code": {
     "coding": [
       {
@@ -49,6 +48,11 @@
   "requester": {
     "reference": "Organization/org-kidney-hypertension-center",
     "display": "The Kidney and Hypertension Center"
+  },
+  "restriction": {
+    "period": {
+      "end": "2027-02-16"
+    }
   },
   "input": [
     {

@@ -48,7 +48,7 @@ def tables():
                       "written_at": SENT.isoformat(), "history": HISTORY, "assessment": "\n".join(PRECAUTIONS)}],
         "referral_order": [{"id": REFERRAL_ID, "patient_id": PATIENT_ID, "visit_id": VISIT_ID, "document_id": "note-2027-02-02",
                             "ordered_by_id": "voss", "refer_to_id": "okafor", "ordered_at": SENT.isoformat(),
-                            "priority": "urgent", "seen_by": day(SEEN_BY),
+                            "seen_by": day(SEEN_BY),
                             "title": "oral evaluation before kidney transplant", "reason": REQUEST}],
     }
 

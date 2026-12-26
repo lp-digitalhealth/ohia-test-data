@@ -81,7 +81,7 @@ The `ServiceRequest` is the referral and is updated only by the nephrology pract
 ### 4a. Nephrology practice / EHR (I2, I5, I6)
 
 1. Load [`patient-angela-brooks.json`](../fhir-resources/purpose-built/uc08-kidney/base/patients/patient-angela-brooks.json), both coverages and the five conditions.
-2. **I2:** Send [`servicerequest-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/servicerequest-oral-evaluation-referral.json) and [`task-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral.json) with the referenced resources. A practice without FHIR sends the [360X messages](../360x/README.md).
+2. **I2:** Send [`servicerequest-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/servicerequest-oral-evaluation-referral.json) and [`task-oral-evaluation-referral.json`](../fhir-resources/purpose-built/uc08-kidney/interactions/interaction-02/task-oral-evaluation-referral.json) with the referenced resources. The date to be seen by is in `ServiceRequest.occurrencePeriod.end` and `Task.restriction.period.end`; send no `priority`. A practice without FHIR sends the [360X messages](../360x/README.md).
 3. **I3:** Serve Angela's records to her app (§170.315(g)(10)).
 4. **I5:** Receive the information request. Return the labs and guidance. Set the request to `completed`.
 5. **I6:** Receive the oral evaluation report. Set the referral to `completed`.

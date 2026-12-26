@@ -172,7 +172,7 @@ def reason(name, day):
            f'<id root="{REFERRAL_OID}" extension="{REFERRAL_ID}"/>'
            f'{code("103696004", SNOMED, "Patient referral to specialist")}<text><reference value="#reason"/></text>'
            f'<statusCode code="active"/><effectiveTime value="{day}"/>'
-           f'{code("UR", "2.16.840.1.113883.5.7", "urgent", "priorityCode")}{author(VOSS, day)}</act></entry>')
+           f'{author(VOSS, day)}</act></entry>')
     return section("1.3.6.1.4.1.19376.1.5.3.1.3.1", "2014-06-09", ("42349-1", "Reason for referral"), "Reason for Referral",
                    f'<paragraph ID="reason">{escape(REQUEST)}</paragraph>', act)
 
@@ -280,7 +280,7 @@ def request_text(name, when):
 
 def letter(when):
     lines = [KIDNEY["name"], f"{KIDNEY['street']}, {KIDNEY['city']}, {KIDNEY['state']} {KIDNEY['zip']}",
-             f"Phone {KIDNEY['phone']}", "", when.strftime("%Y-%m-%d"), f"Referral {REFERRAL_ID}  URGENT", "",
+             f"Phone {KIDNEY['phone']}", "", when.strftime("%Y-%m-%d"), f"Referral {REFERRAL_ID}", f"Please see by {SEEN_BY[:4]}-{SEEN_BY[4:6]}-{SEEN_BY[6:]}", "",
              f"To: Samuel Okafor, DDS, {DENTAL['name']}",
              f"Re: {PATIENT['given']} {PATIENT['family']}, born 1968-09-12, our chart {PATIENT['kidney_mrn']}", "",
              "Dear Dr. Okafor,", "", "REASON FOR REFERRAL", REQUEST, "", "HISTORY", HISTORY, "",
