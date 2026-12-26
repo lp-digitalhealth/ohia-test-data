@@ -22,6 +22,9 @@ OLDER = "UC-Pediatric-RootCanal-Restorative.md"
 TEACHING = ("proper brushing technique, floss instruction, and age-appropriate toothpaste guidance",
             "sent home with a toothbrush, toothpaste, and floss")
 
+AGGRESSIVE = ("Aggressive, not chronic: chronic periodontitis is a slow adult disease, whereas the rapid breakdown seen here in a "
+              "child with poorly controlled Type 1 diabetes is the aggressive pattern.")
+PA_CARIES = "| **Diagnosis** | Dental caries on pit and fissure surface penetrating into the pulp; periapical abscess without sinus |"
 EXAM = ("Timothy has lost two teeth (both lower central incisors): one site remains edentulous; one adult tooth is "
         "partially erupted",
         "pain around the area of the missing teeth",
@@ -37,11 +40,14 @@ DIAGNOSIS = ("early-stage periodontitis (aggressive periodontitis, localized, sl
 HEALING = "improved glycemic control supports periodontal healing"
 
 WORDS = {
-    UC02: ("Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively",
+    UC02: ("| **Diagnosis** | Periapical abscess without sinus; non-restorable tooth — vertical root fracture |",
+           "includes the diagnosis in the dentist's words",
+           "and dental diagnosis in the dentist's words, in a format",
+           "Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively",
            "- Non-restorable tooth — vertical root fracture below CEJ",
            "- Non-restorable — vertical root fracture confirmed"),
     UC03: EXAM + TEACHING + (
-           PLAQUE, BOTH_WAYS, HEALING, DIAGNOSIS,
+           AGGRESSIVE, PLAQUE, BOTH_WAYS, HEALING, DIAGNOSIS,
            "Given Timothy's age and dental development, this is a clinically significant finding.",
            "bidirectionally linked — coordination with endocrinologist recommended",
            "recommend HbA1c review and diabetes management reassessment",
@@ -53,7 +59,7 @@ WORDS = {
            "Six-month dental recall with periodontal reassessment",
            "may complicate insulin management"),
     UC03_I + "uc03-i1-checkup-finds-something-else.md": EXAM,
-    UC03_I + "uc03-i3-three-months-later.md": TEACHING + (PLAQUE, "E" + DIAGNOSIS[1:], "Unusual to see in a seven-year-old."),
+    UC03_I + "uc03-i3-three-months-later.md": TEACHING + (AGGRESSIVE, PLAQUE, "E" + DIAGNOSIS[1:], "Unusual to see in a seven-year-old."),
     UC03_I + "uc03-i4-telling-both-doctors.md": (BOTH_WAYS, HEALING, "Periodontitis may also complicate insulin management"),
     UC04: ("Clinical presentation consistent with suspected irreversible pulpitis, tooth #9.",
            "Irreversible pulpitis: presenting diagnosis (virtual); confirmed (in-office)\n",
@@ -68,8 +74,9 @@ WORDS = {
            "TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device",
            "improved sleep and reduced daytime sleepiness"),
     UC05_I4: ("improved sleep and reduced daytime sleepiness",),
-    UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4"),
-    OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4"),
+    UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4", PA_CARIES, "with CDT codes, tooth number, and diagnoses in words"),
+    OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4",
+            "| **Diagnosis** | Caries penetrating into pulp; periapical abscess without sinus |", "includes the diagnosis in the dentist's words"),
 } | {case: ("| Periodontitis | Generalized, Stage II, Grade B. " + UC08_PERIO + " |",
             "| Tooth #19 | Periapical abscess: periapical radiolucency with localized swelling; gross caries; non-restorable |",
             "| Tooth #3 | Retained roots; periapical radiolucency |",

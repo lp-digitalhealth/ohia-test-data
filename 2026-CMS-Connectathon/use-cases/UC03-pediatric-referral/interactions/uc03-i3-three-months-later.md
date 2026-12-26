@@ -12,7 +12,7 @@
 - 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss ⚠️
 - Two bitewings (`D0272`): bone loss at the lower right and lower left first primary molars ⚠️
 - Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it
-- Early-stage periodontitis (aggressive periodontitis, localized, slight), consistent with the accelerated periodontal disease trajectory associated with poorly controlled Type 1 diabetes. Unusual to see in a seven-year-old.
+- Early-stage periodontitis (aggressive periodontitis, localized, slight), consistent with the accelerated periodontal disease trajectory associated with poorly controlled Type 1 diabetes. Unusual to see in a seven-year-old. Aggressive, not chronic: chronic periodontitis is a slow adult disease, whereas the rapid breakdown seen here in a child with poorly controlled Type 1 diabetes is the aggressive pattern.
 - Plan: scaling and root planing, lower right and lower left quadrants (`D4341` × 2), to remove supragingival and subgingival plaque and calculus
 - The hygienist gives oral hygiene education to Timothy and his grandmother, including proper brushing technique, floss instruction, and age-appropriate toothpaste guidance (`D1330`). Timothy is sent home with a toothbrush, toothpaste, and floss
 
