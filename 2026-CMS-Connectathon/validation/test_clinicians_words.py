@@ -15,7 +15,8 @@ OLDER = "UC-Pediatric-RootCanal-Restorative.md"
 TEACHING = ("proper brushing technique, floss instruction, and age-appropriate toothpaste guidance",
             "sent home with a toothbrush, toothpaste, and floss")
 
-EXAM = ("one site remains edentulous; one adult tooth is partially erupted",
+EXAM = ("Timothy has lost two teeth (both lower central incisors): one site remains edentulous; one adult tooth is "
+        "partially erupted",
         "pain around the area of the missing teeth",
         "A significant amount of gingivitis is present on examination",
         "acute gingivitis, plaque-induced",
@@ -24,6 +25,8 @@ EXAM = ("one site remains edentulous; one adult tooth is partially erupted",
         "and periodontal tissue healing")
 PLAQUE = "to remove supragingival and subgingival plaque and calculus"
 BOTH_WAYS = "exacerbates glycemic dysregulation, and poor glycemic control accelerates periodontal disease progression"
+DIAGNOSIS = ("early-stage periodontitis (aggressive periodontitis, localized, slight), consistent with the accelerated "
+             "periodontal disease trajectory associated with poorly controlled Type 1 diabetes")
 HEALING = "improved glycemic control supports periodontal healing"
 
 WORDS = {
@@ -31,7 +34,11 @@ WORDS = {
            "- Non-restorable tooth — vertical root fracture below CEJ",
            "- Non-restorable — vertical root fracture confirmed"),
     UC03: EXAM + TEACHING + (
-           PLAQUE, BOTH_WAYS, HEALING,
+           PLAQUE, BOTH_WAYS, HEALING, DIAGNOSIS,
+           "Given Timothy's age and dental development, this is a clinically significant finding.",
+           "bidirectionally linked — coordination with endocrinologist recommended",
+           "recommend HbA1c review and diabetes management reassessment",
+           "Coordinate recall with dental provider at six months",
            "poorly controlled at time of referral, presenting with acute gingivitis",
            "Diabetes significantly elevates risk of rapid periodontitis progression.",
            "limited caregiver medical history knowledge reinforces need for pre-encounter record delivery",
@@ -39,14 +46,17 @@ WORDS = {
            "Six-month dental recall with periodontal reassessment",
            "may complicate insulin management"),
     UC03_I + "uc03-i1-checkup-finds-something-else.md": EXAM,
-    UC03_I + "uc03-i3-three-months-later.md": TEACHING + (PLAQUE,),
-    UC03_I + "uc03-i4-telling-both-doctors.md": (BOTH_WAYS, HEALING),
+    UC03_I + "uc03-i3-three-months-later.md": TEACHING + (PLAQUE, "E" + DIAGNOSIS[1:], "Unusual to see in a seven-year-old."),
+    UC03_I + "uc03-i4-telling-both-doctors.md": (BOTH_WAYS, HEALING, "Periodontitis may also complicate insulin management"),
     UC04: ("Clinical presentation consistent with suspected irreversible pulpitis, tooth #9.",
+           "Irreversible pulpitis: presenting diagnosis (virtual); confirmed (in-office)\n",
            "Periapical abscess without sinus: confirmed in-office (radiographic)",
            "confirmed (in-office); resolved by extraction",
            "Secondary caries tooth #3; moderate caries teeth #4 and #12"),
     UC04_I1: ("is consistent with suspected irreversible pulpitis in tooth #9",),
     UC05: ("The dentist does not diagnose OSA. The dentist determines whether Maya is a safe oral-appliance candidate.",
+           "Patient is dentally appropriate for a custom titratable mandibular advancement device. No active periodontal "
+           "infection. No unstable dentition. No TMJ contraindication. Adequate protrusive range for titration.",
            "an unattended home sleep apnea test",
            "TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device",
            "improved sleep and reduced daytime sleepiness"),
@@ -56,7 +66,14 @@ WORDS = {
 }
 
 
+# Said once in each half of UC02 (UC02a and UC02b).
+TWICE = "Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively"
+
+
 class CliniciansWords(unittest.TestCase):
+    def test_both_halves_of_uc02_have_the_findings(self):
+        self.assertEqual(2, (CASES / UC02).read_text(encoding="utf-8").count(TWICE))
+
     def test_the_original_words_are_there(self):
         for name, phrases in WORDS.items():
             text = (CASES / name).read_text(encoding="utf-8")

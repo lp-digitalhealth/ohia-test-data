@@ -21,3 +21,5 @@ jobs:
         run: node --test npi/npi.test.js
       - name: Check every NPI against the registry
         run: node npi/validate.js
+      - name: The clinicians' descriptions are still in the use cases
+        run: python3 validation/test_clinicians_words.py
