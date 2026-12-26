@@ -12,8 +12,8 @@
 - 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss ⚠️
 - Two bitewings (`D0272`): bone loss at the lower right and lower left first primary molars ⚠️
 - Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it
-- Plan: scaling and root planing, lower right and lower left quadrants (`D4341` × 2)
-- The hygienist teaches Timothy and his grandmother brushing and flossing (`D1330`)
+- Plan: scaling and root planing, lower right and lower left quadrants (`D4341` × 2), to remove supragingival and subgingival plaque and calculus
+- The hygienist gives oral hygiene education to Timothy and his grandmother, including proper brushing technique, floss instruction, and age-appropriate toothpaste guidance (`D1330`). Timothy is sent home with a toothbrush, toothpaste, and floss
 
 **Prior authorization.** Dr. Watson signs the order, and the plan returns that prior authorization is required. The questionnaire is completed from the record. The request goes through Connie to BeneCare for intake and Gainwell for the decision, with the risk assessment and the radiograph report. Gainwell retrieves the two images.
 

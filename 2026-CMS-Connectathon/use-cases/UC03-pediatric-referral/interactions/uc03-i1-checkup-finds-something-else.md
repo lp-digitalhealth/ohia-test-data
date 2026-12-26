@@ -10,14 +10,14 @@ Timothy, 7, comes for a well-child visit. He has Type 1 diabetes, a CGM and an i
 
 Dr. Smith's oral health assessment:
 
-- Both lower central baby incisors lost; one site empty, one adult tooth partly erupted
-- Pain around the missing teeth
-- Gingivitis (`K05.00`)
-- Tobacco smoke at home (`Z77.22`)
+- Two teeth lost (both lower central incisors, primary): one site remains edentulous; one adult tooth is partially erupted
+- Timothy has complained of pain around the area of the missing teeth
+- A significant amount of gingivitis is present on examination. Dr. Smith documents acute gingivitis, plaque-induced (`K05.00`)
+- Timothy's household includes tobacco smoke exposure (`Z77.22`)
 
 No probing and no radiographs. She does not recognize how severe the disease is.
 
-She flags the diabetes as a risk for periodontal disease and refers Timothy for a dental evaluation, routine priority. BeneCare's directory lists Dr. Watson: HUSKY B, accepting new patients, within 20 miles. The referral goes to his practice through Connie.
+She is concerned that without dental intervention it will rapidly progress to periodontitis — a risk substantially elevated by Timothy's poorly controlled Type 1 diabetes, which impairs immune response and periodontal tissue healing. She flags the diabetes as an elevated periodontal risk factor and refers Timothy for a dental evaluation, routine priority. BeneCare's directory lists Dr. Watson: HUSKY B, accepting new patients, within 20 miles. The referral goes to his practice through Connie.
 
 On May 19 Dr. Watson's practice accepts and books the first open appointment, August 13.
 

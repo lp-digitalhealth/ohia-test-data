@@ -42,12 +42,12 @@ He has HUSKY B, Connecticut's Children's Health Insurance Program (CHIP), for me
 
 **Well-child visit, May 14, 2026.** Dr. Laura Smith, pediatrician at Northeast Medical Group, does an oral health assessment.
 
-- Both lower central baby incisors lost; one site empty, one adult tooth partly erupted
-- Pain around the missing teeth
-- Gingivitis (`K05.00`)
-- Tobacco smoke at home (`Z77.22`)
+- Two teeth lost (both lower central incisors, primary): one site remains edentulous; one adult tooth is partially erupted
+- Timothy has complained of pain around the area of the missing teeth
+- A significant amount of gingivitis is present on examination. Dr. Smith documents acute gingivitis, plaque-induced (`K05.00`)
+- Timothy's household includes tobacco smoke exposure (`Z77.22`)
 
-She does not probe the gums or take radiographs, and does not recognize how severe the disease is. She flags the diabetes as a risk for periodontal disease and refers Timothy for a dental evaluation, routine priority. The insulin, from the personal health record app his family chose, travels with the referral.
+She does not probe the gums or take radiographs, and does not recognize how severe the disease is. She is concerned that without dental intervention it will rapidly progress to periodontitis — a risk substantially elevated by Timothy's poorly controlled Type 1 diabetes, which impairs immune response and periodontal tissue healing. She flags the diabetes as an elevated periodontal risk factor and refers Timothy for a dental evaluation, routine priority. The insulin, from the personal health record app his family chose, travels with the referral.
 
 BeneCare, which runs the dental network for HUSKY, lists Dr. David Watson in its directory: pediatric dentist, Cornell Scott-Hill Health Center. The referral goes to his practice through Connie, the state health information exchange (HIE). The first open appointment is three months away.
 
@@ -59,16 +59,16 @@ BeneCare, which runs the dental network for HUSKY, lists Dr. David Watson in its
 |---|---|---|
 | Lower right quadrant | 4–5 mm pockets with bleeding; early attachment loss; bone loss at the first primary molar | Scaling and root planing (`D4341`) |
 | Lower left quadrant | The same | Scaling and root planing (`D4341`) |
-| Lower central incisors | One site empty; one adult tooth partly erupted | Monitor at recall |
+| Lower central incisors | One site remains edentulous; one adult tooth partially erupted | Monitor at recall |
 
-Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it. The hygienist teaches Timothy and his grandmother brushing and flossing (`D1330`).
+Diagnosis: aggressive periodontitis, localized, slight. The gingivitis seen in May was the visible part of it. Scaling and root planing is planned to remove supragingival and subgingival plaque and calculus. The hygienist gives oral hygiene education to Timothy and his grandmother, including proper brushing technique, floss instruction, and age-appropriate toothpaste guidance (`D1330`). Timothy is sent home with a toothbrush, toothpaste, and floss.
 
 `D4341` needs prior authorization. Dr. Watson sends the request the same day with the risk assessment and the radiograph report. The plan retrieves the two images.
 
 **Reports, August 13.** Dr. Watson sends two reports through Connie:
 
 - To Dr. Smith: diagnosis, planned treatment, home care, recall. The referral closes.
-- To the endocrinologist: diagnosis, and a recommendation to review HbA1c and glycemic control. Periodontitis and poor glycemic control make each other worse.
+- To the endocrinologist: diagnosis, and a recommendation to review HbA1c and glycemic control. Periodontitis exacerbates glycemic dysregulation, and poor glycemic control accelerates periodontal disease progression.
 
 The practice bills the three completed services on August 14. The plan approves the scaling and root planing on September 2. The use case ends here. Timothy's treatment continues.
 
@@ -296,6 +296,7 @@ Northeast Medical Group is part of Yale New Haven Health. Connie, BeneCare, CTDH
 | Status / intent / priority | active / order / routine |
 | Code | Text: "Pediatric dental evaluation — gingivitis, tooth loss, and diabetes-related periodontal risk assessment; establish a dental home" |
 | Reason codes | `K05.00`, `E10.9` |
+| Description | Seven-year-old male with Type 1 diabetes (E10.9), poorly controlled at time of referral, presenting with acute gingivitis (K05.00) at well-child exam. Household tobacco smoke exposure (Z77.22). No dental home established. Diabetes significantly elevates risk of rapid periodontitis progression. Recommend comprehensive pediatric dental evaluation and periodontal risk assessment. Medical records including diabetes management status, medications, devices, and care team to be transmitted via Connie prior to appointment. Patient will be accompanied by grandparents at dental visit — limited caregiver medical history knowledge reinforces need for pre-encounter record delivery. |
 | Requester / performer | Dr. Smith / Dr. Watson |
 | Authored | 2026-05-14 |
 | Appointment | 2026-08-13, 09:00, booked 2026-05-19 ⚠️ |
@@ -314,7 +315,7 @@ Northeast Medical Group is part of Yale New Haven Health. Connie, BeneCare, CTDH
 |---|---|
 | Probing | 4–5 mm pockets with bleeding, lower right and lower left posterior; early attachment loss |
 | Bitewings | Bone loss at the lower right and lower left first primary molars. No bone loss at the other teeth shown |
-| Teeth | Baby and adult teeth both present. One lower central incisor site empty; one adult lower central incisor partly erupted |
+| Teeth | Mixed dentition — primary and partially erupted permanent teeth present. One lower central incisor site remains edentulous; one permanent lower central incisor partially erupted |
 
 **Prior authorization (I3)**
 
@@ -331,8 +332,8 @@ Northeast Medical Group is part of Yale New Haven Health. Connie, BeneCare, CTDH
 |---|---|---|
 | Diagnosis | Aggressive periodontitis, localized, slight | The same, with Type 1 diabetes |
 | Planned | Scaling and root planing, two quadrants; authorization requested | The same |
-| Request | Reinforce oral hygiene at medical visits | Review HbA1c and glycemic control. No HbA1c was in the records received |
-| Also | Recall in six months; monitor the partly erupted incisor | New flag: periodontitis may worsen glycemic control |
+| Request | Reinforce oral hygiene at medical visits | Review HbA1c trend in context of periodontitis diagnosis. Advise family on oral-systemic connection — improved glycemic control supports periodontal healing. No HbA1c was in the records received |
+| Also | Six-month dental recall with periodontal reassessment; monitor the partially erupted lower central incisor | New flag: periodontitis-glycemic dysregulation risk. Periodontitis also exacerbates glycemic dysregulation and may complicate insulin management |
 
 **Claim data (I5)**
 

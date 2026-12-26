@@ -300,7 +300,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | **Reason Code** | Irreversible pulpitis | Presenting diagnosis (text only) |
 | **Ordered Date** | 2026-07-14 | Virtual encounter date |
 | **Occurrence Period, end** | 2026-07-15 | To be seen by |
-| **Description** | Patient presents via synchronous teledentistry encounter with acute pain on biting, thermal sensitivity, and three-day symptom duration, upper front teeth. Clinical presentation suggests irreversible pulpitis, tooth #9. Periapical involvement possible. Radiographic evaluation and endodontic assessment indicated. Patient has no dental home. Patient-submitted intraoral photos of the tooth #9 region provided by reference (ARex manifest; non-radiographic). Patient medication list and allergy list attached. No known drug allergies reported. | Referral payload |
+| **Description** | Patient presents via synchronous teledentistry encounter with acute pain on biting, thermal sensitivity, and three-day symptom duration, upper front teeth. Clinical presentation consistent with suspected irreversible pulpitis, tooth #9. Periapical involvement possible. Radiographic evaluation and endodontic assessment indicated. Patient has no dental home. Patient-submitted intraoral photos of the tooth #9 region provided by reference (ARex manifest; non-radiographic). Patient medication list and allergy list attached. No known drug allergies reported. | Referral payload |
 
 #### Encounter (Virtual — Teledentistry Provider, POS 02)
 
@@ -378,6 +378,9 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 ### 6. Clinical Codes & Mappings
 
 #### Diagnoses
+
+- Irreversible pulpitis: presenting diagnosis (virtual); confirmed (in-office)
+- Periapical abscess without sinus: confirmed in-office (radiographic)
 
 Dentists do not code diagnoses. The findings are text, and the claims carry CDT codes only.
 
@@ -785,6 +788,9 @@ Darius's dental benefits are administered through a **dental benefit manager (DB
 ### 6. Clinical Codes & Mappings
 
 #### ICD-10 Diagnosis Codes
+
+- Irreversible pulpitis: presenting diagnosis (virtual); confirmed (in-office); resolved by extraction
+- Secondary caries tooth #3; moderate caries teeth #4 and #12
 
 Dentists do not code diagnoses. The dental findings are text, and the claims carry CDT codes only. E11.9 is a medical diagnosis and stays on the comorbidity `Flag`.
 

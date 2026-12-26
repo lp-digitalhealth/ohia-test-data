@@ -1,0 +1,69 @@
+"""The clinicians' own descriptions stay in the use cases. A code or a shorter text never replaces them."""
+import unittest
+from pathlib import Path
+
+CASES = Path(__file__).resolve().parent.parent / "use-cases"
+UC02 = "UC02-tooth-extraction/UC02-tooth-extraction.md"
+UC03 = "UC03-pediatric-referral/UC03-Pediatric-Referral.md"
+UC03_I = "UC03-pediatric-referral/interactions/"
+UC04 = "UC04-teledentistry-referral/UC04-Teledentistry-Referral.md"
+UC04_I1 = "UC04-teledentistry-referral/interactions/uc04a-i1-tuesday-night-pain.md"
+UC05 = "UC05-Sleep-apnea/UC05-Medical-to-Dental-Sleep-Apnea.md"
+UC05_I4 = "UC05-Sleep-apnea/interactions/uc05-i4-follow-up-sleep-study-and-referral-closure.md"
+UC07 = "UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md"
+OLDER = "UC-Pediatric-RootCanal-Restorative.md"
+TEACHING = ("proper brushing technique, floss instruction, and age-appropriate toothpaste guidance",
+            "sent home with a toothbrush, toothpaste, and floss")
+
+EXAM = ("one site remains edentulous; one adult tooth is partially erupted",
+        "pain around the area of the missing teeth",
+        "A significant amount of gingivitis is present on examination",
+        "acute gingivitis, plaque-induced",
+        "household includes tobacco smoke exposure",
+        "a risk substantially elevated by Timothy's poorly controlled Type 1 diabetes, which impairs immune response "
+        "and periodontal tissue healing")
+PLAQUE = "to remove supragingival and subgingival plaque and calculus"
+BOTH_WAYS = "exacerbates glycemic dysregulation, and poor glycemic control accelerates periodontal disease progression"
+HEALING = "improved glycemic control supports periodontal healing"
+
+WORDS = {
+    UC02: ("Periapical abscess without sinus: presenting diagnosis; confirmed intraoperatively",
+           "- Non-restorable tooth — vertical root fracture below CEJ",
+           "- Non-restorable — vertical root fracture confirmed"),
+    UC03: EXAM + TEACHING + (
+           PLAQUE, BOTH_WAYS, HEALING,
+           "poorly controlled at time of referral, presenting with acute gingivitis",
+           "Diabetes significantly elevates risk of rapid periodontitis progression.",
+           "limited caregiver medical history knowledge reinforces need for pre-encounter record delivery",
+           "Mixed dentition — primary and partially erupted permanent teeth present",
+           "Six-month dental recall with periodontal reassessment",
+           "may complicate insulin management"),
+    UC03_I + "uc03-i1-checkup-finds-something-else.md": EXAM,
+    UC03_I + "uc03-i3-three-months-later.md": TEACHING + (PLAQUE,),
+    UC03_I + "uc03-i4-telling-both-doctors.md": (BOTH_WAYS, HEALING),
+    UC04: ("Clinical presentation consistent with suspected irreversible pulpitis, tooth #9.",
+           "Periapical abscess without sinus: confirmed in-office (radiographic)",
+           "confirmed (in-office); resolved by extraction",
+           "Secondary caries tooth #3; moderate caries teeth #4 and #12"),
+    UC04_I1: ("is consistent with suspected irreversible pulpitis in tooth #9",),
+    UC05: ("The dentist does not diagnose OSA. The dentist determines whether Maya is a safe oral-appliance candidate.",
+           "an unattended home sleep apnea test",
+           "TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device",
+           "improved sleep and reduced daytime sleepiness"),
+    UC05_I4: ("improved sleep and reduced daytime sleepiness",),
+    UC07: ("- MOB decay extending to the pulp, tooth #4", "periapical infection, tooth #4"),
+    OLDER: ("Presenting diagnosis — decay to pulp, tooth #4", "periapical infection associated with tooth #4"),
+}
+
+
+class CliniciansWords(unittest.TestCase):
+    def test_the_original_words_are_there(self):
+        for name, phrases in WORDS.items():
+            text = (CASES / name).read_text(encoding="utf-8")
+            for phrase in phrases:
+                with self.subTest(file=name, words=phrase):
+                    self.assertTrue(phrase in text, "the clinician's words are missing")
+
+
+if __name__ == "__main__":
+    unittest.main()

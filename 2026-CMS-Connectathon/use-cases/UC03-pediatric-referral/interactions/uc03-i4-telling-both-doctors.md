@@ -10,7 +10,7 @@ Dr. Watson sends two reports at the same time.
 
 **To Dr. Smith:** aggressive periodontitis, localized, slight; scaling and root planing planned, authorization requested; oral hygiene taught; recall in six months ⚠️. He asks her to reinforce oral hygiene at medical visits.
 
-**To the endocrinologist:** the diagnosis and planned treatment. Periodontitis and poor glycemic control make each other worse. No HbA1c was in the records received. He recommends a review of HbA1c and glycemic control.
+**To the endocrinologist:** the diagnosis and planned treatment. Periodontitis exacerbates glycemic dysregulation, and poor glycemic control accelerates periodontal disease progression. It may also complicate insulin management. No HbA1c was in the records received. He recommends a review of the HbA1c trend in context of the periodontitis diagnosis, and asks that the family be advised on the oral-systemic connection — improved glycemic control supports periodontal healing.
 
 Once both reports are delivered, the referral `Task` closes. Dr. Smith's practice then completes the referral.
 
