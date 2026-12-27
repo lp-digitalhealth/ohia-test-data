@@ -96,7 +96,8 @@ See the [companion guide](UC07-companion-guide.md) for files and expected result
 - [ ] Sends the summary, clinical note, care plan and thank-you note
 - [ ] Serves the post-operative radiograph as DICOM by SMART Imaging Access
 - [ ] Offers the ARex copy (fallback)
-- [ ] Sets the `Task` to `completed`, `outcome-final`, once the pediatric practice has the package
+- [ ] Sends the `Task` as `completed`, `outcome-final`, in the package
+- [ ] Sets the same on its own server once the package is accepted
 - [ ] Returns the referral as received (`active`)
 
 **Pediatric practice / PMS**
