@@ -51,7 +51,7 @@ His back office checks John's eligibility and coverage requirements. IBX require
 
 Dr. Whitfield refers John to Dr. Andrew Bellweather, oral medicine, at Penn Dental Medicine. The referral arrives with his diagnosis, stage, treatment plan and penicillin allergy. His medicines (lisinopril, atorvastatin, and oxycodone with acetaminophen) come from the personal health record app of his choice and travel with the referral. Referrals to medical oncology, audiology, nutrition, and speech and swallowing therapy go out the same day and are not followed here.
 
-Dr. Bellweather examines John three days later and takes radiographs (`D0220`, `D0330`). John has had no dental care for several years. ⚠️
+Dr. Bellweather examines John three days later (`D0150`) and takes radiographs (`D0220`, `D0230`, `D0330`). John has had no dental care for several years. ⚠️
 
 | Tooth | Finding ⚠️ | Plan ⚠️ |
 |---|---|---|
@@ -179,7 +179,9 @@ FHIR is additive to EDI. Claims move by X12 and are out of scope for this test. 
 
 | CDT | Description | Use | Site | CPT cross-code |
 |---|---|---|---|---|
-| `D0220` | Periapical radiograph | Oral evaluation | #4, #30 | `70300` ⚠️ |
+| `D0150` | Comprehensive oral evaluation ⚠️ | Oral evaluation | None | None confirmed |
+| `D0220` | Periapical radiograph, first | Oral evaluation | #4 | `70300` ⚠️ |
+| `D0230` | Periapical radiograph, each additional | Oral evaluation | #30 | None confirmed |
 | `D0330` | Panoramic radiograph | Oral evaluation | None | None confirmed |
 | `D7210` | Surgical extraction | Teeth #4 and #30 | Tooth | `41899`, by report ⚠️ |
 
@@ -445,7 +447,8 @@ Universal tooth numbering.
 
 - Findings and plan for #4, #30 and #17, including leaving #17
 - `D7210` for both extractions, and both in one visit
-- CDT codes for the oral evaluation and the healing check. None is named
+- `D0150` for the oral evaluation
+- A CDT code for the healing check. None is named
 - Two weeks of healing; report wording and follow-up
 - No fluoride therapy is mentioned
 

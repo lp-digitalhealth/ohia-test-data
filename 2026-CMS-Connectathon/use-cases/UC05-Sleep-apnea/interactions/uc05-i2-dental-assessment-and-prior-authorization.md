@@ -8,7 +8,7 @@
 
 On March 16 First Coast accepts the referral.
 
-On March 18 Dr. Mercer examines Maya and takes a panoramic radiograph (`D0330`) and digital intraoral scans. Findings:
+On March 18 Dr. Mercer examines Maya (`D0150`) and takes a panoramic radiograph (`D0330`) and digital intraoral scans. Findings:
 
 - Periodontal status stable, no active infection
 - No unstable dentition
@@ -31,6 +31,7 @@ Florida Blue approves it on March 20 (`AUTH-UC05-E0486-260320`, valid through Ju
 | Resource | Content |
 |---|---|
 | `Task` | `accepted`, owner Dr. Mercer; then `in-progress`, `pa-approved` |
+| `Procedure` | The exam |
 | `DiagnosticReport`, eight `Observation`s | Readiness assessment and findings |
 | `ImagingStudy`, `DocumentReference` | Panoramic radiograph, intraoral scans (links only) |
 | `QuestionnaireResponse` | Payer form |

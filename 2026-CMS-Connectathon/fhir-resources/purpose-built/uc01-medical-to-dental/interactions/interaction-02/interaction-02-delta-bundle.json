@@ -94,6 +94,53 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:890e8a5a-b3c7-513b-8301-587fedf8627b",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "procedure-john-comprehensive-evaluation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0150"
+            }
+          ],
+          "text": "Comprehensive oral evaluation"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "performedDateTime": "2026-07-09",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/role-bellweather",
+              "display": "Andrew Bellweather, DMD, MMSc"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/procedure-john-comprehensive-evaluation"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:ee9e1578-af26-595c-a13f-01786bfa28ce",
       "resource": {
         "resourceType": "Condition",
@@ -340,7 +387,7 @@
               "display": "Single view Teeth Document XR"
             }
           ],
-          "text": "Periapical radiographs, teeth #4 and #30"
+          "text": "Periapical radiograph, tooth #4"
         },
         "subject": {
           "reference": "Patient/patient-john-smith",
@@ -357,7 +404,7 @@
             "display": "Andrew Bellweather, DMD, MMSc"
           }
         ],
-        "conclusion": "Tooth #4: deep caries, periapical radiolucency. Tooth #30: advanced bone loss.",
+        "conclusion": "Tooth #4: deep caries, periapical radiolucency.",
         "basedOn": [
           {
             "reference": "ServiceRequest/servicerequest-dental-referral",
@@ -368,6 +415,70 @@
       "request": {
         "method": "PUT",
         "url": "DiagnosticReport/diagnosticreport-periapical"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cad61520-504c-5f4a-ba3c-4f3bc63de8ed",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "diagnosticreport-periapical-tooth30",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0230"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "62443-7",
+              "display": "Single view Teeth Document XR"
+            }
+          ],
+          "text": "Periapical radiograph, tooth #30"
+        },
+        "subject": {
+          "reference": "Patient/patient-john-smith",
+          "display": "John Smith"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-02-dental-exam"
+        },
+        "effectiveDateTime": "2026-07-09",
+        "issued": "2026-07-09T15:15:00-04:00",
+        "performer": [
+          {
+            "reference": "PractitionerRole/role-bellweather",
+            "display": "Andrew Bellweather, DMD, MMSc"
+          }
+        ],
+        "conclusion": "Tooth #30: advanced bone loss.",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-dental-referral",
+            "display": "Oral evaluation before radiation to the head and neck"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/diagnosticreport-periapical-tooth30"
       }
     },
     {

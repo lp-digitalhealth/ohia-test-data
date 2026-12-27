@@ -51,6 +51,7 @@ Barton Springs' interim FHIR server receives the referral within a minute, and s
 The **first — and only — radiograph** in UC04a appears here, generated **in-office** and **not exchanged** back to Meridian. Dr. Nair confirms the diagnosis and completes a single-visit root canal.
 
 - `encounter-03-inoffice.json` — Encounter (`class: AMB`, POS 11; Dr. Nair, Barton Springs; `basedOn` the referral)
+- `procedure-sarah-limited-evaluation.json` — Procedure (CDT **D0140** limited oral evaluation, problem focused; `basedOn` the referral)
 - `imagingstudy-periapical.json` — ImagingStudy (modality IO, tooth #9; `endpoint` → `endpoint-barton-springs` as **WADO-RS** — DICOM/pointer metadata only; **in-office-only, not exchanged**)
 - `diagnosticreport-periapical.json` — DiagnosticReport (LOINC 62443-7 / CDT D0220; `imagingStudy` → above; conclusion = periapical rarefaction consistent with abscess)
 - `observation-periapical-findings.json` — Observation (radiographic findings, tooth #9; `derivedFrom` → the DiagnosticReport; text-only components)
@@ -58,7 +59,7 @@ The **first — and only — radiograph** in UC04a appears here, generated **in-
 - `condition-k04-7-periapical-abscess.json` — Condition (new in-office diagnosis, periapical abscess without sinus, text only, tooth #9)
 - `procedure-d3310-rootcanal.json` — Procedure (CDT **D3310** root canal, anterior, tooth #9 Universal — **no FDI**; completed 2026-07-15; `reasonReference` → both Conditions)
 - `procedure-d2330-composite.json` — Procedure (CDT **D2330** single-surface direct composite, lingual, tooth #9; same visit; restores the access — a crown is still indicated)
-- `interaction-03-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 + I3 (**40 entries**; confirmed Condition and appointment-booked Task override earlier versions by shared `id`)
+- `interaction-03-bundle.json` — self-contained transaction bundle: registry + base + I1 + I2 + I3 (**41 entries**; confirmed Condition and appointment-booked Task override earlier versions by shared `id`)
 
 ## Interaction 4 — Reporting Back (built) — 2026-07-15 closed-loop summary (12:35)
 
@@ -71,7 +72,7 @@ Dr. Nair pushes a structured encounter summary back to Meridian via CDex — a *
 - `task-summary-delivery.json` — Task (single CDex summary-delivery, Barton Springs → Meridian; `focus` → the ClinicalImpression)
 - `provenance-summary.json` — Provenance (author Dr. Nair/Barton Springs; transmitter Barton Springs, CDex push to Meridian)
 - `auditevent-summary.json` — AuditEvent (cross-org access log for the summary push, Barton Springs → Meridian)
-- `interaction-04-bundle.json` — self-contained transaction bundle: registry + base + I1–I4 (**45 entries**; completed Task/ServiceRequest override earlier versions by shared `id`)
+- `interaction-04-bundle.json` — self-contained transaction bundle: registry + base + I1–I4 (**46 entries**; completed Task/ServiceRequest override earlier versions by shared `id`)
 
 The referral-complete milestone ("visit summary available") fires to Sarah's app via the base-tier `Subscription`.
 
@@ -81,8 +82,8 @@ Two **independent** claims-sharing packages, one per submitting organization —
 
 - `procedure-d9995-teledentistry.json` — Procedure (CDT **D9995** synchronous teledentistry, POS 02, Dr. Webb, `encounter` → the I1 virtual Encounter) — the billable virtual consult underlying EOB #1; filed here (the billing interaction) rather than churning the committed I1 bundles
 - `eob-teledentistry-claims-sharing.json` — ExplanationOfBenefit **#1**: insurer Aetna, provider Meridian, rendering Dr. Webb, one line **D9995** (POS 02), `supportingInfo` → referral; **no PA ref**
-- `eob-inoffice-claims-sharing.json` — ExplanationOfBenefit **#2**: insurer Aetna, provider Barton Springs, referring Dr. Webb + rendering Dr. Nair, three lines **D0220 + D3310 + D2330** (POS 11, tooth #9), `supportingInfo` → same referral; **no PA ref**
-- `interaction-05-bundle.json` — self-contained transaction bundle: registry + base + I1–I5 (**48 entries**)
+- `eob-inoffice-claims-sharing.json` — ExplanationOfBenefit **#2**: insurer Aetna, provider Barton Springs, referring Dr. Webb + rendering Dr. Nair, four lines, **D0140** (the exam) and **D0220 + D3310 + D2330** for tooth #9 (POS 11), `supportingInfo` → same referral; **no PA ref**
+- `interaction-05-bundle.json` — self-contained transaction bundle: registry + base + I1–I5 (**49 entries**)
 
 The two EOBs are tied together only by the shared referral-id (`REF-2026-UC04A-001`), not a joint claim — CDT-only, no CPT crosswalk (dental payer), non-financial (no adjudication) by profile design.
 
@@ -100,4 +101,4 @@ The two EOBs are tied together only by the shared referral-id (`REF-2026-UC04A-0
 
 Result: every profiled resource passes except the two EOBs (see the Interaction 5 known limitation). The I1–I4 transaction bundles load with profile validation on.
 
-The data was last re-verified programmatically on 2026-11-04 after the UC04 narrative change (tooth #9, D3310 + D2330, photos by ARex reference, no dental home: 6 resources added, the inline photo document removed and the D3310 procedure renamed D3310; the bundles now hold **30 / 33 / 40 / 45 / 48** entries, and the older 39-resource tally below predates that update). Checks:  JSON validity, cross-reference id resolution (every `reference` resolves), and date/code consistency; all five transaction bundles were assembled and validated (**30 / 33 / 40 / 45 / 48** entries — later interactions include the earlier resources, with snapshot versions of the referral `Task`, `ServiceRequest`, and pulpitis `Condition` overriding earlier versions by shared `id`). Per project discipline, codes not confidently verified are **text-only** (no `coding`): the symptom `Observation` code, the periapical-findings `Observation` components, and the `MedicationStatement` carries only the RxNorm ingredient (the OTC product was patient-reported). Standard codes used: LOINC 72166-2 / 72170-4 / 62443-7, SNOMED 448337001 / 266919005 / 26643006, CDT D0220 / D3310 / D2330 / D9995, DICOM modality IO, RxNorm 5640, ADA Universal tooth #9, and NUCC taxonomy 1223G0001X. The intraoral photos are modeled as US Core-style `DocumentReference` entries of an ARex manifest (not R4 `Media`) per the settled R4 → R6 / US-Core / 360X standards decision. The I3 radiograph is a first-class `ImagingStudy` + `DiagnosticReport` (DICOM/WADO-RS pointer) generated in-office and **not** exchanged between organizations.
+The data was last re-verified programmatically on 2026-11-04 after the UC04 narrative change (tooth #9, D3310 + D2330, photos by ARex reference, no dental home: 6 resources added, the inline photo document removed and the D3310 procedure renamed D3310; the bundles now hold **30 / 33 / 40 / 45 / 48** entries then, and one more in each of the last three since the exam (D0140) was added on 2026-12-27; the older 39-resource tally below predates that update). Checks:  JSON validity, cross-reference id resolution (every `reference` resolves), and date/code consistency; all five transaction bundles were assembled and validated (**30 / 33 / 40 / 45 / 48** entries — later interactions include the earlier resources, with snapshot versions of the referral `Task`, `ServiceRequest`, and pulpitis `Condition` overriding earlier versions by shared `id`). Per project discipline, codes not confidently verified are **text-only** (no `coding`): the symptom `Observation` code, the periapical-findings `Observation` components, and the `MedicationStatement` carries only the RxNorm ingredient (the OTC product was patient-reported). Standard codes used: LOINC 72166-2 / 72170-4 / 62443-7, SNOMED 448337001 / 266919005 / 26643006, CDT D0140 / D0220 / D3310 / D2330 / D9995, DICOM modality IO, RxNorm 5640, ADA Universal tooth #9, and NUCC taxonomy 1223G0001X. The intraoral photos are modeled as US Core-style `DocumentReference` entries of an ARex manifest (not R4 `Media`) per the settled R4 → R6 / US-Core / 360X standards decision. The I3 radiograph is a first-class `ImagingStudy` + `DiagnosticReport` (DICOM/WADO-RS pointer) generated in-office and **not** exchanged between organizations.
