@@ -20,6 +20,10 @@ The three PNG files in this folder are **real dental radiographs from a publishe
 | `sample-radiograph-bitewing-standin.png` | `Dataset/Testing/Images/74.jpg` | UC07 bitewing radiograph (interactions 1 and 2) and both UC03 bitewings (interaction 3). **It is a periapical radiograph standing in for a bitewing:** no bitewing image under a license this repository can carry was found |
 | `sample-radiograph-postop.png` | `Dataset/Testing/Images/100.jpg` | UC07 post-treatment radiograph (interaction 4) |
 
+## DICOM copies
+
+`uc07-pediatric-rootcanal/interactions/interaction-01/dicom/` and `interaction-04/dicom/` hold the three images as DICOM files, made by `build_dicom.py`. The pixels are the same. The license and the credit are the same, and stand in the Image Comments of each file. The name in the header is the fictional patient's.
+
 ## Changes made to each image
 
 Converted to 8-bit greyscale, scaled to 1,000 pixels wide, a diagonal "SAMPLE" watermark added, a caption strip added along the bottom ("SAMPLE IMAGE - not a patient in this scenario. Source: DenPAR dataset, CC BY 4.0, modified."), and saved as PNG. The dataset's annotations and masks are not used.

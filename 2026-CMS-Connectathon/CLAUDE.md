@@ -34,11 +34,11 @@ Counted on 2026-12-27. Loadable purpose-built FHIR fixtures exist for eight scen
 | UC03 | `uc03-pediatric-referral/` | 5 | 69 |
 | UC04a | `uc04a-teledentistry-commercial/` | 5 | 47 |
 | UC05 | `uc05-sleep-apnea/` | 4 | 91 |
-| UC07 | `uc07-pediatric-rootcanal/` | 6 | 90 |
+| UC07 | `uc07-pediatric-rootcanal/` | 6 | 91 |
 | UC08A | `uc08-kidney/` | 5 (interactions 2 to 6) | 78 |
 | Patient charts | `g10-patient-api/` (Joe Castle, Sarah Okonkwo; US Core read-only) | n/a | 121 |
 
-The CMS folder contains 791 JSON files, 45 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
+The CMS folder contains 794 JSON files, 45 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
 
 **Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 7.
 
@@ -199,7 +199,7 @@ Do not re-derive this choice for every scenario. Confirm the participants and ap
 
 ### ARex (owner, 2026-12-24)
 
-ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. Use it for an image a provider sends to a payer, for any document that needs to be transferred, and for an image that is not DICOM (UC04a's phone photos). At this event UC07's radiographs between the two dentists also go by ARex, as PNG copies; WADO-RS comes later. The validator checks ARex files against the copy of ARex 0.2.0 in `validation/arex/`.
+ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. Use it for an image a provider sends to a payer, for any document that needs to be transferred, and for an image that is not DICOM (UC04a's phone photos). Between two dentists, DICOM radiographs go by SMART Imaging Access (WADO-RS), with an ARex copy as the fallback (owner, 2026-12-27; UC07 is the first). The validator checks ARex files against the copy of ARex 0.2.0 in `validation/arex/`.
 
 ## 9. Implementation-guide discipline
 

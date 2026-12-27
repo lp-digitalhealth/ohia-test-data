@@ -304,7 +304,7 @@ if args.c4bb:
             amount_cats = [a["category"] for i in r["item"] for a in i["adjudication"] if "amount" in a] + [t["category"] for t in r["total"]]
             chk("C4BBAdjudication", amount_cats, "adjudication/total category")
         elif key.startswith("Patient/"):
-            ok(any(c.get("code") == "MB" for i in r["identifier"] for c in i.get("type", {}).get("coding", [])), f"{key}: identifier:memberid (type MB) missing")
+            ok(any(c.get("code") == "MB" and c.get("version") == "5.0.0" for i in r["identifier"] for c in i.get("type", {}).get("coding", [])), f"{key}: identifier:memberid (type MB, v2-0203 version 5.0.0) missing")
     print(f"profile-structure checks used {tg.name}; bindings not verifiable here: {len(unverifiable)} ({', '.join(sorted(unverifiable)[:3])}...)" if unverifiable else f"profile-structure checks used {tg.name}")
 else:
     print("(profile-structure checks skipped: pass --c4bb hl7.fhir.us.carin-bb-2.2.0.tgz)")
