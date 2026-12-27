@@ -97,7 +97,7 @@ Steps I1 through I4 are interactions in scope for testing. Steps 5 and 6 are out
 | I1 | Dr. Whitfield refers John to Penn Dental | ODE / US Core | Transaction `Bundle`: `ODEMedicalToDentalReferral`, `ODEReferralTask`, clinical context |
 | I1 | Penn Dental accepts and schedules | ODE | `Task` → `accepted` |
 | I1 | John's app is notified | Subscriptions Backport | Subscription on `Task` status |
-| I2 | Dr. Bellweather examines John and takes radiographs | ODE / US Core | `Encounter`, `Condition`, `DiagnosticReport` |
+| I2 | Dr. Bellweather examines John and takes radiographs | ODE / US Core | `Encounter`, `Procedure`, `Condition`, `DiagnosticReport` |
 | I2 | Dr. Bellweather asks for the expected dose at #30; Fox Chase returns it | ODE | Note on the referral `Task`; `Observation` |
 | I3 | Dr. Bellweather extracts #4 and #30 | ODE / US Core | `Procedure`; `Task` → `in-progress` |
 | I3 | Dr. Bellweather sends the oral evaluation report | ODE | `DiagnosticReport` on `Task.output`; `Task` → `completed` |
@@ -139,7 +139,7 @@ Steps I1 through I4 are interactions in scope for testing. Steps 5 and 6 are out
 | `MedicationRequest`, `List` | US Core, `ODEMedicationList` | Medicines from John's app |
 | `AllergyIntolerance` | US Core | Penicillin |
 | `Observation` | None | Expected dose at #30. No LOINC code exists |
-| `Procedure` | US Core | Extractions |
+| `Procedure` | US Core | Oral evaluation, extractions |
 | `DiagnosticReport` | `ODEOralEvaluationReport` | The oral evaluation report |
 | `Questionnaire`, `QuestionnaireResponse` | Da Vinci DTR | IBX's documentation requirements |
 | `Claim` (PA), `ClaimResponse` | Da Vinci PAS | Prior authorization |
@@ -379,6 +379,7 @@ Universal tooth numbering.
 
 | Date | CDT | Procedure | Site |
 |---|---|---|---|
+| 2026-07-09 | `D0150` | Comprehensive oral evaluation ⚠️ | — |
 | 2026-07-14 | `D7210` | Surgical extraction | Tooth 4 |
 | 2026-07-14 | `D7210` | Surgical extraction | Tooth 30 |
 

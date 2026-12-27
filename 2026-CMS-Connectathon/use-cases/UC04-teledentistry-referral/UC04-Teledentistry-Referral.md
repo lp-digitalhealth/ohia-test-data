@@ -420,7 +420,7 @@ Dentists do not code diagnoses. The findings are text, and the claims carry CDT 
 | **Referral Closed** | 2026-07-15 | 12:36 | Teledentistry provider system | `ServiceRequest` → completed |
 | **Patient Application Updated** | 2026-07-15 | 12:36 | Patient application | FHIR Subscription event |
 | **837D Submitted — Teledentistry Provider** | 2026-07-16 | 08:00 | Billing | D9995, POS 02 → Payer EDI |
-| **837D Submitted — In-Office Practice** | 2026-07-16 | 08:30 | Billing | D0220, D3310, D2330, POS 11 → Payer EDI |
+| **837D Submitted — In-Office Practice** | 2026-07-16 | 08:30 | Billing | D0140, D0220, D3310, D2330, POS 11 → Payer EDI |
 
 #### Key Timeline Constraints
 

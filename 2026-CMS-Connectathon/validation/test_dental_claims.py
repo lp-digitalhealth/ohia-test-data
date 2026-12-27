@@ -108,6 +108,15 @@ class DentalClaims(unittest.TestCase):
             for id, (code, files) in wanted.items():
                 held = [any(c.get("system") == CDT and c.get("code") == code for c in r["code"].get("coding", [])) for _, r in records(folder) if r.get("id") == id]
                 self.assertEqual([True] * files, held, f"{folder}: {id}: {code}")
+    def test_the_bundles_hold_the_files(self):
+        """UC01, UC03 and others have their own test. The referral in UC04a's fourth bundle is a known difference."""
+        for folder in ("uc04a-teledentistry-commercial", "uc05-sleep-apnea", "g10-patient-api"):
+            read = lambda paths: [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+            inside = [*(v.DATA / "durable").rglob("*.json"), *(v.DATA / "purpose-built" / folder).rglob("*.json")]
+            files = read(p for p in inside if not p.name.endswith("bundle.json"))
+            for path in (p for p in inside if p.name.endswith("bundle.json")):
+                other = {e["resource"]["id"] for e in read([path])[0]["entry"] if e["resource"] not in files}
+                self.assertEqual({"servicerequest-referral"} if path.name == "interaction-04-bundle.json" and "uc04a" in folder else set(), other, path.name)
     def test_the_exam_is_on_the_claim_in_uc04a(self):
         claims = [r for _, r in records("uc04a-teledentistry-commercial") if r.get("id") == "eob-inoffice-claims-sharing"]
         for claim in claims:

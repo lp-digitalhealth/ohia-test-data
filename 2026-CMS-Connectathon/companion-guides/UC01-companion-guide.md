@@ -87,7 +87,7 @@ The `ServiceRequest` is the referral and is updated only by the cancer center. T
 ### 4b. Dental practice / PMS (I1–I3)
 
 1. **I1:** Receive the referral and `Task`. Store the referral identifier, `REF-2026-UC01-001`. Set the `Task` to `accepted` with an owner.
-2. **I2:** Record the findings and radiograph reports. Send the dose request as a note on the `Task`. Receive the dose.
+2. **I2:** Record the exam (`Procedure`), findings and radiograph reports. Send the dose request as a note on the `Task`. Receive the dose.
 3. **I3:** Set the `Task` to `in-progress` at the extractions. Record each extraction by tooth. Send the report. Set the `Task` to `completed`.
 
 Dental findings carry no diagnosis code. `C02.1` on the encounters comes from the referral.
@@ -202,13 +202,13 @@ Receiving system only: load [`interaction-01-bundle.json`](../fhir-resources/pur
 
 ### Part A — Continuing from Interaction 1
 
-1. Record the encounter, findings and radiograph reports.
+1. Record the encounter, the exam (`Procedure`), findings and radiograph reports.
 2. Add the dose request to `Task.note`.
 3. Return the dose.
 
 ### Part B — Starting here
 
-Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/interaction-01-bundle.json), then [`task-360x-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral-accepted.json). [`interaction-02-delta-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-delta-bundle.json) holds only the eight records of this interaction.
+Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/interaction-01-bundle.json), then [`task-360x-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral-accepted.json). [`interaction-02-delta-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-delta-bundle.json) holds only the ten records of this interaction.
 
 ### Expected results
 

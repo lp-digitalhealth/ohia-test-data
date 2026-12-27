@@ -24,13 +24,13 @@ The separate `2026-usrealm-testdata/` folder at the repository root is not part 
 
 ## 2. Current project state
 
-Counted on 2026-12-25. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
+Counted on 2026-12-27. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
 
 | Scenario | Folder under `fhir-resources/purpose-built/` | Interactions present | JSON files |
 |---|---|---:|---:|
 | UC01 | `uc01-medical-to-dental/` | 4 | 64 |
-| UC02a | `uc02a-surgical-extraction/` | 5 | 35 |
-| UC02b | `uc02b-commercial-implant/` | 5 | 34 |
+| UC02a | `uc02a-surgical-extraction/` | 5 | 37 |
+| UC02b | `uc02b-commercial-implant/` | 5 | 36 |
 | UC03 | `uc03-pediatric-referral/` | 5 | 69 |
 | UC04a | `uc04a-teledentistry-commercial/` | 5 | 47 |
 | UC05 | `uc05-sleep-apnea/` | 4 | 91 |

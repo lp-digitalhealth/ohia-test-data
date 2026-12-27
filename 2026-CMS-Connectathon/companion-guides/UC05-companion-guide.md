@@ -85,7 +85,7 @@ The `ServiceRequest` is the referral and is updated only by the sleep practice. 
 ### 4b. Dental practice / PMS (I1–I4)
 
 1. **I1:** Receive the referral and `Task`. Store the referral identifier, `REF-2026-UC05-001`.
-2. **I2:** Set the `Task` to `accepted` with an owner. Record the findings and readiness assessment. Complete the payer form. Submit the prior authorization and store the authorization number.
+2. **I2:** Set the `Task` to `accepted` with an owner. Record the exam (`Procedure`), findings and readiness assessment. Complete the payer form. Submit the prior authorization and store the authorization number.
 3. **I3:** Send the lab order after approval. Record the device, delivery and titrations. Create the claims-sharing package.
 4. **I4:** Send the treatment update. Set the `Task` to `completed`.
 
@@ -195,7 +195,7 @@ Receiving system only: load [`interaction-01-bundle.json`](../fhir-resources/pur
 ### Part A — Continuing from Interaction 1
 
 1. Accept the referral.
-2. Record the encounter, findings, radiograph and scans.
+2. Record the encounter, the exam (`Procedure`), findings, radiograph and scans.
 3. Issue the readiness assessment.
 4. Complete the payer form (18 questions).
 5. Submit the prior authorization and receive the approval.

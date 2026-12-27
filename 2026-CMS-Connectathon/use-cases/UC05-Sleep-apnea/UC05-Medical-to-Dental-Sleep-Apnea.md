@@ -334,7 +334,7 @@ Neck circumference is below the STOP-Bang threshold. No measurement is recorded.
 | `95806` | CPT | HSAT | Physician |
 | `E0601` | HCPCS | APAP device (three-week trial) | Physician |
 | `E0486` | HCPCS | Custom oral appliance | Order, authorization, claim |
-| `D0150` | CDT | Comprehensive oral evaluation | Dentist |
+| `D0150` | CDT | Comprehensive oral evaluation (see [open items](#8-open-items)) | Dentist |
 | `D0330` | CDT | Panoramic radiograph | Dentist |
 | `D9947` | CDT | Appliance placement | Dentist |
 | `D9948` | CDT | Appliance titration | Dentist |
@@ -379,6 +379,7 @@ Times are Eastern.
 | 2 | Appointment not built | No scheduling step |
 | 3 | No sample CRD card | Build one from the payer rule |
 | 4 | Zero amounts in the prior authorization are placeholders | Do not test on them |
+| 5 | The exam's code, `D0150`, has not been reviewed by a dentist. `D0160`, a detailed exam for a specific problem, is the alternative. It builds on an earlier comprehensive exam, and this story has none | The code can change |
 
 ---
 
