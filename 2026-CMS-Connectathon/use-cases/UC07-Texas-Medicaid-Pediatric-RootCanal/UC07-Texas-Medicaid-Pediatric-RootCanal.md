@@ -59,7 +59,7 @@ After reviewing the findings, Dr. Parker determines that tooth #4 is **restorabl
 
 Dr. Parker refers Joe to **Dr. Max Garcia, DDS**, for root canal therapy and restorative treatment. The **referral package** — clinical notes, radiographs, and the proposed treatment plan — is transmitted electronically. Dr. Garcia retrieves the radiographs from Dr. Parker's imaging server as the **original DICOM images**. Linda Castle, Joe's mother and guardian, gets a message on her phone: *"Joe's referral was sent to Dr. Garcia."* Dr. Parker also sends a **structured referral notification to DentaQuest**. That awareness supports seamless coordination between the treating providers and the payer and helps ensure claims can be paid efficiently.
 
-Upon receiving the referral, Dr. Garcia reviews the clinical documentation, imaging, and recommended treatment plan to confirm the diagnosis and proposed course of care. His practice also reads what DentaQuest holds on Joe through the plan's **Provider Access API**: his coverage and two routine visits at Dr. Parker's practice, with nothing on tooth #4. As part of the coverage determination workflow, his practice invokes **Da Vinci Coverage Requirements Discovery (CRD)** to determine coverage requirements. Upon confirmation that a **prior authorization is needed**, his office uses **Da Vinci Documentation Templates and Rules (DTR)** to determine what is needed to approve the proposed treatment. DentaQuest informs Dr. Garcia's office that, as part of the request, **clinical notes documenting medical necessity and images are required**. His office then electronically submits the **prior authorization** to DentaQuest, which reviews the request and **approves** it.
+Upon receiving the referral, Dr. Garcia reviews the clinical documentation, imaging, and recommended treatment plan to confirm the diagnosis and proposed course of care. Before it submits the request, his practice also reads what DentaQuest holds on Joe through the plan's **Provider Access API**: his coverage and two routine visits at Dr. Parker's practice, with nothing on tooth #4. As part of the coverage determination workflow, his practice invokes **Da Vinci Coverage Requirements Discovery (CRD)** to determine coverage requirements. Upon confirmation that a **prior authorization is needed**, his office uses **Da Vinci Documentation Templates and Rules (DTR)** to determine what is needed to approve the proposed treatment. DentaQuest informs Dr. Garcia's office that, as part of the request, **clinical notes documenting medical necessity and images are required**. His office then electronically submits the **prior authorization** to DentaQuest, which reviews the request and **approves** it.
 
 Dr. Garcia's office sets an appointment with Joe, and Linda gets a message: *"Joe's treatment is approved. Appointment July 22 at 9:30."* At the **consultation**, Dr. Garcia reviews Joe's records, confirms the diagnosis, reviews Joe's medical history and current medications for surgical risk (asthma; fluticasone and montelukast as daily controllers, and an albuterol rescue inhaler, all received with the referral and confirmed with his mother), and has his staff confirm that **Joe's DentaQuest coverage remains active** and review benefits used to date. Joe, with his mother and guardian **Linda Castle**, discusses the risks and benefits of the proposed treatment with Dr. Garcia, and Linda provides consent on Joe's behalf.
 
@@ -81,8 +81,8 @@ Both practices bill DentaQuest the next day. On July 28 Linda opens her app and 
 | **Linda is told:** the referral was sent; later, treatment is approved and booked; later, treatment is complete. | Subscriptions R5 Backport | `Subscription` on the referral `Task`: `referral-sent`, `appointment-booked`, `outcome-final`. |
 | **Payer awareness notification:** Dr. Parker sends a structured referral notification to DentaQuest. | Da Vinci CDex (provider-to-payer) | `Communication` referencing the `ServiceRequest`, pushed to DentaQuest's FHIR endpoint ahead of the PA and claims. |
 | **Clinical review of the referral:** Dr. Garcia reviews documentation, imaging, and plan to confirm diagnosis and course of care. | US Core / ODE (Under Development) | `ServiceRequest` received via interim FHIR server; `Task` (open referral) tracked. |
-| **The plan's record read:** Dr. Garcia's practice reads Joe's coverage and earlier claims before it submits. | Da Vinci PDex Provider Access; CARIN Blue Button (non-financial) | `Group` (attribution list); `Patient`; `Coverage`; two `ExplanationOfBenefit` without amounts. |
 | **Coverage requirements discovered:** Dr. Garcia's EHR determines that prior authorization is needed. | Da Vinci Coverage Requirements Discovery (CRD) | CDS Hook (`order-sign`) at treatment-plan order entry; returns PA requirement and documentation needs for D3320, D2950, D2740. |
+| **The plan's record read:** Dr. Garcia's practice reads Joe's coverage and earlier claims before it submits the request. | Da Vinci PDex Provider Access; CARIN Blue Button (non-financial) | `Group` (attribution list); `Patient`; `Coverage`; two `ExplanationOfBenefit` without amounts. |
 | **Documentation requirements identified:** DTR determines what is needed for approval; DentaQuest requires clinical notes documenting medical necessity and images. | Da Vinci Documentation Templates and Rules (DTR) | `Questionnaire` retrieved from DentaQuest; `QuestionnaireResponse` pre-populated from EHR data; `Task` (documentation requirement). |
 | **Prior authorization submitted:** Dr. Garcia's office submits the PA electronically to DentaQuest with the required notes and images. | Da Vinci PAS + Attachment Reference Exchange (ARex) | `Claim` (use: preauthorization) with CDT codes, tooth number, and diagnoses in words; supporting notes and images delivered as an ARex Manifest referenced from the `Claim`. |
 | **Prior authorization approved:** DentaQuest reviews and approves. | Da Vinci PAS | `ClaimResponse` with PA number, approved services, and validity period; DTR `Task` closed. |
@@ -346,7 +346,7 @@ This is a dental-benefit-only episode with no medical-benefit submission, so **n
 | **Status** | Completed | `active` at transmission; Dr. Parker's practice sets it to `completed` |
 | **Intent** | Order | Clinical order |
 | **Category** | Consultation / Referral | Type |
-| **Priority** | Routine | Non-urgent |
+| **Priority** | Routine | |
 | **Code** | Root canal therapy, build-up, and crown — tooth #4 | Referral reason |
 | **Subject** | Joe Castle | Patient reference |
 | **Requester** | Dr. Mary Parker, DDS | Pediatric dental provider |
@@ -484,11 +484,11 @@ Medical diagnoses have a code: Joe's asthma is J45.909. The dental findings are 
 |---|---|---|---|---|
 | **Limited oral evaluation, radiographs, diagnosis, treatment plan** | 2026-07-08 | 09:30 | Dr. Parker | Pediatric dental PMS |
 | **Structured referral transmitted (clinical notes, images, plan)** | 2026-07-08 | 10:15 | Dr. Parker's staff | CDex push → Restorative practice FHIR server |
-| **Linda told: referral sent** | 2026-07-08 | 10:15 | Pediatric practice system | `Task` `referral-sent` → patient app |
+| **Linda told: referral sent** | 2026-07-08 | 10:15 | Restorative practice system | `Task` `referral-sent` → patient app |
 | **Referral notification sent to DentaQuest** | 2026-07-08 | 10:16 | Pediatric practice system | CDex push → DentaQuest FHIR endpoint |
 | **DICOM images retrieved and viewed; referral reviewed** | 2026-07-08 | 10:30 | Dr. Garcia | WADO-RS → Restorative practice DICOM viewer |
-| **DentaQuest's record of Joe read** | 2026-07-09 | | Restorative practice staff | Provider Access → DentaQuest |
 | **CRD — PA required** | 2026-07-09 | 08:00 | Restorative practice EHR | CRD → DentaQuest FHIR API |
+| **DentaQuest's record of Joe read** | 2026-07-09 | | Restorative practice staff | Provider Access → DentaQuest |
 | **DTR — notes and images required** | 2026-07-09 | 08:15 | Restorative practice EHR | DTR → DentaQuest FHIR API |
 | **Prior authorization submitted; ARex manifest published** | 2026-07-10 | 09:00 | Restorative practice staff | PAS → DentaQuest; ARex |
 | **DentaQuest retrieves manifest content** | 2026-07-10 | 09:05 | DentaQuest | ARex `Binary` retrieval |
@@ -499,7 +499,7 @@ Medical diagnoses have a code: Joe's asthma is J45.909. The dental findings are 
 | **Root canal, build-up, and crown** | 2026-07-22 | from 10:00 | Dr. Garcia | Restorative practice PMS |
 | **Post-treatment summary, post-op radiograph, clinical note, thank-you note sent** | 2026-07-22 | 13:30 | Restorative practice system | CDex push → Pediatric practice FHIR server |
 | **Referral closed** | 2026-07-22 | 13:35 | Pediatric practice system | `ServiceRequest` → completed |
-| **Linda told: treatment complete** | 2026-07-22 | 13:35 | Pediatric practice system | `Task` `outcome-final` → patient app |
+| **Linda told: treatment complete** | 2026-07-22 | 13:35 | Restorative practice system | `Task` `outcome-final` → patient app |
 | **837D submitted — pediatric practice** | 2026-07-23 | 08:00 | Billing | D0140, D0220, D0270 → DentaQuest |
 | **837D submitted — restorative practice** | 2026-07-23 | 08:30 | Billing | D3320, D2950, D2740 + PA number → DentaQuest |
 | **Both claims processed; paid the next day** | 2026-07-27 | | DentaQuest | 835 → each practice |

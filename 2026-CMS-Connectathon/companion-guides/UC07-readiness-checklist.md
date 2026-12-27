@@ -32,7 +32,7 @@ See the [companion guide](UC07-companion-guide.md) for files and expected result
 - [ ] Retrieves the ARex copies when the DICOM server cannot be reached
 
 **Patient app**
-- [ ] Subscription is active before the referral is sent
+- [ ] Subscription is active on the restorative practice's server before the referral is sent
 - [ ] Displays "Joe's referral was sent to Dr. Garcia."
 
 ### Path B — Notice to the payer
@@ -96,7 +96,7 @@ See the [companion guide](UC07-companion-guide.md) for files and expected result
 - [ ] Sends the summary, clinical note, care plan and thank-you note
 - [ ] Serves the post-operative radiograph as DICOM by SMART Imaging Access
 - [ ] Offers the ARex copy (fallback)
-- [ ] Sets the `Task` to `completed`, `outcome-final`
+- [ ] Sets the `Task` to `completed`, `outcome-final`, once the pediatric practice has the package
 - [ ] Returns the referral as received (`active`)
 
 **Pediatric practice / PMS**

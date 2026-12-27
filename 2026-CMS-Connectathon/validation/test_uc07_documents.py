@@ -47,8 +47,8 @@ class Documents(unittest.TestCase):
                 target = path.parent / file if file else path
                 with self.subTest(file=path.name, link=link):
                     self.assertTrue(target.exists())
-                    if anchor and target.suffix == ".md" and path != OVERVIEW:   # the overview names its anchors itself
-                        self.assertIn(anchor, anchors(target))
+                    if anchor and target.suffix == ".md":
+                        self.assertIn(anchor, anchors(target) | set(re.findall(r'<a (?:id|name)="([^"]+)"', text(target))))
 
     def test_every_date_code_and_identifier_is_in_the_data(self):
         patterns = (r"\b20\d\d-\d\d-\d\d\b", r"\bD\d{4}\b", r"\b(?:TX|REF|PEDDENT|RESTORE|DQ)-[A-Z0-9-]*\d{4}[A-Z0-9-]*\b", r"\b2[19]000\d{5}\b")
@@ -84,10 +84,29 @@ class Documents(unittest.TestCase):
                 self.assertIn(f'📱 *"{MESSAGES[number]}"*', part)
             else:
                 self.assertNotIn("📱", part)
+                self.assertNotRegex(part, r"\"Joe")
         for path in (OVERVIEW, INDEX, GUIDE, CHECKLIST):
             for message in MESSAGES.values():
                 self.assertIn(message, text(path), path.name)
         self.assertIn('"start": "2026-07-22T09:30:00-05:00"', self.data)
+
+    def test_the_owners_rules(self):
+        for path in DOCUMENTS:
+            with self.subTest(file=path.name):
+                self.assertNotRegex(text(path), r"(?i)urgent|clearance")
+                self.assertLessEqual(set(re.findall(r"\b[A-TV-Z]\d\d\.\d{1,4}\b", text(path))), {"J45.909"})   # asthma; no code for a dental finding
+                self.assertLessEqual(set(re.findall(r"(?i)\b(?:tooth|teeth) #?(\d+)", text(path))), {"4"})
+
+    def test_times_and_statuses(self):
+        """Each time in a summary is in the data. The Task's status in the summary is the one in the file."""
+        for number, path in enumerate(SUMMARIES, 1):
+            for time in re.findall(r"\b\d\d:\d\d\b", text(path)):
+                if (number, time) not in {(1, "10:30"), (2, "08:00"), (2, "09:05")}:   # in the use case only
+                    self.assertIn(f"T{time}:00-05:00", self.data, path.name)
+            if number in MESSAGES:
+                task = json.loads(text(DATA / f"interactions/interaction-0{number}/task-referral.json"))
+                row = f"`{task['status']}`, `{task['businessStatus']['coding'][0]['code']}`"
+                self.assertIn(row, text(path))
 
     def test_no_cold_sensitivity(self):
         for path in DOCUMENTS:

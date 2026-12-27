@@ -8,7 +8,7 @@
 
 On July 9 Dr. Garcia's staff enter the treatment plan for tooth #4: root canal therapy (D3320), a build-up (D2950) and a crown (D2740). DentaQuest answers that prior authorization is required.
 
-The coordinator reads what DentaQuest holds on Joe. Joe has been on the practice's attribution list since July 8. DentaQuest returns his coverage and two routine visits at Dr. Parker's practice: 2025-07-15 (exam, cleaning, four bitewings, fluoride varnish) and 2026-01-20 (exam, cleaning, fluoride varnish). Nothing on tooth #4. None of the three procedures done before. No earlier prior authorization.
+Before the request, the coordinator reads what DentaQuest holds on Joe. Joe has been on the practice's attribution list since July 8. DentaQuest returns his coverage and two routine visits at Dr. Parker's practice: 2025-07-15 (exam, cleaning, four bitewings, fluoride varnish) and 2026-01-20 (exam, cleaning, fluoride varnish). Nothing on tooth #4. None of the three procedures done before. No earlier prior authorization. The July 8 visit is not there yet; Dr. Parker's practice bills it on July 23.
 
 DentaQuest requires clinical notes documenting medical necessity, and images. The practice completes the plan's form from the chart. Decay extends to the pulp with periapical infection; the tooth is restorable; extraction is not indicated.
 

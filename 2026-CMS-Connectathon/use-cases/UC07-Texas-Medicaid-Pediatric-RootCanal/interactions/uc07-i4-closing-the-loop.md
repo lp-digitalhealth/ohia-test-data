@@ -12,7 +12,7 @@ Summary: pulpal caries and periapical infection confirmed on tooth #4. Guardian 
 
 Follow-up: routine follow-up at the next recall; monitor for post-restorative sensitivity; continue routine pediatric preventive care.
 
-Dr. Parker retrieves the post-operative radiograph from Dr. Garcia's imaging server, as the original DICOM image. At 13:35 the referral is closed.
+Dr. Parker retrieves the post-operative radiograph from Dr. Garcia's imaging server, as the original DICOM image. At 13:35 Dr. Garcia's practice completes the `Task`, and Dr. Parker's practice closes the referral.
 
 ## What Linda Sees (patient-facing)
 

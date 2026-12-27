@@ -13,7 +13,7 @@ See also: [use case](../UC07-Texas-Medicaid-Pediatric-RootCanal.md), [companion 
 
 ## What Linda sees
 
-Linda Castle is Joe's mother and guardian. Joe is 16. **Assumption:** both practices and DentaQuest have given her proxy access.
+Linda Castle is Joe's mother and guardian. Joe is 16. **Assumption:** both practices and DentaQuest have given her proxy access. Her app follows the referral `Task` on Dr. Garcia's server; the practice that receives the referral keeps the `Task` up to date.
 
 | Interaction | What Linda sees |
 |---|---|
@@ -32,11 +32,13 @@ Linda Castle is Joe's mother and guardian. Joe is 16. **Assumption:** both pract
 | Restorative practice and DentaQuest (I2) | **ARex** copies, with the prior authorization request |
 | Linda's app (I6) | The app retrieves the DICOM images from each practice, by **SMART Imaging Access** |
 
+The radiographs are sample images marked "SAMPLE", not Joe's. They do not show tooth #4 or the diagnosis, and the "bitewing" is a periapical radiograph.
+
 SMART Imaging Access (0.1.0) and ARex (0.2.0) are drafts. ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption.
 
 ## The FHIR data
 
-- **Load** `durable/`, then `base/`, then one interaction. Or load one Bundle: each holds everything it needs. Bundles I1 to I5 include the earlier interactions. Bundle I6 is DentaQuest's own record and stands alone.
+- **Load** `durable/`, then `base/`, then one interaction. Or load one Bundle: each holds everything it needs. Bundles I1 to I5 include the earlier interactions, except that Bundle I4 leaves out the Interaction 3 files. Bundle I6 is DentaQuest's own record and stands alone.
 - **Load with `PUT`**, into an empty server or a separate partition. UC04a uses some of the same ids.
 - **Not in the Bundles:** the CRD, DTR and PAS services, the DICOMweb and ARex image servers, the X12 clearinghouse, and Linda's subscription.
 - **DentaQuest** is `org-dentaquest-tx`, separate from UC02a's `org-dentaquest`.

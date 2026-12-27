@@ -59,7 +59,7 @@ See also: [use case](../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-T
 9. **I3:** Answer the 270 eligibility inquiry: active coverage, benefits used, authorization on file.
 10. **I6:** Serve the member's `Patient`, `Coverage` and both paid claims to the patient app, with amounts.
 
-### 2b. Referring Practice — Dr. Parker's pediatric practice (relevant to I1, I4, I5)
+### 2b. Referring Practice — Dr. Parker's pediatric practice (relevant to I1, I4, I5, I6)
 
 1. Load the registry and base tiers first (see §4).
 2. At I1, record the evaluation, findings, and diagnoses; produce the periapical and bitewing `ImagingStudy` resources, each with an `endpoint` pointing at your DICOMweb service. Serve the DICOM files in [`interaction-01/dicom/`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-01/dicom/).
@@ -73,9 +73,9 @@ See also: [use case](../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-T
 ### 2c. Receiving Practice — Dr. Garcia's restorative practice (relevant to I1–I6)
 
 1. **I1:** Receive the referral and its `Task`. Get a SMART token from Dr. Parker's server, retrieve the two DICOM images by the UIDs in their `ImagingStudy` records (§6b), and show them. If the DICOM server cannot be reached, retrieve the ARex copies.
-2. **I2:** Before submitting, read DentaQuest's Provider Access API for Joe: find your attribution list by your practice NPI (`Group?identifier=http://hl7.org/fhir/sid/us-npi|2900000185`), find the member by the Medicaid beneficiary ID on the referral's `Coverage` (not the payer's online member ID, which is for patient apps), then read `Coverage` and `ExplanationOfBenefit`. Expect two history claims with no amounts and no prior authorization. Match what the plan returns to your own records with `interaction-02/provider-access/crosswalk.json`. Then, at treatment-plan order entry, fire CRD, handle the returned card, launch DTR, and submit the completed `QuestionnaireResponse`. Publish the notes and images as an ARex manifest (with signed `Provenance`) and submit the PAS `Claim` referencing it. Close the DTR `Task` on approval. Create the `Appointment` and set the referral `Task` to `appointment-booked`: that sends Linda's message.
+2. **I2:** At treatment-plan order entry, fire CRD and handle the returned card. Before submitting, read DentaQuest's Provider Access API for Joe: find your attribution list by your practice NPI (`Group?identifier=http://hl7.org/fhir/sid/us-npi|2900000185`), find the member by the Medicaid beneficiary ID on the referral's `Coverage` (not the payer's online member ID, which is for patient apps), then read `Coverage` and `ExplanationOfBenefit`. Expect two history claims with no amounts and no prior authorization. Match what the plan returns to your own records with `interaction-02/provider-access/crosswalk.json`. The July 8 visit is not there yet. Then launch DTR and submit the completed `QuestionnaireResponse`. Publish the notes and images as an ARex manifest (with signed `Provenance`) and submit the PAS `Claim` referencing it. Close the DTR `Task` on approval. Create the `Appointment` and set the referral `Task` to `appointment-booked`: that sends Linda's message.
 3. **I3:** Run a 270/271 eligibility check at time of service. Review medications for surgical risk. Obtain guardian consent as a `Consent` naming Linda Castle's `RelatedPerson` as the consenting actor and referencing the authorized procedures. Record `Procedure` for D3320, D2950, and D2740, each on tooth #4 and each traceable to the PA.
-4. **I4:** Push the post-treatment package to Dr. Parker by CDex — `ClinicalImpression` (treatment and healing status), the post-op `ImagingStudy` (your DICOMweb endpoint; serve the file in [`interaction-04/dicom/`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-04/dicom/)), a `DocumentReference` clinical note, and a separate thank-you `Communication`. Include a `CarePlan` for follow-up. Set the `Task` to `completed`, `outcome-final`. Return the referral `ServiceRequest` as you received it; Dr. Parker's practice completes it.
+4. **I4:** Push the post-treatment package to Dr. Parker by CDex — `ClinicalImpression` (treatment and healing status), the post-op `ImagingStudy` (your DICOMweb endpoint; serve the file in [`interaction-04/dicom/`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-04/dicom/)), a `DocumentReference` clinical note, and a separate thank-you `Communication`. Include a `CarePlan` for follow-up. Once Dr. Parker's practice has the package, set the `Task` to `completed`, `outcome-final`: that sends Linda's message. Return the referral `ServiceRequest` as you received it; Dr. Parker's practice completes it.
 5. **I5:** Submit an 837D for D3320, D2950, and D2740, **with the `preAuthRef` from the `ClaimResponse` on the claim**.
 6. **I6:** Let Linda's app retrieve the post-operative `ImagingStudy` and image (`patient/ImagingStudy.rs`).
 
@@ -162,7 +162,7 @@ DentaQuest's own record of Joe, on **CARIN Blue Button 2.2.0** profiles. Files: 
 
 ## 5. Patient-Facing App
 
-1. Create the subscription [`subscription-linda-uc07-milestones.json`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/base/subscriptions/subscription-linda-uc07-milestones.json) before Interaction 1.
+1. Create the subscription [`subscription-linda-uc07-milestones.json`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/base/subscriptions/subscription-linda-uc07-milestones.json) before Interaction 1, on **Dr. Garcia's server**. That practice receives the referral `Task` and updates it, so all three messages come from there.
 2. Show one message at each status below. The app writes the text.
 3. In Interaction 6, read the claims from DentaQuest and the radiographs from the practices (§2d).
 
@@ -202,6 +202,7 @@ The system that needs the image retrieves it. In I1 Dr. Garcia retrieves from Dr
 | [`radiograph-bitewing.dcm`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-01/dicom/radiograph-bitewing.dcm) | `imagingstudy-bitewing` | Pediatric practice |
 | [`radiograph-postop.dcm`](../fhir-resources/purpose-built/uc07-pediatric-rootcanal/interactions/interaction-04/dicom/radiograph-postop.dcm) | `imagingstudy-postop` | Restorative practice |
 
+- The radiographs are sample images marked "SAMPLE", not Joe's. They do not show tooth #4 or the diagnosis, and the "bitewing" is a periapical radiograph.
 - **To serve them:** load the files into a PACS or DICOMweb server (for example Orthanc or dcm4chee) behind a SMART server. Replace the synthetic `Endpoint.address` with your own.
 - **Fallback:** if the DICOM server cannot be reached, retrieve the ARex copy (§6c). `ImagingStudy.identifier` repeats the referral identifier that the manifest carries. This link is a local convention, not an ARex rule.
 - **Not covered by SMART Imaging Access:** import into the receiver's own archive, and how the practices come to trust each other.
@@ -229,7 +230,7 @@ Check this guide's Resource Index and the interaction write-ups first. If a reso
 - **Guardian coding.** `RelatedPerson.relationship` carries `MTH` and `GUARD` (v3-RoleCode).
 - **No diagnosis codes from the dentists.** Dental findings and diagnoses are text. Asthma keeps its ICD-10-CM code.
 - **Bundled PA.** The narrative treats root canal, build-up, and crown as one three-line authorization. **Open:** whether DentaQuest requires one request for each procedure. Its actual rule for these CDT codes is not confirmed; check the TX HHSC Provider Office Reference Manual and Authorization Catalog.
-- **ARex** is a draft. ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. The manifest is a `List` with `DocumentReference` content entries (verified against ARex v0.2.0). The Provenance signature is left to test time, and digests cover placeholder payloads only.
+- **ARex** is a draft. ARex has been accepted by FAST, HL7's FHIR at Scale Taskforce, to become an HL7 specification, and OHIA adopts it on that assumption. The manifest is a `List` with `DocumentReference` content entries (verified against ARex v0.2.0). The Provenance signature is left to test time, and the digests are real, over the sample files.
 - **Known PAS errors, kept on purpose.** The PAS `Claim` profile requires `item.productOrService` from a value set without CDT codes, so HL7's validator reports an error on each of the three lines. `Claim.supportingInfo` can not point at an ARex `List` in its standard slice, so a local category is used. Both are feedback for the PAS authors.
 - **HL7's validator** checks the FHIR files on every pull request. The accepted errors and their reasons are in [`accepted.json`](../validation/accepted.json).
 - **CDT display text.** CDT code descriptors are ADA-copyrighted; confirm what display text may be published in this public repository.
@@ -252,7 +253,7 @@ Synthetic data only. The organizer gives you the address and the token.
 | **I2 — Provider Access** | Receiving practice | DentaQuest | Yes: read and search. No bulk export |
 | **I2 — CRD, DTR, PAS** | Receiving practice | DentaQuest | Yes. It approves every well-formed request |
 | **I3** | — | — | No |
-| **I4 — closed loop** | Receiving practice | Referring practice | Yes |
+| **I4 — closed loop** | Receiving practice | Referring practice | In part. It stores and checks the package. It always answers as Dr. Garcia's practice, so expect a finding that the ARex manifest is meant for another organization. It does not close the referral |
 | **I5 — X12 claims** | — | — | No |
 | **I6 — claims** | Patient app | DentaQuest | Yes, with the shared token. No SMART App Launch |
 | **Linda's messages** | Patient app | — | No. Test with a partner |
@@ -265,7 +266,7 @@ What is deployed can be older than what is built: ask the organizer. Routes and 
 |---|---|---|
 | I1 — referral | `POST /ode/receive/uc07` with the referral as a transaction Bundle. Do not embed images | Each entry created; the receipt is `complete`; the ARex copies are saved |
 | I1 — notice | Include the `Communication` in the same Bundle. Referral and notice use one endpoint (owner's decision) | The notice is listed under the referral identifier |
-| I2 | Read the plan's record; call `order-sign` with the three-procedure order; read the `Questionnaire`; publish the ARex manifest; submit the PAS `Claim` | "Prior authorization required", then an approval with a number and 180 days of validity |
+| I2 | Call `order-sign` with the three-procedure order; read the plan's record, with the header `X-Requesting-Provider-NPI: 2900000185`; read the `Questionnaire`; publish the ARex manifest; submit the PAS `Claim` | "Prior authorization required", then an approval with a number and 180 days of validity |
 | I4 | Send the post-treatment package to `POST /ode/receive/uc07` | The package is stored under the same referral |
 | I6 | Find Joe by the online member ID; read `Coverage` and `ExplanationOfBenefit` | Two EOBs, with amounts, $0 owed and the authorization number |
 
@@ -288,7 +289,7 @@ Under CMS-0057 the payer's Patient Access API must let the patient see their pri
 
 | Item | Owner |
 |---|---|
-| DICOMweb service with SMART authorization on the test server | Test server team, sprint 6 |
+| DICOMweb service with SMART authorization on the test server | Test server team, planned |
 | SMART App Launch for the patient app | Test server team, January 2027 |
 | How DentaQuest and the practices record that Linda acts for Joe | Owner |
 | The PAS profile excludes CDT codes and has no place for an ARex manifest | Owner, to raise with the PAS authors |

@@ -212,7 +212,7 @@ Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-0
 
 ## Bundle semantics (CLAUDE.md section 6)
 
-**`interaction-04-bundle.json`** is a **transaction** Bundle, **cumulative** (UC07 durable files + base + I1 + I2 + I4: 68 entries), every entry a `PUT`, idempotent, and **it contains no I3 resources**. The I4 `task-referral` supersedes the I1 and I2 versions (same id). Linda's `Subscription` is in no Bundle: the Bundles travel between practices, and the subscription belongs on the server that tells her app.
+**`interaction-04-bundle.json`** is a **transaction** Bundle, **cumulative** (UC07 durable files + base + I1 + I2 + I4: 68 entries), every entry a `PUT`, idempotent, and **it contains no I3 resources**. The I4 `task-referral` supersedes the I1 and I2 versions (same id). Linda's `Subscription` is in no Bundle: the Bundles travel between practices, and the subscription belongs on the restorative practice's server, which receives the `Task` and updates it.
 
 **`interaction-02-bundle.json`** is a **transaction** Bundle, **cumulative** (UC07 durable files + base + I1 + I2: 55 entries), every entry a `PUT`, idempotent. **Supersession:** the I2 `task-referral` has the same id as I1's, so the I2 Bundle contains only the I2 version and does not contain I1's. Loading I1's Bundle then I2's replaces the Task in place. Loading both folders' files individually would collide on that id. Same isolation rule as I1. The CDS Hooks discovery file is not a FHIR resource and is not in the Bundle. Unavailable here: the CRD, DTR and PAS endpoints and the ARex content server.
 
