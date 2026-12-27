@@ -100,7 +100,7 @@ class Uc07(unittest.TestCase):
                 resource = e["resource"]
                 if (number, name) == (5, "ServiceRequest/servicerequest-referral"):   # Dr. Parker has closed it
                     self.assertEqual("completed", resource["status"])
-                    resource = resource | {"status": "active"}
+                    resource = resource | {"status": "active", "note": resource["note"][:-1]}   # the last note says so
                 versions = files[name]
                 if len(versions) > 1:   # a file for each interaction that changes it: the latest one so far
                     folder = "provider-access" if path.parent.name == "provider-access" else max(
