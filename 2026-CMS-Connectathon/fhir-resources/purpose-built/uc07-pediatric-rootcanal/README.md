@@ -22,7 +22,7 @@ The new durable files are `org-pediatric-dental-tx`, `org-restorative-dental-tx`
 
 ## I1 content (what the narrative's first interaction needs)
 
-Evaluation record (`encounter-eval`, two diagnoses for tooth #4, two uncoded findings), two radiographs as `ImagingStudy` pointers with CDT-coded `DiagnosticReport`s, clinical notes and treatment plan, three CDT procedures (D0140, D0220, D0270), the referral `ServiceRequest` (`ode-dental-to-dental-referral`), the provider-to-payer `Communication`, the single referral `Task`, a `Provenance`, and an ARex manifest of the two image entries (see below).
+Evaluation record (`encounter-eval`, two diagnoses for tooth #4, two uncoded findings), two radiographs as `ImagingStudy` records with CDT-coded `DiagnosticReport`s, clinical notes and treatment plan, three CDT procedures (D0140, D0220, D0270), the referral `ServiceRequest` (`ode-dental-to-dental-referral`), the provider-to-payer `Communication`, the single referral `Task`, a `Provenance`, and an ARex manifest of the two image entries (see below).
 
 ## I2 content (prior authorization for D3320, D2950, D2740)
 
@@ -113,7 +113,7 @@ The I4 manifest and its `ImagingStudy` carry the same business identifier as the
 
 ## Messages to Linda (owner, 2026-12-27)
 
-`base/subscriptions/subscription-linda-uc07-milestones` follows the referral `Task`: `referral-sent` (07-08), `appointment-booked` (07-15) and `outcome-final` (07-22). The app writes the message texts, which are in the interaction summaries. No resource holds them.
+`base/subscriptions/subscription-linda-uc07-milestones` follows the referral `Task`: `referral-sent` (07-08), `appointment-booked` (07-15) and `outcome-final` (07-22). The app writes the message texts. No resource holds them.
 
 ## Radiographs: DICOM, with an ARex copy as the fallback (owner, 2026-12-27)
 

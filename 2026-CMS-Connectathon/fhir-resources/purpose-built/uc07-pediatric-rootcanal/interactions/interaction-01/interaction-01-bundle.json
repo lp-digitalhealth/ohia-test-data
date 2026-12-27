@@ -2261,11 +2261,11 @@
         "supportingInfo": [
           {
             "reference": "ImagingStudy/imagingstudy-periapical",
-            "display": "Periapical radiograph (pointer; pixels in ARex manifest)"
+            "display": "Periapical radiograph"
           },
           {
             "reference": "ImagingStudy/imagingstudy-bitewing",
-            "display": "Bitewing radiograph (pointer; pixels in ARex manifest)"
+            "display": "Bitewing radiograph"
           },
           {
             "reference": "DocumentReference/documentref-clinical-notes",

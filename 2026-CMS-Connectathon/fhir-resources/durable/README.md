@@ -11,7 +11,7 @@ A resource belongs in `durable/` if it answers "who/what is this entity in the r
 | `organizations/` | Organization | 31 |
 | `practitioners/` | Practitioner | 21 |
 | `locations/` | Location | 16 |
-| `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 31 |
+| `endpoints/` | Endpoint (FHIR REST / WADO-RS addresses) | 28, and 3 files of other types that belong in the folders above |
 | `healthcare-services/` | HealthcareService (Plan-Net directory entries) | 3 |
 | `insurance-plans/` | InsurancePlan | 7 |
 | `payer-rules/plan-definitions/` | PlanDefinition (CRD ECA rules) | 6 |
