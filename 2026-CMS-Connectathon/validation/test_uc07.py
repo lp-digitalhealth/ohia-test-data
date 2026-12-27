@@ -76,6 +76,9 @@ class Uc07(unittest.TestCase):
                 self.assertEqual(patient["birthDate"].replace("-", ""), image["00100030"])
                 pixels = image["00280010"] * image["00280011"]
                 self.assertEqual(pixels + pixels % 2, len(image["7FE00010"]))
+                self.assertGreater(len(set(image["7FE00010"])), 50, "a blank image")
+                self.assertEqual(patient["gender"][0].upper(), image["00100040"])
+                self.assertEqual("" if "bitewing" in study_file else "R", image["00200060"])
                 self.assertIn("not a patient in this scenario", image["00204000"])
 
     def test_bundles_hold_the_files_and_what_they_point_to(self):
@@ -84,21 +87,34 @@ class Uc07(unittest.TestCase):
             for path in folder.rglob("*.json"):
                 content = load(path)
                 if content.get("resourceType") not in (None, "Bundle"):
-                    files.setdefault(f"{content['resourceType']}/{content['id']}", []).append(content)
+                    files.setdefault(f"{content['resourceType']}/{content['id']}", []).append((path.parent.name, content))
         for path in sorted((UC07 / "interactions").rglob("*bundle.json")):
             entries = load(path)["entry"]
             ids = [e["request"]["url"] for e in entries]
+            number = int(path.name[12:14]) if path.name.startswith("interaction-0") else 2
+            self.assertEqual({"PUT"}, {e["request"]["method"] for e in entries})
+            self.assertFalse([i for i in ids if i.startswith("Subscription/")], "it belongs on the server that tells Linda's app")
             self.assertEqual(len(ids), len(set(ids)), path.name)
             for e in entries:
                 name = e["request"]["url"]
-                if (path.name, name) != ("interaction-05-bundle.json", "ServiceRequest/servicerequest-referral"):   # completed there
-                    self.assertIn(e["resource"], files[name], f"{path.name}: {name} differs from its file")
+                resource = e["resource"]
+                if (number, name) == (5, "ServiceRequest/servicerequest-referral"):   # Dr. Parker has closed it
+                    self.assertEqual("completed", resource["status"])
+                    resource = resource | {"status": "active"}
+                versions = files[name]
+                if len(versions) > 1:   # a file for each interaction that changes it: the latest one so far
+                    folder = "provider-access" if path.parent.name == "provider-access" else max(
+                        f for f, _ in versions if f.startswith("interaction-0") and int(f[-2:]) <= number)
+                    versions = [v for v in versions if v[0] == folder]
+                self.assertEqual([resource], [content for _, content in versions], f"{path.name}: {name} differs from its file")
                 for reference in re.findall(r'"reference": "([A-Z]\w+/[^"]+)"', json.dumps(e["resource"])):
                     self.assertIn(reference, ids, f"{path.name}: {name}")
 
     def test_linda_follows_joes_referral(self):
         subscription = load(UC07 / "base/subscriptions/subscription-linda-uc07-milestones.json")
         self.assertEqual("Task?patient=Patient/patient-joe-castle", subscription["_criteria"]["extension"][0]["valueString"])
+        self.assertEqual("active", subscription["status"])
+        self.assertEqual("http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status", subscription["criteria"])
         phone = load(UC07 / "base/related-persons/relatedperson-linda-castle.json")["telecom"][0]["value"]
         self.assertEqual(phone, subscription["contact"][0]["value"])
         steps = [load(UC07 / f"interactions/interaction-0{n}/task-referral.json")["businessStatus"]["coding"][0]["code"] for n in (1, 2, 4)]
@@ -121,6 +137,8 @@ class Uc07(unittest.TestCase):
             for path in sorted(folder.rglob("*.json")):
                 for text in texts(load(path)):
                     self.assertNotRegex(text, r"(?i)\bcold\b", path.name)
+            for path in sorted(folder.rglob("*.txt")):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)\bcold\b", path.name)
 
 
 if __name__ == "__main__":

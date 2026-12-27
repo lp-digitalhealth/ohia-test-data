@@ -3723,7 +3723,7 @@
             "item": [
               {
                 "reference": "ImagingStudy/imagingstudy-postop",
-                "display": "Post-operative periapical radiograph (ARex pointer)"
+                "display": "Post-operative periapical radiograph"
               }
             ]
           }
@@ -3767,7 +3767,7 @@
         ],
         "note": [
           {
-            "text": "Recommendations: 1. Routine follow-up at the pediatric practice at next recall; 2. Monitor for post-restorative sensitivity; 3. Continue routine pediatric preventive care. The summary text is the UC07 narrative's, verbatim. 'Guardian consent obtained' is narrative text only: the Consent resource belongs to the deferred interaction 3 and is not in this data set."
+            "text": "Recommendations: 1. Routine follow-up at the pediatric practice at next recall; 2. Monitor for post-restorative sensitivity; 3. Continue routine pediatric preventive care. The summary text is the UC07 narrative's, verbatim. The guardian's Consent is recorded in interaction 3."
           }
         ]
       },
@@ -4076,7 +4076,7 @@
         ],
         "note": [
           {
-            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here."
           }
         ]
       },
@@ -4148,7 +4148,7 @@
         ],
         "note": [
           {
-            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here."
           }
         ]
       },
@@ -4220,7 +4220,7 @@
         ],
         "note": [
           {
-            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here."
           }
         ]
       },
@@ -4344,11 +4344,11 @@
         "supportingInfo": [
           {
             "reference": "ImagingStudy/imagingstudy-periapical",
-            "display": "Periapical radiograph (pointer; pixels in ARex manifest)"
+            "display": "Periapical radiograph"
           },
           {
             "reference": "ImagingStudy/imagingstudy-bitewing",
-            "display": "Bitewing radiograph (pointer; pixels in ARex manifest)"
+            "display": "Bitewing radiograph"
           },
           {
             "reference": "DocumentReference/documentref-clinical-notes",
