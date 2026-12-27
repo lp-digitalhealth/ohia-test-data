@@ -97,7 +97,7 @@ Durable: `durable/endpoints/endpoint-dentaquest-tx-provider-access`.
 
 ### The treatment records from I3 (owner decision)
 
-The guide lists the treatment `Encounter` and the three `Procedure`s under I3. At the owner's direction I4 includes `encounter-treatment`, `procedure-d3320`, `procedure-d2950` and `procedure-d2740` so the summary has structured links. The consult `Encounter`, the `Consent` and the eligibility record stay with I3 and are **not** in this data set, so "guardian consent obtained" appears in the summary text only. `Procedure.basedOn` can reference only a `CarePlan` or `ServiceRequest`, so each procedure is `basedOn` the referral and traces the PA number (`TX-DQ-PA-2026-061204`) in its note.
+The guide lists the treatment `Encounter` and the three `Procedure`s under I3. At the owner's direction I4 includes `encounter-treatment`, `procedure-d3320`, `procedure-d2950` and `procedure-d2740` so the summary has structured links. The consult `Encounter`, the `Consent` and the eligibility record are in the I3 Bundle and **not** in the I4 Bundle, so "guardian consent obtained" appears in the summary text only. `Procedure.basedOn` can reference only a `CarePlan` or `ServiceRequest`, so each procedure is `basedOn` the referral and traces the PA number (`TX-DQ-PA-2026-061204`) in its note.
 
 ### Consequence of reusing the referral id for the post-op manifest (owner decision, option B)
 
