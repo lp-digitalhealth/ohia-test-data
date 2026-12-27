@@ -2914,6 +2914,54 @@
       }
     },
     {
+      "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/sarah-procedure-limited-evaluation",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "sarah-procedure-limited-evaluation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/sarah-servicerequest-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0140",
+              "display": "Limited oral evaluation - problem focused"
+            }
+          ],
+          "text": "Limited oral evaluation, tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/sarah-patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/sarah-encounter-03-inoffice"
+        },
+        "performedDateTime": "2026-07-15",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/sarah-role-nair",
+              "display": "Dr. Priya Nair, DDS"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/sarah-procedure-limited-evaluation"
+      }
+    },
+    {
       "fullUrl": "http://g10.ohia-test.example/fhir/Procedure/sarah-procedure-d3310-rootcanal",
       "resource": {
         "resourceType": "Procedure",

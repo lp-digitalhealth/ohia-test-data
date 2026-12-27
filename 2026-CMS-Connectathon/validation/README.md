@@ -52,7 +52,7 @@ python3 validate.py --jar validator_cli.jar --guide ode-ig/fsh-generated/resourc
 | File | What it does |
 |---|---|
 | `test_validate.py` | Tests the check itself, without the validator |
-| `test_dental_claims.py` | Fails if a dental claim, form or payer rule has an ICD code; if a dental diagnosis has one; if a medical diagnosis, whoever recorded it, has lost its code; or if a CDT code added to UC02 or UC04a is lost |
+| `test_dental_claims.py` | Fails if a dental claim, form or payer rule has an ICD code; if a dental diagnosis has one; if a medical diagnosis, whoever recorded it, has lost its code; or if the CDT code of an exam or radiograph in UC01, UC02, UC04a or UC05 is lost |
 | `test_uc01.py` | Fails if UC01's data or documents go back to the old story, if a step has the wrong status or date, if the report does not answer the open questionnaire item, or if a Bundle differs from the files |
 | `test_uc03.py` | Fails if UC03's referral, acceptance, visit, prior authorization, reports and claim are out of order, if a document has a broken link, or a number or date that is not in the data, if the scaling is shown as done or billed, if chlorhexidine comes back, if a treated area differs between records, or if a Bundle differs from the files |
 | `test_prior_auth.py` | Fails if a prior authorization request lacks a part that the Da Vinci profile requires, or if an error on the list about that profile is about anything but a CDT code |

@@ -37,7 +37,7 @@ Sarah opens a **SMART-enabled patient application** associated with her teledent
 Dr. Webb conducts a structured synchronous virtual assessment, collecting key information. He confirms Sarah has not seen a dentist in some time.  Based on Sarah's symptom history — duration, thermal sensitivity, pain on biting, and spontaneous aching — he documents clinical indicators consistent with suspected irreversible pulpitis of tooth #9  with possible periapical involvement. He also has Sarah capture one or two intraoral photos of the affected area on her phone through the app, which he reviews on screen. He records these findings as discrete FHIR resources within the teledentistry platform.
 This presentation requires in-office evaluation with radiographs and likely endodontic treatment.  Dr. Webb creates a **structured referral** targeting an in-office general dental practice participating in the Aetna Dental PPO network in Austin. The referral is transmitted as a FHIR ServiceRequest with supporting Condition, Observation, MedicationStatement, and Allergies resources — and the patient-submitted intraoral photos as a DocumentReference (non-radiographic, correlated to tooth #9 via the symptom Observation) — via CDex provider-to-provider push. The photos travel as a reference using ARex; the diagnostic radiograph does not yet exist and is taken in-office at the next visit.
 Sarah receives an in-application notification that her referral has been sent. The in-office practice receives the referral via an interim FHIR server and contacts Sarah within the hour to schedule a next-day appointment.
-**Dr. Priya Nair**, DDS, at the in-office practice sees Sarah the following morning. She takes a periapical radiograph (D0220) and confirms irreversible pulpitis with early periapical pathology. She completes root canal therapy on tooth #9 (D3310) in a single visit and was able to conservatively restore the tooth with a single surface direct composite restoration on the lingual surface (D2330).
+**Dr. Priya Nair**, DDS, at the in-office practice sees Sarah the following morning for a problem-focused evaluation (D0140). She takes a periapical radiograph (D0220) and confirms irreversible pulpitis with early periapical pathology. She completes root canal therapy on tooth #9 (D3310) in a single visit and was able to conservatively restore the tooth with a single surface direct composite restoration on the lingual surface (D2330).
 Dr. Nair documents the encounter and transmits a **structured encounter summary** back to the originating teledentistry provider via CDex provider-to-provider push. The summary includes the confirmed diagnoses, procedures performed with CDT codes, and a post-treatment care plan. Dr. Webb reviews the closed referral. Sarah's application updates to show the referral as complete and surfaces a summary of treatment and recovery guidance.
 The in-office practice submits an 837D to Aetna Dental for the in-office services. The teledentistry provider submits a separate 837D for the virtual consultation under D9995.
 
@@ -58,7 +58,7 @@ The in-office practice submits an 837D to Aetna Dental for the in-office service
 | **Encounter Summary Returned:** Dr. Nair transmits a structured post-treatment summary to the teledentistry provider. | Da Vinci CDex / ODE (Under Development) | `ClinicalImpression` (encounter summary); `Procedure` (completed); `CarePlan` (post-treatment instructions); CDex provider-to-provider push from in-office practice to teledentistry provider FHIR endpoint. |
 | **Referral Closed:** Dr. Webb reviews the encounter summary; referral marked complete. | US Core / CDex | `ServiceRequest` status updated to `completed`; open `Task` closed. |
 | **Patient Application Updated:** Patient application shows referral complete with treatment summary and recovery guidance. | FHIR Subscriptions Backport IG / US Core | Subscription event on `ServiceRequest` status change; `CarePlan` surfaced to patient application via SMART App Launch. |
-| **Claims Submission:** In-office practice submits 837D to Aetna Dental; teledentistry provider submits 837D separately. | X12 837D | 837D (in-office): D0220, D3310, D2330, tooth #9, POS 11; 837D (teledentistry): D9995, POS 02. |
+| **Claims Submission:** In-office practice submits 837D to Aetna Dental; teledentistry provider submits 837D separately. | X12 837D | 837D (in-office): D0140, and D0220, D3310, D2330 for tooth #9, POS 11; 837D (teledentistry): D9995, POS 02. |
 
 ---
 
@@ -105,7 +105,7 @@ This use case exercises a **virtual-to-in-office provider referral** spanning a 
 | `Appointment` / `AppointmentResponse` | US Core | In-office appointment created by receiving practice; response returned to teledentistry provider and surfaced to patient application |
 | `DiagnosticReport` | US Core / ODE | Periapical radiograph report (LOINC 62443-7) from in-office evaluation |
 | `ImagingStudy` | US Core | Periapical radiographic image referenced in `DiagnosticReport` |
-| `Procedure` | US Core / ODE | Root canal therapy (D3310, tooth #9, FDI 21) and a single-surface lingual direct composite (D2330, tooth #9, FDI 21) performed by in-office provider; teledentistry encounter (D9995) |
+| `Procedure` | US Core / ODE | Limited oral evaluation (D0140), root canal therapy (D3310, tooth #9, FDI 21) and a single-surface lingual direct composite (D2330, tooth #9, FDI 21) performed by in-office provider; teledentistry encounter (D9995) |
 | `List` / `DocumentReference` / `Provenance` | ARex (Onyx; draft, accepted by HL7's FAST to become an HL7 specification) | Manifest, content entries and signed provenance for the patient-submitted intraoral photos, so the photos travel by reference instead of inline |
 | `ClinicalImpression` | ODE | Structured post-treatment encounter summary transmitted from in-office practice to teledentistry provider via CDex |
 | `CarePlan` | US Core | Post-treatment care instructions; surfaced to patient application |
@@ -149,7 +149,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 |---|---|---|
 | **270 / 271** — Eligibility & Benefit Inquiry / Response | Teledentistry provider verifies patient Aetna Dental eligibility at session initiation | Queries dental benefit; confirms teledentistry (D9995) coverage, annual maximum remaining, and endodontic benefit |
 | **837D** — Dental Claim (Teledentistry Provider) | Teledentistry provider bills Aetna Dental for the synchronous virtual consultation | CDT D9995 (teledentistry — synchronous); POS 02; teledentistry provider as rendering provider |
-| **837D** — Dental Claim (In-Office Dental Practice) | In-office practice bills Aetna Dental for evaluation, imaging, and endodontic treatment | CDT D0220 (periapical radiograph); D3310 (anterior root canal, tooth #9); D2330 (resin-based composite, one surface, anterior, tooth #9); POS 11; in-office provider as rendering provider; referral number included |
+| **837D** — Dental Claim (In-Office Dental Practice) | In-office practice bills Aetna Dental for evaluation, imaging, and endodontic treatment | CDT D0140 (limited oral evaluation); D0220 (periapical radiograph); D3310 (anterior root canal, tooth #9); D2330 (resin-based composite, one surface, anterior, tooth #9); POS 11; in-office provider as rendering provider; referral number included |
 | **835** — Remittance Advice | Aetna Dental adjudicates and pays both claims | Adjustment reason codes; patient cost responsibility per plan design |
 
 > **Note on 278:** No prior authorization is required for D9995, D3310 or D2330 under this plan design. The X12 278 transaction is not in scope for this use case.
@@ -159,7 +159,7 @@ Sarah's Aetna Dental PPO is a **commercial dental benefit**. All services are bi
 | CDT Code | Description | Care Setting | Provider Role |
 |---|---|---|---|
 | `D9995` | Teledentistry — synchronous; real-time encounter | POS 02 — Telehealth | Teledentistry provider |
-| `D0120` | Periodic oral evaluation — established patient | POS 11 — Office | In-office dental provider |
+| `D0140` | Limited oral evaluation — problem focused | POS 11 — Office | In-office dental provider |
 | `D0220` | Periapical radiographic image | POS 11 — Office | In-office dental provider |
 | `D3310` | Endodontic therapy, anterior tooth (excluding final restoration) | POS 11 — Office | In-office dental provider |
 | `D2330` | Resin-based composite — one surface, anterior | POS 11 — Office | In-office dental provider |
@@ -389,7 +389,7 @@ Dentists do not code diagnoses. The findings are text, and the claims carry CDT 
 | Code | Description | Care Setting |
 |---|---|---|
 | `D9995` | Teledentistry — synchronous; real-time encounter | POS 02 |
-| `D0120` | Periodic oral evaluation | POS 11 |
+| `D0140` | Limited oral evaluation — problem focused | POS 11 |
 | `D0220` | Periapical radiographic image | POS 11 |
 | `D3310` | Endodontic therapy, anterior tooth (excluding final restoration) | POS 11 |
 | `D2330` | Resin-based composite — one surface, anterior | POS 11 |
@@ -420,7 +420,7 @@ Dentists do not code diagnoses. The findings are text, and the claims carry CDT 
 | **Referral Closed** | 2026-07-15 | 12:36 | Teledentistry provider system | `ServiceRequest` → completed |
 | **Patient Application Updated** | 2026-07-15 | 12:36 | Patient application | FHIR Subscription event |
 | **837D Submitted — Teledentistry Provider** | 2026-07-16 | 08:00 | Billing | D9995, POS 02 → Payer EDI |
-| **837D Submitted — In-Office Practice** | 2026-07-16 | 08:30 | Billing | D0220, D3310, D2330, POS 11 → Payer EDI |
+| **837D Submitted — In-Office Practice** | 2026-07-16 | 08:30 | Billing | D0140, D0220, D3310, D2330, POS 11 → Payer EDI |
 
 #### Key Timeline Constraints
 

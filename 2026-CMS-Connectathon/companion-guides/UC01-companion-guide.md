@@ -87,7 +87,7 @@ The `ServiceRequest` is the referral and is updated only by the cancer center. T
 ### 4b. Dental practice / PMS (I1–I3)
 
 1. **I1:** Receive the referral and `Task`. Store the referral identifier, `REF-2026-UC01-001`. Set the `Task` to `accepted` with an owner.
-2. **I2:** Record the findings and radiograph reports. Send the dose request as a note on the `Task`. Receive the dose.
+2. **I2:** Record the exam (`Procedure`), findings and radiograph reports. Send the dose request as a note on the `Task`. Receive the dose.
 3. **I3:** Set the `Task` to `in-progress` at the extractions. Record each extraction by tooth. Send the report. Set the `Task` to `completed`.
 
 Dental findings carry no diagnosis code. `C02.1` on the encounters comes from the referral.
@@ -202,13 +202,13 @@ Receiving system only: load [`interaction-01-bundle.json`](../fhir-resources/pur
 
 ### Part A — Continuing from Interaction 1
 
-1. Record the encounter, findings and radiograph reports.
+1. Record the encounter, the exam (`Procedure`), findings and radiograph reports.
 2. Add the dose request to `Task.note`.
 3. Return the dose.
 
 ### Part B — Starting here
 
-Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/interaction-01-bundle.json), then [`task-360x-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral-accepted.json). [`interaction-02-delta-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-delta-bundle.json) holds only the eight records of this interaction.
+Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/interaction-01-bundle.json), then [`task-360x-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/task-360x-dental-referral-accepted.json). [`interaction-02-delta-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-delta-bundle.json) holds only the ten records of this interaction.
 
 ### Expected results
 
@@ -221,10 +221,12 @@ Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc01-medical
 | File | Type | Purpose |
 |---|---|---|
 | [`encounter-02-dental-exam.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/encounter-02-dental-exam.json) | Encounter | Oral evaluation, July 9 |
+| [`procedure-john-comprehensive-evaluation.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/procedure-john-comprehensive-evaluation.json) | Procedure | Oral evaluation, `D0150` |
 | [`condition-tooth4-caries.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/condition-tooth4-caries.json) | Condition | Tooth #4: deep caries, periapical infection |
 | [`condition-tooth30-periodontitis.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/condition-tooth30-periodontitis.json) | Condition | Tooth #30: advanced periodontitis |
 | [`condition-tooth17-impaction.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/condition-tooth17-impaction.json) | Condition | Tooth #17: full bony impaction |
-| [`diagnosticreport-periapical.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/diagnosticreport-periapical.json) | DiagnosticReport | Periapical radiographs, #4 and #30 |
+| [`diagnosticreport-periapical.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/diagnosticreport-periapical.json) | DiagnosticReport | Periapical radiograph, #4 (`D0220`) |
+| [`diagnosticreport-periapical-tooth30.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/diagnosticreport-periapical-tooth30.json) | DiagnosticReport | Periapical radiograph, #30 (`D0230`) |
 | [`diagnosticreport-panoramic.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/diagnosticreport-panoramic.json) | DiagnosticReport | Panoramic radiograph |
 | [`task-360x-dental-referral-dose-request.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/task-360x-dental-referral-dose-request.json) | Task | Referral `Task`, version 3: dose request in `note` |
 | [`observation-tooth30-radiation-dose.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/observation-tooth30-radiation-dose.json) | Observation | 52 Gy expected at tooth #30, `preliminary` |
@@ -320,9 +322,9 @@ Load order: durable and base in one transaction, then interactions in sequence. 
 | Bundle | Resources | New |
 |---|---:|---:|
 | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-01/interaction-01-bundle.json) | 50 | — |
-| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-bundle.json) | 57 | 7 |
-| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) | 66 | 9 |
-| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) | 70 | 4 |
+| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-02/interaction-02-bundle.json) | 59 | 9 |
+| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-03/interaction-03-bundle.json) | 68 | 9 |
+| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc01-medical-to-dental/interactions/interaction-04/interaction-04-bundle.json) | 72 | 4 |
 
 All entries use `PUT`. Load one use case per server or partition; some use cases share resource ids.
 

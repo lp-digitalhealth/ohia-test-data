@@ -52,7 +52,7 @@ Dr. Nanduri refers Maya to Dr. Daniel Mercer at First Coast Dental Sleep Center.
 
 The dentist does not diagnose OSA. The dentist determines whether Maya is a safe oral-appliance candidate.
 
-On March 18 Dr. Mercer reviews dentition, periodontal status, TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device. He takes a panoramic radiograph (`D0330`) and digital intraoral scans. The assessment:
+On March 18 Dr. Mercer reviews dentition, periodontal status, TMJ history, mandibular range of motion, missing teeth, and ability to retain a mandibular advancement device (`D0150`). He takes a panoramic radiograph (`D0330`) and digital intraoral scans. The assessment:
 
 > Patient is dentally appropriate for a custom titratable mandibular advancement device. No active periodontal infection. No unstable dentition. No TMJ contraindication. Adequate protrusive range for titration. Proceed with custom appliance pending medical/DME authorization.
 
@@ -85,7 +85,7 @@ Mild residual OSA remains. On May 25 Dr. Nanduri documents that treatment is eff
 | I1 | Dr. Nanduri refers Maya for candidacy evaluation and treatment | ODE (under development) / US Core | `ServiceRequest`, `Task` |
 | I1 | Maya is notified that the referral was sent | Subscriptions Backport | `Task` (`referral-sent`) |
 | I2 | First Coast accepts the referral | ODE / HL7 Clinical Order Workflows (COW) | `Task` → `accepted` |
-| I2 | Dr. Mercer examines Maya and documents candidacy | ODE / US Core | `Encounter`, `Observation`, `DiagnosticReport`, `ImagingStudy`, `DocumentReference` |
+| I2 | Dr. Mercer examines Maya and documents candidacy | ODE / US Core | `Encounter`, `Procedure` (`D0150`), `Observation`, `DiagnosticReport`, `ImagingStudy`, `DocumentReference` |
 | I2 | The practice completes the payer's form | Da Vinci DTR | `Questionnaire`, `QuestionnaireResponse` |
 | I2 | The practice submits the prior authorization; Florida Blue approves | Da Vinci PAS | `Claim` (PA), `ClaimResponse` |
 | I2 | Maya is notified of the approval | Subscriptions Backport | `Task` (`pa-approved`) |
@@ -137,7 +137,7 @@ This use case tests a medical-to-dental referral, a prior authorization that nee
 | `Claim`, `ClaimResponse`, `ExplanationOfBenefit` (payment) | none | Medical claim and adjudication |
 | `ExplanationOfBenefit` (claims sharing) | none | Claims-sharing package |
 | `Device`, `SupplyDelivery` | none | Appliance, lot and serial number, delivery |
-| `Procedure` | US Core | HSAT, placement, titration |
+| `Procedure` | US Core | HSAT, dental exam, placement, titration |
 | `Communication` | none | Treatment update |
 | `ClinicalImpression` | none | Treatment effectiveness |
 | `Consent`, `CareTeam`, `Subscription`, `Provenance` | see the companion guide | Consent, care team, notifications, authorship |
@@ -171,6 +171,7 @@ No X12 files are included.
 
 | Where | Code | Meaning in this use case |
 |---|---|---|
+| Dental record | `D0150` | Dental exam (March 18). Not billed in this use case |
 | Dental record | `D9947` | Appliance delivery and placement (April 6) |
 | Dental record | `D9948` | Titration (April 20, May 4, May 18). Not billed separately |
 | Order, authorization, claim | `E0486` | Custom appliance as DME |
@@ -333,6 +334,7 @@ Neck circumference is below the STOP-Bang threshold. No measurement is recorded.
 | `95806` | CPT | HSAT | Physician |
 | `E0601` | HCPCS | APAP device (three-week trial) | Physician |
 | `E0486` | HCPCS | Custom oral appliance | Order, authorization, claim |
+| `D0150` | CDT | Comprehensive oral evaluation (see [open items](#8-open-items)) | Dentist |
 | `D0330` | CDT | Panoramic radiograph | Dentist |
 | `D9947` | CDT | Appliance placement | Dentist |
 | `D9948` | CDT | Appliance titration | Dentist |
@@ -377,6 +379,7 @@ Times are Eastern.
 | 2 | Appointment not built | No scheduling step |
 | 3 | No sample CRD card | Build one from the payer rule |
 | 4 | Zero amounts in the prior authorization are placeholders | Do not test on them |
+| 5 | The exam's code, `D0150`, has not been reviewed by a dentist. `D0160`, a detailed exam for a specific problem, is the alternative. It builds on an earlier comprehensive exam, and this story has none | The code can change |
 
 ---
 

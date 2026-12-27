@@ -1,0 +1,41 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-sarah-limited-evaluation",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-referral"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D0140",
+        "display": "Limited oral evaluation - problem focused"
+      }
+    ],
+    "text": "Limited oral evaluation, tooth #9"
+  },
+  "subject": {
+    "reference": "Patient/patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-03-inoffice"
+  },
+  "performedDateTime": "2026-07-15",
+  "performer": [
+    {
+      "actor": {
+        "reference": "PractitionerRole/role-nair",
+        "display": "Dr. Priya Nair, DDS"
+      }
+    }
+  ]
+}

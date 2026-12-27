@@ -85,7 +85,7 @@ The `ServiceRequest` is the referral and is updated only by the sleep practice. 
 ### 4b. Dental practice / PMS (I1–I4)
 
 1. **I1:** Receive the referral and `Task`. Store the referral identifier, `REF-2026-UC05-001`.
-2. **I2:** Set the `Task` to `accepted` with an owner. Record the findings and readiness assessment. Complete the payer form. Submit the prior authorization and store the authorization number.
+2. **I2:** Set the `Task` to `accepted` with an owner. Record the exam (`Procedure`), findings and readiness assessment. Complete the payer form. Submit the prior authorization and store the authorization number.
 3. **I3:** Send the lab order after approval. Record the device, delivery and titrations. Create the claims-sharing package.
 4. **I4:** Send the treatment update. Set the `Task` to `completed`.
 
@@ -195,7 +195,7 @@ Receiving system only: load [`interaction-01-bundle.json`](../fhir-resources/pur
 ### Part A — Continuing from Interaction 1
 
 1. Accept the referral.
-2. Record the encounter, findings, radiograph and scans.
+2. Record the encounter, the exam (`Procedure`), findings, radiograph and scans.
 3. Issue the readiness assessment.
 4. Complete the payer form (18 questions).
 5. Submit the prior authorization and receive the approval.
@@ -223,6 +223,7 @@ Load [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-a
 |---|---|---|
 | [`task-uc05-dental-referral-accepted.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/task-uc05-dental-referral-accepted.json) | Task | Referral `Task`, version 2: `accepted`, March 16. Not in a bundle |
 | [`encounter-dental-oat-readiness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/encounter-dental-oat-readiness.json) | Encounter | Candidacy evaluation, March 18 |
+| [`procedure-maya-comprehensive-evaluation.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/procedure-maya-comprehensive-evaluation.json) | Procedure | The exam, `D0150` |
 | [`diagnosticreport-oat-readiness.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/diagnosticreport-oat-readiness.json) | DiagnosticReport | Readiness assessment |
 | [`observation-no-active-periodontal-infection.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-no-active-periodontal-infection.json) | Observation | Active periodontal infection: `false` |
 | [`observation-no-unstable-dentition.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/observation-no-unstable-dentition.json) | Observation | Unstable dentition: `false` |
@@ -344,9 +345,9 @@ Load order: durable, base, then interactions in sequence. Or load one bundle, wh
 | Bundle | Resources | New |
 |---|---:|---:|
 | [`interaction-01-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-01/interaction-01-bundle.json) | 58 | — |
-| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) | 76 | 18 |
-| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) | 93 | 17 |
-| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/interaction-04-bundle.json) | 105 | 12 |
+| [`interaction-02-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-02/interaction-02-bundle.json) | 77 | 19 |
+| [`interaction-03-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-03/interaction-03-bundle.json) | 94 | 17 |
+| [`interaction-04-bundle.json`](../fhir-resources/purpose-built/uc05-sleep-apnea/interactions/interaction-04/interaction-04-bundle.json) | 106 | 12 |
 
 All entries use `PUT`. Load one use case per server or partition; some use cases share resource ids.
 

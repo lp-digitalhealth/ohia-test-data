@@ -30,7 +30,7 @@
         "display": "Single view Teeth Document XR"
       }
     ],
-    "text": "Periapical radiographs, teeth #4 and #30"
+    "text": "Periapical radiograph, tooth #4"
   },
   "subject": {
     "reference": "Patient/patient-john-smith",
@@ -47,7 +47,7 @@
       "display": "Andrew Bellweather, DMD, MMSc"
     }
   ],
-  "conclusion": "Tooth #4: deep caries, periapical radiolucency. Tooth #30: advanced bone loss.",
+  "conclusion": "Tooth #4: deep caries, periapical radiolucency.",
   "basedOn": [
     {
       "reference": "ServiceRequest/servicerequest-dental-referral",

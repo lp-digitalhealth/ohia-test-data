@@ -101,11 +101,27 @@ class DentalClaims(unittest.TestCase):
     def test_the_dentists_exam_and_radiograph_have_cdt_codes(self):
         """In the record's own file and in every Bundle from that interaction on. The number is how many files hold it."""
         uc02 = {"procedure-limited-oral-evaluation": ("D0140", 6), "procedure-periapical-radiograph": ("D0220", 6), "diagnosticreport-periapical-radiograph": ("D0220", 6)}
-        for folder, wanted in {"uc02a-surgical-extraction": uc02, "uc02b-commercial-implant": uc02, "uc04a-teledentistry-commercial": {"diagnosticreport-periapical": ("D0220", 4)},
-                               "g10-patient-api": {"sarah-diagnosticreport-periapical": ("D0220", 2)}}.items():
+        for folder, wanted in {"uc02a-surgical-extraction": uc02, "uc02b-commercial-implant": uc02, "uc01-medical-to-dental": {"procedure-john-comprehensive-evaluation": ("D0150", 5), "diagnosticreport-periapical": ("D0220", 5), "diagnosticreport-periapical-tooth30": ("D0230", 5)},
+                               "uc04a-teledentistry-commercial": {"procedure-sarah-limited-evaluation": ("D0140", 4), "diagnosticreport-periapical": ("D0220", 4)},
+                               "uc05-sleep-apnea": {"procedure-maya-comprehensive-evaluation": ("D0150", 4)},
+                               "g10-patient-api": {"sarah-procedure-limited-evaluation": ("D0140", 2), "sarah-diagnosticreport-periapical": ("D0220", 2)}}.items():
             for id, (code, files) in wanted.items():
                 held = [any(c.get("system") == CDT and c.get("code") == code for c in r["code"].get("coding", [])) for _, r in records(folder) if r.get("id") == id]
                 self.assertEqual([True] * files, held, f"{folder}: {id}: {code}")
+    def test_the_bundles_hold_the_files(self):
+        """UC01, UC03 and others have their own test. The referral in UC04a's fourth bundle is a known difference."""
+        for folder in ("uc04a-teledentistry-commercial", "uc05-sleep-apnea", "g10-patient-api"):
+            read = lambda paths: [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+            inside = [*(v.DATA / "durable").rglob("*.json"), *(v.DATA / "purpose-built" / folder).rglob("*.json")]
+            files = read(p for p in inside if not p.name.endswith("bundle.json"))
+            for path in (p for p in inside if p.name.endswith("bundle.json")):
+                other = {e["resource"]["id"] for e in read([path])[0]["entry"] if e["resource"] not in files}
+                self.assertEqual({"servicerequest-referral"} if path.name == "interaction-04-bundle.json" and "uc04a" in folder else set(), other, path.name)
+    def test_the_exam_is_on_the_claim_in_uc04a(self):
+        claims = [r for _, r in records("uc04a-teledentistry-commercial") if r.get("id") == "eob-inoffice-claims-sharing"]
+        for claim in claims:
+            self.assertEqual([(1, "D0140"), (2, "D0220"), (3, "D3310"), (4, "D2330")], [(i["sequence"], i["productOrService"]["coding"][0]["code"]) for i in claim["item"]])
+        self.assertEqual(2, len(claims))
     def test_a_relapse_is_caught(self):
         claim = lambda **more: {"resourceType": "Claim", "id": "c", "insurer": {"reference": "Organization/org-dentaquest"}, **more}
         form = lambda answer: {"resourceType": "QuestionnaireResponse", "questionnaire": "https://x/questionnaire-ctdhp-d4341-pa-dtr", "item": [{"answer": [answer]}]}

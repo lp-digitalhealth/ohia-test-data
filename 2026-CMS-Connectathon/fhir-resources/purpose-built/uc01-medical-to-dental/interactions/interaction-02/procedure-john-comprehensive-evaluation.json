@@ -1,0 +1,40 @@
+{
+  "resourceType": "Procedure",
+  "id": "procedure-john-comprehensive-evaluation",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+    ]
+  },
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/servicerequest-dental-referral"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ada.org/cdt",
+        "code": "D0150"
+      }
+    ],
+    "text": "Comprehensive oral evaluation"
+  },
+  "subject": {
+    "reference": "Patient/patient-john-smith",
+    "display": "John Smith"
+  },
+  "encounter": {
+    "reference": "Encounter/encounter-02-dental-exam"
+  },
+  "performedDateTime": "2026-07-09",
+  "performer": [
+    {
+      "actor": {
+        "reference": "PractitionerRole/role-bellweather",
+        "display": "Andrew Bellweather, DMD, MMSc"
+      }
+    }
+  ]
+}

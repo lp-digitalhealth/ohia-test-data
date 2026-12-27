@@ -3782,6 +3782,51 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:70bde87f-72d1-5148-beb7-bb8b2c4f4391",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "procedure-maya-comprehensive-evaluation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-sleep-to-dental-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0150"
+            }
+          ],
+          "text": "Comprehensive oral evaluation, for oral appliance candidacy"
+        },
+        "subject": {
+          "reference": "Patient/patient-maya-torres"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-dental-oat-readiness"
+        },
+        "performedDateTime": "2026-03-18",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/role-daniel-mercer-dental-sleep"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/procedure-maya-comprehensive-evaluation"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:5e04df43-74f0-590b-9737-7cb5b620ee46",
       "resource": {
         "resourceType": "Observation",

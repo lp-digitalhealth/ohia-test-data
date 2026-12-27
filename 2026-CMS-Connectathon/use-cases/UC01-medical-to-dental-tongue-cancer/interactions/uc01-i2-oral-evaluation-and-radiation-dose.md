@@ -6,7 +6,7 @@
 
 ## What happens
 
-On July 9 Dr. Bellweather examines John and takes periapical (`D0220`) and panoramic (`D0330`) radiographs.
+On July 9 Dr. Bellweather examines John (`D0150`) and takes two periapical radiographs (`D0220` for #4, `D0230` for #30) and a panoramic radiograph (`D0330`).
 
 | Tooth | Finding | Plan |
 |---|---|---|
@@ -26,9 +26,9 @@ No notification.
 
 | Resource | Content |
 |---|---|
-| `Encounter` | Oral evaluation, July 9 |
+| `Encounter`, `Procedure` | Oral evaluation, July 9 |
 | `Condition` × 3 | Dental findings, as text, with tooth number |
-| `DiagnosticReport` × 2 | Periapical and panoramic radiographs |
+| `DiagnosticReport` × 3 | Two periapical radiographs, one panoramic |
 | `Task` | `accepted`; the dose request in `note` |
 | `Observation` | 52 Gy at tooth #30, `preliminary` |
 

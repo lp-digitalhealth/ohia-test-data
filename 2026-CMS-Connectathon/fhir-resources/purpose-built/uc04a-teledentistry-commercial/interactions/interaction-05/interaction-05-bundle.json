@@ -2028,6 +2028,54 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:f51937e6-1e04-5053-a205-08a07842d6d9",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "procedure-sarah-limited-evaluation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/servicerequest-referral"
+          }
+        ],
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.ada.org/cdt",
+              "code": "D0140",
+              "display": "Limited oral evaluation - problem focused"
+            }
+          ],
+          "text": "Limited oral evaluation, tooth #9"
+        },
+        "subject": {
+          "reference": "Patient/patient-sarah-okonkwo",
+          "display": "Sarah Okonkwo"
+        },
+        "encounter": {
+          "reference": "Encounter/encounter-03-inoffice"
+        },
+        "performedDateTime": "2026-07-15",
+        "performer": [
+          {
+            "actor": {
+              "reference": "PractitionerRole/role-nair",
+              "display": "Dr. Priya Nair, DDS"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/procedure-sarah-limited-evaluation"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:b8b6ba4a-f436-5c4b-a638-3d2fc0a5d052",
       "resource": {
         "resourceType": "ImagingStudy",
@@ -2545,7 +2593,7 @@
         "id": "eob-inoffice-claims-sharing",
         "text": {
           "status": "additional",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>In-office claims-sharing package (one of two independent packages at Interaction 5). Barton Springs Dental Group bills its own in-office services — three lines, D0220 (periapical radiograph), D3310 (anterior root canal) and D2330 (single-surface lingual composite), all tooth #9, Place of Service 11 (carried via item.locationReference -&gt; loc-barton-springs), rendered by Dr. Nair on 2026-07-15, referred by Dr. Webb. This is the FHIR-native equivalent of the separate 837D the in-office practice files at 08:30 on 2026-07-16.</p><p>Second of two independently-billing organizations for one coordinated episode. Tied to the teledentistry package (eob-teledentistry-claims-sharing) only by the shared referral reference (supportingInfo -&gt; ServiceRequest/servicerequest-referral, referral-id REF-2026-UC04A-001) — not a combined joint claim. Each organization is its own biller with its own NPI and its own rendering relationship to the payer.</p><p>Bills Aetna Dental's commercial dental benefit directly — CDT alone (D0220, D3310, D2330) is what's required; no CPT crosswalk applies (dental payer, not medical). NO prior authorization reference — this commercial plan requires none. Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication.</p></div>"
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>In-office claims-sharing package (one of two independent packages at Interaction 5). Barton Springs Dental Group bills its own in-office services — four lines, D0140 (limited oral evaluation), then D0220 (periapical radiograph), D3310 (anterior root canal) and D2330 (single-surface lingual composite) for tooth #9, Place of Service 11 (carried via item.locationReference -&gt; loc-barton-springs), rendered by Dr. Nair on 2026-07-15, referred by Dr. Webb. This is the FHIR-native equivalent of the separate 837D the in-office practice files at 08:30 on 2026-07-16.</p><p>Second of two independently-billing organizations for one coordinated episode. Tied to the teledentistry package (eob-teledentistry-claims-sharing) only by the shared referral reference (supportingInfo -&gt; ServiceRequest/servicerequest-referral, referral-id REF-2026-UC04A-001) — not a combined joint claim. Each organization is its own biller with its own NPI and its own rendering relationship to the payer.</p><p>Bills Aetna Dental's commercial dental benefit directly — CDT alone (D0140, D0220, D3310, D2330) is what's required; no CPT crosswalk applies (dental payer, not medical). NO prior authorization reference — this commercial plan requires none. Deliberately excluded, per this profile's non-financial design: unitPrice, net, total, adjudication.</p></div>"
         },
         "identifier": [
           {
@@ -2629,6 +2677,26 @@
               "coding": [
                 {
                   "system": "http://www.ada.org/cdt",
+                  "code": "D0140",
+                  "display": "Limited oral evaluation - problem focused"
+                }
+              ]
+            },
+            "servicedDate": "2026-07-15",
+            "locationReference": {
+              "reference": "Location/loc-barton-springs",
+              "display": "Barton Springs Dental Group (POS 11)"
+            },
+            "quantity": {
+              "value": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://www.ada.org/cdt",
                   "code": "D0220",
                   "display": "Intraoral - periapical first radiographic image"
                 }
@@ -2654,7 +2722,7 @@
             }
           },
           {
-            "sequence": 2,
+            "sequence": 3,
             "productOrService": {
               "coding": [
                 {
@@ -2684,7 +2752,7 @@
             }
           },
           {
-            "sequence": 3,
+            "sequence": 4,
             "productOrService": {
               "coding": [
                 {
@@ -2745,6 +2813,15 @@
             },
             "valueReference": {
               "reference": "Procedure/procedure-d2330-composite"
+            }
+          },
+          {
+            "sequence": 4,
+            "category": {
+              "text": "Rendered procedure — oral evaluation"
+            },
+            "valueReference": {
+              "reference": "Procedure/procedure-sarah-limited-evaluation"
             }
           }
         ]

@@ -120,7 +120,7 @@ class Story(unittest.TestCase):
                 self.assertTrue(address.endswith(".example.org"), f"{path.name}: {address}")
 
     def test_only_teeth_4_and_30_are_extracted(self):
-        done = {k: v for k, v in bundle(4).items() if v["resourceType"] == "Procedure"}
+        done = {k: v for k, v in bundle(4).items() if v["resourceType"] == "Procedure" and v["id"] != "procedure-john-comprehensive-evaluation"}
         self.assertEqual({"4", "30"}, {p["bodySite"][0]["coding"][0]["code"] for p in done.values()})
         self.assertEqual({"D7210"}, {p["code"]["coding"][0]["code"] for p in done.values()})
 
