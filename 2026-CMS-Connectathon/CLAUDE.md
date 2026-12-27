@@ -42,8 +42,6 @@ The CMS folder contains 794 JSON files, 45 of them with "bundle" in the name. Tr
 
 **Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 7.
 
-UC07's companion guide is in its use-case folder, not in `companion-guides/`.
-
 Do not describe the repository as early-stage or claim that only UC01 Interaction 1 is built. Those statements are obsolete.
 
 ## 3. Repository structure
@@ -63,7 +61,11 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 │   ├── UC03-readiness-checklist.md
 │   ├── UC04a-companion-guide.md
 │   ├── UC05-companion-guide.md
-│   └── UC05-readiness-checklist.md
+│   ├── UC05-readiness-checklist.md
+│   ├── UC07-companion-guide.md
+│   ├── UC07-readiness-checklist.md
+│   ├── UC08-companion-guide.md
+│   └── UC08-readiness-checklist.md
 ├── fhir-resources/
 │   ├── durable/
 │   ├── purpose-built/      (one folder per scenario, and g10-patient-api/)
@@ -72,7 +74,7 @@ Do not describe the repository as early-stage or claim that only UC01 Interactio
 ├── hl7v2/                  (UC01 only, one order)
 ├── npi/                    (the one list of test NPIs, with its generator and validator)
 ├── validation/             (HL7's FHIR validator in the build, and the list of open errors)
-└── use-cases/              (UC01 to UC08; UC07-companion-guide.md is in the UC07 folder)
+└── use-cases/              (UC01 to UC08)
 ```
 
 Cross-repository proposals do not belong here. Changes for repositories such as `ode-360x-adapter` or `ohia-fhirr4-scratchpad` must be delivered and tracked in those repositories.

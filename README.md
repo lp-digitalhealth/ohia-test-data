@@ -37,7 +37,7 @@ Current scenarios:
 | UC08A | Oral evaluation before kidney transplant, Medicare Advantage (draft) | 7 in the narrative | interaction 2 only |
 | UC08B | Oral evaluation before kidney transplant, original Medicare | n/a | narrative only |
 
-The Texas Medicaid pediatric bridge (UC02) is also described as narrative only. UC07 and UC04a carry their images and documents as ARex manifests (see "FHIR and imaging model").
+The Texas Medicaid pediatric bridge (UC02) is also described as narrative only. UC04a carries its photos as an ARex manifest. UC07 has DICOM radiographs, with ARex copies (see "FHIR and imaging model").
 
 ### `2026-usrealm-testdata/`
 
@@ -96,8 +96,9 @@ FHIR content is authored for **FHIR R4**. Scenario-specific resources may exerci
 - CARIN Blue Button and payer/provider access patterns
 - US Core and related U.S. Realm profiles
 
-Dental imaging is modeled two ways, depending on the scenario:
+Dental imaging is modeled three ways, depending on the scenario:
 
+- **DICOM by SMART Imaging Access (UC07, between the two dentists and to the guardian's app).** The referral points at an `ImagingStudy`, and the receiver retrieves the original DICOM files by WADO-RS with a SMART access token. The files are in the `dicom/` folders next to the interactions. SMART Imaging Access is a draft (0.1.0). The OHIA test server has no DICOMweb service yet.
 - **ARex manifests (UC04a and UC07).** A referral or request carries an ARex manifest (a FHIR `List`) and one content-entry `DocumentReference` per file, each with a SHA-256 digest. The files themselves are in `arex-payloads/` next to the interaction, and the receiver pulls them with a short-lived token. See [Why ARex](#why-arex). An `ImagingStudy` pointer references its manifest by business identifier. The UC07 radiographs are real, de-identified research radiographs marked "SAMPLE" (CC BY 4.0, attribution in `2026-CMS-Connectathon/fhir-resources/sample-images/ATTRIBUTION.md`); the UC04a photos are small placeholders.
 - **Layered CDex and DICOMweb (the other scenarios).**
 
@@ -109,7 +110,7 @@ FHIR ImagingStudy and DocumentReference metadata
 DICOM / DICOMweb / WADO-RS retrieval of image content
 ```
 
-`ImagingStudy` describes and locates imaging data; it does not contain the DICOM pixel data itself. WADO-RS and DICOMweb remain the intended model there; ARex is what the November 2026 connectathon exercises.
+`ImagingStudy` describes and locates imaging data; it does not contain the DICOM pixel data itself. WADO-RS and DICOMweb remain the intended model there.
 
 For the layered model, the transport pattern depends on the participants:
 
@@ -126,7 +127,7 @@ We use it for:
 - any document that needs to be transferred, such as clinical notes
 - an image that is not DICOM, such as the phone photos in UC04a's teledentistry visit
 
-At this event UC07's radiographs between the two dentists also go by ARex, as PNG copies. Retrieving DICOM images through WADO-RS comes later. ARex is still a draft (v0.2.0) and may change on its way through HL7.
+Between UC07's two dentists, ARex copies (PNG) are the fallback for the DICOM images. ARex is still a draft (v0.2.0) and may change on its way through HL7.
 
 ## Using the test data
 

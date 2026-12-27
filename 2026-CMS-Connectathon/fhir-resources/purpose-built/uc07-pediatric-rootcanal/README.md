@@ -1,8 +1,8 @@
 # UC07 FHIR test data — DentaQuest Texas: root canal, build-up and crown (Joe Castle)
 
-**Status: draft. Data exists for all six interactions. Not clinically reviewed.** This file describes what is committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
+**Status: draft. Data exists for all six interactions. Not clinically reviewed.** This file describes what is committed here.
 
-Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md). Test-server roles for the event: section 8 of [`UC07-companion-guide.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md).
+Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md). Test-server roles for the event: section 8 of [`UC07-companion-guide.md`](../../../companion-guides/UC07-companion-guide.md).
 
 ## What is here
 
@@ -113,7 +113,7 @@ The I4 manifest and its `ImagingStudy` carry the same business identifier as the
 
 ## Messages to Linda (owner, 2026-12-27)
 
-`base/subscriptions/subscription-linda-uc07-milestones` follows the referral `Task`: `referral-sent` (07-08), `appointment-booked` (07-15) and `outcome-final` (07-22). The app writes the message texts. No resource holds them.
+`base/subscriptions/subscription-linda-uc07-milestones` follows the referral `Task`: `referral-sent` (07-08), `appointment-booked` (07-15) and `outcome-final` (07-22). The app writes the message texts, which are in the [interaction summaries](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/interactions/README.md). No resource holds them.
 
 ## Radiographs: DICOM, with an ARex copy as the fallback (owner, 2026-12-27)
 
@@ -137,7 +137,7 @@ The practices retrieve the original DICOM image from each other by [SMART Imagin
 
 ## I6 content (patient access, CARIN Blue Button 2.2.0)
 
-I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6-patient-access.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/uc07-i6-patient-access.md)). It lives apart from the providers' resources on purpose: a payer holds its own record of a member, so the I6 copies have their own ids (`-payer`, and `-c4bb` for the EOBs) and nothing in base, durable, I1, I2 or I4 was changed. They carry the profiles the Oral EOB must point at (`C4BB-Patient`, `C4BB-Coverage`, `C4BB-Organization`, `C4BB-Practitioner`, all `|2.2.0`); the existing UC07 resources carry US Core profiles and are not C4BB-conformant, which is why they are not reused.
+I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6-patient-access.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/interactions/uc07-i6-patient-access.md)). It lives apart from the providers' resources on purpose: a payer holds its own record of a member, so the I6 copies have their own ids (`-payer`, and `-c4bb` for the EOBs) and nothing in base, durable, I1, I2 or I4 was changed. They carry the profiles the Oral EOB must point at (`C4BB-Patient`, `C4BB-Coverage`, `C4BB-Organization`, `C4BB-Practitioner`, all `|2.2.0`); the existing UC07 resources carry US Core profiles and are not C4BB-conformant, which is why they are not reused.
 
 - **EOBs:** `eob-pediatric-evaluation-c4bb` (2026-07-08; D0140, D0220 on tooth #4, D0270; billed by Dr. Parker) and `eob-restorative-treatment-c4bb` (2026-07-22; D3320, D2950, D2740, all tooth #4; billed by Dr. Garcia, with Dr. Parker as referring provider and `insurance.preAuthRef` = the I2 authorization number). Both are `C4BB-ExplanationOfBenefit-Oral|2.2.0` (the **financial** profile), `status: active`, `outcome: complete`, paid. Service dates, CDT codes and tooth are read from the I1 and I4 fixtures, not retyped.
 - **How a client matches payer to provider:** [`crosswalk.json`](interactions/interaction-06/crosswalk.json) lists, for every payer-side resource and every EOB line, the provider-side resource and the **business key** to match on (Medicaid beneficiary ID, payer ID, NPIs, CDT code + date + tooth + rendering NPI, the authorization number). Match on the keys, never on ids or the `-payer` suffix.
