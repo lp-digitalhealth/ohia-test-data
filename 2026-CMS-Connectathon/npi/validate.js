@@ -221,7 +221,7 @@ function main() {
   for (const f of files) {
     const exception = registry.exceptions.find((e) => f.startsWith(e.path));
     if (exception) { skipped.set(exception, (skipped.get(exception) || 0) + 1); continue; }
-    if (/\.(png|jpe?g|pdf)$/i.test(f)) { notRead.push(f); continue; }
+    if (/\.(png|jpe?g|dcm|pdf)$/i.test(f)) { notRead.push(f); continue; }
     checked += 1;
     const buffer = fs.readFileSync(path.join(root, f));
     if (/\.zip$/i.test(f)) {

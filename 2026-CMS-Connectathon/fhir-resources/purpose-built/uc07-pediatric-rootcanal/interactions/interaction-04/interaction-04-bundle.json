@@ -384,6 +384,74 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:8e15e647-12e2-5a8e-bbf4-f3267707530d",
+      "resource": {
+        "resourceType": "Endpoint",
+        "id": "endpoint-pediatric-dicomweb",
+        "status": "active",
+        "connectionType": {
+          "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type",
+          "code": "dicom-wado-rs"
+        },
+        "name": "Pediatric Dental Practice — Texas DICOMweb (WADO-RS) service (synthetic test endpoint)",
+        "managingOrganization": {
+          "reference": "Organization/org-pediatric-dental-tx"
+        },
+        "payloadType": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/endpoint-payload-type",
+                "code": "any"
+              }
+            ]
+          }
+        ],
+        "payloadMimeType": [
+          "application/dicom"
+        ],
+        "address": "https://pediatricdental.example.org/dicomweb"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Endpoint/endpoint-pediatric-dicomweb"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5fb719b8-37f8-5476-b443-128729f63c36",
+      "resource": {
+        "resourceType": "Endpoint",
+        "id": "endpoint-restorative-dicomweb",
+        "status": "active",
+        "connectionType": {
+          "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type",
+          "code": "dicom-wado-rs"
+        },
+        "name": "Restorative Dental Practice — Texas DICOMweb (WADO-RS) service (synthetic test endpoint)",
+        "managingOrganization": {
+          "reference": "Organization/org-restorative-dental-tx"
+        },
+        "payloadType": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/endpoint-payload-type",
+                "code": "any"
+              }
+            ]
+          }
+        ],
+        "payloadMimeType": [
+          "application/dicom"
+        ],
+        "address": "https://restorativedental.example.org/dicomweb"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Endpoint/endpoint-restorative-dicomweb"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:5c9a8c0c-c924-5380-b529-a0bc6135673a",
       "resource": {
         "resourceType": "Library",
@@ -1643,7 +1711,7 @@
             "attachment": {
               "contentType": "text/plain",
               "title": "Clinical notes, 2026-07-08",
-              "data": "TGltaXRlZCBvcmFsIGV2YWx1YXRpb24gKHByb2JsZW0gZm9jdXNlZCkuIDE2LXllYXItb2xkIG1hbGUgd2l0aCBwYWluIG9uIGNoZXdpbmcgYXQgdGhlIHVwcGVyIHJpZ2h0IGFuZCBzZW5zaXRpdml0eSB0byBjb2xkLiBNZXNpYWwtb2NjbHVzYWwtYnVjY2FsIGRlY2F5IGV4dGVuZGluZyB0byB0aGUgcHVscCBhbmQgcGVyaWFwaWNhbCByYWRpb2x1Y2VuY3kgd2l0aCBwZXJpYXBpY2FsIGluZmVjdGlvbiBvbiB0b290aCAjNCAobWF4aWxsYXJ5IHJpZ2h0IHNlY29uZCBwcmVtb2xhcikuIFRvb3RoICM0IGlzIHJlc3RvcmFibGUuIFBlcmlhcGljYWwgYW5kIGJpdGV3aW5nIHJhZGlvZ3JhcGhzIHRha2VuLg=="
+              "data": "TGltaXRlZCBvcmFsIGV2YWx1YXRpb24gKHByb2JsZW0gZm9jdXNlZCkuIDE2LXllYXItb2xkIG1hbGUgd2l0aCBwYWluIG9uIGNoZXdpbmcgYXQgdGhlIHVwcGVyIHJpZ2h0LiBNZXNpYWwtb2NjbHVzYWwtYnVjY2FsIGRlY2F5IGV4dGVuZGluZyB0byB0aGUgcHVscCBhbmQgcGVyaWFwaWNhbCByYWRpb2x1Y2VuY3kgd2l0aCBwZXJpYXBpY2FsIGluZmVjdGlvbiBvbiB0b290aCAjNCAobWF4aWxsYXJ5IHJpZ2h0IHNlY29uZCBwcmVtb2xhcikuIFRvb3RoICM0IGlzIHJlc3RvcmFibGUuIFBlcmlhcGljYWwgYW5kIGJpdGV3aW5nIHJhZGlvZ3JhcGhzIHRha2VuLg=="
             }
           }
         ],
@@ -1787,6 +1855,13 @@
           }
         ],
         "status": "available",
+        "modality": [
+          {
+            "system": "http://dicom.nema.org/resources/ontology/DCM",
+            "code": "IO",
+            "display": "Intra-oral Radiography"
+          }
+        ],
         "subject": {
           "reference": "Patient/patient-joe-castle",
           "display": "Joe Castle"
@@ -1795,11 +1870,16 @@
           "reference": "Encounter/encounter-eval"
         },
         "started": "2026-07-08T09:30:00-05:00",
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-pediatric-dicomweb"
+          }
+        ],
         "numberOfSeries": 1,
         "numberOfInstances": 1,
         "note": [
           {
-            "text": "Pointer only: this resource holds metadata, not pixels. The image is an entry in the ARex manifest arex-manifest-radiographs. By the project's convention (decision F25) the second identifier above repeats the manifest's transaction-context business identifier (urn:ohia:referral-id|REF-2026-UC07-001), so a consumer finds the manifest with the ARex search parameter transaction-identifier. DICOM UIDs are synthetic (2.25.*) and no DICOM object exists behind them."
+            "text": "The original DICOM image is retrieved by WADO-RS from the endpoint above (SMART Imaging Access). A PNG copy is in the ARex manifest arex-manifest-radiographs, as the fallback. The second identifier above repeats the manifest's business identifier (decision F25), so a consumer finds the manifest with the ARex search parameter transaction-identifier. The image is a sample, not this patient."
           }
         ],
         "series": [
@@ -1811,7 +1891,17 @@
               "code": "IO",
               "display": "Intra-oral Radiography"
             },
-            "numberOfInstances": 1
+            "numberOfInstances": 1,
+            "instance": [
+              {
+                "uid": "2.25.131609521055247630017103037546699296069",
+                "sopClass": {
+                  "system": "urn:ietf:rfc:3986",
+                  "code": "urn:oid:1.2.840.10008.5.1.4.1.1.7"
+                },
+                "number": 1
+              }
+            ]
           }
         ]
       },
@@ -1836,6 +1926,13 @@
           }
         ],
         "status": "available",
+        "modality": [
+          {
+            "system": "http://dicom.nema.org/resources/ontology/DCM",
+            "code": "IO",
+            "display": "Intra-oral Radiography"
+          }
+        ],
         "subject": {
           "reference": "Patient/patient-joe-castle",
           "display": "Joe Castle"
@@ -1844,11 +1941,16 @@
           "reference": "Encounter/encounter-eval"
         },
         "started": "2026-07-08T09:30:00-05:00",
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-pediatric-dicomweb"
+          }
+        ],
         "numberOfSeries": 1,
         "numberOfInstances": 1,
         "note": [
           {
-            "text": "Pointer only: this resource holds metadata, not pixels. The image is an entry in the ARex manifest arex-manifest-radiographs. By the project's convention (decision F25) the second identifier above repeats the manifest's transaction-context business identifier (urn:ohia:referral-id|REF-2026-UC07-001), so a consumer finds the manifest with the ARex search parameter transaction-identifier. DICOM UIDs are synthetic (2.25.*) and no DICOM object exists behind them."
+            "text": "The original DICOM image is retrieved by WADO-RS from the endpoint above (SMART Imaging Access). A PNG copy is in the ARex manifest arex-manifest-radiographs, as the fallback. The second identifier above repeats the manifest's business identifier (decision F25), so a consumer finds the manifest with the ARex search parameter transaction-identifier. The image is a sample, not this patient."
           }
         ],
         "series": [
@@ -1865,7 +1967,17 @@
               "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
               "code": "4",
               "display": "Permanent maxillary right second premolar tooth"
-            }
+            },
+            "instance": [
+              {
+                "uid": "2.25.306557181366523299457574840205956091303",
+                "sopClass": {
+                  "system": "urn:ietf:rfc:3986",
+                  "code": "urn:oid:1.2.840.10008.5.1.4.1.1.7"
+                },
+                "number": 1
+              }
+            ]
           }
         ]
       },
@@ -3611,7 +3723,7 @@
             "item": [
               {
                 "reference": "ImagingStudy/imagingstudy-postop",
-                "display": "Post-operative periapical radiograph (ARex pointer)"
+                "display": "Post-operative periapical radiograph"
               }
             ]
           }
@@ -3655,7 +3767,7 @@
         ],
         "note": [
           {
-            "text": "Recommendations: 1. Routine follow-up at the pediatric practice at next recall; 2. Monitor for post-restorative sensitivity; 3. Continue routine pediatric preventive care. The summary text is the UC07 narrative's, verbatim. 'Guardian consent obtained' is narrative text only: the Consent resource belongs to the deferred interaction 3 and is not in this data set."
+            "text": "Recommendations: 1. Routine follow-up at the pediatric practice at next recall; 2. Monitor for post-restorative sensitivity; 3. Continue routine pediatric preventive care. The summary text is the UC07 narrative's, verbatim. The guardian's Consent is recorded in interaction 3."
           }
         ]
       },
@@ -3841,6 +3953,13 @@
           }
         ],
         "status": "available",
+        "modality": [
+          {
+            "system": "http://dicom.nema.org/resources/ontology/DCM",
+            "code": "IO",
+            "display": "Intra-oral Radiography"
+          }
+        ],
         "subject": {
           "reference": "Patient/patient-joe-castle",
           "display": "Joe Castle"
@@ -3849,11 +3968,16 @@
           "reference": "Encounter/encounter-treatment"
         },
         "started": "2026-07-22",
+        "endpoint": [
+          {
+            "reference": "Endpoint/endpoint-restorative-dicomweb"
+          }
+        ],
         "numberOfSeries": 1,
         "numberOfInstances": 1,
         "note": [
           {
-            "text": "Pointer only: this resource holds metadata, not pixels. The image is the entry in the ARex manifest arex-manifest-postop. By the project's convention (decision F25) the second identifier repeats the manifest's transaction-context business identifier (urn:ohia:referral-id|REF-2026-UC07-001); by the owner's option B this is the same value as the interaction-1 radiograph manifest, so the search returns both manifests (see the manifest's note). ASSUMPTION: the narrative gives no time for the post-operative radiograph, so only the date is recorded. DICOM UIDs are synthetic (2.25.*) and no DICOM object exists behind them."
+            "text": "The original DICOM image is retrieved by WADO-RS from the endpoint above (SMART Imaging Access). A PNG copy is in the ARex manifest arex-manifest-postop, as the fallback. The second identifier above repeats the manifest's business identifier (decision F25), so a consumer finds the manifest with the ARex search parameter transaction-identifier; the interaction-1 manifest has the same one, so the search returns both. The image is a sample, not this patient. ASSUMPTION: the narrative gives no time for this radiograph, so only the date is recorded."
           }
         ],
         "series": [
@@ -3870,7 +3994,17 @@
               "system": "http://terminology.hl7.org/CodeSystem/ADAUniversalToothDesignationSystem",
               "code": "4",
               "display": "Permanent maxillary right second premolar tooth"
-            }
+            },
+            "instance": [
+              {
+                "uid": "2.25.57166401607974007098369011936086067313",
+                "sopClass": {
+                  "system": "urn:ietf:rfc:3986",
+                  "code": "urn:oid:1.2.840.10008.5.1.4.1.1.7"
+                },
+                "number": 1
+              }
+            ]
           }
         ]
       },
@@ -3942,7 +4076,7 @@
         ],
         "note": [
           {
-            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here."
           }
         ]
       },
@@ -4014,7 +4148,7 @@
         ],
         "note": [
           {
-            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here."
           }
         ]
       },
@@ -4086,7 +4220,7 @@
         ],
         "note": [
           {
-            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here. MINIMAL PULL-IN: the UC07 guide lists these procedures under the deferred interaction 3; they are authored here at the owner's direction so the interaction-4 summary can reference them."
+            "text": "Performed under prior authorization TX-DQ-PA-2026-061204 (interaction 2), which must be carried on the restorative practice's 837D (interaction 5). Procedure.basedOn can only reference a CarePlan or ServiceRequest, so the PA is traced here in text and through the referral. ASSUMPTION: the narrative gives one timestamp for all three procedures (10:00 on 2026-07-22) and no per-procedure times, so only the date is recorded here."
           }
         ]
       },
@@ -4210,11 +4344,11 @@
         "supportingInfo": [
           {
             "reference": "ImagingStudy/imagingstudy-periapical",
-            "display": "Periapical radiograph (pointer; pixels in ARex manifest)"
+            "display": "Periapical radiograph"
           },
           {
             "reference": "ImagingStudy/imagingstudy-bitewing",
-            "display": "Bitewing radiograph (pointer; pixels in ARex manifest)"
+            "display": "Bitewing radiograph"
           },
           {
             "reference": "DocumentReference/documentref-clinical-notes",
@@ -4249,10 +4383,7 @@
         ],
         "note": [
           {
-            "text": "Dental-to-dental referral (pediatric dentist to general dentist) for root canal therapy, build-up and crown on tooth #4 (UC07 narrative). Modeling choices to confirm: the first requested service (D3320) is in code, and D2950 and D2740 are carried in orderDetail; the identifier REF-2026-UC07-001 and the 10:15 authoredOn time (from the narrative's transmission time) are assumptions. Images are not embedded: the ImagingStudy resources are pointers and the pixels travel in the ARex manifest arex-manifest-radiographs (decisions F24, F25)."
-          },
-          {
-            "text": "Interaction-4 version (same id as the interaction-1 version): status completed at 2026-07-22 13:35, five minutes after the closed-loop summary arrived at the referring practice. Everything else is as in interaction 1."
+            "text": "Dental-to-dental referral (pediatric dentist to general dentist) for root canal therapy, build-up and crown on tooth #4 (UC07 narrative). Modeling choices to confirm: the first requested service (D3320) is in code, and D2950 and D2740 are carried in orderDetail; the identifier REF-2026-UC07-001 and the 10:15 authoredOn time (from the narrative's transmission time) are assumptions. Images are not embedded: each ImagingStudy says where to retrieve its DICOM image, and the ARex manifest arex-manifest-radiographs has copies."
           }
         ]
       },

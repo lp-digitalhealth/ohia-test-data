@@ -1,6 +1,6 @@
 # UC07 FHIR test data — DentaQuest Texas: root canal, build-up and crown (Joe Castle)
 
-**Status: DRAFT. Interactions 1, 2 and 4 (I1, I2, I4) for the November connectathon, and Interaction 6 (I6, patient access) for a later event with patient-facing apps.** I3 and I5 were added 2026-11-30 (owner-approved); I4 carries a minimal pull-in from I3. This file describes what is actually committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
+**Status: draft. Data exists for all six interactions. Not clinically reviewed.** This file describes what is committed here. It replaces nothing: `../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/README-fhir.md` describes a 71-file set that is **not** this folder and is not on any branch of this repository.
 
 Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-Texas-Medicaid-Pediatric-RootCanal.md). Test-server roles for the event: section 8 of [`UC07-companion-guide.md`](../../../use-cases/UC07-Texas-Medicaid-Pediatric-RootCanal/UC07-companion-guide.md).
 
@@ -8,21 +8,21 @@ Narrative: [`UC07-Texas-Medicaid-Pediatric-RootCanal.md`](../../../use-cases/UC0
 
 | Tier | Location | Files |
 |---|---|---:|
-| Durable (new, UC07) | `../../durable/` | 13: three organizations, two locations, two practitioners, three endpoints, and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule (`PlanDefinition`, `Library`, `Questionnaire`) |
+| Durable (new, UC07) | `../../durable/` | 16: three organizations, two locations, two practitioners, six endpoints (three FHIR, one Provider Access, two DICOMweb), and the DentaQuest D3320 / D2950 / D2740 prior-authorization rule (`PlanDefinition`, `Library`, `Questionnaire`) |
 | Durable (edited) | `../../durable/cds-hooks/cds-hooks-discovery-dentaquest.json` | A second `order-sign` service added next to the D7210 one (the only existing file edited; 10 lines appended) |
-| Base | `base/` | 5: `Patient`, `RelatedPerson`, `Coverage`, two `PractitionerRole` |
-| Interaction 1 | `interactions/interaction-01/` | 26 resources (22, plus asthma and three medications added 2026-11-30) + `interaction-01-bundle.json` + 2 sample radiographs in `arex-payloads/` |
+| Base | `base/` | 6: `Patient`, `RelatedPerson`, `Coverage`, two `PractitionerRole`, Linda's `Subscription` |
+| Interaction 1 | `interactions/interaction-01/` | 26 resources (22, plus asthma and three medications added 2026-11-30) + `interaction-01-bundle.json` + 2 sample radiographs, as DICOM in `dicom/` and as PNG in `arex-payloads/` |
 | Interaction 3 | `interactions/interaction-03/` | 4 resources + `interaction-03-bundle.json`. The treatment visit and its three procedures stay in `interaction-04/` |
 | Interaction 5 | `interactions/interaction-05/` | 2 claims-sharing `ExplanationOfBenefit` + `interaction-05-bundle.json` |
-| Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 sample radiograph in `arex-payloads/` |
+| Interaction 4 | `interactions/interaction-04/` | 14 resources + `interaction-04-bundle.json` + 1 sample radiograph, as DICOM in `dicom/` and as PNG in `arex-payloads/` |
 | Interaction 2 | `interactions/interaction-02/` | 11 resources + `interaction-02-bundle.json` + 3 payload files in `arex-payloads/` (two sample radiographs, one synthetic clinical note) |
 | Interaction 6 | `interactions/interaction-06/` | 9 resources (the payer's view: 7 CARIN Blue Button 2.2.0 profiled `Patient`, `Coverage`, `Organization` and `Practitioner` copies with ids ending `-payer`, and 2 financial oral `ExplanationOfBenefit`) + `interaction-06-bundle.json` + `crosswalk.json` + `check_interaction_06.py` |
 
-The new durable files are `org-pediatric-dental-tx`, `org-restorative-dental-tx`, `org-dentaquest-tx`, `loc-pediatric-dental-tx`, `loc-restorative-dental-tx`, `pract-mary-parker`, `pract-max-garcia`, `endpoint-pediatric-fhir`, `endpoint-restorative-fhir`, `endpoint-dentaquest-tx`. They are **new records** and no existing durable file was edited: UC02a already has a `pract-parker` (a different clinician, NPI and practice) and an `org-dentaquest` (different endpoint and identifiers).
+The new durable files are `org-pediatric-dental-tx`, `org-restorative-dental-tx`, `org-dentaquest-tx`, `loc-pediatric-dental-tx`, `loc-restorative-dental-tx`, `pract-mary-parker`, `pract-max-garcia`, `endpoint-pediatric-fhir`, `endpoint-restorative-fhir`, `endpoint-dentaquest-tx`, `endpoint-dentaquest-tx-provider-access`, `endpoint-pediatric-dicomweb`, `endpoint-restorative-dicomweb`. They are **new records** and no existing durable file was edited: UC02a already has a `pract-parker` (a different clinician, NPI and practice) and an `org-dentaquest` (different endpoint and identifiers).
 
 ## I1 content (what the narrative's first interaction needs)
 
-Evaluation record (`encounter-eval`, two diagnoses for tooth #4, two uncoded findings), two radiographs as `ImagingStudy` pointers with CDT-coded `DiagnosticReport`s, clinical notes and treatment plan, three CDT procedures (D0140, D0220, D0270), the referral `ServiceRequest` (`ode-dental-to-dental-referral`), the provider-to-payer `Communication`, the single referral `Task`, a `Provenance`, and an ARex manifest of the two image entries (see below).
+Evaluation record (`encounter-eval`, two diagnoses for tooth #4, two uncoded findings), two radiographs as `ImagingStudy` records with CDT-coded `DiagnosticReport`s, clinical notes and treatment plan, three CDT procedures (D0140, D0220, D0270), the referral `ServiceRequest` (`ode-dental-to-dental-referral`), the provider-to-payer `Communication`, the single referral `Task`, a `Provenance`, and an ARex manifest of the two image entries (see below).
 
 ## I2 content (prior authorization for D3320, D2950, D2740)
 
@@ -92,12 +92,12 @@ Durable: `durable/endpoints/endpoint-dentaquest-tx-provider-access`.
 
 - **The push from Dr. Garcia to Dr. Parker:** `clinicalimpression-posttx-summary` (the narrative's summary text, verbatim, with the three procedures, the post-op `ImagingStudy` and the note as `investigation`), `documentref-postop-clinical-note` (text note, inline like I1's), `careplan-posttx` (the narrative's three recommendations as three activities), and `communication-thank-you` (the narrative's text, verbatim).
 - **The thank-you is deliberately separate:** a `Communication` with category "provider-to-provider courtesy communication (non-clinical)". It is referenced by no clinical resource and is not a `Task.output`, so a receiving system can tell courtesy from clinical content (the test in the I4 narrative).
-- **Post-op radiograph, by ARex:** `imagingstudy-postop` (pointer) + `arex-manifest-postop` + `arex-entry-postop-periapical` (real SHA-256 over `arex-payloads/radiograph-postop.png`, an 8x8 placeholder) + `arex-provenance-postop` (placeholder signature). The requesting organization is the **pediatric** practice (the party that retrieves).
-- **Referral closed (13:35):** `servicerequest-referral` (same id as I1, `completed`) and `task-referral` (same id as I1 and I2, `completed`, `businessStatus` `outcome-final`, the ODE sub-status UC04a and UC02b use for a closed referral). `Task.output` lists the fulfillment set; the thank-you is not in it.
+- **Post-op radiograph:** `imagingstudy-postop` with `dicom/radiograph-postop.dcm`, retrieved by WADO-RS; as the fallback, `arex-manifest-postop` + `arex-entry-postop-periapical` (real SHA-256 over `arex-payloads/radiograph-postop.png`) + `arex-provenance-postop` (placeholder signature). The requesting organization is the **pediatric** practice (the party that retrieves).
+- **Referral `Task` closed (13:35):** `task-referral` (same id as I1 and I2, `completed`, `businessStatus` `outcome-final`, the ODE sub-status UC04a and UC02b use for a closed referral). `Task.output` lists the fulfillment set; the thank-you is not in it.
 
-### Minimal pull-in from the deferred I3 (owner decision)
+### The treatment records from I3 (owner decision)
 
-The guide lists the treatment `Encounter` and the three `Procedure`s under I3, which is deferred. At the owner's direction I4 includes `encounter-treatment`, `procedure-d3320`, `procedure-d2950` and `procedure-d2740` so the summary has structured links. The consult `Encounter`, the `Consent` and the eligibility record stay with I3 and are **not** in this data set, so "guardian consent obtained" appears in the summary text only. `Procedure.basedOn` can reference only a `CarePlan` or `ServiceRequest`, so each procedure is `basedOn` the referral and traces the PA number (`TX-DQ-PA-2026-061204`) in its note.
+The guide lists the treatment `Encounter` and the three `Procedure`s under I3. At the owner's direction I4 includes `encounter-treatment`, `procedure-d3320`, `procedure-d2950` and `procedure-d2740` so the summary has structured links. The consult `Encounter`, the `Consent` and the eligibility record are in the I3 Bundle and **not** in the I4 Bundle, so "guardian consent obtained" appears in the summary text only. `Procedure.basedOn` can reference only a `CarePlan` or `ServiceRequest`, so each procedure is `basedOn` the referral and traces the PA number (`TX-DQ-PA-2026-061204`) in its note.
 
 ### Consequence of reusing the referral id for the post-op manifest (owner decision, option B)
 
@@ -111,13 +111,28 @@ The I4 manifest and its `ImagingStudy` carry the same business identifier as the
 - `outcome-final` is taken from the sibling scenarios; the ODE profile source is not available here to confirm it.
 - The I2 `Appointment` stays `booked` (the narrative does not call for an update after the visit).
 
-## Radiographs: ARex manifest plus `ImagingStudy` pointer
+## Messages to Linda (owner, 2026-12-27)
 
-Owner decisions for this event: radiographs are **an ARex manifest of image entries plus an `ImagingStudy` pointer**; WADO-RS is deferred.
+`base/subscriptions/subscription-linda-uc07-milestones` follows the referral `Task`: `referral-sent` (07-08), `appointment-booked` (07-15) and `outcome-final` (07-22). The app writes the message texts. No resource holds them.
+
+## Radiographs: DICOM, with an ARex copy as the fallback (owner, 2026-12-27)
+
+The practices retrieve the original DICOM image from each other by [SMART Imaging Access](https://build.fhir.org/ig/argonautproject/smart-imaging/), a draft (0.1.0). DentaQuest gets PNG copies by ARex.
+
+| Study | DICOM file | Retrieved by | From |
+|---|---|---|---|
+| `imagingstudy-periapical`, `imagingstudy-bitewing` | `interaction-01/dicom/` | Dr. Garcia, and Linda's app | `endpoint-pediatric-dicomweb` |
+| `imagingstudy-postop` | `interaction-04/dicom/` | Dr. Parker, and Linda's app | `endpoint-restorative-dicomweb` |
+
+- Path: `{Endpoint.address}/studies/{study UID}/series/{series UID}/instances/{instance UID}`, with a SMART access token that covers `ImagingStudy.rs`. The UIDs are in the `ImagingStudy`; leave out the `urn:oid:` prefix.
+- `interactions/build_dicom.py` writes the files from the sample images. They are **Secondary Capture** images, 8-bit greyscale, uncompressed (Explicit VR Little Endian), because they were converted from PNG. A real sensor writes Digital Intra-Oral X-Ray images.
+- The addresses are synthetic. **The OHIA test server has no DICOMweb service yet**, so retrieval can not be tested on it.
+
+### The ARex copy
 
 - `arex-manifest-radiographs` is a `List` (profile `arex-manifest`) listing `arex-entry-periapical` and `arex-entry-bitewing` (`DocumentReference`, profile `arex-content-entry`). Each entry has an absolute `url`, a `size`, and a SHA-256 `arex-digest` computed over the file in `arex-payloads/`. No inline data.
 - **Link convention (decided, not an ARex rule):** each `ImagingStudy.identifier` repeats the manifest's transaction-context `businessIdentifier` (`urn:ohia:referral-id|REF-2026-UC07-001`). A consumer finds the manifest with ARex's `transaction-identifier` search parameter. ARex v0.2.0 does not define any `ImagingStudy` link.
-- The payload files are **sample radiographs, not Joe Castle's** (replaced 2026-12-02, owner decision; before that they were 8x8 placeholder PNGs). They are real radiographs from the openly licensed DenPAR dataset (CC BY 4.0), watermarked "SAMPLE", about 285 to 305 KB each, 1,000 pixels wide. They do not show tooth #4 or the diagnosis, and the "bitewing" is a periapical radiograph standing in for one. Source, credit and changes: [`../../sample-images/ATTRIBUTION.md`](../../sample-images/ATTRIBUTION.md). **These five files are CC BY 4.0, not Apache 2.0.** The URLs are still synthetic `example.org` addresses; for a live retrieval test the files must be served from a real address.
+- The payload files are **sample radiographs, not Joe Castle's** (replaced 2026-12-02, owner decision; before that they were 8x8 placeholder PNGs). They are real radiographs from the openly licensed DenPAR dataset (CC BY 4.0), watermarked "SAMPLE", about 285 to 305 KB each, 1,000 pixels wide. They do not show tooth #4 or the diagnosis, and the "bitewing" is a periapical radiograph standing in for one. Source, credit and changes: [`../../sample-images/ATTRIBUTION.md`](../../sample-images/ATTRIBUTION.md). **These five files and the three DICOM files are CC BY 4.0, not Apache 2.0.** The URLs are still synthetic `example.org` addresses; for a live retrieval test the files must be served from a real address.
 - `arex-provenance-radiographs` carries a **placeholder signature**: the ARex Provenance profile requires `signature` (min 1), but a valid detached JWS cannot be committed here. `signature.data` is not a valid JWS and must be regenerated at test time.
 
 ## I6 content (patient access, CARIN Blue Button 2.2.0)
@@ -137,18 +152,18 @@ I6 is the **payer's view** of Joe for a patient-facing app (narrative: [`uc07-i6
 - **Diagnoses:** none on the claims. Dental claims carry CDT codes only.
 - **The online member ID** (`https://dentaquest.example.org/fhir/online-id`, `DQ-ONLINE-TX-0038211`) is synthetic. Its type is text only (`Payer online member ID`) because no standard code names it.
 - **Version:** CARIN Blue Button **2.2.0** was chosen by the owner. The repository cited the IG without a version. 2.2.0 depends on US Core 6.1.0 and 7.0.0.
-- **Guardian access** (Linda acting for Joe, 16) is **not modeled**: no payer-side `RelatedPerson`, no proxy relationship. Open item in the companion guide.
+- **Guardian access** (Linda acting for Joe, 16) is an **ASSUMPTION**: the plan and both practices have given her proxy access. No resource records it: there is no payer-side `RelatedPerson`.
 
 ## Medical history and medications (in I1, owner-supplied 2026-11-30)
 
-Joe has asthma and takes three medications. They are on his record at Dr. Parker's practice, so they live in `interactions/interaction-01/` and travel with the referral (`servicerequest-referral.supportingInfo`, in both the I1 version and the completed I4 version). Every cumulative Bundle carries them.
+Joe has asthma and takes three medications. They are on his record at Dr. Parker's practice, so they live in `interactions/interaction-01/` and travel with the referral (`servicerequest-referral.supportingInfo`, in both the I1 version and the I4 version). Every cumulative Bundle carries them.
 
 | File | What it is |
 |---|---|
 | `condition-asthma` | Asthma, ICD-10-CM J45.909, a problem-list item, reported by Joe's mother. Onset and severity are not recorded. |
 | `medicationstatement-fluticasone`, `medicationstatement-montelukast`, `medicationstatement-albuterol` | Fluticasone and montelukast as daily controllers; albuterol as the rescue inhaler (as needed). RxNorm **ingredient** codes 41126, 88249, 435 (looked up in RxNav on 2026-11-30). No strength, dose or product is stated, because none was given. US Core 6.1 has no MedicationStatement profile, so these are base FHIR. |
 
-**Bundle counts after this change:** I1 41 entries (was 37), I2 54 (was 50), I4 66 (was 62). **Not changed:** the plan's records (Provider Access, interaction 6) and the clinical-notes document text, which do not mention asthma. A system pinned to an earlier commit of this repository still gets the earlier Bundles.
+**Bundle entries:** I1 42, I2 55, I3 63, I4 68, I5 74, I6 9, Provider Access 10. The plan's records and the clinical-notes text do not mention asthma.
 
 ## I3 content (the consultation: eligibility re-checked, guardian consent) — added 2026-11-30, owner-approved
 
@@ -179,9 +194,7 @@ The three "plan pays" amounts are the ones the plan's interaction-6 EOBs already
 
 **Not authored, on purpose:** a new version of `task-referral` for this interaction (no ODE sub-status for "in treatment" was verified).
 
-**`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 54 entries of the interaction-2 Bundle, the 4 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (62 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` still contains no I3 resources.**
-
-**Checked:** every relative reference in the Bundle resolves inside it. **Not checked:** the HL7 validator was not run on these files.
+**`interaction-03-bundle.json`** is a transaction Bundle, cumulative: the 55 entries of the interaction-2 Bundle, the 4 resources above, then `encounter-treatment` and the three procedures from `interaction-04/` (63 entries, every one a `PUT`). New `fullUrl`s are UUID v5 of `urn:ohia:uc07:Type/id`. **`interaction-04-bundle.json` still contains no I3 resources.**
 
 ## I5 content (billing two practices) — added 2026-11-30, owner-approved
 
@@ -195,17 +208,17 @@ Two claims-sharing `ExplanationOfBenefit` records in `interactions/interaction-0
 - **Amounts are made up (owner, 2026-11-30: "make up a reasonable amount").** They are the same submitted charges the plan's interaction-6 EOBs already show, so the practice's claim and the family's EOB agree. The plan's payment (88 and 1,530, nothing owed by the family) is on the interaction-6 EOBs, not here.
 - Each claim points at its three `Procedure` records and at the referral; the restorative claim also points at `claimresponse-pa-approval`.
 - **ASSUMPTIONS:** the identifiers `CS-2026-UC07-PED` and `CS-2026-UC07-REST`; place of service 11 on every line.
-- **`interaction-05-bundle.json`**: transaction, cumulative, 72 entries (the 66 of the interaction-4 Bundle, the 4 interaction-3 resources, the 2 claims). Every relative reference resolves inside it. The HL7 validator was not run.
+- **`interaction-05-bundle.json`**: transaction, cumulative, 74 entries (the 68 of the interaction-4 Bundle, the 4 interaction-3 resources, the 2 claims). The referral is `completed` here: Dr. Parker has closed it.
 
 ## Bundle semantics (CLAUDE.md section 6)
 
-**`interaction-04-bundle.json`** is a **transaction** Bundle, **cumulative** (13 UC07 durable files + base + I1 + I2 + I4: 66 entries), every entry a `PUT`, idempotent, and **it contains no I3 resources**. The I4 `servicerequest-referral` and `task-referral` supersede the I1 and I2 versions (same ids), so the earlier versions are not in this Bundle; loading the I2 Bundle then the I4 Bundle replaces them in place.
+**`interaction-04-bundle.json`** is a **transaction** Bundle, **cumulative** (UC07 durable files + base + I1 + I2 + I4: 68 entries), every entry a `PUT`, idempotent, and **it contains no I3 resources**. The I4 `task-referral` supersedes the I1 and I2 versions (same id). Linda's `Subscription` is in no Bundle: the Bundles travel between practices, and the subscription belongs on the server that tells her app.
 
-**`interaction-02-bundle.json`** is a **transaction** Bundle, **cumulative** (13 UC07 durable files + base + I1 + I2: 54 entries), every entry a `PUT`, idempotent. **Supersession:** the I2 `task-referral` has the same id as I1's, so the I2 Bundle contains only the I2 version and does not contain I1's. Loading I1's Bundle then I2's replaces the Task in place. Loading both folders' files individually would collide on that id. Same isolation rule as I1. The CDS Hooks discovery file is not a FHIR resource and is not in the Bundle. Unavailable here: the CRD, DTR and PAS endpoints and the ARex content server.
+**`interaction-02-bundle.json`** is a **transaction** Bundle, **cumulative** (UC07 durable files + base + I1 + I2: 55 entries), every entry a `PUT`, idempotent. **Supersession:** the I2 `task-referral` has the same id as I1's, so the I2 Bundle contains only the I2 version and does not contain I1's. Loading I1's Bundle then I2's replaces the Task in place. Loading both folders' files individually would collide on that id. Same isolation rule as I1. The CDS Hooks discovery file is not a FHIR resource and is not in the Bundle. Unavailable here: the CRD, DTR and PAS endpoints and the ARex content server.
 
 The I1 description follows.
 
-`interaction-01-bundle.json` is a **transaction** Bundle, **cumulative** (the 10 UC07 durable files + base + I1), every entry a `PUT` to `ResourceType/id`, so loading is **idempotent**. It assumes an empty or reset server (do not load it beside UC02a in one unpartitioned server, per the repository's isolation rule). `fullUrl`s are valid lowercase UUIDs (v5, deterministic); references inside resources stay relative (`Type/id`). It does **not** include external services: the ARex content server, the payer CRD/DTR/PAS endpoints, or any X12 clearinghouse.
+`interaction-01-bundle.json` is a **transaction** Bundle, **cumulative** (the UC07 durable files it uses + base + I1: 42 entries), every entry a `PUT` to `ResourceType/id`, so loading is **idempotent**. It assumes an empty or reset server (do not load it beside UC02a in one unpartitioned server, per the repository's isolation rule). `fullUrl`s are valid lowercase UUIDs (v5, deterministic); references inside resources stay relative (`Type/id`). It does **not** include external services: the ARex content server, the payer CRD/DTR/PAS endpoints, or any X12 clearinghouse.
 
 ## I1 values not in the narrative (ASSUMPTIONS)
 
@@ -214,7 +227,7 @@ The I1 description follows.
 - ARex manifest expiry (14 days after publication, borrowed from the I2 window) and manifest identifier `MAN-2026-0708-0001`.
 - Coverage `class` value `TX-MEDICAID-DENTAL`.
 - No practice street addresses (the narrative gives none).
-- DICOM UIDs are synthetic `2.25.*` values; no DICOM objects exist.
+- DICOM UIDs are synthetic `2.25.*` values.
 
 ## Modeling choices to confirm
 
@@ -233,32 +246,12 @@ R4 `Organization` and `Coverage` have no `note` element, so these were removed f
 - **`Organization/org-dentaquest-tx`** — UC07 payer. Real organization used as the payer identity; one of the Texas HHSC-contracted dental plans. Payer ID CX014 is the clearinghouse routing ID per the UC07 narrative. A payer carries no NPI. The endpoint is synthetic. This is a NEW record, separate from the existing org-dentaquest (UC02a), so UC02a's file is not edited; consolidating the two is a follow-up.
 - **`Coverage/coverage-joe-castle-dentaquest`** — Medicaid (not CHIP); Texas Health Steps (EPSDT) eligible. Coverage period 2026-01-01 to 2026-12-31, status active (UC07 narrative). The class value TX-MEDICAID-DENTAL is an ASSUMPTION: the narrative gives no plan identifier.
 
-## Validation (what was run, and what was not)
+## Validation
 
-### I4
+HL7's validator checks every FHIR file here on every pull request, against ODE, US Core, PAS, PDex, CARIN Blue Button and ARex: see [`../../../validation/README.md`](../../../validation/README.md). Two groups of errors are accepted there: CDT codes in the prior authorization request, and care-team references in a claim file checked on its own.
 
-- **Structural checks** (author's script, not committed; no negative control was run): 62 files parse; file name equals `id`; no duplicate ids in the cumulative scope; all references and canonical references resolve; Bundle entries `PUT` with matching URLs (62 entries); all ARex entries (I1, I2, I4) match their payload files by SHA-256 and size; the post-op manifest, its `ImagingStudy` and the I1 manifest share the referral id and a search by it returns exactly those two manifests; three procedures on tooth #4 with the PA number traced; the `ClinicalImpression` summary and the thank-you text are the narrative's text verbatim; the thank-you is referenced by no clinical resource and is not a `Task.output`; the referral `Task` and `ServiceRequest` close with the same ids; the timeline is in narrative order and the push is five minutes before the referral closes. All passed.
-- **HL7 FHIR Validator** (R4 4.0.1, `hl7.fhir.us.core#6.1.0`, the ARex profiles, `hl7.fhir.us.davinci-pas#2.2.1`; terminology **off**; `-allow-example-urls true`) on the cumulative I4 Bundle: **3 errors, 344 warnings, 41 information messages.** The 3 errors are PAS finding 1 (CDT on the I2 `Claim`); **none comes from an I4 resource.** The I4 resources raise only the known classes: CDT not checkable with terminology off, the ODE profiles and sub-status code system not found, the unreachable synthetic `example.org` attachment URL, and no US Core Encounter Type code on the treatment `Encounter` (as on I1's). The ARex manifest, entry and Provenance validate against the ARex profiles with no messages beyond those.
-- **NOT validated:** the ODE profiles and the `outcome-final` sub-status; CDT, ICD-10 and DICOM codes; clinical correctness; no ARex content was actually retrieved.
+`validation/test_uc07.py` checks that each DICOM file matches its `ImagingStudy`, that every Bundle equals the files and holds what it points to, that Linda's subscription follows the referral `Task`, the payer's member number, and that no cold sensitivity is recorded.
 
-### I2
+`check_provider_access.py` and `check_interaction_06.py` compare the payer's records with the practices' records.
 
-- **Structural checks** (author's script, not committed; I1's checks plus I2 ones): 50 files parse; file name equals `id`; no duplicate ids in the cumulative scope; all local references and the three canonical references resolve; Bundle entries `PUT` with matching URLs, 50 entries; ARex digests and sizes match the files; the Claim's identifier equals the manifest's `businessIdentifier` and the Claim references the manifest `List`; 3 lines D3320 / D2950 / D2740 on tooth #4; one ClaimResponse result per Claim line; the PA window is exactly 180 days; the timeline is in narrative order; the DTR Task closes at approval; every QuestionnaireResponse `linkId` exists. All passed. These check internal consistency of data I wrote; no negative control (a deliberately broken copy) was run.
-- **HL7 FHIR Validator** (R4 4.0.1, `hl7.fhir.us.core#6.1.0`, the ARex profiles, `hl7.fhir.us.davinci-pas#2.2.1` with its dependencies including US Core 7.0.0; terminology **off**; `-allow-example-urls true`) on the cumulative I2 Bundle: **3 errors, 257 warnings, 30 information messages.** The 3 errors are PAS finding 1 (CDT). A first run also found 3 relative-canonical errors in my own files (fixed by giving the `Library` and `Questionnaire` absolute `url`s). Warnings are the I1 classes plus X12 / CDT code systems that cannot be checked with terminology off, the extensible-binding warning from the local category, and two ODE canonicals not found.
-- `QuestionnaireResponse` was checked against its `Questionnaire` in a separate run (the validator does not resolve it from inside the Bundle): **0 errors**, one narrative warning.
-- **NOT validated:** X12 value sets (category, role, report type, review action, request / certification type) and ICD-10 / CDT codes; the ODE profiles; the PA rule is not executed (stub Library); no CRD, DTR or PAS service was called; the ARex content URLs are synthetic and unreachable, so digests were checked against the local files only. **Clinical correctness** was not assessed.
-
-### I1
-
-- **Structural checks** (author's script, not committed): all files parse; file name equals `id`; no duplicate logical ids; every local reference resolves; Bundle entries are `PUT` with matching URLs; entry count recomputed (37); NPIs pass the Luhn check; ARex digests and sizes match the payload files; each `ImagingStudy.identifier` matches the manifest's business identifier. All passed.
-- **HL7 FHIR Validator** (R4 4.0.1, `hl7.fhir.us.core#6.1.0`, the ARex profiles from the IG, terminology **off**, `-allow-example-urls true` because this data is synthetic by design): **0 errors, 169 warnings, 18 information messages.**
-- **What the warnings are:** best-practice notes (relative references versus the UUID `fullUrl`s; resources without narrative); code systems that could not be checked with terminology off (including CDT, NUCC taxonomy and BCP-47); two ARex content URLs the validator could not fetch (synthetic hosts).
-- **NOT validated:** the **ODE profiles** (`ode-dental-to-dental-referral`, `ode-referral-task`) — the validator could not find them, so the referral and the Task were checked against the base resources only; the ODE profile source is unbuilt FSH. **CDT, NUCC and BCP-47 codes** were not checked. **Clinical correctness** was not assessed.
-- `fullUrl` form: every Bundle uses valid UUIDs.
-
-### I6
-
-- **What was run** (`interactions/interaction-06/check_interaction_06.py`, committed; `--c4bb hl7.fhir.us.carin-bb-2.2.0.tgz` from <https://packages.simplifier.net/hl7.fhir.us.carin-bb/2.2.0>): 432 checks, 0 failed. All files parse with the expected `resourceType`; every local reference resolves; ids are unique and collide with no other UC07 fixture; the Bundle is a transaction of `PUT`s that match the files exactly; every match key in the crosswalk is present on both sides; each EOB line matches its provider-side `Procedure` on CDT code, date, tooth and rendering NPI; the prior authorization number matches the I2 `ClaimResponse`; the amounts add up and member liability is zero; the online member ID is on the payer `Patient` only; and, against the **published 2.2.0 package**, every required element, the required slices, the fixed patterns and every required binding whose value set lists its codes. The profiles' own **error invariants** are written out as checks too (found by reading them out of the package): `meta.lastUpdated` on every resource, NPI length and check digit, care-team providers being Practitioners, at most one focal insurance, the patient name and coverage member-ID rules, and profile versions pinned to `|2.2.0`. **Reading those invariants found a real defect in the first draft**: the payer-side `Organization` copies had no `meta.lastUpdated`, which the validator would have reported as an error. It is fixed.
-- **Controls:** the check was run against eighteen deliberately broken copies (a required element removed, a CDT code, a tooth, a total, the authorization number, the online ID, a code outside a value set, an unpinned profile, a missing slice, a missing `lastUpdated`, a bad NPI check digit, an Organization as care-team provider, two focal insurances, urn:uuid full URLs, a nameless patient, and others); each failed on exactly the intended check.
-- **NOT run: the HL7 FHIR Validator.** The script is not the validator: it does not check invariants, FHIRPath, US Core, or any external terminology (CDT, ICD-10, place of service, ADA tooth codes, the claim-type and adjudication code systems from terminology.hl7.org). Run the validator (R4 4.0.1, `hl7.fhir.us.carin-bb#2.2.0`, `hl7.fhir.us.core#6.1.0`) before relying on these resources as conformant.
-- **NOT reviewed:** the synthetic amounts, with the owner; clinical correctness.
+**Not checked:** CDT, X12 and DICOM codes; the draft SMART Imaging Access profiles; retrieval from a live DICOMweb service; clinical correctness.

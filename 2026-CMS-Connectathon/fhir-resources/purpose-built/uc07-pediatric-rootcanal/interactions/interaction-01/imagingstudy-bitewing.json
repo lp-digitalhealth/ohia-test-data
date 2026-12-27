@@ -12,6 +12,13 @@
     }
   ],
   "status": "available",
+  "modality": [
+    {
+      "system": "http://dicom.nema.org/resources/ontology/DCM",
+      "code": "IO",
+      "display": "Intra-oral Radiography"
+    }
+  ],
   "subject": {
     "reference": "Patient/patient-joe-castle",
     "display": "Joe Castle"
@@ -20,11 +27,16 @@
     "reference": "Encounter/encounter-eval"
   },
   "started": "2026-07-08T09:30:00-05:00",
+  "endpoint": [
+    {
+      "reference": "Endpoint/endpoint-pediatric-dicomweb"
+    }
+  ],
   "numberOfSeries": 1,
   "numberOfInstances": 1,
   "note": [
     {
-      "text": "Pointer only: this resource holds metadata, not pixels. The image is an entry in the ARex manifest arex-manifest-radiographs. By the project's convention (decision F25) the second identifier above repeats the manifest's transaction-context business identifier (urn:ohia:referral-id|REF-2026-UC07-001), so a consumer finds the manifest with the ARex search parameter transaction-identifier. DICOM UIDs are synthetic (2.25.*) and no DICOM object exists behind them."
+      "text": "The original DICOM image is retrieved by WADO-RS from the endpoint above (SMART Imaging Access). A PNG copy is in the ARex manifest arex-manifest-radiographs, as the fallback. The second identifier above repeats the manifest's business identifier (decision F25), so a consumer finds the manifest with the ARex search parameter transaction-identifier. The image is a sample, not this patient."
     }
   ],
   "series": [
@@ -36,7 +48,17 @@
         "code": "IO",
         "display": "Intra-oral Radiography"
       },
-      "numberOfInstances": 1
+      "numberOfInstances": 1,
+      "instance": [
+        {
+          "uid": "2.25.131609521055247630017103037546699296069",
+          "sopClass": {
+            "system": "urn:ietf:rfc:3986",
+            "code": "urn:oid:1.2.840.10008.5.1.4.1.1.7"
+          },
+          "number": 1
+        }
+      ]
     }
   ]
 }
