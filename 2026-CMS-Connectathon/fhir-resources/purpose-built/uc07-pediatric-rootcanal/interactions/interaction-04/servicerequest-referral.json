@@ -150,10 +150,7 @@
   ],
   "note": [
     {
-      "text": "Dental-to-dental referral (pediatric dentist to general dentist) for root canal therapy, build-up and crown on tooth #4 (UC07 narrative). Modeling choices to confirm: the first requested service (D3320) is in code, and D2950 and D2740 are carried in orderDetail; the identifier REF-2026-UC07-001 and the 10:15 authoredOn time (from the narrative's transmission time) are assumptions. Images are not embedded: the ImagingStudy resources are pointers and the pixels travel in the ARex manifest arex-manifest-radiographs (decisions F24, F25)."
-    },
-    {
-      "text": "Interaction-4 version (same id as the interaction-1 version): status completed at 2026-07-22 13:35, five minutes after the closed-loop summary arrived at the referring practice. Everything else is as in interaction 1."
+      "text": "Dental-to-dental referral (pediatric dentist to general dentist) for root canal therapy, build-up and crown on tooth #4 (UC07 narrative). Modeling choices to confirm: the first requested service (D3320) is in code, and D2950 and D2740 are carried in orderDetail; the identifier REF-2026-UC07-001 and the 10:15 authoredOn time (from the narrative's transmission time) are assumptions. Images are not embedded: each ImagingStudy says where to retrieve its DICOM image, and the ARex manifest arex-manifest-radiographs has copies."
     }
   ]
 }
