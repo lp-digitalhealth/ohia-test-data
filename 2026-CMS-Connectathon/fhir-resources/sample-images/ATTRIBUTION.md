@@ -1,8 +1,8 @@
 # Sample radiographs and photographs: source, license and what was changed
 
-The PNG files in this folder are **real dental radiographs from published, openly licensed research datasets**, marked as samples. They are not synthetic, and they are **not** covered by this repository's Apache 2.0 license. They are licensed **CC BY 4.0**, which requires the credit below to travel with them.
+The PNG files in this folder, and the two JPEG photographs described below, are **real dental radiographs and photographs from published, openly licensed research datasets**, marked as samples. They are not synthetic, and they are **not** covered by this repository's Apache 2.0 license. They are licensed **CC BY 4.0**, which requires the credit below to travel with them.
 
-**They do not depict the patients in the use cases.** They were chosen only so that a screen showing "a radiograph" shows something that looks like one. They do not show the tooth, the diagnosis or the treatment a scenario describes, and no clinical conclusion should be drawn from them.
+**They do not depict the patients in the use cases.** They were chosen only so that a screen showing "a radiograph" or "a photograph" shows something that looks like one. They do not show the tooth, the diagnosis or the treatment a scenario describes, and no clinical conclusion should be drawn from them.
 
 ## Source
 

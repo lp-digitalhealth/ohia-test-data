@@ -24,7 +24,7 @@ The separate `2026-usrealm-testdata/` folder at the repository root is not part 
 
 ## 2. Current project state
 
-Counted on 2026-12-27. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
+Counted on 2026-12-29. Loadable purpose-built FHIR fixtures exist for eight scenario variants, plus two patient charts:
 
 | Scenario | Folder under `fhir-resources/purpose-built/` | Interactions present | JSON files |
 |---|---|---:|---:|
@@ -231,7 +231,7 @@ When adding coded data:
 - preserve CDT usage restrictions; and
 - do not treat a warning-free validator run as proof of clinical correctness.
 
-Sample images are the one exception to "synthetic only" (owner decision, 2026-12-02): de-identified radiographs from an openly licensed research dataset may be used when watermarked "SAMPLE" and credited in `fhir-resources/sample-images/ATTRIBUTION.md`. They keep their own license (CC BY 4.0), never Apache 2.0, and never depict a scenario's patient. Do not add an image whose license forbids commercial use or requires share-alike.
+Sample images are the one exception to "synthetic only" (owner decision, 2026-12-02; photographs added 2026-12-29): de-identified radiographs and clinical photographs that show no face from an openly licensed research dataset may be used when watermarked "SAMPLE" and credited in `fhir-resources/sample-images/ATTRIBUTION.md`. They keep their own license (CC BY 4.0), never Apache 2.0, and never depict a scenario's patient. Do not add an image whose license forbids commercial use or requires share-alike.
 
 Identifiers must be synthetic and deterministic enough for testing. Never commit real member IDs, provider credentials, secrets, access tokens, or protected health information.
 
