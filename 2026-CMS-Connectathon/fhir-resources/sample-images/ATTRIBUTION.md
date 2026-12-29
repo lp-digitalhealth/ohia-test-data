@@ -1,6 +1,6 @@
 # Sample radiographs: source, license and what was changed
 
-The three PNG files in this folder are **real dental radiographs from a published, openly licensed research dataset**, marked as samples. They are not synthetic, and they are **not** covered by this repository's Apache 2.0 license. They are licensed **CC BY 4.0**, which requires the credit below to travel with them.
+The PNG files in this folder are **real dental radiographs from published, openly licensed research datasets**, marked as samples. They are not synthetic, and they are **not** covered by this repository's Apache 2.0 license. They are licensed **CC BY 4.0**, which requires the credit below to travel with them.
 
 **They do not depict the patients in the use cases.** They were chosen only so that a screen showing "a radiograph" shows something that looks like one. They do not show the tooth, the diagnosis or the treatment a scenario describes, and no clinical conclusion should be drawn from them.
 
@@ -19,6 +19,18 @@ The three PNG files in this folder are **real dental radiographs from a publishe
 | `sample-radiograph-periapical.png` | `Dataset/Testing/Images/107.jpg` | UC07 periapical radiograph (interaction 1) and its copy sent with the prior authorization (interaction 2) |
 | `sample-radiograph-bitewing-standin.png` | `Dataset/Testing/Images/74.jpg` | UC07 bitewing radiograph (interactions 1 and 2) and both UC03 bitewings (interaction 3). **It is a periapical radiograph standing in for a bitewing:** no bitewing image under a license this repository can carry was found |
 | `sample-radiograph-postop.png` | `Dataset/Testing/Images/100.jpg` | UC07 post-treatment radiograph (interaction 4) |
+
+## The root canal in a front tooth (added 2026-12-29)
+
+- **File:** `sample-radiograph-root-canal-front-tooth.png`, from `Testing/Images/1121.jpg` in the dataset. Used in the test data as the UC04a radiograph after treatment (interaction 4)
+- **Dataset:** RCT-PEARL: Annotated periapical radiograph dataset for AI-based quality assessment of root canal obturation
+- **Creators (as listed on the record):** Rasnayake, Sumudu; Hewage, Anuruddhi; Jayasinghe, Rasika Manori; Fonseka, Manil; Adhikari, Chandula; Dassanayake, Sandeep; Adikari, Kaumini; Nawinne, Isuru; Ragel, Roshan; Jayasinghe, Ruwan
+- **Record:** Zenodo, DOI [10.5281/zenodo.24033967](https://doi.org/10.5281/zenodo.24033967), file `Dataset.zip` (179,714,702 bytes), downloaded 2026-12-29
+- **License stated on the record:** Creative Commons Attribution 4.0 International, <https://creativecommons.org/licenses/by/4.0/>
+- **Changes:** as below, with "Source: RCT-PEARL dataset" in the caption strip
+- **Checked:** the license, the creators, and that the record calls the radiographs anonymized. No name or date is visible in the image
+- **Not checked:** the authors' statements on ethics approval and consent; and which tooth it is. It looks like the upper left central incisor (#9). A dentist should confirm that
+- **Owner decision (2026-12-29):** this image, out of three
 
 ## DICOM copies
 

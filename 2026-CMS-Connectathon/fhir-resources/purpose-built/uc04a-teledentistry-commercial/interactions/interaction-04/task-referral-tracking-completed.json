@@ -81,6 +81,10 @@
     {
       "type": { "text": "Referral outcome — care plan" },
       "valueReference": { "reference": "CarePlan/careplan-posttreatment" }
+    },
+    {
+      "type": { "text": "Referral outcome — radiograph after treatment" },
+      "valueReference": { "reference": "List/arex-manifest-posttreatment" }
     }
   ],
   "note": [
