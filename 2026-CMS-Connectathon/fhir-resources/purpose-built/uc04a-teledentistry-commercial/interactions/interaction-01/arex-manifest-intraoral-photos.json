@@ -69,7 +69,7 @@
   ],
   "note": [
     {
-      "text": "ASSUMPTIONS: the expiry (14 days after publication, borrowed from the UC07 pattern), the manifest identifier and the example.org URLs are synthetic; the requesting organization is Barton Springs, the practice that retrieves the photos. The 'one or two photos' of the narrative is modeled as two entries. The payload files in arex-payloads/ are 8x8 placeholder JPEGs, not clinical photographs; the digests are real SHA-256 over those files."
+      "text": "ASSUMPTIONS: the expiry (14 days after publication, borrowed from the UC07 pattern), the manifest identifier and the example.org URLs are synthetic; the requesting organization is Barton Springs, the practice that retrieves the photos. The 'one or two photos' of the narrative is modeled as two entries. The payload files in arex-payloads/ are sample photographs from the MIO dataset (CC BY 4.0, marked SAMPLE; see fhir-resources/sample-images/ATTRIBUTION.md), not this patient's (owner decision, 2026-12-29); both are made from one photograph. The digests are real SHA-256 over those files."
     }
   ]
 }

@@ -32,13 +32,13 @@ Counted on 2026-12-27. Loadable purpose-built FHIR fixtures exist for eight scen
 | UC02a | `uc02a-surgical-extraction/` | 5 | 37 |
 | UC02b | `uc02b-commercial-implant/` | 5 | 36 |
 | UC03 | `uc03-pediatric-referral/` | 5 | 69 |
-| UC04a | `uc04a-teledentistry-commercial/` | 5 | 47 |
+| UC04a | `uc04a-teledentistry-commercial/` | 5 | 50 |
 | UC05 | `uc05-sleep-apnea/` | 4 | 91 |
 | UC07 | `uc07-pediatric-rootcanal/` | 6 | 91 |
 | UC08A | `uc08-kidney/` | 5 (interactions 2 to 6) | 78 |
 | Patient charts | `g10-patient-api/` (Joe Castle, Sarah Okonkwo; US Core read-only) | n/a | 121 |
 
-The CMS folder contains 794 JSON files, 45 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
+The CMS folder contains 797 JSON files, 45 of them with "bundle" in the name. Treat those numbers as descriptive, not contractual; recompute them before publishing a release or claiming parity.
 
 **Narrative only, no fixtures:** UC02 Texas Medicaid bridge, UC04b, UC06, UC08B, and UC08A interactions 1 and 7.
 

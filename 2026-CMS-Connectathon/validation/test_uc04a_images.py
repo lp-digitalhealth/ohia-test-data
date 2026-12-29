@@ -1,4 +1,4 @@
-"""UC04a: the radiograph after treatment travels with the result; the one from before it stays in the office."""
+"""UC04a: the photos match their ARex entries, the radiograph after treatment travels with the result, the one before it does not."""
 import hashlib
 import json
 import unittest
@@ -12,6 +12,21 @@ MANIFEST = "List/arex-manifest-posttreatment"
 
 def read(name):
     return json.loads((STEP4 / name).read_text(encoding="utf-8"))
+
+
+class PhotosOfTheReferral(unittest.TestCase):
+    def test_every_bundle_describes_the_files_and_they_are_photographs(self):
+        for number in (1, 2):
+            file = (STEPS / f"interaction-01/arex-payloads/intraoral-photo-{number}.jpg").read_bytes()
+            self.assertTrue(file.startswith(b"\xff\xd8\xff") and len(file) > 20_000, "a photograph, not a stand-in of a few pixels")
+            entry = json.loads((STEPS / f"interaction-01/arex-entry-photo-{number}.json").read_text(encoding="utf-8"))
+            attachment = entry["content"][0]["attachment"]
+            digest = {e["url"]: e for e in attachment["extension"][0]["extension"]}["value"]["valueString"]
+            self.assertEqual((len(file), hashlib.sha256(file).hexdigest()), (attachment["size"], digest))
+            self.assertIn("sample image, not this patient", attachment["title"])
+            for step in range(1, 6):
+                bundle = json.loads((STEPS / f"interaction-0{step}/interaction-0{step}-bundle.json").read_text(encoding="utf-8"))
+                self.assertIn(entry, [e["resource"] for e in bundle["entry"]], step)
 
 
 class RadiographAfterTreatment(unittest.TestCase):

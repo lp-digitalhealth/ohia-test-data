@@ -39,15 +39,15 @@
               },
               {
                 "url": "value",
-                "valueString": "c71657bd00f32661344e1e0013a82a83c24f09999c28cb916698d8dcc9ed141e"
+                "valueString": "a65edef6c94bd68e6fc1cd248ce1b1c66ccab2498fc7d4bd92dd0f301153b588"
               }
             ]
           }
         ],
         "contentType": "image/jpeg",
         "url": "https://meridian-teledental.example.org/arex/Binary/arex-entry-photo-2",
-        "size": 632,
-        "title": "Intraoral photograph 2 — tooth #9 close-up (synthetic placeholder image)"
+        "size": 89648,
+        "title": "Intraoral photograph 2 — tooth #9 close-up (sample image, not this patient)"
       }
     }
   ],
