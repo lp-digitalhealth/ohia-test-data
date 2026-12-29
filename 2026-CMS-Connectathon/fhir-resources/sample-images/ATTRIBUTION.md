@@ -1,8 +1,8 @@
-# Sample radiographs: source, license and what was changed
+# Sample radiographs and photographs: source, license and what was changed
 
-The PNG files in this folder are **real dental radiographs from published, openly licensed research datasets**, marked as samples. They are not synthetic, and they are **not** covered by this repository's Apache 2.0 license. They are licensed **CC BY 4.0**, which requires the credit below to travel with them.
+The PNG files in this folder, and the two JPEG photographs described below, are **real dental radiographs and photographs from published, openly licensed research datasets**, marked as samples. They are not synthetic, and they are **not** covered by this repository's Apache 2.0 license. They are licensed **CC BY 4.0**, which requires the credit below to travel with them.
 
-**They do not depict the patients in the use cases.** They were chosen only so that a screen showing "a radiograph" shows something that looks like one. They do not show the tooth, the diagnosis or the treatment a scenario describes, and no clinical conclusion should be drawn from them.
+**They do not depict the patients in the use cases.** They were chosen only so that a screen showing "a radiograph" or "a photograph" shows something that looks like one. They do not show the tooth, the diagnosis or the treatment a scenario describes, and no clinical conclusion should be drawn from them.
 
 ## Source
 
@@ -32,6 +32,19 @@ The PNG files in this folder are **real dental radiographs from published, openl
 - **Not checked:** the authors' statements on ethics approval and consent; and which tooth it is. It looks like the upper left central incisor (#9). A dentist should confirm that
 - **Owner decision (2026-12-29):** this image, out of three
 
+## The two photographs of front teeth (added 2026-12-29)
+
+- **Files:** `intraoral-photo-1.jpg` (the whole view) and `intraoral-photo-2.jpg` (a part of the same photograph, around tooth #9), in `uc04a-teledentistry-commercial/interactions/interaction-01/arex-payloads/`. Both are made from `SANO/412 - SI.JPG` in the dataset ("sano" means healthy)
+- **Dataset:** MIO (My Intraoral Images): Open Access Image Dataset
+- **Creators (as listed on the record):** Izquierdo Vega, Jeannett Alejandra; Pintado Brito, Sergio David; Izquierdo-Vega, Alelí Julieta; Angeles Espinosa, Iriana Yunuen; Sánchez-Gutiérrez, Manuel; Ortega-Palacios, Rocio; Santander, Fredy; Madrigal Santillan, Eduardo Osiris
+- **Record:** Zenodo, DOI [10.5281/zenodo.22047269](https://doi.org/10.5281/zenodo.22047269), file `SANO.zip` (433,825,820 bytes), downloaded 2026-12-29. The record asks to cite DOI 10.5281/zenodo.21140854
+- **License stated on the record:** Creative Commons Attribution 4.0 International, <https://creativecommons.org/licenses/by/4.0/>
+- **Consent, as the record states it:** adults aged 18 to 65 gave informed consent for the use of their anonymised images for research purposes, and an ethics committee approved the study
+- **Changes:** cut, scaled to 1,200 pixels wide, a "SAMPLE" watermark and a caption strip added, saved as JPEG. The teeth and gums are not altered
+- **What it does not show:** a sick tooth. The scenario's pulpitis is not visible in it, and a clinic's camera took it, not a phone
+- **Checked:** no face, name, date or camera data is in the files
+- **Owner decision (2026-12-29):** a realistic sample image, not a drawing
+
 ## DICOM copies
 
 `uc07-pediatric-rootcanal/interactions/interaction-01/dicom/` and `interaction-04/dicom/` hold the three images as DICOM files, made by `build_dicom.py`. The pixels are the same. The license and the credit are the same, and stand in the Image Comments of each file. The name in the header is the fictional patient's.
@@ -48,5 +61,4 @@ Converted to 8-bit greyscale, scaled to 1,000 pixels wide, a diagonal "SAMPLE" w
 
 ## Not replaced
 
-- The two UC04a intraoral photographs (`uc04a-teledentistry-commercial/.../arex-payloads/intraoral-photo-*.jpg`) are still 8 by 8 pixel placeholders. No source has been chosen for them.
 - A bitewing dataset was found (Mendeley Data, DOI 10.17632/4fbdxs7s7w.1) but its license is CC BY-NC 3.0 (non-commercial), so it was not used.

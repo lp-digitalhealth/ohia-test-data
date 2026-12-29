@@ -3053,15 +3053,15 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "7a42c40d61d12d23cdefba77fac9832b053bd5ec476cabbfd2e34764671816e7"
+                      "valueString": "ecd51376940d2cf25e37860b8f29e0cc9d9e4aadb9a2fe10e308aea1a27cba5e"
                     }
                   ]
                 }
               ],
               "contentType": "image/jpeg",
               "url": "https://meridian-teledental.example.org/arex/Binary/arex-entry-photo-1",
-              "size": 632,
-              "title": "Intraoral photograph 1 — upper front teeth, tooth #9 region (synthetic placeholder image)"
+              "size": 113574,
+              "title": "Intraoral photograph 1 — upper front teeth, tooth #9 region (sample image, not this patient)"
             }
           }
         ],
@@ -3124,15 +3124,15 @@
                     },
                     {
                       "url": "value",
-                      "valueString": "c71657bd00f32661344e1e0013a82a83c24f09999c28cb916698d8dcc9ed141e"
+                      "valueString": "a65edef6c94bd68e6fc1cd248ce1b1c66ccab2498fc7d4bd92dd0f301153b588"
                     }
                   ]
                 }
               ],
               "contentType": "image/jpeg",
               "url": "https://meridian-teledental.example.org/arex/Binary/arex-entry-photo-2",
-              "size": 632,
-              "title": "Intraoral photograph 2 — tooth #9 close-up (synthetic placeholder image)"
+              "size": 89648,
+              "title": "Intraoral photograph 2 — tooth #9 close-up (sample image, not this patient)"
             }
           }
         ],
@@ -3225,7 +3225,7 @@
         ],
         "note": [
           {
-            "text": "ASSUMPTIONS: the expiry (14 days after publication, borrowed from the UC07 pattern), the manifest identifier and the example.org URLs are synthetic; the requesting organization is Barton Springs, the practice that retrieves the photos. The 'one or two photos' of the narrative is modeled as two entries. The payload files in arex-payloads/ are 8x8 placeholder JPEGs, not clinical photographs; the digests are real SHA-256 over those files."
+            "text": "ASSUMPTIONS: the expiry (14 days after publication, borrowed from the UC07 pattern), the manifest identifier and the example.org URLs are synthetic; the requesting organization is Barton Springs, the practice that retrieves the photos. The 'one or two photos' of the narrative is modeled as two entries. The payload files in arex-payloads/ are sample photographs from the MIO dataset (CC BY 4.0, marked SAMPLE; see fhir-resources/sample-images/ATTRIBUTION.md), not this patient's (owner decision, 2026-12-29); both are made from one photograph. The digests are real SHA-256 over those files."
           }
         ]
       },
