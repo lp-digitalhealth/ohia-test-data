@@ -26,5 +26,5 @@ Clinician-readable writeups for both UC04 sub-use-cases (teledentistry, virtual-
 
 ## Build status
 
-**All five UC04a interactions (I1–I5) are built** as FHIR resources — virtual teledentistry referral → in-office scheduling (I1–I2), in-office root canal with the first radiograph (I3, in-office-only, not exchanged), closed-loop outcome summary back to the teledentistry provider (I4), and two-organization claims-sharing (I5) — with a full navigable companion guide (`companion-guides/UC04a-companion-guide.md`). **All of UC04b remains narrative-only**, per established discipline.
+**All five UC04a interactions (I1–I5) are built** as FHIR resources — virtual teledentistry referral → in-office scheduling (I1–I2), in-office root canal with the first radiograph (I3, in-office-only, not exchanged), closed-loop outcome summary, with the radiograph after treatment, back to the teledentistry provider (I4), and two-organization claims-sharing (I5) — with a full navigable companion guide (`companion-guides/UC04a-companion-guide.md`). **All of UC04b remains narrative-only**, per established discipline.
 

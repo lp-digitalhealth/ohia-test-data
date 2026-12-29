@@ -13,6 +13,7 @@ Twenty minutes after finishing, Dr. Nair's system sends a structured summary bac
 ## Key resources exchanged in this interaction
 
 - `ClinicalImpression` (the encounter summary), `Procedure` (marked completed), `CarePlan` (post-treatment instructions) — pushed from the in-office practice to Dr. Webb's FHIR endpoint via CDex
+- The radiograph after the root canal treatment, by ARex reference (added 2026-12-29, not reviewed by a clinician yet)
 - `ServiceRequest.status` updated to `completed`
 - `Task` closed
 - `Provenance`/`AuditEvent` for the routed transmission

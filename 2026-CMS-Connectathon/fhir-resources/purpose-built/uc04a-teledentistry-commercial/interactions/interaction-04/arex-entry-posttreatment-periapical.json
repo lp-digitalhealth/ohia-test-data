@@ -1,0 +1,43 @@
+{
+  "resourceType": "DocumentReference",
+  "id": "arex-entry-posttreatment-periapical",
+  "meta": {
+    "profile": [
+      "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-content-entry"
+    ]
+  },
+  "status": "current",
+  "type": {
+    "text": "Periapical radiograph after root canal treatment, tooth #9"
+  },
+  "subject": {
+    "reference": "Patient/patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "date": "2026-07-15T12:10:00-05:00",
+  "content": [
+    {
+      "attachment": {
+        "extension": [
+          {
+            "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-digest",
+            "extension": [
+              {
+                "url": "algorithm",
+                "valueCode": "sha-256"
+              },
+              {
+                "url": "value",
+                "valueString": "e5eba8476558d77655d91952410429b398deb6f7ae810e0da315d6c7eef83806"
+              }
+            ]
+          }
+        ],
+        "contentType": "image/png",
+        "url": "https://bartonspringsdental.example.org/arex/Binary/arex-entry-posttreatment-periapical",
+        "size": 501854,
+        "title": "Periapical radiograph after root canal treatment, tooth #9 (sample image, not this patient)"
+      }
+    }
+  ]
+}

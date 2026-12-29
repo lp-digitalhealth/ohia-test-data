@@ -1,0 +1,72 @@
+{
+  "resourceType": "List",
+  "id": "arex-manifest-posttreatment",
+  "meta": {
+    "profile": [
+      "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-manifest"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-expires",
+      "valueInstant": "2026-07-29T17:35:00Z"
+    },
+    {
+      "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-requires-access-token",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-transaction-context",
+      "extension": [
+        {
+          "url": "businessIdentifier",
+          "valueIdentifier": {
+            "system": "urn:ohia:referral-id",
+            "value": "REF-2026-UC04A-001"
+          }
+        },
+        {
+          "url": "requestingOrganization",
+          "valueReference": {
+            "reference": "Organization/org-meridian-teledental"
+          }
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://bartonspringsdental.example.org/arex/manifest-id",
+      "value": "MAN-2026-0715-0001"
+    }
+  ],
+  "status": "current",
+  "mode": "snapshot",
+  "title": "Radiograph after treatment for referral REF-2026-UC04A-001",
+  "code": {
+    "coding": [
+      {
+        "system": "http://fhir.onyxhealth.io/us/arex/CodeSystem/arex-manifest-type",
+        "code": "attachment-set",
+        "display": "Attachment set"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/patient-sarah-okonkwo",
+    "display": "Sarah Okonkwo"
+  },
+  "date": "2026-07-15T17:35:00Z",
+  "entry": [
+    {
+      "item": {
+        "reference": "DocumentReference/arex-entry-posttreatment-periapical"
+      }
+    }
+  ],
+  "note": [
+    {
+      "text": "Added on 2026-12-29 (owner decision). The narrative says that a post-operative radiograph was taken. ASSUMPTIONS, not reviewed by a clinician: it was taken at the end of the visit, at 12:10; the practice sends it with its summary; it is part of the root canal treatment and has no line of its own on the claim; the expiry is 14 days after publication; the manifest identifier and the example.org URLs are synthetic. The radiograph from before the treatment stays in the office. The manifest has the referral id as its business identifier, like the manifest of the photos in interaction 1, so a search for it returns both: tell them apart by title, date and requesting organization. The file in arex-payloads/ is a sample radiograph from the RCT-PEARL dataset (CC BY 4.0, marked SAMPLE; see fhir-resources/sample-images/ATTRIBUTION.md), not this patient's; the digest is a real SHA-256 over that file."
+    }
+  ]
+}
